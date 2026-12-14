@@ -1,0 +1,84 @@
+---
+name: fm-edu-page
+description: >-
+  Complete design, clinical content, senior-friendly typography, 2-page A4 print,
+  per-topic color palette, and GitHub Pages static deployment specifications for
+  all patient education pages in this FM EDU GitHub Pages workspace. Activate
+  whenever creating or editing any webpage under modules/, templates/, or index.html.
+---
+
+# 家醫科病患衛教網頁開發與設計完整規範（GitHub Pages 版）
+
+建立或修改本專案（`FM EDU / github-pages`）任何衛教模組（`modules/*.html`）、首頁（`index.html`）或範本（`templates/topic-template.html`）時，須嚴格遵守以下全部標準：
+
+---
+
+## 1. 檔案架構與語言規範
+
+- **純靜態單一自包含 HTML**：以 `templates/topic-template.html` 為起點；所有 CSS 寫在 `<style>`、所有 JS 寫在 `<script>`，**嚴禁引入任何外部 HTTP/HTTPS CDN 資源**，確保零編譯、離線本機與 GitHub Pages 皆可高速穩定開啟。
+- **全站相對路徑規範**：
+  - 首頁 `index.html` 連至各主題使用相對路徑 `modules/<topic>.html`（不加開頭 `/` 絕對路徑，確保無論部署在 `https://<user>.github.io/<repo>/` 子路徑或自訂網域皆不會 404）。
+  - 各模組 `modules/*.html` 返回首頁使用相對路徑 `../index.html`。
+- **通用版原則**：畫面與 A4 列印單皆不置入特定院所名稱、醫師姓名、電話地址或 QR Code。
+- **語系與臨床用詞**：使用正式、道地的**台灣繁體中文（`lang="zh-Hant-TW"`）**；避免易混淆簡稱（如膳食蛋白質須寫「蛋白質」，不可單寫「蛋白」）。
+
+---
+
+## 2. 主題差異化套色系統（Theme Palettes）
+
+不同疾病主題透過 `:root` 的三個主色變數區隔風格（所有介面與 A4 列印單皆透過 `var(--primary)`、`var(--primary-dark)`、`var(--primary-soft)` 自動連動），但必須維持兩項不變原則：
+- **第 ④ 章「非藥物治療」固定使用翡翠綠** `--lifestyle: #1F7A6E` / `--lifestyle-accent: #2A9D8F` / `--lifestyle-soft: #E9F7F4`（建立全站一致的生活處方識別色）。
+- **高齡友善高對比基準不變**：`--text: #111827`、`--muted: #374151`、`--border: #94A3B8`、緊急紅旗 `--danger: #B91C1C`、`--primary` 對白字對比度須達 WCAG AA/AAA（建議 `>= 6.5:1`）。
+
+### 已上線與擴充建議色票對照表
+
+| 主題／系統分類 | 主題風格 | `--primary` | `--primary-dark` | `--primary-soft` |
+| :--- | :--- | :--- | :--- | :--- |
+| 高血壓（三高心血管） | 深海藍 Navy | `#1B4965` | `#123347` | `#EDF4F8` |
+| 糖尿病（內分泌代謝） | 深靛紫 Indigo | `#3730A3` | `#251F75` | `#EEF2FF` |
+| 高血脂（三高血管） | 沉穩酒紅 Burgundy | `#881337` | `#5B0B24` | `#FFF1F2` |
+| 高尿酸與痛風（代謝關節） | 赤陶古銅 Terracotta | `#9A3412` | `#6C2710` | `#FFF7ED` |
+| 脂肪肝 MASLD（肝膽腸胃） | 暖琥珀金褐 Ochre | `#854D0E` | `#5C3409` | `#FEFCE8` |
+| 慢性腎臟病 CKD（腎臟泌尿） | 孔雀深青 Peacock | `#155E75` | `#0E4456` | `#ECFEFF` |
+| *未來擴充：呼吸道／氣喘 COPD* | 晴空鈷藍 Cobalt | `#0369A1` | `#0C4A6E` | `#E0F2FE` |
+| *未來擴充：骨關節／骨鬆* | 紫羅蘭梅 Plum | `#6B21A8` | `#4C1D95` | `#F5F3FF` |
+| *未來擴充：預防保健／篩檢疫苗* | 松石墨綠 Pine | `#166534` | `#14532D` | `#DCFCE7` |
+
+---
+
+## 3. 實證內容與「Less is more」5 大章節架構
+
+- **實證醫學與台灣在地化**：對齊最新國際／台灣指引（TSOC、DAROC、台灣血脂路徑、台灣痛風指引、TASL、KDIGO 等）；遇健保不給付（自費檢查）或台灣未上市藥物時須明確註明。
+- **Less is more**：去除冗長說教，保留重點條列與關鍵數字，利於診間即時解說。
+- **標準 5 大章節**：
+  1. `① 如何正確監測／檢查`（附互動步驟檢核）
+  2. `② 定義、分期與控制目標`（附診間即時數值判讀／分期器，並同步至 A4 列印單）
+  3. `③ 成因、風險與共病／器官保護`
+  4. `④ ★ 非藥物治療（生活處方重點）`（翡翠綠強化區塊＋可勾選優先目標卡片，即時連動 A4 列印單）
+  5. `⑤ 常見藥物治療與用藥安全／緊急就醫警訊`
+
+---
+
+## 4. 診間互動、高齡友善與 2 頁 A4 列印標準
+
+- **診間互動規範**：
+  - 所有數值輸入框預設空白、生活處方勾選框預設**完全未勾選**，不放示範資料按鈕。
+  - 不設字體大小切換按鈕（交由瀏覽器 `Ctrl + +/-` 或滾輪縮放）。
+  - 不設自訂列印預覽按鈕，僅提供 `🖨️ 列印 A4 重點單` 按鈕（直接呼叫原生 `onclick="window.print()"`）。
+  - 桌面版左側固定導覽列 `width: 230px` ＋ `IntersectionObserver` ScrollSpy（`<= 860px` 轉為頂部導覽列）。
+  - 左側欄 `.sidebar-actions` 同時提供 `🖨️ 列印 A4 重點單` 與 `<a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>`（點擊熱區高度皆 `>= 44px`）。
+- **高齡友善網頁規範（`@media screen`）**：`html { font-size: 18px; }`、`body { line-height: 1.72; letter-spacing: 0.02em; text-align: left; }`、互動按鈕與核取方塊熱區高度 `>= 44px`。
+- **2 頁 A4 列印規範（`.print-sheet` / `@media print`）**：
+  - `@page { size: A4 portrait; margin: 15mm; }`
+  - 正文 `13pt`（`line-height: 1.55`）、主標題 `20pt`、區塊標題 `15pt`、卡片內文 `12pt`、頁尾 `10.5pt`，靠左對齊。
+  - `.ps-page-1 { break-after: page; page-break-after: always; }`，適於雙面列印為單張 A4。
+  - 優先項目 `.ps-priority` / `.ps-badge` 保留黑粗框與 `☑`，確保黑白列印清晰；手寫紀錄表行高 `30pt–34pt`。
+
+---
+
+## 5. GitHub Pages 上線與自動化更新檢查清單
+
+1. **禁止殘留舊版相容碼**：不引入 Google Sites iframe 沙盒繞道邏輯（不應出現 `printHandout()` Blob 彈窗、`GOOGLE_SITES_PAGES` 或 `target="_blank"` 外部轉址）。
+2. **首頁與架構文件同步**：新增主題須同步更新 `index.html`（`TOPICS`、必要時擴充 `CATEGORIES`）與 `docs/site-architecture.md`。
+3. **完成前檢查**：無外部 HTTP 連結、相對路徑正確（`modules/<id>.html` 與 `../index.html`）、CSS `{ }` 平衡、JS 語法正確、所有 `getElementById` 目標存在、預設未勾選且能同步 `#ps-item-*`。
+4. **發布流程**：完成本地檢查後，透過 Git 提交並推送至 `main` 分支（`git push`），GitHub Pages 會在數十秒內自動完成全站更新。

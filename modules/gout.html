@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高尿酸與痛風衛教｜台灣痛風與高尿酸血症診治指引</title>
+  <style>
+    :root {
+      --primary: #9A3412;
+      --primary-dark: #6C2710;
+      --primary-soft: #FFF7ED;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(18, 51, 71, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(27, 73, 101, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #236186 65%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 110px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.92rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 6px;
+    }
+
+    /* 階段速查卡片 */
+    .mon-card {
+      background: var(--primary-soft);
+      border: 1px solid #C9DFEC;
+      border-radius: 11px;
+      padding: 13px;
+    }
+
+    .mon-card h3 {
+      margin: 0 0 5px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .mon-card p {
+      margin: 0;
+      font-size: 0.87rem;
+    }
+
+    /* 檢核清單 */
+    .checklist-box {
+      margin-top: 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .checklist-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .checklist-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--lifestyle);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item.checked {
+      background: var(--lifestyle-soft);
+      border-color: var(--lifestyle-accent);
+    }
+
+    /* 尿酸目標分期與判讀 */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stage-card {
+      border-radius: 10px;
+      padding: 12px 13px;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stage-card.is-active {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+      border-color: #111827;
+    }
+
+    .stage-normal { background: var(--ok-soft); color: #14532D; }
+    .stage-warn { background: var(--warn-soft); color: #78350F; }
+    .stage-high { background: var(--danger-soft); color: #7F1D1D; }
+
+    .stage-card h4 {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+    }
+
+    .stage-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .stage-note {
+      font-size: 0.78rem;
+      opacity: 0.92;
+    }
+
+    .calc-box {
+      background: var(--primary-soft);
+      border: 1px solid #C6DCEB;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .calc-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .input-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .input-group input,
+    .input-group select {
+      min-height: 44px;
+      padding: 7px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1.5px solid #94A3B8;
+      border-radius: 8px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .input-group input {
+      width: 135px;
+    }
+
+    .calc-result {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 10px 13px;
+      border-left: 5px solid var(--primary);
+      font-size: 0.91rem;
+    }
+
+    /* 器官卡片 */
+    .organ-card {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .organ-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .organ-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* 非藥物生活處方卡片 */
+    .lifestyle-summary {
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle-accent);
+      border-radius: 11px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-chip {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.12);
+      background: #FAFFFE;
+    }
+
+    .s-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .s-letter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .s-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s-title {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--lifestyle);
+    }
+
+    .s-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      user-select: none;
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: #FFFFFF;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 藥物卡片 */
+    .med-card {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .med-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+
+    .med-card h4 {
+      margin: 0 0 4px;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .med-card p {
+      margin: 0 0 4px;
+      font-size: 0.86rem;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患列印單 (@media print, 依據 NIA/國健署規範)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 10pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 10pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 5pt 10pt;
+      font-size: 11.5pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 13.5pt;
+      color: var(--primary);
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #F9FAFB;
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 10pt;
+      font-size: 12.5pt;
+      gap: 6pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 9pt 11pt;
+      margin-bottom: 10pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 7pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-2-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7pt;
+      font-size: 12pt;
+      line-height: 1.48;
+    }
+
+    .ps-2-item {
+      border: 1pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 6pt 8pt;
+      background: #F8FAFC;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 8pt 9pt;
+      background: #FFFFFF;
+      font-size: 12pt;
+      line-height: 1.5;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 4pt;
+      font-size: 13pt;
+      gap: 5pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1.5pt 6pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-list {
+      margin: 4pt 0 0;
+      padding-left: 18pt;
+      font-size: 13pt;
+      line-height: 1.6;
+    }
+
+    .ps-list li {
+      margin-bottom: 4pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-date-slot {
+      display: block;
+      font-size: 10.5pt;
+      color: #374151;
+      white-space: nowrap;
+      margin-top: 2pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 10.5pt;
+      color: #1F2937;
+      margin-top: 6pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2, .grid-3, .grid-4, .stage-grid, .life-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <!-- 左側固定導覽列 + ScrollSpy -->
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>高尿酸與痛風</h2>
+          <span>台灣痛風診治指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#basics" data-section="basics">① 認識尿酸與發作</a>
+          <a class="nav-link" href="#targets" data-section="targets">② 定義與治療目標</a>
+          <a class="nav-link" href="#causes" data-section="causes">③ 成因與共病風險</a>
+          <a class="nav-link lifestyle-link" href="#lifestyle" data-section="lifestyle">④ ★ 非藥物治療</a>
+          <a class="nav-link" href="#medications" data-section="medications">⑤ 藥物與急性處理</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側主內容區 -->
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">實證指引：中華民國風濕病醫學會《台灣痛風與高尿酸血症診治指引》</span>
+        <h1>高尿酸血症與痛風居家照護處方</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">高尿酸定義：<strong>&gt; 7.0 mg/dL</strong></div>
+          <div class="kpi-pill">痛風治療目標：<strong>&lt; 6.0 mg/dL</strong></div>
+          <div class="kpi-pill">痛風石目標：<strong>&lt; 5.0 mg/dL</strong></div>
+          <div class="kpi-pill">每日飲水：<strong>2,000–3,000 mL</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 認識尿酸與痛風發作階段 -->
+      <article id="basics" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 認識高尿酸與痛風三階段</h2>
+          <span class="tag">不痛不代表沒事</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="mon-card">
+            <h3>1. 無症狀高尿酸血症</h3>
+            <p>空腹血中尿酸 <strong>&gt; 7.0 mg/dL</strong>，尚未關節痛。通常先積極調整生活與飲食，不一定立刻吃藥。</p>
+          </div>
+          <div class="mon-card">
+            <h3>2. 急性痛風性關節炎</h3>
+            <p>結晶引發劇烈發炎，常於半夜或清晨突發<strong>大腳趾、足背、踝或膝關節</strong>紅腫熱劇痛。</p>
+          </div>
+          <div class="mon-card">
+            <h3>3. 慢性痛風石關節炎</h3>
+            <p>長期未控使結晶沉積皮下或關節形成<strong>痛風石</strong>，造成關節變形與腎臟結石損傷。</p>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <div class="checklist-head">
+            <strong>居家防痛風 5 步驟檢核</strong>
+            <span class="tag" id="prepProgress">已完成 0 / 5 項</span>
+          </div>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>每日分次喝足白開水（2,000–3,000 mL，限水病患除外）</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>嚴格避開啤酒、烈酒與手搖含糖果糖飲料</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>急性發作時「患處冰敷、抬高休息」，絕不熱敷或推拿按摩</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>原本規律服用的「長期降尿酸藥」在發作期不可自行停藥</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>定期抽血追蹤血中尿酸值與腎功能</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- ② 定義與控制目標 -->
+      <article id="targets" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 尿酸定義與個人化治療目標</h2>
+          <span class="tag">達標才能溶解結晶</span>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-card stage-normal" id="card-target">
+            <h4>正常／已達標</h4>
+            <div class="stage-val">一般 ≤ 7.0｜痛風 &lt; 6.0<br />痛風石 &lt; 5.0 mg/dL</div>
+            <div class="stage-note">維持生活習慣或規律長期維持用藥</div>
+          </div>
+          <div class="stage-card stage-warn" id="card-asymp">
+            <h4>無症狀高尿酸</h4>
+            <div class="stage-val">尿酸 &gt; 7.0 mg/dL<br />（從未關節炎發作）</div>
+            <div class="stage-note">優先戒酒戒甜飲、多喝水與減重</div>
+          </div>
+          <div class="stage-card stage-high" id="card-gout">
+            <h4>痛風未達標</h4>
+            <div class="stage-val">痛風 ≥ 6.0 mg/dL<br />或 痛風石 ≥ 5.0 mg/dL</div>
+            <div class="stage-note">單靠飲食難達標，須長期配合降尿酸藥</div>
+          </div>
+        </div>
+
+        <div class="calc-box">
+          <strong style="color:var(--primary); display:block; margin-bottom:6px;">診間尿酸目標判讀器（同步帶入 A4 列印單；留空則列印單保留手寫底線）</strong>
+          <div class="calc-inputs">
+            <div class="input-group">
+              <label for="statusSelect">臨床狀況</label>
+              <select id="statusSelect" onchange="evaluateUricAcid()">
+                <option value="">請選擇臨床狀況</option>
+                <option value="asymp">無症狀（從未痛風發作）</option>
+                <option value="gout">曾確診痛風發作</option>
+                <option value="tophi">合併痛風石或關節破壞</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="uaInput">空腹尿酸 UA (mg/dL)</label>
+              <input id="uaInput" type="number" step="0.1" min="1" max="20" placeholder="mg/dL" oninput="evaluateUricAcid()" />
+            </div>
+            <button class="btn btn-sm" type="button" onclick="clearUricAcid()">清空</button>
+          </div>
+          <div class="calc-result" id="uaResult">
+            選擇臨床狀況並輸入尿酸數值後即時判讀目標與建議。
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 成因與共病風險 -->
+      <article id="causes" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 高尿酸的成因與全身風險</h2>
+          <span class="tag">9 成是腎臟排泄不足</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="box">
+            <h3 style="margin:0 0 6px; color:var(--primary); font-size:1rem;">尿酸偏高兩大來源</h3>
+            <ul class="compact-list">
+              <li><strong>腎臟排泄不足（約 90%）：</strong>體質與代謝因素使尿酸不易從尿液排出。</li>
+              <li><strong>體內生成過多（約 10%）：</strong>內生性普林分解、果糖代謝、高普林飲食。</li>
+              <li><strong>飲食的極限：</strong>純靠嚴格低普林飲食約只降 <strong>1–2 mg/dL</strong>，已有痛風或痛風石者多須配合藥物達標。</li>
+            </ul>
+          </div>
+          <div class="box" style="background:#FFFBEB; border-color:#FDE68A;">
+            <h3 style="margin:0 0 6px; color:var(--warn); font-size:1rem;">常見誘發因子與藥物影響</h3>
+            <ul class="compact-list">
+              <li>暴飲啤酒、喝含果糖手搖飲、聚餐大魚大肉或火鍋湯底</li>
+              <li>突然劇烈運動流大汗脫水、或極端節食／斷食減重</li>
+              <li>三高、腹部肥胖、慢性腎臟病</li>
+              <li>部分藥物可能使尿酸升高（如利尿劑、低劑量阿斯匹靈），勿自行停藥，請與醫師討論</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M9 12h6M12 9v6"/>
+              </svg>
+              <span>關節</span>
+            </div>
+            <div class="organ-desc">反覆急性紅腫劇痛、痛風石沈積與關節變形</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 5c-3 0-5 2.5-5 6.5S6 19 9 19c1.5 0 2-1.5 2-3.5 0-1.5-1-2-1-3.5s1-2 1-3.5C11 6.5 10.5 5 9 5z"/>
+                <path d="M15 5c3 0 5 2.5 5 6.5S18 19 15 19c-1.5 0-2-1.5-2-3.5 0-1.5 1-2 1-3.5s-1-2-1-3.5C13 6.5 13.5 5 15 5z"/>
+              </svg>
+              <span>腎臟</span>
+            </div>
+            <div class="organ-desc">尿酸腎結石、慢性痛風性腎病變</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 20s-7-4.5-8.5-9A5 5 0 0 1 12 6a5 5 0 0 1 8.5 5C19 15.5 12 20 12 20z"/>
+              </svg>
+              <span>心血管</span>
+            </div>
+            <div class="organ-desc">長期高尿酸與發炎增加高血壓及心血管風險</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 11c0-4 4-6 9-6 4 0 7 2 7 5 0 4-3 7-8 7-2 0-3.5-1-5-1s-3-2-3-5z"/>
+              </svg>
+              <span>代謝共病</span>
+            </div>
+            <div class="organ-desc">常與脂肪肝、高血脂、糖尿病並存，應一併檢查</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 高尿酸與痛風的非藥物治療 (全頁重點強化區，預設全不勾選) -->
+      <article id="lifestyle" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 非藥物治療：飲食紅綠燈與生活處方</h2>
+          <span class="tag lifestyle">減少發作與保護腎臟基石</span>
+        </div>
+
+        <div class="lifestyle-summary">
+          <div class="stat-chip" id="goalCountChip">已選取優先目標：0 項</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" type="button" onclick="clearGoals()">全部取消</button>
+            <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          </div>
+        </div>
+
+        <div class="life-grid">
+          <!-- G1 -->
+          <div class="s-card" data-key="G1">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">水</span>
+                  <div>
+                    <h3 class="s-title">每日足量喝白開水</h3>
+                    <div class="s-sub">目標每日 2,000–3,000 mL（平均分配喝）</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>充足尿量能幫助腎臟排出尿酸並大幅降低尿路結石風險。</li>
+                <li>運動流汗後或睡前可適量補水；心衰竭或嚴重腎病須限水者依醫囑調整。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="G1" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- G2 -->
+          <div class="s-card" data-key="G2">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">糖</span>
+                  <div>
+                    <h3 class="s-title">嚴格戒含糖果糖飲品</h3>
+                    <div class="s-sub">手搖飲、汽水與市售果汁是隱形痛風魔王</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li><strong>果糖</strong>在肝臟代謝會直接加速尿酸生成並阻礙排泄，危害不亞於大魚大肉。</li>
+                <li>戒除手搖含糖飲、高果糖糖漿甜品與果汁；整顆新鮮水果適量吃即可。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="G2" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- G3 -->
+          <div class="s-card" data-key="G3">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">酒</span>
+                  <div>
+                    <h3 class="s-title">戒啤酒與限制烈酒</h3>
+                    <div class="s-sub">發作期與高尿酸未控時務必完全禁酒</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li><strong>啤酒風險最高</strong>：同時含酒精（抑制腎臟排尿酸）與高普林啤酒酵母。</li>
+                <li>烈酒（高粱、威士忌）同樣易誘發發作；無痛風發作時也建議盡量少飲酒。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="G3" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- G4 -->
+          <div class="s-card" data-key="G4">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">肉</span>
+                  <div>
+                    <h3 class="s-title">避開動物高普林地雷</h3>
+                    <div class="s-sub">內臟、帶殼海鮮、濃肉湯與火鍋湯底</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li><strong>紅燈少吃：</strong>豬肝腰子等動物內臟、蝦蟹貝類、小魚乾、吻仔魚、濃肉汁。</li>
+                <li>吃火鍋「只吃料、不喝煮久的湯底」（普林會大量溶入湯中）。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="G4" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- G5 -->
+          <div class="s-card" data-key="G5">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">豆</span>
+                  <div>
+                    <h3 class="s-title">安心吃豆腐香菇與低脂乳</h3>
+                    <div class="s-sub">打破迷思：植物性普林不會誘發痛風！</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>大型實證研究證實：<strong>豆腐、豆漿、毛豆、香菇、蘆筍、菠菜</strong>不會增加痛風發作，可安心作日常蛋白質與蔬菜來源。</li>
+                <li>適量<strong>低脂乳品</strong>（無糖鮮奶／優格）與蔬果維生素 C 有助促進尿酸排出。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="G5" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- G6 -->
+          <div class="s-card" data-key="G6">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">重</span>
+                  <div>
+                    <h3 class="s-title">溫和漸進減重與有氧運動</h3>
+                    <div class="s-sub">每月減 0.5–1 公斤｜忌極端斷食與脫水</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>肥胖者溫和減重能有效降低血中尿酸、改善三高與脂肪肝。</li>
+                <li><strong>切忌快速斷食或爆汗不補水：</strong>急速減重產生的酮體會競爭抑制腎臟排尿酸，反而誘發急性痛風！</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="G6" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ⑤ 藥物治療與急性發作處理 -->
+      <article id="medications" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 藥物治療與急性發作處理</h2>
+          <span class="tag">區分「急性止痛」與「長期降尿酸」</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="med-card">
+            <span class="med-badge">急性期｜消炎止痛</span>
+            <h4>NSAIDs / 秋水仙素 / 短程類固醇</h4>
+            <p><strong>目的：</strong>發作時盡快壓下關節劇烈發炎（痛風初期使用效果最好）。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>NSAIDs 避免空腹且腎病／胃潰瘍慎用；秋水仙素若出現明顯腹瀉請減停並聯繫醫師。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">治本｜Allopurinol（抑制生成）</span>
+            <h4>用藥前強烈建議先驗 HLA-B*5801 基因</h4>
+            <p><strong>目的：</strong>抑制體內尿酸生成，長期穩定達標。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>台灣人帶 <strong>HLA-B*5801</strong> 基因者服用易發生嚴重皮膚過敏（SJS/TEN），用藥前需先篩檢陰性方可使用。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">治本｜Febuxostat（抑制生成）</span>
+            <h4>福避痛（腎功能不全亦適用）</h4>
+            <p><strong>目的：</strong>抑制尿酸生成，不受 HLA-B*5801 基因限制。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>慢性腎臟病患者亦可使用，合併嚴重心血管疾病者須由醫師評估。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">治本｜Benzbromarone（促進排泄）</span>
+            <h4>幫助腎臟把尿酸排出去</h4>
+            <p><strong>目的：</strong>適合尿酸排泄不良型患者。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>務必多喝水防腎結石；有<strong>尿路結石病史或嚴重腎功能不全</strong>者應避免使用。</p>
+          </div>
+        </div>
+
+        <div class="callout-warn">
+          <strong>⚠️ 急性發作 3 大重要提醒：</strong>
+          (1) <strong>冰敷休息、勿推拿熱敷</strong>：推拿與熱敷會加重局部發炎腫痛；
+          (2) <strong>長期降尿酸藥不可在發作時自行停藥</strong>：原本就有在吃降尿酸藥者若突然停藥，血尿酸劇烈波動會讓發作更難好（反之，原本沒吃藥者通常先消炎止痛，等消腫後再由醫師啟動降尿酸藥）；
+          (3) 初期剛開始降尿酸治療時前幾個月偶有「溶晶痛」，可搭配預防性低劑量抗發炎藥，請勿因此放棄治療。
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 需立即停藥就醫警訊：</strong>
+          服用降尿酸或止痛藥期間若出現<strong>皮膚紅疹水泡、眼睛紅腫、口腔潰瘍、發燒喉嚨痛</strong>，請立刻停藥並馬上就醫！若單一關節劇痛伴隨<strong>高燒畏寒</strong>，亦須立刻就醫排除細菌感染（敗血性關節炎）。
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：中華民國風濕病醫學會《台灣痛風與高尿酸血症診治指引》｜僅供衛教參考，請遵醫囑用藥與追蹤。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="高尿酸與痛風病患 A4 重點衛教單">
+    <!-- 第 1 頁：目標、飲食紅綠燈與 6 大非藥物生活處方 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">高尿酸與痛風居家照護重點單</h1>
+          <div class="ps-sub">依《台灣痛風與高尿酸血症診治指引》編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          個人化尿酸控制目標：<br />
+          <strong id="psTargetVal">一般痛風 &lt; 6.0｜痛風石 &lt; 5.0</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>本次門診參考數值：</strong><span id="psUaText">臨床狀況：________｜尿酸：_____ mg/dL</span></span>
+        <span><strong>每日飲水建議：</strong>2,000–3,000 mL（限水者除外）</span>
+      </div>
+
+      <!-- 1. 飲食紅綠燈速查 -->
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、痛風飲食紅綠燈速查（破除豆腐香菇迷思）</span>
+          <span class="ps-block-sub">只靠飲食僅降約 1–2 mg/dL</span>
+        </div>
+        <div class="ps-2-grid">
+          <div class="ps-2-item" style="background:#FEF2F2; border-color:#FCA5A5;">
+            <strong style="color:#B91C1C;">🔴 紅燈地雷（盡量避免）</strong><br />
+            啤酒、烈酒、手搖含糖果糖飲、市售果汁、動物內臟、帶殼海鮮、久煮肉湯／火鍋湯底。
+          </div>
+          <div class="ps-2-item" style="background:#F0FDF4; border-color:#86EFAC;">
+            <strong style="color:#15803D;">🟢 綠燈安心吃（研究證實不誘發）</strong><br />
+            足量白開水、<strong>豆腐／豆漿／黃豆、香菇／菠菜／蘆筍</strong>、低脂鮮奶優格、新鮮蔬菜與適量水果。
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ★ 6 大非藥物生活處方 -->
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 非藥物生活處方（多喝水、戒甜飲啤酒、漸進減重）</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選欲優先實踐之項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-G1">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 每日足量喝白開水</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>每日分次喝 2,000–3,000 mL 白開水助排尿酸防結石（心衰竭或限水腎病患依醫囑）。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-G2">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 嚴格戒含糖果糖飲</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>果糖會加速尿酸生成！戒手搖含糖飲、汽水、果汁與甜食，改喝白開水或無糖茶。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-G3">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 戒啤酒與限制烈酒</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>啤酒含酒精＋高普林酵母，最易誘發痛風；發作期與高尿酸未控時務必禁酒。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-G4">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 避開動物高普林地雷</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>少內臟、蝦蟹貝類、小魚乾與濃肉汁；吃火鍋只吃料、不喝煮久的湯底。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-G5">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 安心吃豆腐與低脂乳</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>豆腐、豆漿、香菇等植物普林不增加痛風發作，可安心吃；適量低脂乳助排尿酸。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-G6">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 溫和漸進減重與運動</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>每月減 0.5–1 公斤為宜；切忌極端斷食或運動脫水不補水，以免酮體誘發痛風。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁：急性處理、用藥安全與大格尿酸及發作紀錄表 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>高尿酸與痛風居家照護重點單｜用藥處理與追蹤紀錄表</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <!-- 3. 急性處理與長期用藥原則 -->
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、急性發作處理與長期用藥原則</span></div>
+        <ul class="ps-list">
+          <li><strong>發作時冰敷休息：</strong>關節紅腫劇痛時可冰敷並抬高休息，<strong>切勿推拿按摩或熱敷</strong>。</li>
+          <li><strong>不可擅停長期降尿酸藥：</strong>原本規律服用降尿酸藥者，發作時切勿自行停藥，以免血值波動痛更久。</li>
+          <li><strong>區分止痛藥與治本藥：</strong>不痛時仍要規律服用降尿酸藥維持達標（&lt;6.0 或 &lt;5.0），不可只靠吃止痛藥。</li>
+          <li><strong>基因與喝水提醒：</strong>使用 Allopurinol 前應確認 HLA-B*5801 基因陰性；排尿酸藥須多喝水防結石。</li>
+        </ul>
+      </div>
+
+      <!-- 4. 過敏與就醫紅旗警訊 -->
+      <div class="ps-block" style="border:2pt solid #B91C1C; background:#FEF2F2;">
+        <div class="ps-block-title" style="color:#B91C1C;"><span>四、立即停藥／急診就醫紅旗警訊</span></div>
+        <ul class="ps-list">
+          <li><strong>嚴重藥物過敏警訊：</strong>服藥後若出現<strong>皮膚紅疹水泡、眼睛紅、口腔潰瘍、發燒喉嚨痛</strong>，請立刻停藥並馬上就醫！</li>
+          <li><strong>關節感染警訊：</strong>若關節紅腫劇痛合併<strong>發高燒或畏寒發抖</strong>，請立即就醫檢查以排除細菌感染。</li>
+        </ul>
+      </div>
+
+      <!-- 5. 尿酸與發作追蹤紀錄表 -->
+      <div class="ps-block" style="margin-bottom:6pt;">
+        <div class="ps-block-title">
+          <span>五、血中尿酸檢驗與痛風發作紀錄表（回診請攜回）</span>
+          <span class="ps-block-sub" style="white-space:nowrap;">單位：mg/dL</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">日期</th>
+              <th style="width:16%;">血中尿酸 (UA)</th>
+              <th style="width:20%;">有無發作 / 部位</th>
+              <th style="width:24%;">可能誘因（酒/甜飲/海鮮）</th>
+              <th style="width:24%;">目前用藥與備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        本衛教單張依中華民國風濕病醫學會《台灣痛風與高尿酸血症診治指引》編製｜僅供衛教參考，請遵照醫師指示用藥與回診。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const UA_PROFILES = {
+      asymp: { name: "無症狀高尿酸", targetLabel: "避免攀升（生活控制）", cutoff: 7.0 },
+      gout:  { name: "曾有痛風發作", targetLabel: "< 6.0 mg/dL",          cutoff: 6.0 },
+      tophi: { name: "合併痛風石",   targetLabel: "< 5.0 mg/dL",          cutoff: 5.0 }
+    };
+
+    /* 左側導覽列 ScrollSpy */
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function updatePrepProgress() {
+      const chks = document.querySelectorAll(".prep-chk");
+      let done = 0;
+      chks.forEach((chk) => {
+        const label = chk.closest(".checklist-item");
+        if (chk.checked) {
+          done += 1;
+          label.classList.add("checked");
+        } else {
+          label.classList.remove("checked");
+        }
+      });
+      const badge = document.getElementById("prepProgress");
+      badge.textContent = "已完成 " + done + " / " + chks.length + " 項";
+      badge.style.background = done === chks.length ? "var(--lifestyle)" : "var(--primary-soft)";
+      badge.style.color = done === chks.length ? "#FFFFFF" : "var(--primary)";
+    }
+
+    /* 台灣痛風與高尿酸血症診治指引判讀 */
+    function classifyUricAcid(status, ua) {
+      const profile = UA_PROFILES[status] || null;
+      const hasUa = Number.isFinite(ua) && ua > 0;
+      if (!profile && !hasUa) return null;
+
+      if (profile && hasUa) {
+        if (status === "asymp") {
+          if (ua > 7.0) {
+            return {
+              key: "asymp_high",
+              cardId: "card-asymp",
+              color: "#B45309",
+              title: "無症狀高尿酸血症（" + ua + " mg/dL > 7.0）",
+              advice: "未發作過通常不需立刻使用降尿酸藥，請積極多喝水、戒啤酒與含糖果糖飲並溫和減重。"
+            };
+          }
+          return {
+            key: "normal",
+            cardId: "card-target",
+            color: "#15803D",
+            title: "尿酸正常範圍（" + ua + " mg/dL ≤ 7.0）",
+            advice: "保持每日足量飲水與均衡飲食即可。"
+          };
+        }
+
+        const isAtTarget = ua < profile.cutoff;
+        if (isAtTarget) {
+          return {
+            key: "at_target",
+            cardId: "card-target",
+            color: "#15803D",
+            title: profile.name + " — 已達標（" + ua + " < " + profile.cutoff + " mg/dL）",
+            advice: "尿酸控制理想！請持續配合生活處方與醫囑維持用藥，讓關節結晶逐步溶解不復發。"
+          };
+        }
+        return {
+          key: "above_target",
+          cardId: "card-gout",
+          color: "#B91C1C",
+          title: profile.name + " — 尚未達標（" + ua + " ≥ " + profile.cutoff + " mg/dL）",
+          advice: "高於目標（< " + profile.cutoff + " mg/dL）。單靠飲食很難達標，請配合醫師評估長期降尿酸藥物與定期追蹤。"
+        };
+      }
+
+      if (profile) {
+        return {
+          key: "profile_only",
+          cardId: status === "asymp" ? "card-asymp" : "card-gout",
+          color: status === "asymp" ? "#B45309" : "var(--primary)",
+          title: profile.name + "（建議目標：" + profile.targetLabel + "）",
+          advice: "請輸入空腹尿酸數值以判讀是否達標。"
+        };
+      }
+
+      if (ua > 7.0) {
+        return {
+          key: "ua_only_high",
+          cardId: "card-asymp",
+          color: "#B45309",
+          title: "高尿酸血症（" + ua + " mg/dL > 7.0）",
+          advice: "已超過 7.0 mg/dL 定義門檻，請選擇左側臨床狀況（是否曾發作或有痛風石）確認控制目標。"
+        };
+      }
+      return {
+        key: "ua_only_ok",
+        cardId: "card-target",
+        color: "#15803D",
+        title: "尿酸 " + ua + " mg/dL（≤ 7.0）",
+        advice: "若曾有痛風發作，目標須壓低至 < 6.0 mg/dL（有痛風石則 < 5.0 mg/dL）。"
+      };
+    }
+
+    function clearUricAcid() {
+      document.getElementById("statusSelect").value = "";
+      document.getElementById("uaInput").value = "";
+      evaluateUricAcid();
+    }
+
+    function evaluateUricAcid() {
+      const status = document.getElementById("statusSelect").value;
+      const rawUa = document.getElementById("uaInput").value.trim();
+      const ua = rawUa === "" ? NaN : parseFloat(rawUa);
+
+      const resultBox = document.getElementById("uaResult");
+      const psTargetVal = document.getElementById("psTargetVal");
+      const psUaText = document.getElementById("psUaText");
+
+      ["card-target", "card-asymp", "card-gout"].forEach((id) => {
+        document.getElementById(id).classList.remove("is-active");
+      });
+
+      const res = classifyUricAcid(status, ua);
+      if (!res) {
+        resultBox.style.borderLeftColor = "var(--primary)";
+        resultBox.innerHTML = "選擇臨床狀況並輸入尿酸數值後即時判讀目標與建議。";
+        psTargetVal.textContent = "一般痛風 < 6.0｜痛風石 < 5.0";
+        psUaText.textContent = "臨床狀況：________｜尿酸：_____ mg/dL";
+        return;
+      }
+
+      if (Number.isFinite(ua) && (ua < 1 || ua > 20)) {
+        resultBox.style.borderLeftColor = "var(--warn)";
+        resultBox.innerHTML = "請確認尿酸數值合理範圍（1–20 mg/dL）。";
+        return;
+      }
+
+      document.getElementById(res.cardId).classList.add("is-active");
+      resultBox.style.borderLeftColor = res.color;
+      resultBox.innerHTML = "<strong style='color:" + res.color + ";'>" + res.title + "</strong>｜" + res.advice;
+
+      const profile = UA_PROFILES[status] || null;
+      psTargetVal.textContent = profile ? profile.targetLabel : "一般痛風 < 6.0｜痛風石 < 5.0";
+      const statusLabel = profile ? profile.name : "________";
+      const uaLabel = Number.isFinite(ua) ? ua : "_____";
+      psUaText.textContent = statusLabel + "｜尿酸：" + uaLabel + " mg/dL";
+    }
+
+    function syncGoals() {
+      const chks = document.querySelectorAll(".s-goal-chk");
+      let count = 0;
+
+      chks.forEach((chk) => {
+        const key = chk.dataset.key;
+        const screenCard = document.querySelector('.s-card[data-key="' + key + '"]');
+        const printItem = document.getElementById("ps-item-" + key);
+        const printMark = printItem.querySelector(".ps-check-mark");
+        const printBadge = printItem.querySelector(".ps-badge");
+
+        if (chk.checked) {
+          count += 1;
+          screenCard.classList.add("selected");
+          printItem.classList.add("ps-priority");
+          printMark.textContent = "☑";
+          printBadge.style.display = "inline-block";
+        } else {
+          screenCard.classList.remove("selected");
+          printItem.classList.remove("ps-priority");
+          printMark.textContent = "☐";
+          printBadge.style.display = "none";
+        }
+      });
+
+      document.getElementById("goalCountChip").textContent = "已選取優先目標：" + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "粗框標示為本次優先實踐目標（共 " + count + " 項）"
+        : "請勾選欲優先實踐之項目";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".s-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      syncGoals();
+    }
+
+
+    initScrollSpy();
+  </script>
+</body>
+</html>

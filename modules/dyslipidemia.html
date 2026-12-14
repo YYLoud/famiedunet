@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高血脂衛教｜台灣血脂管理臨床路徑共識</title>
+  <style>
+    :root {
+      --primary: #881337;
+      --primary-dark: #5B0B24;
+      --primary-soft: #FFF1F2;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --orange: #C2410C;
+      --orange-soft: #FFEDD5;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(18, 51, 71, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(27, 73, 101, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #236186 65%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 110px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.92rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 6px;
+    }
+
+    /* 血脂 4 指標卡片 */
+    .lipid-card {
+      background: var(--primary-soft);
+      border: 1px solid #C9DFEC;
+      border-radius: 11px;
+      padding: 13px;
+    }
+
+    .lipid-card h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    .lipid-card p {
+      margin: 0;
+      font-size: 0.86rem;
+    }
+
+    /* 檢核清單 */
+    .checklist-box {
+      margin-top: 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .checklist-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .checklist-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--lifestyle);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item.checked {
+      background: var(--lifestyle-soft);
+      border-color: var(--lifestyle-accent);
+    }
+
+    /* 5 級心血管風險分層 */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tier-card {
+      border-radius: 10px;
+      padding: 11px 10px;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tier-card.is-active {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+      border-color: #111827;
+    }
+
+    .tier-low { background: var(--ok-soft); color: #14532D; }
+    .tier-mod { background: #E0F2FE; color: #0C4A6E; }
+    .tier-high { background: var(--warn-soft); color: #78350F; }
+    .tier-vhigh { background: var(--orange-soft); color: #7C2D12; }
+    .tier-ext { background: var(--danger-soft); color: #7F1D1D; }
+
+    .tier-card h4 {
+      margin: 0 0 3px;
+      font-size: 0.9rem;
+    }
+
+    .tier-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .tier-note {
+      font-size: 0.76rem;
+      opacity: 0.94;
+      line-height: 1.45;
+    }
+
+    .calc-box {
+      background: var(--primary-soft);
+      border: 1px solid #C6DCEB;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .calc-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .input-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .input-group input,
+    .input-group select {
+      min-height: 44px;
+      padding: 7px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1.5px solid #94A3B8;
+      border-radius: 8px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .input-group input {
+      width: 130px;
+    }
+
+    .calc-result {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 10px 13px;
+      border-left: 5px solid var(--primary);
+      font-size: 0.91rem;
+    }
+
+    /* 器官卡片 */
+    .organ-card {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .organ-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .organ-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* 非藥物生活處方卡片 */
+    .lifestyle-summary {
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle-accent);
+      border-radius: 11px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-chip {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.12);
+      background: #FAFFFE;
+    }
+
+    .s-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .s-letter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .s-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s-title {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--lifestyle);
+    }
+
+    .s-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .s-tip {
+      background: #F3F4F6;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 0.83rem;
+      margin-top: 7px;
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      user-select: none;
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: #FFFFFF;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 藥物卡片 */
+    .med-card {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .med-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+
+    .med-card h4 {
+      margin: 0 0 4px;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .med-card p {
+      margin: 0 0 4px;
+      font-size: 0.86rem;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患列印單 (@media print, 依據 NIA/國健署規範)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 10pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 10pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 5pt 10pt;
+      font-size: 11.5pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 13.5pt;
+      color: var(--primary);
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #F9FAFB;
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 10pt;
+      font-size: 12.5pt;
+      gap: 6pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 9pt 11pt;
+      margin-bottom: 10pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 7pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-4-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7pt;
+      font-size: 12pt;
+      line-height: 1.48;
+    }
+
+    .ps-4-item {
+      border: 1pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 6pt 8pt;
+      background: #F8FAFC;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 8pt 9pt;
+      background: #FFFFFF;
+      font-size: 12pt;
+      line-height: 1.5;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 4pt;
+      font-size: 13pt;
+      gap: 5pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1.5pt 6pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-list {
+      margin: 4pt 0 0;
+      padding-left: 18pt;
+      font-size: 13pt;
+      line-height: 1.6;
+    }
+
+    .ps-list li {
+      margin-bottom: 4pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-date-slot {
+      display: block;
+      font-size: 10.5pt;
+      color: #374151;
+      white-space: nowrap;
+      margin-top: 2pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 10.5pt;
+      color: #1F2937;
+      margin-top: 6pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .tier-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2, .grid-4, .tier-grid, .life-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <!-- 左側固定導覽列 + ScrollSpy -->
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>高血脂衛教</h2>
+          <span>台灣血脂管理臨床路徑共識</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#report" data-section="report">① 看懂血脂報告</a>
+          <a class="nav-link" href="#targets" data-section="targets">② 風險分層與目標</a>
+          <a class="nav-link" href="#causes" data-section="causes">③ 成因與血管風險</a>
+          <a class="nav-link lifestyle-link" href="#lifestyle" data-section="lifestyle">④ ★ 非藥物治療</a>
+          <a class="nav-link" href="#medications" data-section="medications">⑤ 藥物與安全</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側主內容區 -->
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">實證指引：台灣血脂管理臨床路徑共識（TSOC 暨九大醫學會）</span>
+        <h1>高血脂居家照護與非藥物生活處方</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">核心指標：<strong>壞膽固醇 (LDL-C) 依風險分級</strong></div>
+          <div class="kpi-pill">三酸甘油酯 (TG)：<strong>&lt; 150 mg/dL</strong></div>
+          <div class="kpi-pill">追蹤週期：<strong>調藥 6–8 週複驗</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 看懂血脂報告 -->
+      <article id="report" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 看懂血脂報告 4 大指標</h2>
+          <span class="tag">不只看總膽固醇</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="lipid-card">
+            <h3>LDL-C 低密度膽固醇（壞膽固醇）</h3>
+            <p><strong>最重要指標！</strong>過高會沉積在動脈管壁形成斑塊，是心肌梗塞與腦中風的主謀，控制目標依個人風險分層而定。</p>
+          </div>
+          <div class="lipid-card">
+            <h3>TG 三酸甘油酯（理想 &lt; 150 mg/dL）</h3>
+            <p>與<strong>精緻甜食、含糖飲料、油脂及飲酒</strong>高度相關。若 ≥ 500 mg/dL 會大幅增加急性胰臟炎風險。</p>
+          </div>
+          <div class="lipid-card">
+            <h3>HDL-C 高密度膽固醇（好膽固醇）</h3>
+            <p>負責將多餘膽固醇帶回肝臟清除，建議男性 <strong>≥ 40</strong>、女性 <strong>≥ 50 mg/dL</strong>（靠規律運動與戒菸提升）。</p>
+          </div>
+          <div class="lipid-card">
+            <h3>總膽固醇 (TC) 與 Non-HDL-C</h3>
+            <p>總膽固醇包含好壞膽固醇，因此醫師更看重 <strong>LDL-C</strong> 與計算致動脈硬化總脂蛋白的 <strong>Non-HDL-C</strong>。</p>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <div class="checklist-head">
+            <strong>抽血與追蹤 5 步驟檢核</strong>
+            <span class="tag" id="prepProgress">已完成 0 / 5 項</span>
+          </div>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>抽血前空腹 8–12 小時（可喝白開水），避免三酸甘油酯受剛吃進的食物波動</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>抽血前 1–2 天維持平日飲食，避開暴飲暴食或大量飲酒</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>同步確認血糖、肝腎功能及甲狀腺等共病指標</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>開始用藥或調整劑量後，於 <strong>6–8 週內</strong>回診追蹤 LDL-C 是否達標</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>穩定達標後，高風險者每 6 個月、低至中風險每 6–12 個月定期追蹤</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- ② 心血管風險分層與 LDL-C 目標 -->
+      <article id="targets" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 風險分層與壞膽固醇 (LDL-C) 控制目標</h2>
+          <span class="tag">風險越高，標準越嚴格</span>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier-card tier-low" id="card-low">
+            <h4>低風險</h4>
+            <div class="tier-val">&lt; 130 mg/dL</div>
+            <div class="tier-note">具備 1 項心血管風險因子</div>
+          </div>
+          <div class="tier-card tier-mod" id="card-mod">
+            <h4>中風險</h4>
+            <div class="tier-val">&lt; 115 mg/dL</div>
+            <div class="tier-note">具備 ≥ 2 項心血管風險因子</div>
+          </div>
+          <div class="tier-card tier-high" id="card-high">
+            <h4>高風險</h4>
+            <div class="tier-val">&lt; 100 mg/dL</div>
+            <div class="tier-note">糖尿病、慢性腎臟病 (CKD)、LDL ≥190 或 CAC ≥400</div>
+          </div>
+          <div class="tier-card tier-vhigh" id="card-vhigh">
+            <h4>非常高風險</h4>
+            <div class="tier-val">&lt; 70 mg/dL</div>
+            <div class="tier-note">已確診 ASCVD（冠心病、缺血性中風、周邊動脈疾病）</div>
+          </div>
+          <div class="tier-card tier-ext" id="card-ext">
+            <h4>極高風險</h4>
+            <div class="tier-val">&lt; 55 mg/dL</div>
+            <div class="tier-note">確診 ASCVD 且合併近期心梗、多血管病變或糖尿病</div>
+          </div>
+        </div>
+
+        <div class="calc-box">
+          <strong style="color:var(--primary); display:block; margin-bottom:6px;">診間血脂目標判讀器（同步帶入 A4 列印單；未填寫則列印單留手寫底線）</strong>
+          <div class="calc-inputs">
+            <div class="input-group">
+              <label for="riskSelect">心血管風險分層</label>
+              <select id="riskSelect" onchange="evaluateLipids()">
+                <option value="">請選擇風險分層</option>
+                <option value="low">低風險（目標 &lt; 130）</option>
+                <option value="mod">中風險（目標 &lt; 115）</option>
+                <option value="high">高風險（糖友/腎病等，目標 &lt; 100）</option>
+                <option value="vhigh">非常高風險（已確診 ASCVD，目標 &lt; 70）</option>
+                <option value="ext">極高風險（多重共病 ASCVD，目標 &lt; 55）</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="ldlInput">LDL-C (mg/dL)</label>
+              <input id="ldlInput" type="number" min="10" max="600" placeholder="選填" oninput="evaluateLipids()" />
+            </div>
+            <div class="input-group">
+              <label for="tgInput">TG (mg/dL)</label>
+              <input id="tgInput" type="number" min="10" max="3000" placeholder="選填" oninput="evaluateLipids()" />
+            </div>
+            <button class="btn btn-sm" type="button" onclick="clearLipids()">清空</button>
+          </div>
+          <div class="calc-result" id="lipidResult">
+            選擇風險分層（及選填檢驗數值）後即時判讀目標與處置建議。
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 成因與血管硬化風險 -->
+      <article id="causes" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 成因與血管硬化風險</h2>
+          <span class="tag">為什麼沒症狀也要控制？</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="box">
+            <h3 style="margin:0 0 6px; color:var(--primary); font-size:1rem;">生活型態因素</h3>
+            <ul class="compact-list">
+              <li>過量<strong>飽和脂肪</strong>（肥肉、牛豬油、奶油、全脂乳）與<strong>反式脂肪</strong></li>
+              <li>精緻糖、含糖飲料與過量酒精（推升三酸甘油酯）</li>
+              <li>腹部肥胖、久坐缺乏有氧運動、吸菸</li>
+            </ul>
+          </div>
+          <div class="box" style="background:#FFFBEB; border-color:#FDE68A;">
+            <h3 style="margin:0 0 6px; color:var(--warn); font-size:1rem;">遺傳與次發性原因</h3>
+            <ul class="compact-list">
+              <li>肝臟合成與代謝基因（如家族性高膽固醇血症，常 LDL-C ≥190）</li>
+              <li>控制不佳的糖尿病、脂肪肝、甲狀腺功能低下</li>
+              <li>腎病症候群、部分類固醇或免疫藥物影響</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9.5 4A4.5 4.5 0 0 0 5 8.5c0 .7.2 1.4.5 2A4 4 0 0 0 6 18h6V4.5A2.5 2.5 0 0 0 9.5 4z"/>
+                <path d="M14.5 4A4.5 4.5 0 0 1 19 8.5c0 .7-.2 1.4-.5 2A4 4 0 0 1 18 18h-6V4.5A2.5 2.5 0 0 1 14.5 4z"/>
+              </svg>
+              <span>腦血管</span>
+            </div>
+            <div class="organ-desc">頸動脈斑塊狹窄與缺血性腦中風</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 20s-7-4.5-8.5-9A5 5 0 0 1 12 6a5 5 0 0 1 8.5 5C19 15.5 12 20 12 20z"/>
+              </svg>
+              <span>冠狀動脈</span>
+            </div>
+            <div class="organ-desc">狹心症、心肌梗塞與心衰竭</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2v20M7 7l5-5 5 5M7 17l5 5 5-5"/>
+              </svg>
+              <span>周邊動脈</span>
+            </div>
+            <div class="organ-desc">走路小腿痠痛（間歇性跛行）、傷口難癒合</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 12c0-3 3-5 8-5s8 2 8 5-3 5-8 5-8-2-8-5z"/>
+              </svg>
+              <span>胰臟</span>
+            </div>
+            <div class="organ-desc">TG ≥ 500 mg/dL 易誘發急性胰臟炎</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 高血脂的非藥物治療 (全頁重點強化區，預設全不勾選) -->
+      <article id="lifestyle" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 非藥物治療：降脂飲食與生活處方</h2>
+          <span class="tag lifestyle">全風險分層之治療基石</span>
+        </div>
+
+        <div class="lifestyle-summary">
+          <div class="stat-chip" id="goalCountChip">已選取優先目標：0 項</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" type="button" onclick="clearGoals()">全部取消</button>
+            <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          </div>
+        </div>
+
+        <div class="life-grid">
+          <!-- L1 -->
+          <div class="s-card" data-key="L1">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">油</span>
+                  <div>
+                    <h3 class="s-title">好油換壞油（減飽和與反式脂肪）</h3>
+                    <div class="s-sub">降低壞膽固醇 LDL-C 的核心飲食改變</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>少吃肥肉、五花肉、豬油牛油、奶油酥皮糕點、炸物與奶精。</li>
+                <li>烹調改用<strong>橄欖油、苦茶油、芥花油</strong>；蛋白質優先選<strong>魚類、去皮白肉、黃豆豆腐</strong>。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="L1" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- L2 -->
+          <div class="s-card" data-key="L2">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">纖</span>
+                  <div>
+                    <h3 class="s-title">多吃水溶性膳食纖維</h3>
+                    <div class="s-sub">幫助腸道結合膽酸、減少膽固醇吸收</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>主食以<strong>燕麥、糙米、大麥、五穀雜糧</strong>取代部分白飯麵包。</li>
+                <li>每天足量深色蔬菜、木耳、秋葵、豆類、菇類及帶皮適量水果與少量原味堅果。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="L2" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- L3 -->
+          <div class="s-card" data-key="L3">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">糖</span>
+                  <div>
+                    <h3 class="s-title">戒含糖飲與酒精（降 TG 關鍵）</h3>
+                    <div class="s-sub">改善三酸甘油酯過高最立竿見影</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>三酸甘油酯偏高者<strong>最怕手搖含糖飲、果糖、甜點與酒精</strong>（尤其啤酒、烈酒）。</li>
+                <li>減少勾芡濃湯與宵夜，改喝白開水、無糖茶、黑咖啡；TG ≥500 須嚴格禁酒。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="L3" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- L4 -->
+          <div class="s-card" data-key="L4">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">動</span>
+                  <div>
+                    <h3 class="s-title">規律有氧運動</h3>
+                    <div class="s-sub">每週 ≥ 150 分鐘中等強度有氧</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>快走、慢跑、游泳、騎車（微喘可說話），能<strong>提升好膽固醇 HDL-C</strong> 並消耗三酸甘油酯。</li>
+                <li>搭配每週 2 天肌力訓練，改善全身代謝率。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="L4" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- L5 -->
+          <div class="s-card" data-key="L5">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">重</span>
+                  <div>
+                    <h3 class="s-title">體重與腰圍管理</h3>
+                    <div class="s-sub">減重 5–10% 同步改善 LDL-C、TG 與脂肪肝</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>腰圍目標：男性 &lt; 90 cm、女性 &lt; 80 cm；BMI 維持 18.5–24.9。</li>
+                <li>低／中風險初級預防者可先密集執行生活調整 3–6 個月再追蹤血脂。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="L5" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- L6 -->
+          <div class="s-card" data-key="L6">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">菸</span>
+                  <div>
+                    <h3 class="s-title">完全戒菸與避二手菸</h3>
+                    <div class="s-sub">防止壞膽固醇氧化、保護血管內皮</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>菸品（含電子煙）會使好膽固醇下降、促使壞膽固醇卡在血管壁並增加血栓。</li>
+                <li>可善用家醫科二代戒菸門診協助。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="L6" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="callout-info" style="margin-top:14px;">
+          <strong>🥚 診間常見疑問：高血脂可以吃蛋黃嗎？</strong>
+          <ul class="compact-list" style="margin-top:6px;">
+            <li><strong>飽和脂肪才是主謀：</strong>血中膽固醇約 7–8 成由肝臟合成；實證研究（AHA、<em>BMJ</em>、<em>AJCN</em> 2025）指出推升壞膽固醇 (LDL-C) 的主因是飽和脂肪而非蛋黃本身。</li>
+            <li><strong>烹調與搭配更關鍵：</strong>優先選<strong>水煮蛋、茶葉蛋、蒸蛋</strong>，避開大量奶油炒蛋，或搭配培根、香腸、酥皮吐司等高飽和／反式脂肪食物。</li>
+            <li><strong>依族群建議份量：</strong>血脂已達標或輕度偏高者，在低飽和脂肪飲食下<strong>每天 1 顆全蛋</strong>通常無妨；<strong>血脂未達標、合併糖尿病、曾心梗中風或家族性高膽固醇血症者</strong>，建議先採<strong>每週 2–4 顆全蛋</strong>（蛋白不限），待複驗血脂穩定後再調整。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ⑤ 常見藥物與用藥安全 -->
+      <article id="medications" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 常見降血脂藥物與用藥安全</h2>
+          <span class="tag">高風險／ASCVD 需及早護血管</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="med-card">
+            <span class="med-badge">Statin（他汀類）</span>
+            <h4>降 LDL-C 與預防心梗中風基石</h4>
+            <p><strong>特點：</strong>減少肝臟合成膽固醇、穩定血管斑塊，證實可大幅降低心血管事件與死亡率。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>極少數出現對稱肌肉痠痛無力或肝指數上升；長效 Statin 早晚固定時間吃即可，部分需避開葡萄柚汁。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">Ezetimibe（膽固醇吸收抑制劑）</span>
+            <h4>減少腸道吸收、與 Statin 強強聯手</h4>
+            <p><strong>特點：</strong>單用或與 Statin 併成複方單錠，可再降約 18–25% LDL-C，副作用極少。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>常作為未達標時的第一個併用選擇。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">PCSK9 抑制劑 / 進階針劑</span>
+            <h4>極高風險與家族性高膽固醇血症</h4>
+            <p><strong>特點：</strong>每 2 週或每個月／半年皮下注射，可強效將 LDL-C 降至 &lt; 55 mg/dL 目標。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>依健保或臨床路徑規範評估使用。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">Fibrate / 處方 Omega-3</span>
+            <h4>針對嚴重高三酸甘油酯</h4>
+            <p><strong>特點：</strong>用於 TG ≥ 500 mg/dL 預防急性胰臟炎，或特定極高風險患者降殘餘風險。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>不可單靠魚油保健品取代降 LDL-C 的 Statin 處方藥。</p>
+          </div>
+        </div>
+
+        <div class="callout-warn">
+          <strong>🛡️ 常見迷思與保健品警告：</strong>
+          (1) <strong>數值正常不可自行停藥</strong>：膽固醇約 7–8 成由肝臟自行製造，停藥後數週內便會回升，高風險族群停藥會增加心血管事件風險。<br />
+          (2) <strong>切勿併用紅麴保健品</strong>：紅麴含有與 Statin 結構相同的成分（Monacolin K），若與醫師處方的 Statin 同時服用，會使藥效疊加而增加<strong>橫紋肌溶解或肝損傷</strong>風險！
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 需立即回診評估之警訊：</strong>
+          服藥期間若出現<strong>不明原因的全身或雙側大腿肌肉劇烈痠痛無力、茶色／深褐色尿液</strong>，或出現<strong>胸痛胸悶、單側無力口齒不清</strong>，請立即聯繫醫師或就醫檢查。
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：台灣血脂管理臨床路徑共識（TSOC 暨九大醫學會，2024/2025）｜僅供衛教參考，請遵醫囑用藥與追蹤。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="高血脂病患 A4 重點衛教單">
+    <!-- 第 1 頁：目標、血脂指標速查與 6 大非藥物生活處方 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">高血脂居家照護與非藥物生活重點單</h1>
+          <div class="ps-sub">依《台灣血脂管理臨床路徑共識》編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          個人化 LDL-C 目標：<strong id="psTargetVal">依風險分層設定</strong><br />
+          <span>三酸甘油酯 (TG)：<strong>&lt; 150 mg/dL</strong></span>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>本次門診參考數值：</strong><span id="psLipidText">風險分層：________｜LDL-C：____｜TG：____ mg/dL</span></span>
+        <span><strong>複驗提醒：</strong>調藥後 6–8 週複驗</span>
+      </div>
+
+      <!-- 1. 血脂 4 指標速查 -->
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、看懂血脂報告 4 指標</span>
+          <span class="ps-block-sub">抽血前空腹 8–12 小時（可喝水）</span>
+        </div>
+        <div class="ps-4-grid">
+          <div class="ps-4-item"><strong>LDL-C 壞膽固醇：</strong>阻塞血管主謀。目標依風險分 130 / 115 / 100 / 70 / 55 以下。</div>
+          <div class="ps-4-item"><strong>TG 三酸甘油酯：</strong>目標 &lt; 150。易受甜食、含糖飲與酒精影響（≥500 恐胰臟炎）。</div>
+          <div class="ps-4-item"><strong>HDL-C 好膽固醇：</strong>血管清道夫。建議男 ≥ 40、女 ≥ 50（運動與戒菸可提升）。</div>
+          <div class="ps-4-item"><strong>風險越嚴格：</strong>糖尿病、腎病或曾心梗／中風者，壞膽固醇必須控制到更低！</div>
+        </div>
+      </div>
+
+      <!-- 2. ★ 6 大非藥物生活處方 -->
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 非藥物降血脂處方（吃對油、高纖、戒糖酒、多運動）</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選欲優先實踐之項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-L1">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 好油換壞油（降 LDL-C）</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>少肥肉、豬牛油、奶油酥皮與炸物；改橄欖油／苦茶油，肉類優先選魚、去皮白肉與豆腐。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-L2">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 多吃水溶性膳食纖維</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>主食改燕麥、糙米、五穀飯；每天足量深綠蔬菜、木耳、秋葵、豆類與少量原味堅果。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-L3">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 戒含糖飲與酒精（降 TG）</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>戒手搖含糖飲、甜點、宵夜及啤酒烈酒；改喝白開水或無糖茶（TG ≥500 嚴格禁酒）。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-L4">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 規律有氧運動</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>每週 ≥ 150 分鐘中等強度有氧（快走、游泳、騎車），搭配肌力訓練提升好膽固醇。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-L5">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 體重與腰圍管理</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>減重 5–10% 可同步降 LDL-C 與 TG；腰圍維持男性 &lt; 90 cm、女性 &lt; 80 cm。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-L6">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 完全戒菸與避二手菸</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>完全戒除紙菸與電子煙，避免壞膽固醇氧化卡在血管壁；可善用家醫科戒菸門診。</div>
+          </div>
+        </div>
+        <div style="margin-top:6pt; padding-top:5pt; border-top:1pt dashed #94A3B8; font-size:11.5pt; line-height:1.45;">
+          <strong>🥚 吃蛋黃重點：</strong>選水煮／蒸蛋、避開培根酥皮；血脂達標者每天 1 顆通常無妨，未達標／糖友／心血管病史先以<strong>每週 2–4 顆全蛋</strong>為宜（蛋白不限）。
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁：用藥安全與迷思、回診警訊與大格血脂追蹤紀錄表 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>高血脂居家照護重點單｜用藥安全與血脂追蹤紀錄表</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <!-- 3. 用藥安全與迷思 -->
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、降血脂用藥安全與迷思澄清</span></div>
+        <ul class="ps-list">
+          <li><strong>不可自行停藥：</strong>膽固醇多由肝臟自行製造，達標代表藥物保護有效；擅自停藥數週內即回升。</li>
+          <li><strong>勿併用紅麴保健品：</strong>紅麴成分與 Statin 相同，併用處方藥易增加肌肉痠痛與肝損傷風險。</li>
+          <li><strong>留意交互作用：</strong>部分 Statin 避免配大量葡萄柚汁；長效藥物每天固定時間規律服用即可。</li>
+          <li><strong>高風險護血管：</strong>糖尿病、腎病或曾中風／心梗者，請依醫囑配合 Statin 等藥物及早穩定斑塊。</li>
+        </ul>
+      </div>
+
+      <!-- 4. 回診與緊急就醫警訊 -->
+      <div class="ps-block" style="border:2pt solid #B91C1C; background:#FEF2F2;">
+        <div class="ps-block-title" style="color:#B91C1C;"><span>四、何時應回診檢查或立即就醫？</span></div>
+        <ul class="ps-list">
+          <li><strong>用藥安全警訊：</strong>服藥後若出現不明原因<strong>雙側大腿或全身肌肉痠痛無力、茶色尿</strong>，請先聯繫醫師評估。</li>
+          <li><strong>血管急性警訊：</strong>若出現<strong>劇烈胸痛胸悶冒冷汗、呼吸困難、單側手腳無力、口齒不清</strong>，請立刻就醫或撥 119。</li>
+        </ul>
+      </div>
+
+      <!-- 5. 血脂與體重追蹤紀錄表 -->
+      <div class="ps-block" style="margin-bottom:6pt;">
+        <div class="ps-block-title">
+          <span>五、血脂檢驗與體重追蹤紀錄表（回診請攜回）</span>
+          <span class="ps-block-sub" style="white-space:nowrap;">單位：mg/dL ／ kg</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">抽血日期</th>
+              <th style="width:15%;">LDL-C (壞)</th>
+              <th style="width:15%;">TG (三酸)</th>
+              <th style="width:15%;">HDL-C (好)</th>
+              <th style="width:15%;">體重 / 腰圍</th>
+              <th style="width:24%;">目前用藥與備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td>/</td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td>/</td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td>/</td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td>/</td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td>/</td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td>/</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        本衛教單張依《台灣血脂管理臨床路徑共識》編製｜僅供衛教參考，個別目標與用藥請遵照醫師指示。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const RISK_TIERS = {
+      low:   { cardId: "card-low",   name: "低風險",     target: 130, color: "#15803D", pathway: "先積極執行 3–6 個月非藥物飲食運動調整，未達標再與醫師討論用藥。" },
+      mod:   { cardId: "card-mod",   name: "中風險",     target: 115, color: "#0369A1", pathway: "先執行 3–6 個月非藥物治療，若仍 ≥ 115 mg/dL 再評估藥物。" },
+      high:  { cardId: "card-high",  name: "高風險",     target: 100, color: "#B45309", pathway: "建議生活型態處方＋及早啟動降血脂藥物，目標 LDL-C < 100 mg/dL。" },
+      vhigh: { cardId: "card-vhigh", name: "非常高風險", target: 70,  color: "#C2410C", pathway: "已確診 ASCVD，應立即給予高強度 Statin（必要時合併用藥），目標 < 70 mg/dL。" },
+      ext:   { cardId: "card-ext",   name: "極高風險",   target: 55,  color: "#B91C1C", pathway: "極高風險 ASCVD，須積極強效或合併降脂治療，目標壓低至 < 55 mg/dL。" }
+    };
+
+    /* 左側導覽列 ScrollSpy */
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function updatePrepProgress() {
+      const chks = document.querySelectorAll(".prep-chk");
+      let done = 0;
+      chks.forEach((chk) => {
+        const label = chk.closest(".checklist-item");
+        if (chk.checked) {
+          done += 1;
+          label.classList.add("checked");
+        } else {
+          label.classList.remove("checked");
+        }
+      });
+      const badge = document.getElementById("prepProgress");
+      badge.textContent = "已完成 " + done + " / " + chks.length + " 項";
+      badge.style.background = done === chks.length ? "var(--lifestyle)" : "var(--primary-soft)";
+      badge.style.color = done === chks.length ? "#FFFFFF" : "var(--primary)";
+    }
+
+    /* 台灣血脂管理臨床路徑共識判讀邏輯 */
+    function classifyLipids(riskTier, ldl, tg) {
+      const tier = RISK_TIERS[riskTier] || null;
+      const hasLdl = Number.isFinite(ldl) && ldl > 0;
+      const hasTg = Number.isFinite(tg) && tg > 0;
+      if (!tier && !hasLdl && !hasTg) return null;
+
+      let ldlStatus = "none";
+      if (tier && hasLdl) {
+        ldlStatus = ldl < tier.target ? "at_target" : "above_target";
+      } else if (!tier && hasLdl && ldl >= 190) {
+        ldlStatus = "severe_high";
+      }
+
+      let tgStatus = "none";
+      if (hasTg) {
+        if (tg >= 500) tgStatus = "pancreatitis_risk";
+        else if (tg >= 150) tgStatus = "high";
+        else tgStatus = "normal";
+      }
+
+      return { tier, ldlStatus, tgStatus };
+    }
+
+    function clearLipids() {
+      document.getElementById("riskSelect").value = "";
+      document.getElementById("ldlInput").value = "";
+      document.getElementById("tgInput").value = "";
+      evaluateLipids();
+    }
+
+    function evaluateLipids() {
+      const riskTier = document.getElementById("riskSelect").value;
+      const rawLdl = document.getElementById("ldlInput").value.trim();
+      const rawTg = document.getElementById("tgInput").value.trim();
+      const ldl = rawLdl === "" ? NaN : parseFloat(rawLdl);
+      const tg = rawTg === "" ? NaN : parseFloat(rawTg);
+
+      const resultBox = document.getElementById("lipidResult");
+      const psTargetVal = document.getElementById("psTargetVal");
+      const psLipidText = document.getElementById("psLipidText");
+
+      Object.values(RISK_TIERS).forEach((t) => {
+        document.getElementById(t.cardId).classList.remove("is-active");
+      });
+
+      const res = classifyLipids(riskTier, ldl, tg);
+      if (!res) {
+        resultBox.style.borderLeftColor = "var(--primary)";
+        resultBox.innerHTML = "選擇風險分層（及選填檢驗數值）後即時判讀目標與處置建議。";
+        psTargetVal.textContent = "依風險分層設定";
+        psLipidText.textContent = "風險分層：________｜LDL-C：____｜TG：____ mg/dL";
+        return;
+      }
+
+      if ((Number.isFinite(ldl) && (ldl < 10 || ldl > 600)) || (Number.isFinite(tg) && (tg < 10 || tg > 3000))) {
+        resultBox.style.borderLeftColor = "var(--warn)";
+        resultBox.innerHTML = "請確認輸入數值合理範圍（LDL-C 10–600、TG 10–3000 mg/dL）。";
+        return;
+      }
+
+      const msgs = [];
+      let borderColor = "var(--primary)";
+
+      if (res.tier) {
+        document.getElementById(res.tier.cardId).classList.add("is-active");
+        borderColor = res.tier.color;
+        psTargetVal.textContent = "< " + res.tier.target + " mg/dL（" + res.tier.name + "）";
+
+        if (res.ldlStatus === "at_target") {
+          msgs.push("<strong style='color:#15803D;'>LDL-C " + ldl + " mg/dL（已達 &lt; " + res.tier.target + " 目標）</strong>：請繼續維持生活處方與規律追蹤。");
+        } else if (res.ldlStatus === "above_target") {
+          msgs.push("<strong style='color:" + res.tier.color + ";'>LDL-C " + ldl + " mg/dL（高於 " + res.tier.name + "目標 &lt; " + res.tier.target + "）</strong>：" + res.tier.pathway);
+        } else {
+          msgs.push("<strong style='color:" + res.tier.color + ";'>" + res.tier.name + "（目標 LDL-C &lt; " + res.tier.target + " mg/dL）</strong>：" + res.tier.pathway);
+        }
+      } else {
+        psTargetVal.textContent = "依風險分層設定";
+        if (res.ldlStatus === "severe_high") {
+          borderColor = "#B45309";
+          msgs.push("<strong style='color:#B45309;'>LDL-C ≥ 190 mg/dL（屬高風險）</strong>：建議評估家族性高膽固醇血症並立即合併藥物治療（目標 &lt; 100）。");
+        } else if (Number.isFinite(ldl)) {
+          msgs.push("已輸入 LDL-C " + ldl + " mg/dL，請於左側選擇風險分層以確認個人化目標。");
+        }
+      }
+
+      if (res.tgStatus === "pancreatitis_risk") {
+        borderColor = "#B91C1C";
+        msgs.push("<strong style='color:#B91C1C;'>TG " + tg + " mg/dL（≥ 500 極高）</strong>：急性胰臟炎風險高！務必嚴格戒酒戒甜食少油，並由醫師評估降三酸甘油酯藥物。");
+      } else if (res.tgStatus === "high") {
+        msgs.push("<strong style='color:#B45309;'>TG " + tg + " mg/dL（偏高，目標 &lt; 150）</strong>：優先戒含糖飲、減精緻澱粉、戒酒與有氧運動。");
+      } else if (res.tgStatus === "normal") {
+        msgs.push("TG " + tg + " mg/dL（正常 &lt; 150）。");
+      }
+
+      resultBox.style.borderLeftColor = borderColor;
+      resultBox.innerHTML = msgs.join("<br />");
+
+      const tierPart = res.tier ? res.tier.name : "________";
+      const ldlPart = Number.isFinite(ldl) ? ldl : "____";
+      const tgPart = Number.isFinite(tg) ? tg : "____";
+      psLipidText.textContent = "風險：" + tierPart + "｜LDL-C：" + ldlPart + "｜TG：" + tgPart + " mg/dL";
+    }
+
+    function syncGoals() {
+      const chks = document.querySelectorAll(".s-goal-chk");
+      let count = 0;
+
+      chks.forEach((chk) => {
+        const key = chk.dataset.key;
+        const screenCard = document.querySelector('.s-card[data-key="' + key + '"]');
+        const printItem = document.getElementById("ps-item-" + key);
+        const printMark = printItem.querySelector(".ps-check-mark");
+        const printBadge = printItem.querySelector(".ps-badge");
+
+        if (chk.checked) {
+          count += 1;
+          screenCard.classList.add("selected");
+          printItem.classList.add("ps-priority");
+          printMark.textContent = "☑";
+          printBadge.style.display = "inline-block";
+        } else {
+          screenCard.classList.remove("selected");
+          printItem.classList.remove("ps-priority");
+          printMark.textContent = "☐";
+          printBadge.style.display = "none";
+        }
+      });
+
+      document.getElementById("goalCountChip").textContent = "已選取優先目標：" + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "粗框標示為本次優先實踐目標（共 " + count + " 項）"
+        : "請勾選欲優先實踐之項目";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".s-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      syncGoals();
+    }
+
+
+    initScrollSpy();
+  </script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>家醫科病患衛教網站｜實證導向與重點列印</title>
+  <style>
+    :root {
+      --primary: #1B4965;
+      --primary-dark: #123347;
+      --primary-soft: #EDF4F8;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --shadow: 0 2px 10px rgba(18, 51, 71, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.68;
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* 極簡標題列 */
+    .page-header {
+      background: linear-gradient(135deg, var(--primary) 0%, #236186 70%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .page-header h1 {
+      margin: 0 0 4px;
+      font-size: 1.48rem;
+      line-height: 1.25;
+    }
+
+    .page-header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    /* 搜尋與分類篩選區 */
+    .filter-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6B7280;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px 9px 36px;
+      border: 1.5px solid #94A3B8;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .live-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .live-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-pill {
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #94A3B8;
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #B6D0E2;
+    }
+
+    .cat-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .result-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* 主題卡片網格 */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .topic-card {
+      background: var(--card);
+      border: 1px solid #E5E7EB;
+      border-radius: 13px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topic-card.is-live {
+      border: 1.5px solid #D1D5DB;
+      border-top: 6px solid var(--card-accent, var(--primary));
+      background: linear-gradient(180deg, var(--card-soft, #F3FBF9) 0%, #FFFFFF 76px);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .cat-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--card-soft, var(--primary-soft));
+      color: var(--card-accent, var(--primary));
+    }
+
+    .status-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .status-live {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .status-soon {
+      background: #F3F4F6;
+      color: #6B7280;
+    }
+
+    .topic-card h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      color: var(--card-accent, var(--primary));
+    }
+
+    .topic-guideline {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--lifestyle);
+      margin-bottom: 8px;
+    }
+
+    .topic-focus {
+      background: #F9FAFB;
+      border: 1px solid #EEF2F7;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .is-live .topic-focus {
+      background: var(--lifestyle-soft);
+      border-color: rgba(42, 157, 143, 0.25);
+    }
+
+    .topic-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      background: var(--card-accent, var(--primary));
+      color: #FFFFFF;
+    }
+
+    .topic-link:hover {
+      background: var(--card-dark, var(--primary-dark));
+    }
+
+    .topic-disabled {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      background: #F3F4F6;
+      color: #6B7280;
+      border: 1px dashed #D1D5DB;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #FFFFFF;
+      border: 1px dashed #CBD5E1;
+      border-radius: 12px;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .btn-clear {
+      margin-top: 10px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 900px) {
+      .topics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <h1>家醫科病患衛教中心</h1>
+        <p>實證醫學指引 × 非藥物生活治療 × 診間 A4 重點列印</p>
+      </div>
+    </header>
+
+    <section class="filter-panel" aria-label="主題搜尋與分類篩選">
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="搜尋主題、英文縮寫或關鍵字（例如：高血壓、HTN、722、痛風、腎臟）"
+            oninput="applyFilters()"
+          />
+        </div>
+        <label class="live-toggle">
+          <input id="onlyLiveChk" type="checkbox" onchange="applyFilters()" />
+          <span>僅顯示已上線</span>
+        </label>
+      </div>
+
+      <div class="category-bar">
+        <div class="cat-pills" id="categoryPills"></div>
+        <div class="result-meta" id="resultCount">顯示 6 / 6 個主題</div>
+      </div>
+    </section>
+
+    <section class="topics-grid" id="topicsGrid" aria-live="polite"></section>
+
+    <footer>
+      家醫科通用版衛教資料｜僅供醫療衛教參考，個別診斷與用藥請遵照醫師指示。
+    </footer>
+  </main>
+
+  <script>
+    /* 未來新增主題只需於此陣列加入一筆資料即可自動納入分類與搜尋 */
+    const CATEGORIES = [
+      "全部",
+      "三高與心血管",
+      "內分泌與代謝",
+      "肝膽腸胃",
+      "腎臟泌尿"
+    ];
+
+    const TOPICS = [
+      {
+        id: "hypertension",
+        title: "高血壓",
+        abbr: "HTN Hypertension",
+        category: "三高與心血管",
+        guideline: "2022 TSOC / THS 高血壓指引",
+        lifestyle: "S-ABCDE（限鈉、限酒、減重、戒菸、得舒飲食、運動）＋722 量測",
+        keywords: ["722", "S-ABCDE", "減鹽", "得舒", "收縮壓", "舒張壓", "130/80"],
+        status: "live",
+        themeColor: "#1B4965",
+        themeDark: "#123347",
+        themeSoft: "#EDF4F8",
+        href: "modules/hypertension.html"
+      },
+      {
+        id: "diabetes",
+        title: "糖尿病",
+        abbr: "DM Diabetes",
+        category: "內分泌與代謝",
+        guideline: "DAROC 糖尿病臨床照護指引",
+        lifestyle: "211 餐盤、醣類份量控制、餐後運動與體重管理",
+        keywords: ["血糖", "HbA1c", "糖化血色素", "211", "低血糖", "15-15"],
+        status: "live",
+        themeColor: "#3730A3",
+        themeDark: "#251F75",
+        themeSoft: "#EEF2FF",
+        href: "modules/diabetes.html"
+      },
+      {
+        id: "dyslipidemia",
+        title: "高血脂",
+        abbr: "Dyslipidemia LDL",
+        category: "三高與心血管",
+        guideline: "台灣血脂管理臨床路徑共識",
+        lifestyle: "好油換壞油、水溶性纖維、戒糖酒、有氧運動與減重",
+        keywords: ["膽固醇", "三酸甘油酯", "LDL", "TG", "Statin", "紅麴", "蛋黃", "雞蛋"],
+        status: "live",
+        themeColor: "#881337",
+        themeDark: "#5B0B24",
+        themeSoft: "#FFF1F2",
+        href: "modules/dyslipidemia.html"
+      },
+      {
+        id: "gout",
+        title: "高尿酸與痛風",
+        abbr: "Hyperuricemia Gout UA",
+        category: "內分泌與代謝",
+        guideline: "台灣痛風與高尿酸血症診治指引",
+        lifestyle: "足量喝水、戒果糖含糖飲與啤酒、豆腐香菇安心吃、溫和減重",
+        keywords: ["尿酸", "痛風", "普林", "果糖", "啤酒", "豆腐", "痛風石", "HLA-B*5801"],
+        status: "live",
+        themeColor: "#9A3412",
+        themeDark: "#6C2710",
+        themeSoft: "#FFF7ED",
+        href: "modules/gout.html"
+      },
+      {
+        id: "masld",
+        title: "脂肪肝 (MASLD)",
+        abbr: "MASLD NAFLD Fatty Liver",
+        category: "肝膽腸胃",
+        guideline: "TASL / EASL / AASLD 指引",
+        lifestyle: "減重 5–10%、地中海飲食、戒含糖果糖飲、有氧＋肌力、無糖黑咖啡",
+        keywords: ["脂肪肝", "肝指數", "減重", "地中海飲食", "FIB-4", "MASH", "黑咖啡", "果糖", "Silymarin", "水飛薊素"],
+        status: "live",
+        themeColor: "#854D0E",
+        themeDark: "#5C3409",
+        themeSoft: "#FEFCE8",
+        href: "modules/masld.html"
+      },
+      {
+        id: "ckd",
+        title: "慢性腎臟病 (CKD)",
+        abbr: "CKD Chronic Kidney Disease",
+        category: "腎臟泌尿",
+        guideline: "KDIGO 2024 / 台灣腎臟醫學會指引",
+        lifestyle: "低鈉(禁用低鈉鹽)、分期調整蛋白質、控磷鉀、嚴禁楊桃與 NSAIDs",
+        keywords: ["腎臟", "eGFR", "UACR", "蛋白尿", "洗腎", "NSAIDs", "楊桃", "泡水高貧倦", "SGLT2"],
+        status: "live",
+        themeColor: "#155E75",
+        themeDark: "#0E4456",
+        themeSoft: "#ECFEFF",
+        href: "modules/ckd.html"
+      }
+    ];
+
+    let activeCategory = "全部";
+
+    function filterTopics(topics, { category, query, onlyLive }) {
+      const q = (query || "").trim().toLowerCase();
+      return topics.filter((item) => {
+        if (category && category !== "全部" && item.category !== category) {
+          return false;
+        }
+        if (onlyLive && item.status !== "live") {
+          return false;
+        }
+        if (!q) return true;
+        const haystack = [
+          item.title,
+          item.abbr,
+          item.category,
+          item.guideline,
+          item.lifestyle,
+          ...(item.keywords || [])
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryPills");
+      bar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const count = cat === "全部"
+          ? TOPICS.length
+          : TOPICS.filter((t) => t.category === cat).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill" + (activeCategory === cat ? " active" : "");
+        btn.textContent = cat + " (" + count + ")";
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategories();
+          applyFilters();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function applyFilters() {
+      const query = document.getElementById("searchInput").value;
+      const onlyLive = document.getElementById("onlyLiveChk").checked;
+      const filtered = filterTopics(TOPICS, {
+        category: activeCategory,
+        query,
+        onlyLive
+      });
+
+      document.getElementById("resultCount").textContent =
+        "顯示 " + filtered.length + " / " + TOPICS.length + " 個主題";
+
+      const grid = document.getElementById("topicsGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML =
+          '<div class="empty-state">' +
+            '<div>找不到符合條件的衛教主題</div>' +
+            '<button class="btn-clear" type="button" onclick="resetFilters()">清除搜尋與篩選</button>' +
+          '</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const isLive = item.status === "live";
+        const actionHtml = isLive
+          ? '<a class="topic-link" href="' + item.href + '">開啟衛教與列印 →</a>'
+          : '<span class="topic-disabled">規劃中</span>';
+        const styleAttr = item.themeColor
+          ? ' style="--card-accent:' + item.themeColor + ';--card-dark:' + (item.themeDark || item.themeColor) + ';--card-soft:' + (item.themeSoft || '#F3FBF9') + ';"'
+          : '';
+        return (
+          '<article class="topic-card ' + (isLive ? 'is-live' : '') + '"' + styleAttr + '>' +
+            '<div>' +
+              '<div class="card-meta">' +
+                '<span class="cat-tag">' + item.category + '</span>' +
+                '<span class="status-badge ' + (isLive ? 'status-live' : 'status-soon') + '">' +
+                  (isLive ? '已上線' : '第二階段') +
+                '</span>' +
+              '</div>' +
+              '<h2>' + item.title + '</h2>' +
+              '<div class="topic-guideline">' + item.guideline + '</div>' +
+              '<div class="topic-focus"><strong>非藥物重點：</strong>' + item.lifestyle + '</div>' +
+            '</div>' +
+            actionHtml +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function resetFilters() {
+      activeCategory = "全部";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("onlyLiveChk").checked = false;
+      renderCategories();
+      applyFilters();
+    }
+
+    renderCategories();
+    applyFilters();
+  </script>
+</body>
+</html>

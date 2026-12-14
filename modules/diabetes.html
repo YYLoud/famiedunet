@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>糖尿病衛教｜中華民國糖尿病學會 (DAROC) 指引</title>
+  <style>
+    :root {
+      --primary: #3730A3;
+      --primary-dark: #251F75;
+      --primary-soft: #EEF2FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(18, 51, 71, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(27, 73, 101, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #236186 65%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 110px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.92rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 6px;
+    }
+
+    /* 監測方式卡片 */
+    .mon-card {
+      background: var(--primary-soft);
+      border: 1px solid #C9DFEC;
+      border-radius: 11px;
+      padding: 13px;
+    }
+
+    .mon-card h3 {
+      margin: 0 0 5px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .mon-card p {
+      margin: 0;
+      font-size: 0.87rem;
+    }
+
+    /* 檢核清單 */
+    .checklist-box {
+      margin-top: 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .checklist-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .checklist-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--lifestyle);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item.checked {
+      background: var(--lifestyle-soft);
+      border-color: var(--lifestyle-accent);
+    }
+
+    /* 血糖分期與判讀 */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stage-card {
+      border-radius: 10px;
+      padding: 12px 13px;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stage-card.is-active {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+      border-color: #111827;
+    }
+
+    .stage-normal { background: var(--ok-soft); color: #14532D; }
+    .stage-predm { background: var(--warn-soft); color: #78350F; }
+    .stage-dm { background: var(--danger-soft); color: #7F1D1D; }
+
+    .stage-card h4 {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+    }
+
+    .stage-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .stage-note {
+      font-size: 0.78rem;
+      opacity: 0.92;
+    }
+
+    .calc-box {
+      background: var(--primary-soft);
+      border: 1px solid #C6DCEB;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .calc-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .input-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .input-group input {
+      width: 135px;
+      padding: 7px 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 1.5px solid #94A3B8;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    .calc-result {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 10px 13px;
+      border-left: 5px solid var(--primary);
+      font-size: 0.91rem;
+    }
+
+    /* 器官卡片 */
+    .organ-card {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .organ-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .organ-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* 非藥物生活處方卡片 */
+    .lifestyle-summary {
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle-accent);
+      border-radius: 11px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-chip {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.12);
+      background: #FAFFFE;
+    }
+
+    .s-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .s-letter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .s-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s-title {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--lifestyle);
+    }
+
+    .s-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .s-tip {
+      background: #F3F4F6;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 0.83rem;
+      margin-top: 7px;
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      user-select: none;
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: #FFFFFF;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 藥物卡片 */
+    .med-card {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .med-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+
+    .med-card h4 {
+      margin: 0 0 4px;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .med-card p {
+      margin: 0 0 4px;
+      font-size: 0.86rem;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患列印單 (@media print, 依據 NIA/國健署規範)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 10pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 10pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 5pt 10pt;
+      font-size: 11.5pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 13pt;
+      color: var(--primary);
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #F9FAFB;
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 10pt;
+      font-size: 12.5pt;
+      gap: 6pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 9pt 11pt;
+      margin-bottom: 10pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 7pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-211-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7pt;
+      font-size: 12pt;
+      line-height: 1.48;
+    }
+
+    .ps-211-item {
+      border: 1pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 6pt 8pt;
+      background: #F8FAFC;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 8pt 9pt;
+      background: #FFFFFF;
+      font-size: 12pt;
+      line-height: 1.5;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 4pt;
+      font-size: 13pt;
+      gap: 5pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1.5pt 6pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-list {
+      margin: 4pt 0 0;
+      padding-left: 18pt;
+      font-size: 13pt;
+      line-height: 1.6;
+    }
+
+    .ps-list li {
+      margin-bottom: 4pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-date-slot {
+      display: block;
+      font-size: 10.5pt;
+      color: #374151;
+      white-space: nowrap;
+      margin-top: 2pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 10.5pt;
+      color: #1F2937;
+      margin-top: 6pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2, .grid-3, .grid-4, .stage-grid, .life-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <!-- 左側固定導覽列 + ScrollSpy -->
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>糖尿病衛教</h2>
+          <span>DAROC 臨床照護指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#monitor" data-section="monitor">① 血糖監測</a>
+          <a class="nav-link" href="#definition" data-section="definition">② 定義與目標</a>
+          <a class="nav-link" href="#causes" data-section="causes">③ 成因與併發症</a>
+          <a class="nav-link lifestyle-link" href="#lifestyle" data-section="lifestyle">④ ★ 非藥物治療</a>
+          <a class="nav-link" href="#medications" data-section="medications">⑤ 藥物與低血糖</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側主內容區 -->
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">實證指引：中華民國糖尿病學會 (DAROC) 糖尿病臨床照護指引</span>
+        <h1>糖尿病居家照護與非藥物生活處方</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">HbA1c 一般目標：<strong>&lt; 7.0%</strong></div>
+          <div class="kpi-pill">空腹／餐前：<strong>80–130 mg/dL</strong></div>
+          <div class="kpi-pill">餐後 2 小時：<strong>&lt; 160–180 mg/dL</strong></div>
+          <div class="kpi-pill">低血糖警示：<strong>&lt; 70 mg/dL</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 血糖監測 -->
+      <article id="monitor" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 如何正確監測血糖</h2>
+          <span class="tag">掌握波動與飲食影響</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="mon-card">
+            <h3>HbA1c 糖化血色素</h3>
+            <p>反映過去 <strong>2–3 個月</strong>平均血糖，每 3–6 個月抽血追蹤一次。</p>
+          </div>
+          <div class="mon-card">
+            <h3>配對血糖監測（餐前＋餐後）</h3>
+            <p>測「同一餐」的<strong>餐前</strong>與<strong>吃第一口後 2 小時</strong>，了解食物對血糖的影響。</p>
+          </div>
+          <div class="mon-card">
+            <h3>連續血糖監測（CGM）</h3>
+            <p>適用於胰島素治療或血糖起伏大者，即時掌握高低血糖趨勢。</p>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <div class="checklist-head">
+            <strong>採血量血糖 5 步驟檢核</strong>
+            <span class="tag" id="prepProgress">已完成 0 / 5 項</span>
+          </div>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>以肥皂溫水洗手並完全擦乾（避免食物殘留甜分干擾）</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>採血針扎在手指指腹「兩側」（神經較少、較不痛），輪流更換手指</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>確認試紙未過期、蓋緊防潮</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>待血滴自然形成後吸入試紙，勿用力硬擠組織液</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>標註「空腹／餐前／餐後 2 小時」與當餐飲食內容</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- ② 定義與控制目標 -->
+      <article id="definition" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 糖尿病的定義與個人化控制目標</h2>
+          <span class="tag">早期逆轉糖尿病前期</span>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-card stage-normal" id="card-normal">
+            <h4>正常血糖</h4>
+            <div class="stage-val">HbA1c &lt; 5.7%<br />且 空腹 &lt; 100 mg/dL</div>
+            <div class="stage-note">維持均衡飲食與運動</div>
+          </div>
+          <div class="stage-card stage-predm" id="card-predm">
+            <h4>糖尿病前期</h4>
+            <div class="stage-val">HbA1c 5.7–6.4%<br />或 空腹 100–125 mg/dL</div>
+            <div class="stage-note">逆轉黃金期！啟動飲食與減重</div>
+          </div>
+          <div class="stage-card stage-dm" id="card-dm">
+            <h4>糖尿病</h4>
+            <div class="stage-val">HbA1c ≥ 6.5%<br />或 空腹 ≥ 126 / 隨機 ≥ 200</div>
+            <div class="stage-note">生活型態處方＋藥物護器官</div>
+          </div>
+        </div>
+
+        <div class="callout-info" style="margin-top:0; margin-bottom:10px;">
+          <strong>目標個人化：</strong>一般成人建議 <strong>HbA1c &lt; 7.0%</strong>；年輕且無低血糖風險者可設定 <strong>&lt; 6.5%</strong>；高齡、多重共病或曾嚴重低血糖者可適度放寬至 <strong>7.5–8.0%</strong>，以安全為先。
+        </div>
+
+        <div class="calc-box">
+          <strong style="color:var(--primary); display:block; margin-bottom:6px;">診間血糖判讀器（同步帶入 A4 列印單；可只填一項或留空）</strong>
+          <div class="calc-inputs">
+            <div class="input-group">
+              <label for="a1cInput">糖化血色素 HbA1c (%)</label>
+              <input id="a1cInput" type="number" step="0.1" min="3" max="20" placeholder="%" oninput="evaluateGlucose()" />
+            </div>
+            <div class="input-group">
+              <label for="fpgInput">空腹血糖 (mg/dL)</label>
+              <input id="fpgInput" type="number" min="20" max="800" placeholder="mg/dL" oninput="evaluateGlucose()" />
+            </div>
+            <button class="btn btn-sm" type="button" onclick="clearGlucose()">清空數值</button>
+          </div>
+          <div class="calc-result" id="glucoseResult">
+            輸入 HbA1c 或空腹血糖後即時判讀；若留空則 A4 列印單保留手寫底線。
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 成因與併發症篩檢 -->
+      <article id="causes" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 成因與併發症預防篩檢</h2>
+          <span class="tag">控制三高護全身血管</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="box">
+            <h3 style="margin:0 0 6px; color:var(--primary); font-size:1rem;">第 2 型糖尿病常見成因（&gt;95%）</h3>
+            <ul class="compact-list">
+              <li><strong>胰島素阻抗：</strong>細胞對胰島素反應變差，血糖無法進入肌肉利用</li>
+              <li><strong>內臟脂肪／腹部肥胖：</strong>加重發炎與阻抗</li>
+              <li><strong>飲食與作息：</strong>精緻澱粉、含糖飲料、久坐、熬夜</li>
+              <li><strong>遺傳與年齡：</strong>家族糖尿病史、妊娠糖尿病史</li>
+            </ul>
+          </div>
+          <div class="box" style="background:#EFF6FF; border-color:#BFDBFE;">
+            <h3 style="margin:0 0 6px; color:var(--primary); font-size:1rem;">每年必做 4 大併發症篩檢</h3>
+            <ul class="compact-list">
+              <li><strong>眼睛：</strong>每年至少 1 次散瞳眼底檢查（或眼底攝影）</li>
+              <li><strong>腎臟：</strong>每年檢測尿液白蛋白／肌酸酐比值 (UACR) 與 eGFR</li>
+              <li><strong>足部：</strong>每年足部神經震動／單絲觸覺與足背動脈檢查</li>
+              <li><strong>心血管：</strong>同步控制血壓（&lt;130/80）與低密度膽固醇 (LDL-C)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <span>視網膜</span>
+            </div>
+            <div class="organ-desc">視網膜病變、黃斑部水腫、失明風險</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 5c-3 0-5 2.5-5 6.5S6 19 9 19c1.5 0 2-1.5 2-3.5 0-1.5-1-2-1-3.5s1-2 1-3.5C11 6.5 10.5 5 9 5z"/>
+                <path d="M15 5c3 0 5 2.5 5 6.5S18 19 15 19c-1.5 0-2-1.5-2-3.5 0-1.5 1-2 1-3.5s-1-2-1-3.5C13 6.5 13.5 5 15 5z"/>
+              </svg>
+              <span>腎臟</span>
+            </div>
+            <div class="organ-desc">蛋白尿、糖尿病腎病變與洗腎風險</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/>
+              </svg>
+              <span>神經與足部</span>
+            </div>
+            <div class="organ-desc">末梢麻木刺痛、傷口癒合慢與足部潰瘍</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 20s-7-4.5-8.5-9A5 5 0 0 1 12 6a5 5 0 0 1 8.5 5C19 15.5 12 20 12 20z"/>
+              </svg>
+              <span>心血管</span>
+            </div>
+            <div class="organ-desc">冠心病、心肌梗塞、心衰竭與腦中風</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 糖尿病的非藥物治療 (全頁重點強化區，預設全不勾選) -->
+      <article id="lifestyle" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 非藥物治療：飲食、運動與生活處方</h2>
+          <span class="tag lifestyle">核心治療基石</span>
+        </div>
+
+        <div class="lifestyle-summary">
+          <div class="stat-chip" id="goalCountChip">已選取優先目標：0 項</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" type="button" onclick="clearGoals()">全部取消</button>
+            <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          </div>
+        </div>
+
+        <div class="life-grid">
+          <!-- D1 -->
+          <div class="s-card" data-key="D1">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">211</span>
+                  <div>
+                    <h3 class="s-title">211 餐盤與進食順序</h3>
+                    <div class="s-sub">菜 2 份：蛋豆魚肉 1 份：全穀 1 份</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>進食順序：<strong>水 → 蔬菜 → 蛋白質（豆魚蛋肉）→ 全穀澱粉</strong>，顯著平緩餐後血糖飆升。</li>
+                <li>白飯／白麵改為糙米、五穀飯或保留纖維的全穀類。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="D1" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- D2 -->
+          <div class="s-card" data-key="D2">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">醣</span>
+                  <div>
+                    <h3 class="s-title">認識澱粉與水果控管</h3>
+                    <div class="s-sub">隱形澱粉要代換｜水果每日 ≤ 2 份</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li><strong>地瓜、南瓜、玉米、芋頭、馬鈴薯、紅綠豆</strong>都屬主食澱粉，有吃就要減少白飯。</li>
+                <li>水果每天最多 2 份（1 份 ≈ 1 個女性拳頭大或切塊 8 分滿飯碗），<strong>不喝果汁</strong>。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="D2" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- D3 -->
+          <div class="s-card" data-key="D3">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">飲</span>
+                  <div>
+                    <h3 class="s-title">戒含糖飲與精緻甜食</h3>
+                    <div class="s-sub">液體糖分吸收最快、最傷胰島素</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>戒除手搖含糖飲、三合一咖啡、調味乳、汽水及糕點麵包。</li>
+                <li>改喝<strong>白開水、無糖茶、黑咖啡、無糖氣泡水</strong>。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="D3" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- D4 -->
+          <div class="s-card" data-key="D4">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">動</span>
+                  <div>
+                    <h3 class="s-title">餐後有氧＋肌力訓練</h3>
+                    <div class="s-sub">週 ≥150 分鐘有氧 ＋ ≥2 天肌力</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li><strong>餐後 30–60 分鐘</strong>快走或超慢跑 15–30 分鐘，讓肌肉直接消耗飯後血糖。</li>
+                <li>搭配深蹲、彈力帶或舉啞鈴增肌，提升胰島素敏感度。</li>
+              </ul>
+              <div class="s-tip">使用胰島素或促胰島素分泌劑者，運動勿空腹並隨身備糖。</div>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="D4" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- D5 -->
+          <div class="s-card" data-key="D5">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">重</span>
+                  <div>
+                    <h3 class="s-title">體重與腰圍管理</h3>
+                    <div class="s-sub">減重 5–10% 顯著改善血糖與脂肪肝</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>過重者減輕原體重 5–10%，可有效降低 HbA1c 甚至減少藥量。</li>
+                <li>腰圍目標：男性 &lt; 90 cm、女性 &lt; 80 cm；維持每晚 7 小時充足睡眠。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="D5" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- D6 -->
+          <div class="s-card" data-key="D6">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">護</span>
+                  <div>
+                    <h3 class="s-title">戒菸、限酒與日常護足</h3>
+                    <div class="s-sub">保護末梢循環、預防足部感染</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li><strong>完全戒菸</strong>（含電子煙）；<strong>切勿空腹飲酒</strong>以免誘發延遲性低血糖。</li>
+                <li>每天檢查腳底是否有破皮水泡、洗後擦乾趾縫、不赤腳走路、穿合腳透氣鞋襪。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="D6" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ⑤ 常見藥物與低血糖急救 -->
+      <article id="medications" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 常見藥物治療與低血糖急救</h2>
+          <span class="tag">控糖同時護心護腎</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="med-card">
+            <span class="med-badge">Metformin（雙胍類）</span>
+            <h4>第 2 型糖尿病第一線基石</h4>
+            <p><strong>特點：</strong>減少肝臟糖分輸出、改善胰島素阻抗，不易引起低血糖。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>隨餐或飯後吃減少腸胃不適；重度腎功能不全或需顯影劑檢查時依醫囑暫停。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">SGLT2 抑制劑（排糖藥）</span>
+            <h4>護腎與護心衰竭關鍵用藥</h4>
+            <p><strong>特點：</strong>透過尿液排出多餘糖分與鈉，證實能延緩腎病變與降低心衰竭住院。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>多喝水、注意會陰清潔防泌尿生殖道感染；手術或長時間禁食前依醫囑暫停。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">GLP-1 受體促效劑</span>
+            <h4>護心血管與明顯減重效益</h4>
+            <p><strong>特點：</strong>促進胰島素依血糖高低分泌並增加飽足感，少見低血糖。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>初期偶見噁心脹氣，宜細嚼慢嚥七分飽。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">DPP-4i / SU / 胰島素</span>
+            <h4>依個別血糖型態搭配</h4>
+            <p><strong>特點：</strong>DPP-4i 溫和少低血糖；SU 與胰島素降糖力強，能保護殘餘胰臟功能（打胰島素<strong>不是</strong>腎衰竭或沒救）。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>SU 與胰島素須準時進食，留意低血糖症狀。</p>
+          </div>
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 低血糖（&lt; 70 mg/dL）急救「15-15 法則」：</strong>
+          若出現<strong>發抖、冒冷汗、心悸、頭暈、極度飢餓或視力模糊</strong>：<br />
+          ① <strong>意識清醒時</strong>立刻吃 <strong>15 克速效糖</strong>（3–4 顆方糖、120–150 mL 含糖果汁／汽水，或 1 湯匙蜂蜜；<strong>避免</strong>用巧克力、冰淇淋或餅乾，因油脂會拖慢吸收）。<br />
+          ② 等待 <strong>15 分鐘</strong>後重測血糖，若仍 &lt; 70 mg/dL 再重複一次 15 克速效糖；回升後若離正餐還久，補吃一小份餅乾或牛奶。<br />
+          ③ 若已<strong>意識不清或昏迷</strong>，切勿強行灌食，請立即側臥並撥打 <strong>119</strong>。
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：中華民國糖尿病學會 (DAROC) 糖尿病臨床照護指引｜僅供衛教參考，請遵醫囑用藥與回診。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="糖尿病病患 A4 重點衛教單">
+    <!-- 第 1 頁：目標、211 餐盤與 6 大非藥物生活處方 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">糖尿病居家照護與非藥物生活重點單</h1>
+          <div class="ps-sub">依中華民國糖尿病學會 (DAROC) 臨床照護指引編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          一般成人控制目標（依醫囑調整）<br />
+          <strong>HbA1c &lt;7.0%｜空腹 80–130</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>本次門診參考數值：</strong><span id="psGlucoseText">HbA1c：_____%｜空腹：_____ mg/dL（______________）</span></span>
+        <span><strong>餐後 2 小時目標：</strong>&lt; 160–180 mg/dL</span>
+      </div>
+
+      <!-- 1. 監測與 211 速查 -->
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、血糖監測與「211 控糖餐盤」速查</span>
+          <span class="ps-block-sub">配對量測：同餐「餐前」＋「第一口後 2 小時」</span>
+        </div>
+        <div class="ps-211-grid">
+          <div class="ps-211-item"><strong>211 餐盤比例：</strong>每餐 <strong>2 份蔬菜</strong> ＋ <strong>1 份豆魚蛋肉</strong> ＋ <strong>1 份全穀澱粉</strong>。</div>
+          <div class="ps-211-item"><strong>進食順序口訣：</strong><strong>水 → 菜 → 肉/豆 → 飯</strong>（平緩餐後血糖上升）。</div>
+        </div>
+      </div>
+
+      <!-- 2. ★ 6 大非藥物清單 -->
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 非藥物生活處方（吃對、動起來、控體重）</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選欲優先實踐之項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-D1">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 211 餐盤與進食順序</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>每餐 2 份菜：1 份蛋白質：1 份全穀；順序「水→菜→肉→飯」，白飯換糙米或五穀飯。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-D2">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 澱粉代換與水果控管</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>地瓜、南瓜、玉米、紅綠豆都算主食要減飯；水果每天 ≤2 份（拳頭大），不喝果汁。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-D3">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 戒含糖飲與精緻甜食</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>戒手搖飲、三合一、調味乳與糕餅；改喝白開水、無糖茶或黑咖啡。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-D4">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 餐後有氧＋肌力運動</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>週 ≥150 分鐘有氧（建議餐後 30–60 分鐘快走 15–30 分）＋週 ≥2 天肌力訓練。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-D5">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 體重與腰圍管理</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>過重者減重 5–10% 改善胰島素阻抗；腰圍男 &lt;90、女 &lt;80 cm；睡眠充足。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-D6">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 戒菸、限酒與護足檢查</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>完全戒菸；勿空腹飲酒防低血糖；每日檢查足底、擦乾趾縫、不赤腳行走。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁：低血糖 15-15 急救、用藥與年度檢查、大格 7 天居家血糖紀錄表 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>糖尿病居家照護重點單｜低血糖急救與居家血糖紀錄表</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <!-- 3. 低血糖急救 15-15 -->
+      <div class="ps-block" style="border:2px solid #B91C1C; background:#FEF2F2;">
+        <div class="ps-block-title" style="color:#B91C1C;"><span>三、低血糖（&lt; 70 mg/dL）急救「15-15 法則」</span></div>
+        <ul class="ps-list">
+          <li><strong>常見症狀：</strong>發抖、冒冷汗、心悸、頭暈、極度飢餓、視力模糊。</li>
+          <li><strong>① 清醒時立刻吃 15 克速效糖：</strong>3–4 顆方糖或 120–150 mL 含糖果汁（避免巧克力或餅乾）。</li>
+          <li><strong>② 等 15 分鐘重測：</strong>若仍 &lt; 70 mg/dL 再重複吃一次 15 克速效糖；<strong>昏迷切勿灌食</strong>，立刻打 119。</li>
+        </ul>
+      </div>
+
+      <!-- 4. 用藥安全與年度檢查 -->
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、用藥安全與年度併發症篩檢</span></div>
+        <ul class="ps-list">
+          <li><strong>規律服藥：</strong>不可自行停藥或減藥；生病食慾差或發燒時請先聯繫醫師調整。</li>
+          <li><strong>排糖藥（SGLT2i）提醒：</strong>每日多喝水注意清潔；手術／長時間禁食或顯影劑檢查前務必告知醫師。</li>
+          <li><strong>年度護器官檢查：</strong>每年定期檢查<strong>眼底、尿蛋白 (UACR)、腎功能 (eGFR) 及足部神經循環</strong>。</li>
+        </ul>
+      </div>
+
+      <!-- 5. 7 天居家血糖大格紀錄表 -->
+      <div class="ps-block" style="margin-bottom:6px;">
+        <div class="ps-block-title">
+          <span>五、7 天居家血糖紀錄表（回診請攜回）</span>
+          <span class="ps-block-sub" style="white-space:nowrap;">單位：mg/dL（餐前 vs 餐後 2h）</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:14%;">天數 / 日期</th>
+              <th style="width:16%;">早餐前（空腹）</th>
+              <th style="width:16%;">早餐後 2 小時</th>
+              <th style="width:16%;">晚餐前</th>
+              <th style="width:16%;">晚餐後 2 小時</th>
+              <th style="width:22%;">備註（飲食/運動/不適）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>第 1 天<span class="ps-date-slot">(　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 2 天<span class="ps-date-slot">(　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 3 天<span class="ps-date-slot">(　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 4 天<span class="ps-date-slot">(　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 5 天<span class="ps-date-slot">(　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 6 天<span class="ps-date-slot">(　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 7 天<span class="ps-date-slot">(　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        本衛教單張依中華民國糖尿病學會 (DAROC) 臨床照護指引編製｜僅供衛教參考，個別目標與用藥請遵照醫師指示。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* 左側導覽列 ScrollSpy */
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function updatePrepProgress() {
+      const chks = document.querySelectorAll(".prep-chk");
+      let done = 0;
+      chks.forEach((chk) => {
+        const label = chk.closest(".checklist-item");
+        if (chk.checked) {
+          done += 1;
+          label.classList.add("checked");
+        } else {
+          label.classList.remove("checked");
+        }
+      });
+      const badge = document.getElementById("prepProgress");
+      badge.textContent = "已完成 " + done + " / " + chks.length + " 項";
+      badge.style.background = done === chks.length ? "var(--lifestyle)" : "var(--primary-soft)";
+      badge.style.color = done === chks.length ? "#FFFFFF" : "var(--primary)";
+    }
+
+    /* DAROC 診斷／分期判讀（任一達標即歸入較高風險階段） */
+    function classifyGlucose(a1c, fpg) {
+      const hasA1c = Number.isFinite(a1c) && a1c > 0;
+      const hasFpg = Number.isFinite(fpg) && fpg > 0;
+      if (!hasA1c && !hasFpg) return null;
+
+      let aStage = 0;
+      if (hasA1c) {
+        if (a1c >= 6.5) aStage = 2;
+        else if (a1c >= 5.7) aStage = 1;
+      }
+
+      let fStage = 0;
+      if (hasFpg) {
+        if (fpg >= 126) fStage = 2;
+        else if (fpg >= 100) fStage = 1;
+      }
+
+      const stage = Math.max(aStage, fStage);
+      if (stage === 2) {
+        return {
+          key: "dm",
+          cardId: "card-dm",
+          name: "糖尿病範圍",
+          color: "#B91C1C",
+          advice: "符合糖尿病診斷標準（HbA1c ≥6.5% 或 空腹 ≥126 mg/dL）。請啟動飲食與運動處方並配合醫師治療，一般成人目標 HbA1c <7.0%。"
+        };
+      }
+      if (stage === 1) {
+        return {
+          key: "predm",
+          cardId: "card-predm",
+          name: "糖尿病前期",
+          color: "#B45309",
+          advice: "屬於糖尿病前期（HbA1c 5.7–6.4% 或 空腹 100–125 mg/dL）。這是逆轉的黃金期，積極減重 5–10%、執行 211 餐盤與餐後運動可大幅降低發病風險。"
+        };
+      }
+      return {
+        key: "normal",
+        cardId: "card-normal",
+        name: "正常範圍",
+        color: "#15803D",
+        advice: "血糖位於正常範圍（HbA1c <5.7% 且 空腹 <100 mg/dL），或已達理想控制標準；請持續維持均衡飲食與規律運動。"
+      };
+    }
+
+    function clearGlucose() {
+      document.getElementById("a1cInput").value = "";
+      document.getElementById("fpgInput").value = "";
+      evaluateGlucose();
+    }
+
+    function evaluateGlucose() {
+      const rawA1c = document.getElementById("a1cInput").value.trim();
+      const rawFpg = document.getElementById("fpgInput").value.trim();
+      const a1c = rawA1c === "" ? NaN : parseFloat(rawA1c);
+      const fpg = rawFpg === "" ? NaN : parseFloat(rawFpg);
+
+      const resultBox = document.getElementById("glucoseResult");
+      const psText = document.getElementById("psGlucoseText");
+
+      ["card-normal", "card-predm", "card-dm"].forEach((id) => {
+        document.getElementById(id).classList.remove("is-active");
+      });
+
+      if (!Number.isFinite(a1c) && !Number.isFinite(fpg)) {
+        resultBox.style.borderLeftColor = "var(--primary)";
+        resultBox.innerHTML = "輸入 HbA1c 或空腹血糖後即時判讀；若留空則 A4 列印單保留手寫底線。";
+        psText.textContent = "HbA1c：_____%｜空腹：_____ mg/dL（______________）";
+        return;
+      }
+
+      if ((Number.isFinite(a1c) && (a1c < 3 || a1c > 20)) || (Number.isFinite(fpg) && (fpg < 20 || fpg > 800))) {
+        resultBox.style.borderLeftColor = "var(--warn)";
+        resultBox.innerHTML = "請確認數值合理範圍（HbA1c 3–20%、空腹血糖 20–800 mg/dL）。";
+        return;
+      }
+
+      const res = classifyGlucose(a1c, fpg);
+      document.getElementById(res.cardId).classList.add("is-active");
+      resultBox.style.borderLeftColor = res.color;
+
+      const a1cPart = Number.isFinite(a1c) ? "HbA1c " + a1c + "%" : "HbA1c _____";
+      const fpgPart = Number.isFinite(fpg) ? "空腹 " + fpg + " mg/dL" : "空腹 _____ mg/dL";
+      resultBox.innerHTML =
+        "<strong style='color:" + res.color + ";'>" + res.name + "</strong>｜" + res.advice;
+
+      psText.textContent = a1cPart + "｜" + fpgPart + "（" + res.name + "）";
+    }
+
+    function syncGoals() {
+      const chks = document.querySelectorAll(".s-goal-chk");
+      let count = 0;
+
+      chks.forEach((chk) => {
+        const key = chk.dataset.key;
+        const screenCard = document.querySelector('.s-card[data-key="' + key + '"]');
+        const printItem = document.getElementById("ps-item-" + key);
+        const printMark = printItem.querySelector(".ps-check-mark");
+        const printBadge = printItem.querySelector(".ps-badge");
+
+        if (chk.checked) {
+          count += 1;
+          screenCard.classList.add("selected");
+          printItem.classList.add("ps-priority");
+          printMark.textContent = "☑";
+          printBadge.style.display = "inline-block";
+        } else {
+          screenCard.classList.remove("selected");
+          printItem.classList.remove("ps-priority");
+          printMark.textContent = "☐";
+          printBadge.style.display = "none";
+        }
+      });
+
+      document.getElementById("goalCountChip").textContent = "已選取優先目標：" + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "粗框標示為本次優先實踐目標（共 " + count + " 項）"
+        : "請勾選欲優先實踐之項目";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".s-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      syncGoals();
+    }
+
+
+    initScrollSpy();
+  </script>
+</body>
+</html>

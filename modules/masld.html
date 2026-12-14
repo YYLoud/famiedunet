@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>脂肪肝 (MASLD) 衛教｜TASL / EASL / AASLD 指引</title>
+  <style>
+    :root {
+      --primary: #854D0E;
+      --primary-dark: #5C3409;
+      --primary-soft: #FEFCE8;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(18, 51, 71, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(27, 73, 101, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #236186 65%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 110px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.92rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 6px;
+    }
+
+    .mon-card {
+      background: var(--primary-soft);
+      border: 1px solid #C9DFEC;
+      border-radius: 11px;
+      padding: 13px;
+    }
+
+    .mon-card h3 {
+      margin: 0 0 5px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .mon-card p {
+      margin: 0;
+      font-size: 0.87rem;
+    }
+
+    /* 檢核清單 */
+    .checklist-box {
+      margin-top: 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .checklist-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .checklist-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--lifestyle);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item.checked {
+      background: var(--lifestyle-soft);
+      border-color: var(--lifestyle-accent);
+    }
+
+    /* FIB-4 風險分期 */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stage-card {
+      border-radius: 10px;
+      padding: 12px 13px;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stage-card.is-active {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+      border-color: #111827;
+    }
+
+    .stage-low { background: var(--ok-soft); color: #14532D; }
+    .stage-mid { background: var(--warn-soft); color: #78350F; }
+    .stage-high { background: var(--danger-soft); color: #7F1D1D; }
+
+    .stage-card h4 {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+    }
+
+    .stage-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .stage-note {
+      font-size: 0.78rem;
+      opacity: 0.92;
+    }
+
+    .calc-box {
+      background: var(--primary-soft);
+      border: 1px solid #C6DCEB;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .calc-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .input-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .input-group input {
+      min-height: 44px;
+      width: 130px;
+      padding: 7px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1.5px solid #94A3B8;
+      border-radius: 8px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .calc-result {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 10px 13px;
+      border-left: 5px solid var(--primary);
+      font-size: 0.91rem;
+    }
+
+    /* 器官與共病卡片 */
+    .organ-card {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .organ-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .organ-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* 減重階梯效益圖卡 */
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ladder-step {
+      background: var(--lifestyle-soft);
+      border: 1.5px solid var(--lifestyle-accent);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .ladder-step strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--lifestyle);
+      margin-bottom: 2px;
+    }
+
+    .ladder-step span {
+      font-size: 0.86rem;
+    }
+
+    /* 非藥物生活處方卡片 */
+    .lifestyle-summary {
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle-accent);
+      border-radius: 11px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-chip {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.12);
+      background: #FAFFFE;
+    }
+
+    .s-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .s-letter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .s-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s-title {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--lifestyle);
+    }
+
+    .s-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      user-select: none;
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: #FFFFFF;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 藥物卡片 */
+    .med-card {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .med-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+
+    .med-card h4 {
+      margin: 0 0 4px;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .med-card p {
+      margin: 0 0 4px;
+      font-size: 0.86rem;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患列印單 (@media print, 依據 NIA/國健署規範)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 10pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 10pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 5pt 10pt;
+      font-size: 11.5pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 13.5pt;
+      color: var(--primary);
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #F9FAFB;
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 10pt;
+      font-size: 12.5pt;
+      gap: 6pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 9pt 11pt;
+      margin-bottom: 10pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 7pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7pt;
+      font-size: 12pt;
+      line-height: 1.48;
+    }
+
+    .ps-3-item {
+      border: 1pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 6pt 8pt;
+      background: #F8FAFC;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 8pt 9pt;
+      background: #FFFFFF;
+      font-size: 12pt;
+      line-height: 1.5;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 4pt;
+      font-size: 13pt;
+      gap: 5pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1.5pt 6pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-list {
+      margin: 4pt 0 0;
+      padding-left: 18pt;
+      font-size: 13pt;
+      line-height: 1.6;
+    }
+
+    .ps-list li {
+      margin-bottom: 4pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-date-slot {
+      display: block;
+      font-size: 10.5pt;
+      color: #374151;
+      white-space: nowrap;
+      margin-top: 2pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 10.5pt;
+      color: #1F2937;
+      margin-top: 6pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2, .grid-3, .grid-4, .stage-grid, .ladder-grid, .life-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <!-- 左側固定導覽列 + ScrollSpy -->
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>脂肪肝 (MASLD)</h2>
+          <span>TASL / EASL / AASLD 指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#basics" data-section="basics">① 認識與篩檢</a>
+          <a class="nav-link" href="#fib4" data-section="fib4">② 纖維化 FIB-4</a>
+          <a class="nav-link" href="#causes" data-section="causes">③ 成因與共病</a>
+          <a class="nav-link lifestyle-link" href="#lifestyle" data-section="lifestyle">④ ★ 非藥物逆轉</a>
+          <a class="nav-link" href="#medications" data-section="medications">⑤ 藥物與迷思</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側主內容區 -->
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">實證指引：TASL 台灣肝臟研究學會共識暨 EASL / AASLD 國際 MASLD 指引</span>
+        <h1>脂肪肝 (MASLD) 居家逆轉與護肝處方</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">減重 ≥ 5%：<strong>消肝脂肪</strong></div>
+          <div class="kpi-pill">減重 ≥ 7–10%：<strong>緩解發炎 (MASH)</strong></div>
+          <div class="kpi-pill">減重 ≥ 10%：<strong>逆轉纖維化</strong></div>
+          <div class="kpi-pill">初篩指標：<strong>FIB-4 &lt; 1.3 低風險</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 認識脂肪肝與篩檢 -->
+      <article id="basics" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 認識脂肪肝 (MASLD) 與篩檢檢查</h2>
+          <span class="tag">全身代謝警訊</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="mon-card">
+            <h3>什麼是脂肪肝？</h3>
+            <p>大家常聽到的「脂肪肝」，現代醫學又稱為「<strong>代謝功能障礙相關脂肪性肝病 (MASLD)</strong>」，強調它不只是肝臟囤油，而是<strong>肥胖、血糖、血脂、血壓</strong>異常在肝臟的警訊。</p>
+          </div>
+          <div class="mon-card">
+            <h3>超音波 ＋ 肝指數</h3>
+            <p>腹部超音波可看脂肪堆積，但<strong>抽血肝指數 (AST/ALT) 正常不代表沒有脂肪肝或纖維化</strong>，須算 FIB-4 確認。</p>
+          </div>
+          <div class="mon-card">
+            <h3>肝纖維化掃描 (FibroScan)</h3>
+            <p>無痛非侵入性超音波彈性檢查，精準定量肝脂肪與肝臟硬度，適合中高風險者追蹤<strong>（無健保給付，需自費）</strong>。</p>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <div class="checklist-head">
+            <strong>護肝追蹤 5 步驟檢核</strong>
+            <span class="tag" id="prepProgress">已完成 0 / 5 項</span>
+          </div>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>定期抽血（AST、ALT、血小板）並計算 FIB-4 評估肝纖維化風險（FIB-4 檢查無健保給付，需自費）</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>確認是否合併 B 型或 C 型肝炎（有需要一併治療）</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>同步檢查空腹血糖／HbA1c、血脂 (LDL-C/TG) 與血壓</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>不亂吃來路不明草藥或誇大療效「保肝保健品」</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-chk" onchange="updatePrepProgress()" />
+            <span>設定漸進式減重目標（先從減去原體重 5% 開始）</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- ② 肝纖維化風險評估 FIB-4 -->
+      <article id="fib4" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 肝纖維化風險評估：FIB-4 指數</h2>
+          <span class="tag">決定是否轉診肝膽專科</span>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-card stage-low" id="card-low">
+            <h4>低風險區</h4>
+            <div class="stage-val">&lt; 65 歲：&lt; 1.3<br />≥ 65 歲：&lt; 2.0</div>
+            <div class="stage-note">晚期纖維化機率極低，於門診定期追蹤生活治療</div>
+          </div>
+          <div class="stage-card stage-mid" id="card-mid">
+            <h4>中度／不確定風險</h4>
+            <div class="stage-val">1.3 – 2.67<br />（≥65 歲為 2.0–2.67）</div>
+            <div class="stage-note">建議安排肝纖維化掃描 (FibroScan) 進一步確認</div>
+          </div>
+          <div class="stage-card stage-high" id="card-high">
+            <h4>高風險區</h4>
+            <div class="stage-val">FIB-4 ≥ 2.67</div>
+            <div class="stage-note">疑似晚期纖維化或硬化，建議轉診肝膽腸胃專科</div>
+          </div>
+        </div>
+
+        <div class="calc-box">
+          <strong style="color:var(--primary); display:block; margin-bottom:6px;">診間 FIB-4 即時計算器（同步帶入 A4 列印單；留空則列印單留手寫底線）</strong>
+          <div style="font-size:0.84rem; color:var(--warn); font-weight:700; margin-bottom:8px;">
+            💡 自費提醒：FIB-4 相關檢查與肝纖維化掃描 (FibroScan) 目前皆無健保給付，需自費檢查。
+          </div>
+          <div class="calc-inputs">
+            <div class="input-group">
+              <label for="ageInput">年齡 (歲)</label>
+              <input id="ageInput" type="number" min="18" max="110" placeholder="歲" oninput="evaluateFib4()" />
+            </div>
+            <div class="input-group">
+              <label for="astInput">AST / GOT (U/L)</label>
+              <input id="astInput" type="number" min="5" max="2000" placeholder="U/L" oninput="evaluateFib4()" />
+            </div>
+            <div class="input-group">
+              <label for="altInput">ALT / GPT (U/L)</label>
+              <input id="altInput" type="number" min="5" max="2000" placeholder="U/L" oninput="evaluateFib4()" />
+            </div>
+            <div class="input-group">
+              <label for="pltInput">血小板 PLT (×10³/μL)</label>
+              <input id="pltInput" type="number" min="10" max="1000" placeholder="例如 220" oninput="evaluateFib4()" />
+            </div>
+            <button class="btn btn-sm" type="button" onclick="clearFib4()">清空</button>
+          </div>
+          <div class="calc-result" id="fib4Result">
+            輸入年齡、AST、ALT 與血小板數值後即時計算 FIB-4（註：合併糖尿病或重度肥胖者，即使低風險仍可依醫囑安排掃描）。
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 成因與全身共病風險 -->
+      <article id="causes" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 脂肪肝進展與全身共病風險</h2>
+          <span class="tag">心血管疾病才是頭號死因</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="box">
+            <h3 style="margin:0 0 6px; color:var(--primary); font-size:1rem;">肝臟演變四部曲（早期可完全逆轉）</h3>
+            <ul class="compact-list">
+              <li><strong>單純脂肪肝：</strong>肝細胞囤積油滴，減重與戒糖即可逆轉。</li>
+              <li><strong>脂肪性肝炎 (MASH)：</strong>油滴引發肝細胞發炎破壞。</li>
+              <li><strong>肝纖維化 (F1–F3)：</strong>發炎留下疤痕組織，積極減重 10% 仍有機會逆轉。</li>
+              <li><strong>肝硬化／肝癌：</strong>不可逆疤痕，定期追蹤可及早攔截。</li>
+            </ul>
+          </div>
+          <div class="box" style="background:#FFFBEB; border-color:#FDE68A;">
+            <h3 style="margin:0 0 6px; color:var(--warn); font-size:1rem;">注意：脂肪肝常「不痛不癢」卻傷全身</h3>
+            <ul class="compact-list">
+              <li><strong>心血管是頭號威脅：</strong>脂肪肝患者最常見死因不是肝衰竭，而是<strong>心肌梗塞與腦中風</strong>！</li>
+              <li><strong>胰島素阻抗共同根源：</strong>過多精製糖（果糖）與內臟脂肪會同時傷害肝臟與血管。</li>
+              <li><strong>瘦的人也可能得：</strong>「瘦型脂肪肝」多與內臟脂肪、肌肉量不足、高糖飲食或基因有關。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 11c0-4 4-6 9-6 4 0 7 2 7 5 0 4-3 7-8 7-2 0-3.5-1-5-1s-3-2-3-5z"/>
+              </svg>
+              <span>肝臟發炎硬化</span>
+            </div>
+            <div class="organ-desc">MASH 進展為肝纖維化、肝硬化與肝癌</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 20s-7-4.5-8.5-9A5 5 0 0 1 12 6a5 5 0 0 1 8.5 5C19 15.5 12 20 12 20z"/>
+              </svg>
+              <span>心血管疾病</span>
+            </div>
+            <div class="organ-desc">動脈粥狀硬化、心梗與腦中風風險大幅上升</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2.7l5.7 6.8a7.5 7.5 0 1 1-11.4 0L12 2.7z"/>
+              </svg>
+              <span>第 2 型糖尿病</span>
+            </div>
+            <div class="organ-desc">肝臟脂肪堆積會加劇胰島素阻抗與血糖飆升</div>
+          </div>
+          <div class="organ-card">
+            <div class="organ-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 5c-3 0-5 2.5-5 6.5S6 19 9 19c1.5 0 2-1.5 2-3.5 0-1.5-1-2-1-3.5s1-2 1-3.5C11 6.5 10.5 5 9 5z"/>
+                <path d="M15 5c3 0 5 2.5 5 6.5S18 19 15 19c-1.5 0-2-1.5-2-3.5 0-1.5 1-2 1-3.5s-1-2-1-3.5C13 6.5 13.5 5 15 5z"/>
+              </svg>
+              <span>腎臟與其他共病</span>
+            </div>
+            <div class="organ-desc">慢性腎臟病與阻塞型睡眠呼吸中止症風險較高</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 非藥物逆轉處方 (全頁重點強化區，預設全不勾選) -->
+      <article id="lifestyle" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 非藥物治療：逆轉脂肪肝的第一線療法</h2>
+          <span class="tag lifestyle">最有效且根本的治療</span>
+        </div>
+
+        <div class="ladder-grid">
+          <div class="ladder-step">
+            <strong>減重 ≥ 5%</strong>
+            <span>明顯減少肝臟脂肪堆積</span>
+          </div>
+          <div class="ladder-step">
+            <strong>減重 ≥ 7–10%</strong>
+            <span>有效消除肝細胞發炎 (MASH)</span>
+          </div>
+          <div class="ladder-step">
+            <strong>減重 ≥ 10%</strong>
+            <span>有機會逆轉已形成的肝纖維化</span>
+          </div>
+        </div>
+
+        <div class="lifestyle-summary">
+          <div class="stat-chip" id="goalCountChip">已選取優先目標：0 項</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" type="button" onclick="clearGoals()">全部取消</button>
+            <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          </div>
+        </div>
+
+        <div class="life-grid">
+          <!-- M1 -->
+          <div class="s-card" data-key="M1">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">減</span>
+                  <div>
+                    <h3 class="s-title">階梯式減重 5–10%</h3>
+                    <div class="s-sub">過重者減 5–10%｜瘦型脂肪肝減 3–5%</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>每週減少 0.5 公斤最穩健，搭配腰圍管理（男 &lt;90、女 &lt;80 cm）。</li>
+                <li>切忌極端節食斷食（容易肌肉流失且反彈更快）。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M1" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- M2 -->
+          <div class="s-card" data-key="M2">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">食</span>
+                  <div>
+                    <h3 class="s-title">地中海飲食原則</h3>
+                    <div class="s-sub">國際指引首推之護肝飲食模式</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>多吃<strong>深綠蔬菜、全穀雜糧、豆類、堅果與深海魚</strong>，烹調用橄欖油／苦茶油。</li>
+                <li>減少紅肉、加工肉品（香腸火腿）、油炸酥皮與精緻白飯麵包。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M2" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- M3 -->
+          <div class="s-card" data-key="M3">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">糖</span>
+                  <div>
+                    <h3 class="s-title">嚴格戒手搖含糖飲與果糖</h3>
+                    <div class="s-sub">肝臟會把過量果糖直接變成油滴！</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>戒除手搖含糖茶飲、汽水、調味乳、市售果汁與蛋糕甜點。</li>
+                <li>水果每天限 2 份拳頭大小（整顆吃不打果汁），飲料改喝白開水或無糖茶。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M3" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- M4 -->
+          <div class="s-card" data-key="M4">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">動</span>
+                  <div>
+                    <h3 class="s-title">有氧運動 ＋ 阻力肌力訓練</h3>
+                    <div class="s-sub">週 ≥150 分鐘有氧 ＋ 週 2–3 天肌力</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>即使體重數字尚未大降，規律運動仍可直接減少肝臟內脂肪與內臟脂肪。</li>
+                <li>快走、游泳、騎車搭配深蹲／彈力帶／啞鈴增肌，瘦型脂肪肝患者更重要！</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M4" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- M5 -->
+          <div class="s-card" data-key="M5">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">咖</span>
+                  <div>
+                    <h3 class="s-title">戒酒與適量無糖黑咖啡</h3>
+                    <div class="s-sub">酒精加乘傷肝；黑咖啡具護肝實證</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>酒精與脂肪肝會加乘加速硬化，<strong>合併發炎或纖維化者務必戒酒</strong>。</li>
+                <li>研究顯示每日適量<strong>無糖無奶精黑咖啡</strong>（1–2 杯，無胃食道逆流或失眠者）有助減緩肝纖維化。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M5" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <!-- M6 -->
+          <div class="s-card" data-key="M6">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">控</span>
+                  <div>
+                    <h3 class="s-title">控三高、充足睡眠與拒偏方</h3>
+                    <div class="s-sub">全面照顧血管，不吃傷肝保健品</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="compact-list">
+                <li>規律控制糖尿病、高血壓與高血脂；每晚睡足 7 小時（少熬夜宵夜）。</li>
+                <li>切勿自行服用來路不明草藥或誇大「消脂保肝丸」，以免引發藥物性肝炎。</li>
+              </ul>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M6" onchange="syncGoals()" />
+              <span>設為本次優先目標（同步至 A4 單張）</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ⑤ 藥物治療新趨勢與迷思澄清 -->
+      <article id="medications" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 藥物治療趨勢與保肝迷思</h2>
+          <span class="tag">專科與代謝共病整合治療</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="med-card">
+            <span class="med-badge">GLP-1 / 雙重腸泌素藥物</span>
+            <h4>合併肥胖或糖尿病的強效代謝消脂</h4>
+            <p><strong>作用：</strong>促進飽足感、顯著減重與改善胰島素阻抗，研究證實能有效消退肝脂肪與發炎 (MASH)。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>須經醫師評估適應症，初期偶有噁心脹氣。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">SGLT2i / Pioglitazone</span>
+            <h4>糖尿病共病之護肝與心腎保護</h4>
+            <p><strong>作用：</strong>合併第 2 型糖尿病患者使用具實證護肝、降心衰竭與護腎效益。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>SGLT2i 須多喝水；Pioglitazone 注意水腫與體重變化。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">Resmetirom（目前台灣尚未引進）</span>
+            <h4>針對中重度肝纖維化之國際新藥</h4>
+            <p><strong>作用：</strong>選擇性作用於肝臟 THR-β 受體，直接減少肝脂肪與改善 MASH 纖維化（F2–F3）。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong><strong>台灣目前沒有此藥物</strong>（僅供了解國際治療趨勢），仍以減重及控制三高共病為主。</p>
+          </div>
+
+          <div class="med-card">
+            <span class="med-badge">共病用藥（Statin 等）</span>
+            <h4>脂肪肝患者可以安全使用 Statin 降血脂</h4>
+            <p><strong>重點：</strong>輕微脂肪肝或肝指數略高<strong>並非 Statin 禁忌</strong>；保護心血管反而最重要。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>由醫師定期抽血追蹤即可安心服藥。</p>
+          </div>
+        </div>
+
+        <div class="callout-info">
+          <strong>🌿 常見輔助保肝藥：Silymarin（水飛薊素）的角色？</strong>
+          研究與 Cochrane 系統回顧顯示，水飛薊素安全性高、可能協助降低肝指數 (AST/ALT)，但目前國際指引（AASLD / EASL）均指出<strong>缺乏足夠實證證明它能消除肝脂肪或預防肝硬化</strong>；僅可視為輔助品，<strong>絕不可取代減重 5–10%、戒含糖飲與規律運動</strong>。
+        </div>
+
+        <div class="callout-warn">
+          <strong>🛡️ 破除兩大常見迷思：</strong>
+          (1) <strong>市售「保肝丸／護肝飲」無法消除脂肪肝</strong>：唯有減重、戒含糖飲與運動才能真正把油排出肝臟；
+          (2) <strong>「肝指數 (AST/ALT) 正常」不代表沒事</strong>：部分患者肝臟已進展至纖維化但抽血仍正常，請依醫囑定期做超音波與 FIB-4 評估。
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 需立即就醫警訊：</strong>
+          若出現<strong>眼白或皮膚變黃（黃疸）、茶色尿、腹部異常腫脹腹水、雙腳水腫、右上腹持續劇痛，或半年內莫名體重驟降</strong>，請立刻就醫檢查！
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：台灣肝臟研究學會 (TASL) 共識暨 EASL / AASLD 國際 MASLD 指引｜僅供衛教參考，請遵醫囑追蹤治療。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="脂肪肝 (MASLD) 病患 A4 重點衛教單">
+    <!-- 第 1 頁：目標、減重階梯與 6 大非藥物逆轉處方 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">脂肪肝 (MASLD) 居家逆轉重點單</h1>
+          <div class="ps-sub">依 TASL / EASL / AASLD 國際脂肪肝指引編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          逆轉脂肪肝黃金目標：<br />
+          <strong>減重 5–10% ＋ 戒含糖飲</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>本次門診 FIB-4 參考值：</strong><span id="psFib4Text">年齡：____｜AST：____｜ALT：____｜PLT：____（FIB-4：______）</span></span>
+        <span><strong>重要：</strong>控制三高護心血管</span>
+      </div>
+
+      <!-- 1. 減重護肝階梯速查 -->
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、為什麼要減重？實證「護肝三階梯」</span>
+          <span class="ps-block-sub">在纖維化前有機會完全逆轉</span>
+        </div>
+        <div class="ps-3-grid">
+          <div class="ps-3-item"><strong>1. 減重 ≥ 5%</strong><br />明顯減少肝臟內的脂肪油滴堆積。</div>
+          <div class="ps-3-item"><strong>2. 減重 ≥ 7–10%</strong><br />有效消除肝細胞發炎（改善 MASH）。</div>
+          <div class="ps-3-item"><strong>3. 減重 ≥ 10%</strong><br />有機會逆轉已經形成的肝纖維化疤痕。</div>
+        </div>
+      </div>
+
+      <!-- 2. ★ 6 大非藥物逆轉處方 -->
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 逆轉脂肪肝處方（戒糖、地中海飲食、有氧＋肌力）</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選欲優先實踐之項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-M1">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 階梯式減重 5–10%</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>每週減 0.5 kg 最穩健，腰圍男 &lt;90、女 &lt;80 cm（瘦型脂肪肝減 3–5%）。忌極端斷食。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-M2">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 地中海飲食原則</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>多深綠蔬菜、全穀雜糧、豆類、堅果與魚類，用橄欖油／苦茶油；少紅肉與油炸加工品。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-M3">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 嚴格戒含糖飲與果糖</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>果糖會直接在肝臟轉成脂肪！戒手搖飲、汽水、果汁與甜食；水果每天限 2 份不打汁。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-M4">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 有氧 ＋ 肌力訓練</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>週 ≥150 分鐘有氧（快走、游泳、騎車）＋週 2–3 天肌力運動，可直接消耗肝臟內脂肪。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-M5">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 戒酒與適量無糖黑咖啡</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>酒精會加乘傷肝，合併發炎或纖維化者務必戒酒；研究顯示適量無糖黑咖啡有助護肝。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-M6">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 控三高、充足睡眠拒偏方</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>同步控制血糖、血脂與血壓；每晚睡足 7 小時；不亂吃來路不明草藥或保肝偏方。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁：護肝觀念與迷思、就醫警訊與大格追蹤紀錄表 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>脂肪肝 (MASLD) 居家照護重點單｜護肝觀念與追蹤紀錄表</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <!-- 3. 護肝觀念與迷思澄清 -->
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、重要護肝觀念與迷思澄清</span></div>
+        <ul class="ps-list">
+          <li><strong>心血管才是頭號風險：</strong>脂肪肝常合併三高，控制血壓、血糖與壞膽固醇比單看肝指數更重要。</li>
+          <li><strong>保肝藥／保健品不能除油：</strong>市售保肝丸或水飛薊素 (Silymarin) 雖可能微降肝指數，但尚未證實能消除肝脂肪或防硬化，不可取代減重與運動。</li>
+          <li><strong>肝指數正常仍要追蹤：</strong>抽血正常不代表沒有纖維化，請依醫囑定期追蹤腹部超音波與 FIB-4（註：FIB-4 檢查與肝纖維化掃描 FibroScan 皆無健保給付，需自費）。</li>
+          <li><strong>共病與新藥評估：</strong>若合併肥胖、糖尿病或中重度纖維化，可與醫師討論腸泌素 (GLP-1) 等代謝治療。</li>
+        </ul>
+      </div>
+
+      <!-- 4. 緊急就醫警訊 -->
+      <div class="ps-block" style="border:2pt solid #B91C1C; background:#FEF2F2;">
+        <div class="ps-block-title" style="color:#B91C1C;"><span>四、需立即就醫檢查之警訊</span></div>
+        <ul class="ps-list">
+          <li>若出現<strong>眼白或皮膚變黃（黃疸）、尿液呈深茶色、腹部異常腫脹（腹水）、雙腳明顯水腫</strong>，請立刻就醫。</li>
+          <li>若出現<strong>右上腹持續劇痛</strong>或<strong>半年內莫名體重驟降</strong>，亦請盡速回診肝膽腸胃科詳細檢查。</li>
+        </ul>
+      </div>
+
+      <!-- 5. 體重、腰圍與肝指數追蹤紀錄表 -->
+      <div class="ps-block" style="margin-bottom:6pt;">
+        <div class="ps-block-title">
+          <span>五、體重、腰圍與肝功能追蹤紀錄表（回診請攜回）</span>
+          <span class="ps-block-sub" style="white-space:nowrap;">男腰圍 &lt;90｜女 &lt;80 cm</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">日期</th>
+              <th style="width:18%;">體重 / 腰圍</th>
+              <th style="width:18%;">AST / ALT (U/L)</th>
+              <th style="width:14%;">FIB-4 指數</th>
+              <th style="width:34%;">腹部超音波 / FibroScan 與備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td>kg / cm</td><td>/</td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td>kg / cm</td><td>/</td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td>kg / cm</td><td>/</td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td>kg / cm</td><td>/</td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td>kg / cm</td><td>/</td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td>kg / cm</td><td>/</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        本衛教單張依 TASL 台灣肝臟研究學會共識暨 EASL / AASLD 國際指引編製｜僅供衛教參考，請遵照醫師指示追蹤。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* 左側導覽列 ScrollSpy */
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function updatePrepProgress() {
+      const chks = document.querySelectorAll(".prep-chk");
+      let done = 0;
+      chks.forEach((chk) => {
+        const label = chk.closest(".checklist-item");
+        if (chk.checked) {
+          done += 1;
+          label.classList.add("checked");
+        } else {
+          label.classList.remove("checked");
+        }
+      });
+      const badge = document.getElementById("prepProgress");
+      badge.textContent = "已完成 " + done + " / " + chks.length + " 項";
+      badge.style.background = done === chks.length ? "var(--lifestyle)" : "var(--primary-soft)";
+      badge.style.color = done === chks.length ? "#FFFFFF" : "var(--primary)";
+    }
+
+    /* FIB-4 公式：(Age * AST) / (PLT * sqrt(ALT))，65歲以上低風險切點為 2.0 */
+    function calcFib4(age, ast, alt, plt) {
+      if (!Number.isFinite(age) || !Number.isFinite(ast) || !Number.isFinite(alt) || !Number.isFinite(plt)) {
+        return null;
+      }
+      if (age <= 0 || ast <= 0 || alt <= 0 || plt <= 0) {
+        return null;
+      }
+      const raw = (age * ast) / (plt * Math.sqrt(alt));
+      const score = Math.round(raw * 100) / 100;
+      const lowCutoff = age >= 65 ? 2.0 : 1.3;
+
+      if (score >= 2.67) {
+        return {
+          score,
+          key: "high",
+          cardId: "card-high",
+          name: "高風險（≥ 2.67）",
+          color: "#B91C1C",
+          advice: "晚期肝纖維化風險偏高，建議轉診肝膽腸胃專科安排 FibroScan 彈性超音波或進階評估。"
+        };
+      }
+      if (score >= lowCutoff) {
+        return {
+          score,
+          key: "mid",
+          cardId: "card-mid",
+          name: "中度／不確定風險（" + lowCutoff + " – 2.66）",
+          color: "#B45309",
+          advice: "建議進一步安排肝纖維化掃描 (FibroScan) 確認肝硬度，並積極執行減重 7–10%。"
+        };
+      }
+      return {
+        score,
+        key: "low",
+        cardId: "card-low",
+        name: "低風險（< " + lowCutoff + "）",
+        color: "#15803D",
+        advice: "晚期纖維化機率極低。請持續透過減重、地中海飲食與運動逆轉脂肪肝，並定期追蹤。（若合併糖尿病或重度肥胖仍可依醫囑加做掃描）"
+      };
+    }
+
+    function clearFib4() {
+      ["ageInput", "astInput", "altInput", "pltInput"].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
+      evaluateFib4();
+    }
+
+    function evaluateFib4() {
+      const age = parseFloat(document.getElementById("ageInput").value);
+      const ast = parseFloat(document.getElementById("astInput").value);
+      const alt = parseFloat(document.getElementById("altInput").value);
+      const plt = parseFloat(document.getElementById("pltInput").value);
+
+      const resultBox = document.getElementById("fib4Result");
+      const psFib4Text = document.getElementById("psFib4Text");
+
+      ["card-low", "card-mid", "card-high"].forEach((id) => {
+        document.getElementById(id).classList.remove("is-active");
+      });
+
+      const anyInput = [age, ast, alt, plt].some((v) => Number.isFinite(v));
+      if (!anyInput) {
+        resultBox.style.borderLeftColor = "var(--primary)";
+        resultBox.innerHTML = "輸入年齡、AST、ALT 與血小板數值後即時計算 FIB-4（註：合併糖尿病或重度肥胖者，即使低風險仍可依醫囑安排掃描）。";
+        psFib4Text.textContent = "年齡：____｜AST：____｜ALT：____｜PLT：____（FIB-4：______）";
+        return;
+      }
+
+      const res = calcFib4(age, ast, alt, plt);
+      if (!res) {
+        resultBox.style.borderLeftColor = "var(--warn)";
+        resultBox.innerHTML = "請完整填入年齡、AST、ALT 與血小板 (×10³/μL) 數值以計算 FIB-4。";
+        return;
+      }
+
+      document.getElementById(res.cardId).classList.add("is-active");
+      resultBox.style.borderLeftColor = res.color;
+      resultBox.innerHTML =
+        "<strong style='color:" + res.color + ";'>FIB-4 = " + res.score.toFixed(2) + "（" + res.name + "）</strong>｜" + res.advice;
+
+      psFib4Text.textContent =
+        "年齡：" + age + "｜AST：" + ast + "｜ALT：" + alt + "｜PLT：" + plt + "（FIB-4：" + res.score.toFixed(2) + "）";
+    }
+
+    function syncGoals() {
+      const chks = document.querySelectorAll(".s-goal-chk");
+      let count = 0;
+
+      chks.forEach((chk) => {
+        const key = chk.dataset.key;
+        const screenCard = document.querySelector('.s-card[data-key="' + key + '"]');
+        const printItem = document.getElementById("ps-item-" + key);
+        const printMark = printItem.querySelector(".ps-check-mark");
+        const printBadge = printItem.querySelector(".ps-badge");
+
+        if (chk.checked) {
+          count += 1;
+          screenCard.classList.add("selected");
+          printItem.classList.add("ps-priority");
+          printMark.textContent = "☑";
+          printBadge.style.display = "inline-block";
+        } else {
+          screenCard.classList.remove("selected");
+          printItem.classList.remove("ps-priority");
+          printMark.textContent = "☐";
+          printBadge.style.display = "none";
+        }
+      });
+
+      document.getElementById("goalCountChip").textContent = "已選取優先目標：" + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "粗框標示為本次優先實踐目標（共 " + count + " 項）"
+        : "請勾選欲優先實踐之項目";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".s-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      syncGoals();
+    }
+
+
+    initScrollSpy();
+  </script>
+</body>
+</html>
