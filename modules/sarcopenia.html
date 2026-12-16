@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>肌少症診療與增肌衛教建議｜AWGS 2019 亞洲共識</title>
+  <title>肌少症診療與增肌衛教建議｜AWGS 2025 亞洲共識（50 歲以上適用）</title>
   <style>
     :root {
       --primary: #6B21A8;
@@ -381,7 +381,7 @@
 
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       margin-bottom: 12px;
     }
@@ -830,7 +830,7 @@
       <div class="sidebar-panel">
         <div class="sidebar-brand">
           <h2>肌少症診療建議</h2>
-          <span>AWGS 2019 亞洲共識</span>
+          <span>AWGS 2025 亞洲共識</span>
         </div>
 
         <nav class="nav-list" id="sideNav">
@@ -850,11 +850,11 @@
 
     <main class="main-content">
       <section class="hero">
-        <span class="hero-badge">實證指引｜亞洲肌少症工作小組 (AWGS 2019) 共識暨高齡肌力照護</span>
+        <span class="hero-badge">實證指引｜亞洲肌少症工作小組 (AWGS 2025) 共識暨 50 歲以上肌力照護</span>
         <h1>肌少症 (Sarcopenia) 診療建議與增肌生活處方</h1>
         <div class="hero-kpi">
-          <div class="kpi-pill">小腿圍警訊：<strong>男 &lt; 34 cm／女 &lt; 33 cm</strong></div>
-          <div class="kpi-pill">握力標準：<strong>男 &lt; 28 kg／女 &lt; 18 kg</strong></div>
+          <div class="kpi-pill">適用年齡：<strong>擴展至 50 歲以上（分 50–64 / ≥ 65 歲）</strong></div>
+          <div class="kpi-pill">握力標準：<strong>50–64 歲 男 &lt; 34／女 &lt; 20 kg；≥ 65 歲 男 &lt; 28／女 &lt; 18 kg</strong></div>
           <div class="kpi-pill">治療核心：<strong>無特效藥，靠阻抗運動 ＋ 足量蛋白質</strong></div>
         </div>
       </section>
@@ -943,11 +943,17 @@
         </div>
       </article>
 
-      <!-- ② 臨床診斷標準與診間判讀（AWGS 2019） -->
+      <!-- ② 臨床診斷標準與診間判讀（AWGS 2025） -->
       <article id="diagnosis" class="section-card">
         <div class="section-header">
-          <h2 class="section-title">② 臨床診斷標準與診間判讀（AWGS 2019）</h2>
-          <span class="tag">肌力＋體能＋肌肉量</span>
+          <h2 class="section-title">② 臨床診斷標準與診間判讀（AWGS 2025 新版分齡）</h2>
+          <span class="tag">50 歲起提早管理</span>
+        </div>
+
+        <div class="callout-info" style="margin-top:0;margin-bottom:12px;">
+          <strong>🆕 AWGS 2025 共識兩大重點更新：</strong><br />
+          ① <strong>將篩檢與診斷年齡擴展至 50–64 歲中年族群</strong>，提早在不可逆流失前介入「肌肉健康促進」。<br />
+          ② <strong>確診定義簡化為「低肌力（握力）＋ 低肌肉量」</strong>；5 次起立坐下與步行速度則作為功能與預後追蹤指標（肌肉量部分新增 <strong>ASM/BMI</strong> 指標，有助辨識肌少型肥胖）。
         </div>
 
         <div class="table-wrap">
@@ -955,25 +961,33 @@
             <thead>
               <tr>
                 <th style="width:22%;">評估面向</th>
-                <th style="width:36%;">亞洲肌少症工作小組 (AWGS 2019) 異常門檻</th>
-                <th style="width:42%;">診斷階梯與臨床意義</th>
+                <th style="width:26%;">50–64 歲（中年標準）</th>
+                <th style="width:26%;">≥ 65 歲（高齡標準）</th>
+                <th style="width:26%;">臨床意義與補充說明</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>1. 肌肉力量（握力）</strong></td>
-                <td>男性 <strong>&lt; 28 kg</strong>；女性 <strong>&lt; 18 kg</strong></td>
-                <td><strong>「疑似肌少症 (Possible)」：</strong>只要握力或 5 次起立坐下異常，基層診間即可先啟動營養與運動介入！</td>
+                <td>男性 <strong>&lt; 34.0 kg</strong><br />女性 <strong>&lt; 20.0 kg</strong></td>
+                <td>男性 <strong>&lt; 28.0 kg</strong><br />女性 <strong>&lt; 18.0 kg</strong></td>
+                <td>確診核心要件之一；若握力偏低，診間即可先啟動運動與蛋白質介入。</td>
               </tr>
               <tr>
-                <td><strong>2. 體能表現（擇一）</strong></td>
-                <td>① <strong>5 次起立坐下 ≥ 12 秒</strong><br />② 6 公尺步速 <strong>&lt; 1.0 m/s</strong><br />③ SPPB ≤ 9 分</td>
-                <td>雙手抱胸從無扶手椅子連續站起坐下 5 次，反映下肢爆發力與跌倒風險。</td>
-              </tr>
-              <tr>
-                <td><strong>3. 骨骼肌質量（DXA / BIA）</strong></td>
+                <td><strong>2. 骨骼肌質量（身高²校正 ASMI）</strong></td>
+                <td>DXA：男 &lt; 7.2、女 &lt; 5.5 kg/m²<br />BIA：男 &lt; 7.6、女 &lt; 5.7 kg/m²</td>
                 <td>DXA：男 &lt; 7.0、女 &lt; 5.4 kg/m²<br />BIA：男 &lt; 7.0、女 &lt; 5.7 kg/m²</td>
-                <td>低肌肉量＋低肌力或低體能 ＝ <strong>確診肌少症</strong>；三者皆低 ＝ <strong>嚴重肌少症</strong>（DXA／BIA 身體組成分析多屬自費檢查，視院所設備而定）。</td>
+                <td rowspan="2"><strong>低握力 ＋ 低肌肉量 ＝ 確診肌少症</strong>（DXA／BIA 身體組成檢測多屬自費項目，依院所設備安排）。</td>
+              </tr>
+              <tr>
+                <td><strong>3. 骨骼肌質量（BMI 校正 ASM/BMI）</strong></td>
+                <td>DXA：男 &lt; 0.80、女 &lt; 0.55<br />BIA：男 &lt; 0.90、女 &lt; 0.63</td>
+                <td>DXA：男 &lt; 0.73、女 &lt; 0.52<br />BIA：男 &lt; 0.83、女 &lt; 0.57</td>
+              </tr>
+              <tr>
+                <td><strong>4. 體能與預後評估</strong></td>
+                <td colspan="2"><strong>5 次起立坐下 ≥ 12 秒</strong> 或 <strong>6 公尺步速 &lt; 1.0 m/s</strong></td>
+                <td>評估下肢功能、預後風險與運動進步幅度。</td>
               </tr>
             </tbody>
           </table>
@@ -982,6 +996,14 @@
         <div class="calc-panel">
           <strong style="display:block;margin-bottom:8px;color:var(--primary);">診間即時數值判讀（皆預設空白，輸入後將同步至 A4 列印單）</strong>
           <div class="calc-grid">
+            <div class="field-group">
+              <label for="ageGroupSelect">年齡層（AWGS 2025）</label>
+              <select id="ageGroupSelect" class="field-select" onchange="updateSarcopeniaEval()">
+                <option value="">-- 請選擇年齡 --</option>
+                <option value="50">50–64 歲</option>
+                <option value="65">65 歲以上</option>
+              </select>
+            </div>
             <div class="field-group">
               <label for="genderSelect">生理性別</label>
               <select id="genderSelect" class="field-select" onchange="updateSarcopeniaEval()">
@@ -1006,9 +1028,9 @@
 
           <div class="calc-result">
             <div>
-              <strong id="evalHeadline">請輸入性別與檢測數值以判讀結果</strong>
+              <strong id="evalHeadline">請選擇年齡層與生理性別並輸入檢測數值以判讀結果</strong>
               <div id="evalDetail" style="font-size:0.86rem;color:var(--muted);margin-top:2px;">
-                基層門診若尚未安排 DXA／BIA 肌肉量儀器檢查，只要發現疑似肌少症即可立即開始阻抗訓練與蛋白質處方。
+                基層門診若尚未安排 DXA／BIA 肌肉量儀器檢查，只要握力低於同齡門檻或體能偏慢，即可立即啟動阻抗訓練與蛋白質處方。
               </div>
             </div>
             <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
@@ -1150,7 +1172,7 @@
       </article>
 
       <footer class="site-footer">
-        依據：亞洲肌少症工作小組 (AWGS 2019) 臨床共識暨台灣高齡整合照護建議｜僅供醫療衛教參考，個別運動與營養處方請遵照醫師指示。
+        依據：亞洲肌少症工作小組 (AWGS 2025) 臨床共識（Nature Aging）暨台灣成人高齡肌力整合照護建議｜僅供醫療衛教參考，個別運動與營養處方請遵照醫師指示。
       </footer>
     </main>
   </div>
@@ -1164,27 +1186,27 @@
       <header class="ps-header">
         <div>
           <h1 class="ps-title">肌少症診療與增肌生活處方重點單</h1>
-          <div class="ps-sub">依 AWGS 2019 亞洲肌少症共識編製｜第 1 頁／共 2 頁</div>
+          <div class="ps-sub">依 AWGS 2025 亞洲肌少症共識（50 歲以上適用）編製｜第 1 頁／共 2 頁</div>
         </div>
         <div class="ps-target-box">
           目前篩檢／判讀結果：<br />
-          <strong id="psEvalStatus">依小腿圍、握力與體能評估</strong>
+          <strong id="psEvalStatus">依年齡、小腿圍、握力與體能評估</strong>
         </div>
       </header>
 
       <div class="ps-patient-bar">
-        <span><strong>門診量測紀錄：</strong><span id="psEvalText">SARC-F：__ 分｜小腿圍：__ cm｜握力：__ kg｜5次起坐：__ 秒</span></span>
+        <span><strong>門診量測紀錄：</strong><span id="psEvalText">年齡層：____｜SARC-F：__ 分｜小腿圍：__ cm｜握力：__ kg｜5次起坐：__ 秒</span></span>
       </div>
 
       <div class="ps-block">
         <div class="ps-block-title">
-          <span>一、AWGS 2019 肌少症異常警戒標準速查</span>
-          <span class="ps-block-sub">符合「疑似」即應啟動運動與蛋白質處方</span>
+          <span>一、AWGS 2025 肌少症分齡警戒標準速查（50 歲起提早管理）</span>
+          <span class="ps-block-sub">確診＝低握力＋低肌肉量；起坐/步速評估功能預後</span>
         </div>
         <ul class="ps-list">
-          <li><strong>初篩警訊：</strong>小腿圍 <strong>男 &lt; 34 cm／女 &lt; 33 cm</strong>（指環圍住有空隙），或 <strong>SARC-F 問卷 ≥ 4 分</strong>。</li>
-          <li><strong>肌力與體能：</strong>握力 <strong>男 &lt; 28 kg／女 &lt; 18 kg</strong>；或 <strong>5 次起立坐下 ≥ 12 秒</strong>（6 公尺步速 &lt; 1.0 m/s）。</li>
-          <li><strong>確認肌肉量：</strong>DXA 或 BIA 身體組成檢測低肌肉量（部分屬自費檢查，視各院所設備安排）。</li>
+          <li><strong>初篩警訊：</strong>小腿圍 <strong>男 &lt; 34 cm／女 &lt; 33 cm</strong>（指環有空隙），或 <strong>SARC-F ≥ 4 分</strong>；體能預後指標為 <strong>5 次起坐 ≥ 12 秒</strong>或步速 &lt; 1.0 m/s。</li>
+          <li><strong>50–64 歲標準：</strong>握力 <strong>男 &lt; 34 kg／女 &lt; 20 kg</strong>；DXA ASMI 男 &lt; 7.2／女 &lt; 5.5（BIA 男 &lt; 7.6／女 &lt; 5.7 kg/m²）；ASM/BMI 男 &lt; 0.80(DXA)/0.90(BIA)、女 &lt; 0.55(DXA)/0.63(BIA)。</li>
+          <li><strong>≥ 65 歲標準：</strong>握力 <strong>男 &lt; 28 kg／女 &lt; 18 kg</strong>；DXA ASMI 男 &lt; 7.0／女 &lt; 5.4（BIA 男 &lt; 7.0／女 &lt; 5.7 kg/m²）；ASM/BMI 男 &lt; 0.73(DXA)/0.83(BIA)、女 &lt; 0.52(DXA)/0.57(BIA)。</li>
         </ul>
       </div>
 
@@ -1316,6 +1338,7 @@
     }
 
     function updateSarcopeniaEval() {
+      const ageGroup = document.getElementById("ageGroupSelect").value;
       const gender = document.getElementById("genderSelect").value;
       const calf = parseFloat(document.getElementById("calfInput").value);
       const grip = parseFloat(document.getElementById("gripInput").value);
@@ -1326,21 +1349,24 @@
       const psStatus = document.getElementById("psEvalStatus");
       const psText = document.getElementById("psEvalText");
 
+      const ageLabel = ageGroup === "50" ? "50–64 歲" : (ageGroup === "65" ? "≥ 65 歲" : "____");
       const calfStr = calf ? calf + " cm" : "__ cm";
       const gripStr = grip ? grip + " kg" : "__ kg";
       const chairStr = chair ? chair + " 秒" : "__ 秒";
-      psText.textContent = "SARC-F：" + currentSarcfText + "｜小腿圍：" + calfStr + "｜握力：" + gripStr + "｜5次起坐：" + chairStr;
+      psText.textContent = "年齡層：" + ageLabel + "｜SARC-F：" + currentSarcfText + "｜小腿圍：" + calfStr + "｜握力：" + gripStr + "｜5次起坐：" + chairStr;
 
-      if (!gender) {
-        headline.textContent = "請先選擇生理性別並輸入檢測數值以判讀結果";
+      if (!ageGroup || !gender) {
+        headline.textContent = "請先選擇年齡層與生理性別，並輸入檢測數值以判讀結果";
         headline.style.color = "var(--text)";
-        detail.textContent = "基層門診若尚未安排 DXA／BIA 肌肉量儀器檢查，只要發現疑似肌少症即可立即開始阻抗訓練與蛋白質處方。";
-        psStatus.textContent = "依小腿圍、握力與體能評估";
+        detail.textContent = "基層門診若尚未安排 DXA／BIA 肌肉量儀器檢查，只要握力低於同齡門檻或體能偏慢，即可立即啟動阻抗訓練與蛋白質處方。";
+        psStatus.textContent = "依年齡、小腿圍、握力與體能評估";
         return;
       }
 
       const calfCut = gender === "M" ? 34 : 33;
-      const gripCut = gender === "M" ? 28 : 18;
+      const gripCut = ageGroup === "50"
+        ? (gender === "M" ? 34 : 20)
+        : (gender === "M" ? 28 : 18);
       const issues = [];
       let hasAnyMetric = false;
 
@@ -1350,35 +1376,36 @@
       }
       if (grip) {
         hasAnyMetric = true;
-        if (grip < gripCut) issues.push("握力偏低（< " + gripCut + " kg）");
+        if (grip < gripCut) issues.push("握力低於 " + ageLabel + " 門檻（< " + gripCut + " kg）");
       }
       if (chair) {
         hasAnyMetric = true;
         if (chair >= 12) issues.push("5 次起立坐下偏慢（≥ 12 秒）");
       }
 
+      const genderLabel = gender === "M" ? "男性" : "女性";
       if (!hasAnyMetric) {
-        headline.textContent = "已選「" + (gender === "M" ? "男性" : "女性") + "」標準（小腿圍 ≥ " + calfCut + " cm｜握力 ≥ " + gripCut + " kg｜起坐 < 12 秒）";
+        headline.textContent = "已選「" + ageLabel + " " + genderLabel + "」AWGS 2025 標準（小腿圍 ≥ " + calfCut + " cm｜握力 ≥ " + gripCut + " kg｜起坐 < 12 秒）";
         headline.style.color = "var(--primary-dark)";
-        psStatus.textContent = (gender === "M" ? "男性" : "女性") + "｜待輸入實測值";
+        psStatus.textContent = ageLabel + " " + genderLabel + "｜待輸入實測值";
         return;
       }
 
-      if (issues.some((s) => s.includes("握力") || s.includes("起立坐下"))) {
-        headline.textContent = "⚠️ 符合「疑似肌少症 (Possible Sarcopenia)」警戒條件";
+      if (grip && grip < gripCut) {
+        headline.textContent = "⚠️ 握力低於 AWGS 2025 分齡門檻，建議評估肌肉量並積極增肌";
         headline.style.color = "var(--danger)";
-        detail.textContent = "異常項目：" + issues.join("、") + "。建議立即啟動第 ④ 章肌力運動與蛋白質處方，並由醫師評估是否安排 DXA／BIA 身體組成檢查。";
-        psStatus.textContent = "疑似肌少症（建議積極增肌）";
+        detail.textContent = "異常項目：" + issues.join("、") + "。依 AWGS 2025 共識，低握力加上 DXA／BIA 低肌肉量即可確診肌少症；建議立即啟動第 ④ 章肌力運動與蛋白質處方。";
+        psStatus.textContent = ageLabel + " 低握力（建議測肌肉量＋增肌）";
       } else if (issues.length > 0) {
-        headline.textContent = "⚠️ 初篩小腿圍低於門檻，建議追蹤肌力與體能";
+        headline.textContent = "⚠️ 發現初篩或下肢體能警訊，建議追蹤肌力與功能訓練";
         headline.style.color = "var(--warn)";
-        detail.textContent = "異常項目：" + issues.join("、") + "。目前所測肌力或體能尚在標準內，建議強化日常阻力運動與均衡蛋白質攝取。";
-        psStatus.textContent = "小腿圍初篩偏細（建議保養追蹤）";
+        detail.textContent = "異常項目：" + issues.join("、") + "。雖握力尚未低於門檻，仍建議強化阻力訓練、平衡防跌與三餐均分優質蛋白質。";
+        psStatus.textContent = ageLabel + " 初篩／體能警訊（建議保養追蹤）";
       } else {
-        headline.textContent = "✅ 目前輸入之量測項目均在亞洲肌少症標準正常範圍";
+        headline.textContent = "✅ 目前輸入之量測項目均符合 AWGS 2025 " + ageLabel + " 正常標準";
         headline.style.color = "var(--ok)";
         detail.textContent = "建議持續維持每週 2–3 次阻力運動與三餐均衡優質蛋白質，預防隨年齡肌肉流失。";
-        psStatus.textContent = "目前量測正常（持續保養）";
+        psStatus.textContent = ageLabel + " 量測正常（持續保養）";
       }
     }
 
