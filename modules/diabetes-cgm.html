@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>糖尿病連續血糖監測 CGM 衛教與 AGP 判讀輔助｜ADA 2025 ＆ DAROC 指引</title>
+  <style>
+    :root {
+      --primary: #3730A3;
+      --primary-dark: #251F75;
+      --primary-soft: #EEF2FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(55, 48, 163, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(55, 48, 163, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #4338CA 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .pill-badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .pill-badge.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #C7D2FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* 診間 AGP 判讀輔助器 */
+    .calc-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 6px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      outline: 3px solid rgba(55, 48, 163, 0.2);
+      border-color: var(--primary);
+    }
+
+    .result-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary);
+      border-left: 5px solid var(--primary);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+    }
+
+    .result-box.warn {
+      border-color: var(--warn);
+      background: #FFFBEB;
+    }
+
+    .result-box.danger {
+      border-color: var(--danger);
+      background: #FEF2F2;
+    }
+
+    /* 折疊式醫師快速參考 */
+    .md-ref-details {
+      margin-top: 12px;
+      border: 1.5px dashed var(--primary);
+      border-radius: 10px;
+      background: #F8FAFC;
+      overflow: hidden;
+    }
+
+    .md-ref-details summary {
+      min-height: 46px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .md-ref-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .md-ref-details summary::after {
+      content: "展開查閱 ▾";
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .md-ref-details[open] summary::after {
+      content: "收合指引 ▴";
+    }
+
+    .md-ref-body {
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      border-top: 1px solid #CBD5E1;
+    }
+
+    /* 第 4 章：翡翠綠生活處方 */
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 5.5pt 9pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      margin-bottom: 8pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7.5pt 9.5pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 5.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6.5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.48;
+    }
+
+    .ps-list li {
+      margin-bottom: 3.5pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 6pt;
+      text-align: left;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-danger-box {
+      border: 1.8pt solid #B91C1C;
+      background: #FEF2F2;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      margin-bottom: 6pt;
+    }
+
+    .ps-footer {
+      font-size: 10.5pt;
+      color: #374151;
+      border-top: 1pt solid #CBD5E1;
+      padding-top: 5pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2,
+      .grid-3,
+      .calc-grid,
+      .goal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間衛教與醫師判讀輔助介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>連續血糖監測 CGM</h2>
+          <span>ADA 2025 ＆ DAROC 指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#intro" data-section="intro">① 認識 CGM 與指尖差</a>
+          <a class="nav-link" href="#agp" data-section="agp">② AGP 目標與判讀器</a>
+          <a class="nav-link" href="#arrows" data-section="arrows">③ 趨勢箭頭與假低血糖</a>
+          <a class="nav-link lifestyle-link" href="#lifestyle" data-section="lifestyle">④ ★ 生活處方調整</a>
+          <a class="nav-link" href="#care" data-section="care">⑤ 配戴照護與低血糖</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="diabetes.html">← 糖尿病總覽</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">內分泌與代謝專篇｜ADA 2025 糖尿病照護標準 ＆ DAROC 指引</span>
+        <h1>糖尿病連續血糖監測（CGM）衛教與 AGP 判讀輔助</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">一般成人目標：<strong>TIR &gt; 70%（70–180 mg/dL）</strong></div>
+          <div class="kpi-pill">安全低血糖紅線：<strong>TBR &lt; 4%（高齡須 &lt; 1%）</strong></div>
+          <div class="kpi-pill">波動穩定度：<strong>%CV ≤ 36%</strong>；<strong>生理延遲 5–15 分鐘</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 認識 CGM 與指尖血糖差異 -->
+      <article id="intro" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 認識連續血糖監測（CGM）與指尖血糖差異</h2>
+          <span class="tag">看見 24 小時全貌</span>
+        </div>
+        <p style="margin-top:0;">
+          傳統採血針扎指尖只能看到單一時間點的「拍照」；<strong>連續血糖監測（CGM）</strong>透過貼在上手臂背側的細小軟針感測組織間液葡萄糖，全天 24 小時連續記錄曲線，就像把照片升級成「動態錄影」，特別能揪出<strong>飯後高血糖尖峰</strong>與<strong>半夜無自覺低血糖</strong>。
+        </p>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. 為什麼數字跟指尖微差？ <span class="pill-badge">5–15 分延遲</span></h3>
+            <ul>
+              <li>CGM 測量「組織間液」葡萄糖，指尖血測「微血管血液」血糖，在<strong>血糖快速升降時會有約 5–15 分鐘生理延遲</strong>。</li>
+              <li>只要數值趨勢相符，不需反覆重測指尖質疑機器誤差。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. 何時仍須指尖血糖確認？ <span class="pill-badge warn">安全雙確認</span></h3>
+            <ul>
+              <li><strong>低血糖（&lt; 70 mg/dL）處置與 15 分後複驗</strong>、或出現抖汗心悸但 CGM 顯示正常。</li>
+              <li>數值顯示急速升降（↑↑/↓↓）、或剛配戴啟用前 12–24 小時數值尚未穩定時。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 台灣健保給付與自費現況 <span class="pill-badge ok">有條件給付</span></h3>
+            <ul>
+              <li><strong>健保條件給付：</strong>第 1 型糖尿病（符合 HbA1c ≥ 8% 反覆兩次、低血糖無感症、近 3 月曾因低血糖急診／住院或懷孕）、新生兒／胰臟切除糖尿病、及<strong>打胰島素之懷孕第 2 型／妊娠糖尿病</strong>。</li>
+              <li><strong>一般第 2 型糖尿病：</strong>多數未符合上述條件者，目前仍屬<strong>自費使用</strong>（可採單顆 14 天短期探索或長期配戴）。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② AGP 目標指標與醫師判讀輔助器 -->
+      <article id="agp" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② AGP 核心指標目標與診間醫師判讀輔助器</h2>
+          <span class="tag">ADA 2025 標準對照</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">AGP 報告核心指標</th>
+                <th style="width:28%;">臨床意義與為何要看</th>
+                <th style="width:25%;">一般成人／第 1・2 型目標</th>
+                <th style="width:25%;">高齡／衰弱／低血糖高風險長者</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>有效配戴時間</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（% Time CGM Active）</span></td>
+                <td>近 14 天感測資料完整度；不足時曲線易失真。</td>
+                <td><strong>≥ 70%</strong>（約至少 10 天完整資料）</td>
+                <td><strong>≥ 70%</strong>（視掃描或藍牙連線習慣）</td>
+              </tr>
+              <tr>
+                <td><strong>TIR 目標範圍時間</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（70–180 mg/dL）</span></td>
+                <td>全天待在安全理想血糖區間的時間百分比；每多 5% 皆具護血管臨床益處。</td>
+                <td><strong>&gt; 70%</strong>（每天約 &gt; 16.8 小時）</td>
+                <td><strong>&gt; 50%</strong>（以安全不低血糖為最優先）</td>
+              </tr>
+              <tr>
+                <td><strong>TBR 低血糖時間</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（&lt; 70 ／ &lt; 54 mg/dL）</span></td>
+                <td><strong>第一優先安全指標！</strong>即使 TIR 再高，只要低血糖超標就須先減藥防昏迷跌倒。</td>
+                <td>• &lt; 70 mg/dL：<strong>&lt; 4%</strong><br />• &lt; 54 mg/dL（重度）：<strong>&lt; 1%</strong></td>
+                <td>• &lt; 70 mg/dL：<strong>&lt; 1%</strong><br />• &lt; 54 mg/dL：<strong>趨近 0%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>TAR 高血糖時間</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（&gt; 180 ／ &gt; 250 mg/dL）</span></td>
+                <td>長期微血管與大血管併發症風險來源；看峰值時段對應餐飲或基礎藥不足。</td>
+                <td>• &gt; 180 mg/dL：<strong>&lt; 25%</strong><br />• &gt; 250 mg/dL：<strong>&lt; 5%</strong></td>
+                <td>• &gt; 180 mg/dL：<strong>&lt; 50%</strong><br />• &gt; 250 mg/dL：<strong>&lt; 10%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>%CV 血糖變異係數</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（波動穩定度）</span></td>
+                <td>衡量血糖雲霄飛車振幅；<strong>&gt; 36%</strong> 代表極易突然高低震盪、低血糖風險大增。</td>
+                <td><strong>≤ 36%</strong></td>
+                <td><strong>≤ 36%</strong>（先求穩，再求低）</td>
+              </tr>
+              <tr>
+                <td><strong>GMI 血糖管理指標</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（預估 HbA1c）</span></td>
+                <td>依 14 天 CGM 平均血糖換算的預估 HbA1c；若與抽血落差 &gt; 0.5% 須考量貧血／CKD 干擾。</td>
+                <td>參考個人化 HbA1c 目標（如 &lt; 7.0%）</td>
+                <td>依個人化目標（如 7.5–8.0%）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="calc-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong style="color:var(--primary-dark);">🩺 診間即時 AGP 判讀輔助器（可只填部分欄位，留白不計算）</strong>
+            <button type="button" class="btn btn-sm" onclick="clearAgpCalc()">清空數值</button>
+          </div>
+          <div class="calc-grid">
+            <div class="field-group">
+              <label for="agpProfile">評估族群標準</label>
+              <select id="agpProfile" class="field-select" onchange="evaluateAgp()">
+                <option value="">-- 請選擇族群 --</option>
+                <option value="adult">一般成人（TIR &gt; 70%、TBR &lt; 4%）</option>
+                <option value="older">高齡／共病／高風險（TIR &gt; 50%、TBR &lt; 1%）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="activeInput">有效配戴率 Active (%)</label>
+              <input id="activeInput" class="field-input" type="number" min="0" max="100" step="1" placeholder="%" oninput="evaluateAgp()" />
+            </div>
+            <div class="field-group">
+              <label for="tirInput">TIR 70–180 (%)</label>
+              <input id="tirInput" class="field-input" type="number" min="0" max="100" step="1" placeholder="%" oninput="evaluateAgp()" />
+            </div>
+            <div class="field-group">
+              <label for="cvInput">變異係數 %CV (%)</label>
+              <input id="cvInput" class="field-input" type="number" min="0" max="120" step="0.1" placeholder="%" oninput="evaluateAgp()" />
+            </div>
+            <div class="field-group">
+              <label for="tbr70Input">TBR &lt; 70 mg/dL (%)</label>
+              <input id="tbr70Input" class="field-input" type="number" min="0" max="100" step="0.1" placeholder="%" oninput="evaluateAgp()" />
+            </div>
+            <div class="field-group">
+              <label for="tbr54Input">TBR &lt; 54 mg/dL (%)</label>
+              <input id="tbr54Input" class="field-input" type="number" min="0" max="100" step="0.1" placeholder="%" oninput="evaluateAgp()" />
+            </div>
+            <div class="field-group">
+              <label for="tar180Input">TAR &gt; 180 mg/dL (%)</label>
+              <input id="tar180Input" class="field-input" type="number" min="0" max="100" step="1" placeholder="%" oninput="evaluateAgp()" />
+            </div>
+            <div class="field-group">
+              <label for="gmiInput">GMI 預估 A1c (%)</label>
+              <input id="gmiInput" class="field-input" type="number" min="3" max="20" step="0.1" placeholder="%" oninput="evaluateAgp()" />
+            </div>
+          </div>
+          <div id="agpResultBox" class="result-box">
+            <strong>📊 判讀結論：</strong>請選擇評估族群並輸入病患 AGP 報告數值，系統將依 <strong>ADA 五步驟優先順序（資料量 → 先除低血糖 → 穩變異度 → 降高血糖 → GMI）</strong>即時生成判讀提示，並同步至 A4 重點單。
+          </div>
+        </div>
+
+        <details class="md-ref-details">
+          <summary>🩺 門診醫師快速參考：AGP 五步驟結構化判讀與調藥思考（ADA 2025）</summary>
+          <div class="md-ref-body">
+            <ol style="margin:0;padding-left:20px;">
+              <li style="margin-bottom:5px;"><strong>Step 1 檢查資料完整度：</strong>目標 14 天以上且 <code>Active Time ≥ 70%</code>（至少約 10 天）。若低於 70% 易偏向特定日飲食偏差，應先提醒病患掃描／保持藍牙連線再解讀。</li>
+              <li style="margin-bottom:5px;"><strong>Step 2 先找並消除「低血糖」（最優先）：</strong>先看 <code>TBR &lt; 70</code> 與 <code>&lt; 54</code>。若低血糖超標，<strong>不可先加藥追高 TIR，應先減除易致低血糖藥物</strong>（如 Sulfonylurea、餐前速效或過量基礎胰島素）。點開每日曲線辨別是<strong>夜間基礎過重</strong>、<strong>餐前遲發低血糖</strong>、<strong>運動後低血糖</strong>，還是<strong>壓迫性假低血糖（Compression low）</strong>。</li>
+              <li style="margin-bottom:5px;"><strong>Step 3 穩定血糖波動度（%CV ≤ 36%）：</strong>查看 AGP 中位線（實線）與 25%–75% 四分位寬度（深藍帶）及 5%–95% 區間（淺藍帶）：
+                <ul>
+                  <li><strong>四分位帶很寬（高低震盪大）：</strong>多源自飲食定時定量不規律、漏藥／補藥不均或胰島素劑量過猛，先求作息飲食穩定。</li>
+                  <li><strong>帶狀偏窄但整條中位線偏高：</strong>代表作息規律但基礎藥物強度不足，適合穩健微調用藥。</li>
+                </ul>
+              </li>
+              <li style="margin-bottom:5px;"><strong>Step 4 針對時段處理高血糖（TIR／TAR）：</strong>
+                <ul>
+                  <li><strong>夜間至清晨空腹高（00:00–08:00）：</strong>優先檢視晚餐宵夜結構、基礎胰島素／睡前用藥劑量或黎明現象。</li>
+                  <li><strong>餐後 1–2 小時尖峰突刺：</strong>衛教 211 餐盤與進食順序、減高 GI 精緻澱粉、或評估餐前治療／GLP-1 RA／SGLT2i 輔助。</li>
+                </ul>
+              </li>
+              <li><strong>Step 5 比對 GMI 與抽血 HbA1c：</strong>若抽血 HbA1c 與 GMI 落差 &gt; 0.5%，應考量慢性腎臟病（紅血球壽命縮短）、缺鐵或溶血性貧血、近期輸血對 HbA1c 的干擾，此時 CGM 的 <strong>TIR 與低血糖時間</strong>更能代表真實暴露。</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <!-- ③ 趨勢箭頭與假低血糖 -->
+      <article id="arrows" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 看懂「趨勢箭頭」與辨識壓迫性假低血糖</h2>
+          <span class="tag">看趨勢比看單點更準</span>
+        </div>
+        <p style="margin-top:0;">
+          CGM 除了目前數字，旁邊還會出現「<strong>趨勢箭頭</strong>」，代表未來 15–30 分鐘血糖可能的移動方向與速度（實際箭頭符號依各廠牌 App 顯示略有差異）：
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:16%;">箭頭方向</th>
+                <th style="width:24%;">變化速度（約每分鐘）</th>
+                <th style="width:30%;">代表含義（15 分後預估）</th>
+                <th style="width:30%;">日常安全行動建議</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>↑↑ ／ ↑</strong></td>
+                <td>快速上升（&gt; 2–3 mg/dL/分）</td>
+                <td>15 分鐘內可能再升 30–45+</td>
+                <td>剛吃完高醣食物常見；<strong>勿短時間內重複補打速效胰島素</strong>（防疊加低血糖），可先起身散步 15–20 分鐘。</td>
+              </tr>
+              <tr>
+                <td><strong>↗</strong></td>
+                <td>緩慢上升（1–2 mg/dL/分）</td>
+                <td>15 分鐘內約升 15–30</td>
+                <td>餐後消化吸收中，先繼續觀察曲線是否自行回穩，暫不需急著額外加藥。</td>
+              </tr>
+              <tr>
+                <td><strong>→</strong></td>
+                <td>平穩變化（&lt; 1 mg/dL/分）</td>
+                <td>15 分鐘內大致穩定在 ±15 內</td>
+                <td>維持原有飲食、活動與規律用藥即可。</td>
+              </tr>
+              <tr>
+                <td><strong>↘</strong></td>
+                <td>緩慢下降（1–2 mg/dL/分）</td>
+                <td>15 分鐘內約降 15–30</td>
+                <td>若目前已在 <strong>80–100 mg/dL</strong> 且準備睡覺或運動，留意是否快接近低血糖線，可考慮先小量補充或嚴密追蹤。</td>
+              </tr>
+              <tr>
+                <td><strong>↓ ／ ↓↓</strong></td>
+                <td>快速下降（&gt; 2–3 mg/dL/分）</td>
+                <td>15 分鐘內可能驟降 30–45+</td>
+                <td><strong>高度警戒！</strong>若已在 90 以下或準備開車／運動，建議立刻用<strong>指尖血糖確認</strong>並準備 15g 速效糖防低血糖。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-warn" style="margin-top:0;">
+          <strong>🛏️ 半夜突然狂響低血糖，卻完全沒有冒冷汗心悸？小心「壓迫性假低血糖（Compression Low）」！</strong><br />
+          夜間側睡時不小心把身體重量長時間壓在貼感測器的手臂上，會暫時減少局部組織間液循環，導致數值突然「垂直掉崖」、一翻身不壓迫後又迅速彈回正常。<br />
+          👉 <strong>處理原則：</strong>懷疑被壓到時，<strong>先用指尖血糖機確認真實血糖</strong>，切勿直接憑假警報猛灌含糖飲料，以免白天反而高血糖！
+        </div>
+      </article>
+
+      <!-- ④ ★ 用 CGM 調整生活處方（翡翠綠強化區） -->
+      <article id="lifestyle" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 用 CGM 調整生活處方（個人化實驗目標）</h2>
+          <span class="tag lifestyle">邊戴邊學最有感</span>
+        </div>
+
+        <div class="goal-toolbar">
+          <span style="font-weight:700;color:var(--lifestyle);">勾選這次配戴想親自驗證與優先執行的生活目標（預設全不勾，同步印於 A4 單）：</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="goalCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearCgmGoals()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="goal-G1">
+            <input id="goal-G1" class="cgm-goal-chk" type="checkbox" onchange="updateCgmGoals()" />
+            <div>
+              <div class="goal-title">1. 用血糖曲線找出「隱藏地雷食物」</div>
+              <div class="goal-desc">對比常吃早餐／麵食／手搖飲後 1–2 小時尖峰高度，替換升糖較緩的原型食物。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-G2">
+            <input id="goal-G2" class="cgm-goal-chk" type="checkbox" onchange="updateCgmGoals()" />
+            <div>
+              <div class="goal-title">2. 實測「菜 → 蛋白質 → 澱粉」進食順序</div>
+              <div class="goal-desc">先吃蔬菜與豆腐／魚／蛋／肉類蛋白質，最後再吃飯麵，觀察餐後峰值是否明顯變平緩。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-G3">
+            <input id="goal-G3" class="cgm-goal-chk" type="checkbox" onchange="updateCgmGoals()" />
+            <div>
+              <div class="goal-title">3. 飯後 30 分鐘起身散步 15–20 分鐘</div>
+              <div class="goal-desc">直接從 App 曲線見證肌肉幫助把飯後高血糖平順降下來的效果。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-G4">
+            <input id="goal-G4" class="cgm-goal-chk" type="checkbox" onchange="updateCgmGoals()" />
+            <div>
+              <div class="goal-title">4. 睡前與運動前必看趨勢箭頭防低血糖</div>
+              <div class="goal-desc">出現下降箭頭（↘／↓）且數值偏低時，先核對指尖血糖並備好隨身糖果或調整點心。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-G5">
+            <input id="goal-G5" class="cgm-goal-chk" type="checkbox" onchange="updateCgmGoals()" />
+            <div>
+              <div class="goal-title">5. 在 App 隨手標記飲食、運動與服藥時間</div>
+              <div class="goal-desc">至少詳細記錄 3–5 天的三餐與用藥註記，讓回診時醫師能精準判讀因果關係。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-G6">
+            <input id="goal-G6" class="cgm-goal-chk" type="checkbox" onchange="updateCgmGoals()" />
+            <div>
+              <div class="goal-title">6. 維持資料完整度 ≥ 70%，回診前分享雲端數據</div>
+              <div class="goal-desc">依廠牌按時掃描或開啟手機藍牙定位權限，避免數小時空白斷訊遺漏夜間紀錄。</div>
+            </div>
+          </label>
+        </div>
+      </article>
+
+      <!-- ⑤ 配戴照護、檢查拆裝與緊急低血糖處理 -->
+      <article id="care" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 配戴照護、醫療檢查拆裝與緊急低血糖處理</h2>
+          <span class="tag">安心配戴守則</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="info-card">
+            <h3>🩹 貼片防脫落與皮膚照護</h3>
+            <ul>
+              <li><strong>貼前清潔：</strong>選脂肪較豐厚、避開疤痕與側睡易壓位置之<strong>上手臂背側</strong>，用酒精棉片清潔待完全乾燥再貼（勿先擦乳液）。</li>
+              <li><strong>洗澡與防脫：</strong>日常淋浴防潑水沒問題，但應<strong>避免長時間泡熱水澡、三溫暖或高水壓直沖</strong>；穿脫緊身衣或運動流汗多可加貼透氣保護貼。</li>
+              <li><strong>皮膚過敏：</strong>每次更換建議左右手臂輪流；若貼處出現劇癢、起水泡或滲液，應先取下並洽詢醫療團隊。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🏥 醫療影像檢查與搭機提醒</h3>
+            <ul>
+              <li><strong>MRI（核磁共振）、CT、X 光與高頻電燒治療：</strong>依多數感測器原廠安全規範，進入強磁場或特定輻射區域前<strong>通常須提前取下感測器</strong>（未啟用備品應手提攜帶、避開 X 光檢查機）。</li>
+              <li><strong>維生素 C 干擾（依廠牌）：</strong>高劑量維生素 C 補充劑或 Acetaminophen（依感測器型號不同）可能讓讀數假性偏高或偏低，務必先看說明書。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-danger" style="margin-top:0;">
+          <strong>🚨 緊急處理：真正低血糖（&lt; 70 mg/dL）請嚴格執行「15-15 法則」＋指尖複驗！</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li><strong>第 1 步（補 15 克純糖）：</strong>意識清醒時立刻吃 3–4 顆葡萄糖錠、1 小瓶含糖乳酸飲或半杯含糖果汁（約 120–150 mL；勿先拿高油巧克力救急）。</li>
+            <li><strong>第 2 步（15 分鐘後「用指尖血糖複驗」）：</strong>因為 CGM 有 5–15 分鐘生理延遲，剛補糖時 CGM 可能還在顯示上升前的低值；<strong>務必用指尖血糖確認是否已回升至 &gt; 70 mg/dL</strong>，若仍 &lt; 70 再補 15 克並聯絡醫護。</li>
+            <li><strong>意識不清／無法吞嚥／高血糖酮酸風險：</strong>切勿強行灌食，立即撥打 119；若持續高血糖 &gt; 250–300 mg/dL 合併嘔吐腹痛呼吸急促，亦須立即就醫。</li>
+          </ul>
+        </div>
+
+        <div style="text-align:right;margin-top:14px;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 重點單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：美國糖尿病協會 (ADA) 2025 糖尿病照護標準、國際共識 TIR／AGP 指引暨中華民國糖尿病學會 (DAROC) 臨床照護指引｜本單旨在促進醫病溝通，實際調藥與健保給付規範請依醫師評估與健保署公告為準。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="糖尿病連續血糖監測 CGM A4 重點單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">糖尿病連續血糖監測（CGM）照護重點單</h1>
+          <div class="ps-sub">依 ADA 2025 ＆ DAROC 臨床指引編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          一般／高齡核心目標：<br />
+          <strong>TIR &gt; 70%（高齡 &gt; 50%）・先除低血糖</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <strong>本次 AGP 判讀與重點摘要：</strong><span id="psAgpSummary">尚未輸入 AGP 數值（回診請攜帶手機或雲端報告，由醫師依資料量 → 低血糖 → 波動度 → 高血糖順序判讀）。</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、CGM 核心指標目標表（一般成人 vs 高齡／共病長者）</span>
+          <span class="ps-block-sub">有效配戴時間目標 ≥ 70%（約 10 天以上）</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">指標名稱</th>
+              <th style="width:28%;">臨床意義</th>
+              <th style="width:24%;">一般成人目標</th>
+              <th style="width:24%;">高齡／高風險長者</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TIR 目標範圍時間</strong><br />（70–180 mg/dL）</td>
+              <td>全天待在安全理想區間的比例</td>
+              <td><strong>&gt; 70%</strong></td>
+              <td><strong>&gt; 50%</strong>（安全為先）</td>
+            </tr>
+            <tr>
+              <td><strong>TBR 低血糖時間</strong><br />（&lt; 70 ／ &lt; 54）</td>
+              <td><strong>最優先安全指標</strong>，防跌倒昏迷</td>
+              <td>&lt; 70：<strong>&lt; 4%</strong><br />&lt; 54：<strong>&lt; 1%</strong></td>
+              <td>&lt; 70：<strong>&lt; 1%</strong><br />&lt; 54：<strong>趨近 0%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>TAR 高血糖時間</strong><br />（&gt; 180 ／ &gt; 250）</td>
+              <td>評估餐後尖峰與併發症風險</td>
+              <td>&gt; 180：<strong>&lt; 25%</strong><br />&gt; 250：<strong>&lt; 5%</strong></td>
+              <td>&gt; 180：<strong>&lt; 50%</strong><br />&gt; 250：<strong>&lt; 10%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>%CV 變異係數 ／ GMI</strong></td>
+              <td>波動穩定度（≤ 36%）與預估 A1c</td>
+              <td><strong>%CV ≤ 36%</strong></td>
+              <td><strong>%CV ≤ 36%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 本次配戴 CGM 生活調整優先目標</span>
+          <span class="ps-block-sub" id="psGoalSummary">可勾選 1–3 項親自實測</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-G1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 找出升糖地雷食物</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>比較餐後 1–2 小時尖峰並替換原型食物。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-G2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 菜 → 蛋白質 → 澱粉餐序</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>先吃蔬菜與優質蛋白質，最後吃飯麵。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-G3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 飯後散步 15–20 分鐘</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>用曲線驗證運動平順降飯後血糖的效果。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-G4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 睡前與運動前看箭頭</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>見下降箭頭且數值偏低時提早安全處置。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-G5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 隨手標記飲食與用藥</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>記錄 3–5 天餐飲運動註記助醫師判讀。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-G6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 維持資料 ≥ 70% 不斷訊</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>按時掃描或維持藍牙連線，保護貼片不脫落。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>連續血糖監測 CGM｜趨勢箭頭、配戴照護與回診備忘</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、趨勢箭頭行動與何時要補測指尖血糖</span></div>
+        <ul class="ps-list">
+          <li><strong>生理延遲 5–15 分鐘：</strong>CGM 測組織間液，血糖快速升降時與指尖血糖微差屬正常現象。</li>
+          <li><strong>必測指尖確認時機：</strong>① 感覺抖汗頭暈等低血糖症狀與螢幕不符；② <strong>處理低血糖 15 分後複驗</strong>；③ 出現急速箭頭（↑↑／↓↓）準備補糖或開車前；④ 剛貼上前 12–24 小時。</li>
+          <li><strong>勿疊加補打速效胰島素：</strong>見 <strong>↑↑／↑</strong> 先觀察或散步，避免短時間內反覆補打造成後續大低血糖。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、日常配戴、壓迫性假低血糖與檢查拆裝</span></div>
+        <ul class="ps-list">
+          <li><strong>壓迫性假低血糖：</strong>半夜側睡壓到感測器會出現無症狀陡降假警報，請<strong>用指尖血糖核對</strong>、切勿誤灌大量含糖飲料。</li>
+          <li><strong>洗澡與貼片護膚：</strong>日常淋浴可，避長時間泡溫泉與三溫暖；左右手臂輪流貼，起水泡紅腫先取下就醫。</li>
+          <li><strong>檢查前拆裝：</strong>做 <strong>MRI、CT、X 光、電燒</strong>前依廠牌說明須先取下；高劑量維生素 C 可能干擾讀數。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>五、本次 CGM 配戴追蹤與醫師調整備忘欄</span></div>
+        <table class="ps-log-table">
+          <tbody>
+            <tr><th style="width:28%;">啟用／到期更換日期與型號</th><td style="width:72%;"></td></tr>
+            <tr><th>醫師指定個人化目標與調藥</th><td></td></tr>
+            <tr><th>高血糖時段或飲食觀察筆記</th><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-danger-box">
+        <strong>🚨 低血糖 15-15 急救與警訊：</strong>真低血糖（&lt; 70）且清醒者立即補 <strong>15 克速效糖</strong>，<strong>15 分鐘後以指尖血糖複驗</strong>（勿只看延遲的 CGM）；若意識不清切勿灌食並撥打 119。
+      </div>
+
+      <div class="ps-footer">
+        說明：本單依 ADA 2025 暨 DAROC 臨床指引編製；台灣健保目前有條件給付 T1D、胰臟切除／新生兒糖尿病及胰島素治療之懷孕／妊娠糖尿病，一般 T2D 多為自費，實際規範依健保署與各院所公告為準。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function evaluateAgp() {
+      const profile = document.getElementById("agpProfile").value;
+      const activeRaw = document.getElementById("activeInput").value.trim();
+      const tirRaw = document.getElementById("tirInput").value.trim();
+      const cvRaw = document.getElementById("cvInput").value.trim();
+      const tbr70Raw = document.getElementById("tbr70Input").value.trim();
+      const tbr54Raw = document.getElementById("tbr54Input").value.trim();
+      const tar180Raw = document.getElementById("tar180Input").value.trim();
+      const gmiRaw = document.getElementById("gmiInput").value.trim();
+
+      const box = document.getElementById("agpResultBox");
+      const psSummary = document.getElementById("psAgpSummary");
+
+      const hasNumber = [activeRaw, tirRaw, cvRaw, tbr70Raw, tbr54Raw, tar180Raw, gmiRaw].some((v) => v !== "");
+      if (!profile && !hasNumber) {
+        box.className = "result-box";
+        box.innerHTML =
+          "<strong>📊 判讀結論：</strong>請選擇評估族群並輸入病患 AGP 報告數值，系統將依 <strong>ADA 五步驟優先順序（資料量 → 先除低血糖 → 穩變異度 → 降高血糖 → GMI）</strong>即時生成判讀提示，並同步至 A4 重點單。";
+        psSummary.textContent = "尚未輸入 AGP 數值（回診請攜帶手機或雲端報告，由醫師依資料量 → 低血糖 → 波動度 → 高血糖順序判讀）。";
+        return;
+      }
+
+      const isOlder = profile === "older";
+      const tirTarget = isOlder ? 50 : 70;
+      const tbr70Limit = isOlder ? 1 : 4;
+      const tbr54Limit = isOlder ? 0.5 : 1;
+      const tar180Limit = isOlder ? 50 : 25;
+      const profileLabel = isOlder ? "高齡／高風險標準" : (profile === "adult" ? "一般成人標準" : "預設成人標準（建議選取上方評估族群）");
+
+      const findings = [];
+      const shortParts = [];
+      let severity = "ok";
+
+      if (activeRaw !== "") {
+        const activeVal = parseFloat(activeRaw);
+        shortParts.push("配戴 " + activeVal + "%");
+        if (activeVal < 70) {
+          findings.push("⚠️ <strong>Step 1 資料完整度不足（" + activeVal + "% &lt; 70%）：</strong>代表性受限，建議提醒定期掃描或保持藍牙連線。");
+          if (severity === "ok") severity = "warn";
+        } else {
+          findings.push("✅ <strong>Step 1 資料完整（" + activeVal + "% ≥ 70%）：</strong>具良好 14 天判讀代表性。");
+        }
+      }
+
+      const tbr70Val = tbr70Raw !== "" ? parseFloat(tbr70Raw) : null;
+      const tbr54Val = tbr54Raw !== "" ? parseFloat(tbr54Raw) : null;
+      if (tbr70Val !== null || tbr54Val !== null) {
+        const lowExceeded = (tbr70Val !== null && tbr70Val >= tbr70Limit) || (tbr54Val !== null && tbr54Val >= tbr54Limit);
+        const lowText = [
+          tbr70Val !== null ? "< 70 為 " + tbr70Val + "%（目標 < " + tbr70Limit + "%）" : "",
+          tbr54Val !== null ? "< 54 為 " + tbr54Val + "%（" + (isOlder ? "趨近 0%" : "目標 < 1%") + "）" : ""
+        ].filter(Boolean).join("；");
+        shortParts.push("TBR " + [tbr70Val !== null ? "<70:" + tbr70Val + "%" : "", tbr54Val !== null ? "<54:" + tbr54Val + "%" : ""].filter(Boolean).join("/"));
+        if (lowExceeded) {
+          severity = "danger";
+          findings.push("🚨 <strong>Step 2 低血糖超標（優先處置！）：</strong>" + lowText + "。應<strong>優先尋找夜間／餐前低血糖或壓迫假警報，先安全減調易致低血糖藥物</strong>，勿先追高降糖藥。");
+        } else {
+          findings.push("✅ <strong>Step 2 低血糖安全達標：</strong>" + lowText + "。");
+        }
+      }
+
+      if (cvRaw !== "") {
+        const cvVal = parseFloat(cvRaw);
+        shortParts.push("%CV " + cvVal + "%");
+        if (cvVal > 36) {
+          if (severity === "ok") severity = "warn";
+          findings.push("⚠️ <strong>Step 3 血糖波動過大（%CV " + cvVal + "% &gt; 36%）：</strong>低血糖隱憂高，建議檢視四分位 IQR 帶狀寬度，先穩定三餐作息與劑量節奏。");
+        } else {
+          findings.push("✅ <strong>Step 3 血糖波動穩定（%CV " + cvVal + "% ≤ 36%）。</strong>");
+        }
+      }
+
+      if (tirRaw !== "") {
+        const tirVal = parseFloat(tirRaw);
+        shortParts.push("TIR " + tirVal + "%");
+        if (tirVal > tirTarget) {
+          findings.push("✅ <strong>Step 4 TIR 達標（" + tirVal + "% &gt; " + tirTarget + "%）：</strong>維持良好控制。");
+        } else {
+          if (severity === "ok") severity = "warn";
+          findings.push("📌 <strong>Step 4 TIR 尚未達標（" + tirVal + "%，目標 &gt; " + tirTarget + "%）：</strong>若低血糖已安全，可對照 AGP 曲線找出夜間或餐後高血糖時段微調飲食或用藥。");
+        }
+      }
+
+      if (tar180Raw !== "") {
+        const tarVal = parseFloat(tar180Raw);
+        shortParts.push("TAR>180 " + tarVal + "%");
+        if (tarVal >= tar180Limit) {
+          if (severity === "ok") severity = "warn";
+          findings.push("📌 <strong>高血糖比例偏高（TAR &gt; 180 為 " + tarVal + "%，目標 &lt; " + tar180Limit + "%）：</strong>重點檢視餐後 1–2 小時尖峰或空腹基礎段。");
+        }
+      }
+
+      if (gmiRaw !== "") {
+        const gmiVal = parseFloat(gmiRaw);
+        shortParts.push("GMI " + gmiVal + "%");
+        findings.push("ℹ️ <strong>Step 5 GMI 預估糖化血色素約 " + gmiVal + "%：</strong>若與抽血 HbA1c 落差 &gt; 0.5%，請留意貧血、腎臟病對 HbA1c 檢驗值之干擾。");
+      }
+
+      box.className = severity === "danger" ? "result-box danger" : (severity === "warn" ? "result-box warn" : "result-box");
+      if (findings.length === 0) {
+        box.innerHTML = "<strong>📊 " + profileLabel + "：</strong>請繼續輸入有效配戴率、TIR、TBR、%CV 或 GMI 數值以顯示即時判讀提示。";
+        psSummary.textContent = "已選擇「" + profileLabel + "」，待填入具體 AGP 指標數值。";
+      } else {
+        box.innerHTML = "<strong>📊 依「" + profileLabel + "」即時判讀：</strong><ul style='margin:6px 0 0;padding-left:18px;'>" +
+          findings.map((f) => "<li>" + f + "</li>").join("") + "</ul>";
+        psSummary.textContent = profileLabel + "｜" + shortParts.join("、") +
+          (severity === "danger" ? "（⚠️ 低血糖超標，應優先減調降血糖風險）" : (severity === "warn" ? "（建議對照曲線微調波動或高血糖時段）" : "（目前核心安全與達標狀態良好）"));
+      }
+    }
+
+    function clearAgpCalc() {
+      document.getElementById("agpProfile").value = "";
+      document.getElementById("activeInput").value = "";
+      document.getElementById("tirInput").value = "";
+      document.getElementById("tbr70Input").value = "";
+      document.getElementById("tbr54Input").value = "";
+      document.getElementById("tar180Input").value = "";
+      document.getElementById("cvInput").value = "";
+      document.getElementById("gmiInput").value = "";
+      evaluateAgp();
+    }
+
+    function updateCgmGoals() {
+      let count = 0;
+      document.querySelectorAll(".cgm-goal-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("goal-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) count++;
+      });
+      document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "已勾選 " + count + " 項優先實踐目標（黑粗框標示）"
+        : "可勾選 1–3 項親自實測";
+    }
+
+    function clearCgmGoals() {
+      document.querySelectorAll(".cgm-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      updateCgmGoals();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetToTwoPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    evaluateAgp();
+    updateCgmGoals();
+  </script>
+</body>
+</html>
