@@ -26,6 +26,7 @@ index.html                              —— 首頁（家醫科臨床分組快
 ├── modules/ckd-meds-sdm.html           —— 慢性腎臟病護腎與自費藥物 SDM       [已完成]
 ├── modules/diabetes-nutrition.html     —— 糖尿病個人化營養建議               [已完成]
 ├── modules/diabetes-cgm.html           —— 糖尿病連續血糖監測 CGM 與 AGP 判讀  [已完成]
+├── modules/diabetes-exercise.html      —— 糖尿病安全運動處方與指導           [已完成]
 ├── modules/osteoporosis-sdm.html       —— 骨質疏鬆與骨密度缺乏治療 SDM       [已完成]
 ├── modules/sarcopenia.html             —— 肌少症診療建議與增肌生活處方       [已完成]
 ├── modules/adult-vaccines.html         —— 台灣成人與慢性病疫苗接種指引       [已完成]
@@ -63,6 +64,7 @@ index.html                              —— 首頁（家醫科臨床分組快
 | **Phase 3** | 腎臟泌尿 | 醫病共享決策 SDM | **慢性腎臟病護腎與自費藥物 SDM** | KDIGO 2024 / FLOW / 台灣健保給付規範 | SGLT2i、Finerenone、AST-120、Semaglutide 實證效益、健保／自費差異與價值澄清 |
 | **Phase 3** | 內分泌與代謝 | 營養專篇 | **糖尿病個人化營養建議** | DAROC / ADA 營養照護指引 | 211 餐盤與進食順序、熱量／醣類份數試算、隱藏澱粉辨識與台灣外食實戰 |
 | **Phase 3** | 內分泌與代謝 | 疾病衛教 | **糖尿病連續血糖監測 (CGM) 與 AGP 判讀** | ADA 2025 糖尿病標準／DAROC 指引 | TIR／TBR／%CV／GMI 診間即時 AGP 判讀器（含高齡標準）、五步驟調藥參考、趨勢箭頭、壓迫性假低血糖與配戴照護 |
+| **Phase 3** | 內分泌與代謝 | 疾病衛教 | **糖尿病安全運動處方與指導** | ADA 2025 糖尿病標準／ACSM／DAROC | 每坐 30 分起身、≥ 150 分有氧＋2–3 天肌力、動前血糖判讀器（100–249／酮體）、視網膜與足部神經病變調整及延遲性低血糖預防 |
 | **Phase 3** | 骨關節與骨鬆 | 醫病共享決策 SDM | **骨質疏鬆與骨密度缺乏治療 SDM** | 中華民國骨質疏鬆症學會指引 | 評估骨折風險與鈣＋維生素 D 基礎、比較雙磷酸鹽／Denosumab／SERM／促造骨藥物、停針反彈與牙科把關 |
 | **Phase 3** | 骨關節與骨鬆 | 疾病衛教 | **肌少症診療建議與增肌處方** | AWGS 2025 亞洲肌少症共識 | 50–64 歲／≥ 65 歲分齡握力與 ASMI/BMI 標準、SARC-F 判讀、漸進式阻抗運動＋三餐均分優質蛋白質 |
 | **Phase 3** | 預防保健與疫苗 | 疫苗專區 | **台灣成人與慢性病疫苗接種指引** | 台灣疾管署 CDC／ACIP 成人預防接種指引 | 涵蓋 2026 肺鏈 PCV20/21 一劑新制、糖尿病／心肺腎肝／免疫低下專屬處方、RSV、Tdap、B/A 肝與個人評估器 |

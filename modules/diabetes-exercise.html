@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>糖尿病安全運動指導衛教｜ADA 2025 ＆ ACSM／DAROC 指引</title>
+  <style>
+    :root {
+      --primary: #3730A3;
+      --primary-dark: #251F75;
+      --primary-soft: #EEF2FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(55, 48, 163, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(55, 48, 163, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #4338CA 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .pill-badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #C7D2FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* 運動前血糖安全檢核器 */
+    .calc-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .num-input {
+      width: 120px;
+      min-height: 44px;
+      padding: 6px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .num-input:focus {
+      outline: 3px solid rgba(55, 48, 163, 0.2);
+      border-color: var(--primary);
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .inline-check.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .inline-check input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .result-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary);
+      border-left: 5px solid var(--primary);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+    }
+
+    .result-box.warn {
+      border-color: var(--warn);
+      background: #FFFBEB;
+    }
+
+    .result-box.danger {
+      border-color: var(--danger);
+      background: #FEF2F2;
+    }
+
+    /* 第 4 章：翡翠綠運動處方 */
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 5.5pt 9pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      margin-bottom: 8pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7.5pt 9.5pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.8pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 5.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6.5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.46;
+    }
+
+    .ps-list li {
+      margin-bottom: 3.5pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 6pt;
+      text-align: left;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-danger-box {
+      border: 1.8pt solid #B91C1C;
+      background: #FEF2F2;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      margin-bottom: 6pt;
+    }
+
+    .ps-footer {
+      font-size: 10.5pt;
+      color: #374151;
+      border-top: 1pt solid #CBD5E1;
+      padding-top: 5pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2,
+      .grid-3,
+      .goal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間糖尿病運動指導介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>糖尿病運動指導</h2>
+          <span>ADA 2025 ＆ ACSM 指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#benefits" data-section="benefits">① 為什麼運動能降糖</a>
+          <a class="nav-link" href="#prescription" data-section="prescription">② 每週處方與血糖檢核</a>
+          <a class="nav-link" href="#complications" data-section="complications">③ 併發症安全調整</a>
+          <a class="nav-link lifestyle-link" href="#lifestyle" data-section="lifestyle">④ ★ 每週運動處方</a>
+          <a class="nav-link" href="#safety" data-section="safety">⑤ 防低血糖與護足</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="diabetes.html">← 糖尿病總覽</a>
+          <a class="btn btn-home" href="diabetes-cgm.html">→ 連續血糖監測 CGM</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">內分泌與代謝專篇｜ADA 2025 糖尿病照護標準 ＆ ACSM／DAROC 指引</span>
+        <h1>糖尿病安全運動處方與降糖生活指導</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">打破久坐：<strong>每坐 30 分鐘起身活動 2–3 分</strong></div>
+          <div class="kpi-pill">每週基準：<strong>有氧 ≥ 150 分 ＋ 肌力 2–3 天</strong></div>
+          <div class="kpi-pill">運動前安全區：<strong>100–249 mg/dL（&lt; 100 用胰島素先補 15g 糖）</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 為什麼運動是天然降糖藥 -->
+      <article id="benefits" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 為什麼運動是天然降糖藥？打破久坐第一步</h2>
+          <span class="tag">肌肉是最強吸糖工廠</span>
+        </div>
+        <p style="margin-top:0;">
+          人體約 70%–80% 的血糖是由骨骼肌吸收利用。肌肉收縮時可以<strong>「不靠胰島素」就直接打開葡萄糖通道（GLUT4）把血糖帶進肌肉燒掉</strong>；規律運動平均能幫忙降低 <strong>HbA1c 約 0.5%–0.7%</strong>，還能在減重或打腸泌素期間守住肌肉量、預防肌少症。
+        </p>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. 每坐 30 分就站起來 <span class="pill-badge ok">ADA 2025 核心</span></h3>
+            <ul>
+              <li>就算每天去公園走 1 小時，其餘時間一直坐著還是會升血糖。</li>
+              <li><strong>做法：</strong>每久坐 <strong>30 分鐘</strong>，起身倒水、原地踏步或抬腿伸展 <strong>2–3 分鐘</strong>。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. 把握「飯後 30–60 分」 <span class="pill-badge">黃金降糖窗</span></h3>
+            <ul>
+              <li>吃完飯後血糖正在爬坡，這時散步或超慢跑 <strong>15–20 分鐘</strong>，平順壓低餐後尖峰的效果最好。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 不連休超過 2 天 <span class="pill-badge warn">維持敏感度</span></h3>
+            <ul>
+              <li>單次運動提升的胰島素敏感度約維持 <strong>24–48 小時</strong>；分散成每週至少 3 天，效益不會中斷。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 每週四大類運動處方與運動前血糖檢核 -->
+      <article id="prescription" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 每週四大類運動處方（FITT）與運動前血糖檢核</h2>
+          <span class="tag">有氧＋肌力雙管齊下</span>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:12px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:19%;">運動類型</th>
+                <th style="width:23%;">每週頻率與時間目標</th>
+                <th style="width:24%;">如何掌握合適強度？</th>
+                <th style="width:34%;">台灣居家／公園實戰項目與效益</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 有氧運動</strong></td>
+                <td>每週累積 <strong>≥ 150 分鐘</strong>（如每天 30 分、每週 5 天；不連休超過 2 天）</td>
+                <td><strong>中等強度：</strong>心跳微加速、微出汗、<strong>還可以說話但不能唱歌</strong>的程度。</td>
+                <td>快走、超慢跑、固定式腳踏車、游泳、有氧操、太極拳連續套路（想減重可逐步加至 250–300 分/週）。</td>
+              </tr>
+              <tr>
+                <td><strong>2. 阻力／肌力訓練</strong></td>
+                <td>每週 <strong>2–3 天</strong>（建議<strong>間隔 1 天非連續日</strong>，讓肌肉修復）</td>
+                <td>每個動作做 8–12 下到微痠費力，每次挑 6–8 個大肌群做 1–3 組（<strong>不可憋氣</strong>）。</td>
+                <td><strong>椅子起立坐下（深蹲）</strong>、靠牆伏地挺身、彈力帶划船、寶特瓶舉臂。研究證實<strong>「有氧＋肌力」降 HbA1c 優於單做一種</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>3. 柔軟度與平衡訓練</strong></td>
+                <td>≥ 50 歲或手腳微麻者每週 <strong>2–3 次</strong></td>
+                <td>拉筋到緊繃但不劇痛（維持 15–30 秒）；練平衡時旁有扶手。</td>
+                <td>太極、伸展操、瑜珈、扶椅背單腳站立或腳跟對腳尖直線走，保護關節並大幅降低跌倒風險。</td>
+              </tr>
+              <tr>
+                <td><strong>4. 減少久坐活動</strong></td>
+                <td>每日全天；<strong>每坐 30 分鐘</strong>中斷 1 次</td>
+                <td>輕度活動即可（2–3 分鐘），零門檻隨時可做。</td>
+                <td>站起來講電話、走去倒水、洗碗曬衣、看電視廣告時間起來原地踏步或踮腳尖。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="calc-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong style="color:var(--primary-dark);">🩺 運動前血糖安全即時檢核器（留白則不判讀，同步帶入 A4 單）</strong>
+            <button type="button" class="btn btn-sm" onclick="clearBgEval()">清空數值</button>
+          </div>
+          <div class="calc-row">
+            <label class="field-group" for="bgInput">
+              <span>運動前血糖：</span>
+              <input id="bgInput" class="num-input" type="number" min="20" max="600" step="1" placeholder="mg/dL" oninput="evaluatePreExerciseBg()" />
+              <span>mg/dL</span>
+            </label>
+            <label class="inline-check" for="medRiskChk">
+              <input id="medRiskChk" type="checkbox" onchange="evaluatePreExerciseBg()" />
+              <span>有打胰島素或吃磺醯脲類 (SU，如格力本／瑪爾胰)</span>
+            </label>
+            <label class="inline-check" for="t1dChk">
+              <input id="t1dChk" type="checkbox" onchange="evaluatePreExerciseBg()" />
+              <span>第 1 型糖尿病 (T1D)</span>
+            </label>
+          </div>
+          <div id="bgResultBox" class="result-box">
+            <strong>📋 安全判讀：</strong>輸入運動前血糖並勾選用藥型態後，系統將顯示<strong>是否適合立即運動、是否須先補 15 克糖或驗酮體</strong>（基準：100–249 mg/dL 最安全）。
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 糖尿病併發症運動安全調整 -->
+      <article id="complications" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 有併發症也能動！安全項目調整對照表</h2>
+          <span class="tag">選對運動不傷眼與腳</span>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">合併之慢性病變</th>
+                <th style="width:28%;">🚫 應避免的高風險動作</th>
+                <th style="width:30%;">✅ 推薦安全替代運動</th>
+                <th style="width:20%;">醫師評估關鍵</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>視網膜病變</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（嚴重非增殖／增殖期）</span></td>
+                <td><strong>劇烈有氧、跑跳震動、憋氣舉重物</strong>（Valsalva 動作會衝高眼壓）、頭低於心臟之倒立姿勢。</td>
+                <td>溫和散步、室內低阻力固定式腳踏車、平緩伸展。</td>
+                <td>劇烈訓練前須先經<strong>眼科醫師散瞳檢查</strong>確認視網膜穩定。</td>
+              </tr>
+              <tr>
+                <td><strong>周邊神經病變</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（腳底麻木／感覺變鈍）</span></td>
+                <td><strong>赤腳行走、跳繩、長跑跳躍</strong>；若足底已有未癒合潰瘍或夏科氏關節（Charcot），禁承重運動。</td>
+                <td><strong>游泳、水中走路、坐姿固定式腳踏車、上肢椅子肌力</strong>；無潰瘍者穿包覆鞋適度健走可。</td>
+                <td>穿寬楦氣墊運動鞋＋吸濕透氣襪，<strong>運動前後必檢查腳底趾縫</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>自主神經病變</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（起身頭暈／心跳不上升）</span></td>
+                <td>突然從躺坐快速站起、在酷熱悶濕環境下劇烈運動（防中暑脫水）。</td>
+                <td>漸進暖身與緩和收操、用「<strong>能不能順暢說話</strong>」而非只看目標心率控強度。</td>
+                <td>運動前中後分次補水，變換姿勢放慢扶好。</td>
+              </tr>
+              <tr>
+                <td><strong>慢性腎臟病／高血壓</strong></td>
+                <td>憋氣閉氣硬舉（易讓血壓瞬間飆破 200 mmHg）；血壓 ≥ 180/110 時先暫緩劇烈運動。</td>
+                <td>中等強度快走、彈力帶與徒手慢速阻力（吐氣出力、吸氣放鬆）。</td>
+                <td>規律運動反而助穩血壓、保肌肉與護腎，勿因腎病不敢動。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ④ ★ 我的每週安全運動處方（翡翠綠強化區） -->
+      <article id="lifestyle" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 我的每週安全運動處方（優先實踐目標）</h2>
+          <span class="tag lifestyle">從做得到的小步開始</span>
+        </div>
+
+        <div class="goal-toolbar">
+          <span style="font-weight:700;color:var(--lifestyle);">勾選 1–3 項您最想從本週開始執行的運動處方（預設全不勾，同步印於 A4 單）：</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="goalCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearExerciseGoals()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="goal-E1">
+            <input id="goal-E1" class="ex-goal-chk" type="checkbox" onchange="updateExerciseGoals()" />
+            <div>
+              <div class="goal-title">1. 每久坐 30 分鐘起身活動 2–3 分鐘</div>
+              <div class="goal-desc">用計時器或廣告時間站起來倒水、踏步或伸展，徹底打破久坐升糖。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-E2">
+            <input id="goal-E2" class="ex-goal-chk" type="checkbox" onchange="updateExerciseGoals()" />
+            <div>
+              <div class="goal-title">2. 飯後 30–60 分鐘出門散步 15–20 分鐘</div>
+              <div class="goal-desc">特別是吃最多澱粉的一餐後走路，把餐後血糖波峰平順拉下來。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-E3">
+            <input id="goal-E3" class="ex-goal-chk" type="checkbox" onchange="updateExerciseGoals()" />
+            <div>
+              <div class="goal-title">3. 每週累積 ≥ 150 分有氧（不連休逾 2 天）</div>
+              <div class="goal-desc">例如每天快走或騎車 30 分鐘、每週 5 天，強度達微喘還能說話。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-E4">
+            <input id="goal-E4" class="ex-goal-chk" type="checkbox" onchange="updateExerciseGoals()" />
+            <div>
+              <div class="goal-title">4. 每週 2 天非連續日大肌群肌力訓練</div>
+              <div class="goal-desc">練習椅子起立坐下、靠牆伏地挺身或彈力帶，吐氣用力不憋氣、練出吸糖肌肉。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-E5">
+            <input id="goal-E5" class="ex-goal-chk" type="checkbox" onchange="updateExerciseGoals()" />
+            <div>
+              <div class="goal-title">5. 每週 2–3 次柔軟度伸展與平衡防跌</div>
+              <div class="goal-desc">扶椅背練習單腳站立、太極拳或溫和伸展，長輩防跌倒又保關節靈活。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-E6">
+            <input id="goal-E6" class="ex-goal-chk" type="checkbox" onchange="updateExerciseGoals()" />
+            <div>
+              <div class="goal-title">6. 運動前看血糖、帶 15 克糖、穿對鞋檢查腳</div>
+              <div class="goal-desc">用胰島素／SU 族 &lt; 100 先補糖；運動後脫鞋襪檢查足底無破皮起水泡。</div>
+            </div>
+          </label>
+        </div>
+      </article>
+
+      <!-- ⑤ 防低血糖、延遲性低血糖與緊急警訊 -->
+      <article id="safety" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 防運動低血糖、延遲性低血糖與護足守則</h2>
+          <span class="tag">安全動起來最關鍵</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>🍬 預防運動低血糖 ＆ 夜間「延遲性低血糖」</h3>
+            <ul>
+              <li><strong>傍晚運動小心半夜掉血糖：</strong>打胰島素或吃磺醯脲類 (SU) 藥物者，劇烈運動後的肝醣回補會持續消耗血糖，<strong>低血糖可能在運動結束後 12–24 小時（含睡夢中）才發生</strong>！睡前可先測血糖或看 CGM 箭頭，若偏低先補少量複合點心（如鮮奶／全麥蘇打餅）。</li>
+              <li><strong>避開將胰島素打在即將大力活動的部位：</strong>例如等一下要快走或騎車，避免注射在大腿；改打腹部較穩定。</li>
+              <li><strong>隨身必帶急救糖：</strong>口袋永遠放 3–4 顆葡萄糖錠、方糖或小罐果汁（含 15 克純糖）。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>👟 護足檢查與運動補水守則</h3>
+            <ul>
+              <li><strong>先看鞋襪再出門：</strong>穿尺寸合腳、前楦寬鬆、鞋底避震佳的運動鞋，搭配淺色無緊勒襪口之透氣棉／機能襪（方便一眼看出有無血漬破皮）。</li>
+              <li><strong>足部每日一檢：</strong>運動結束回家務必<strong>仔細檢查腳趾縫與腳底</strong>有無水泡、紅腫或破皮；不可拿熱敷或藥膏貼布亂貼起水泡的麻木雙腳。</li>
+              <li><strong>適時補充白開水：</strong>流汗多卻沒喝水會造成血液濃縮、血糖假性偏高，請運動前中後分小口補充白開水。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 運動中緊急停止與低血糖「15-15」急救警訊：</strong>
+          運動期間只要出現<strong>胸悶胸痛、喘不過氣、頭暈眼前發黑、冒冷汗手抖、心悸無力或足部劇痛</strong>，請立刻停止運動坐下休息！若測得血糖 <strong>&lt; 70 mg/dL</strong> 且清醒，立即吃 <strong>15 克速效糖</strong>（3–4 顆葡萄糖錠或 120–150 mL 含糖果汁），<strong>15 分鐘後以指尖血糖複驗</strong>，若仍 &lt; 70 再補 15 克；意識不清切勿強行灌食並立即撥打 119。
+        </div>
+
+        <div style="text-align:right;margin-top:14px;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 運動指導單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：美國糖尿病協會 (ADA) 2025 糖尿病照護標準、美國運動醫學會 (ACSM) 共識暨中華民國糖尿病學會 (DAROC) 臨床指引｜實際胰島素調降劑量與併發症運動限制請遵照醫師專業評估。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="糖尿病安全運動指導 A4 重點單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">糖尿病安全運動處方重點單</h1>
+          <div class="ps-sub">依 ADA 2025 ＆ ACSM／DAROC 指引編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          每週核心目標：<br />
+          <strong>有氧 ≥ 150 分 ＋ 肌力 2–3 天・每 30 分起身</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <strong>運動前血糖安全檢核：</strong><span id="psBgSummary">尚未輸入運動前血糖（標準安全區間：100–249 mg/dL；用胰島素或 SU 類若 &lt; 100 須先補 15 克碳水化合物）。</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、每週四大類降糖運動處方（FITT 原則）</span>
+          <span class="ps-block-sub">飯後 30–60 分散步最能壓低餐後尖峰</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">運動類型</th>
+              <th style="width:24%;">頻率與時間</th>
+              <th style="width:24%;">合適強度</th>
+              <th style="width:32%;">推薦安全項目</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 有氧運動</strong></td>
+              <td>每週 <strong>≥ 150 分鐘</strong>（至少 3 天，不連休超過 2 天）</td>
+              <td>中等強度：微喘出汗、能說話不能唱歌</td>
+              <td>快走、超慢跑、固定腳踏車、游泳、有氧操</td>
+            </tr>
+            <tr>
+              <td><strong>2. 肌力／阻力</strong></td>
+              <td>每週 <strong>2–3 天</strong>（非連續日、間隔 1 天）</td>
+              <td>微痠費力、<strong>吐氣出力不憋氣</strong></td>
+              <td>椅子起立坐下、靠牆伏地挺身、彈力帶訓練</td>
+            </tr>
+            <tr>
+              <td><strong>3. 柔軟度與平衡</strong></td>
+              <td>≥ 50 歲每週 <strong>2–3 次</strong></td>
+              <td>緊繃微拉不痛；平衡練習旁設扶手</td>
+              <td>扶椅單腳站、太極、溫和伸展操（防跌倒）</td>
+            </tr>
+            <tr>
+              <td><strong>4. 打破久坐</strong></td>
+              <td><strong>每坐 30 分鐘</strong>起身 2–3 分鐘</td>
+              <td>輕度活動隨時穿插</td>
+              <td>站立走動倒水、原地踏步、簡單家事</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 本週我的優先運動處方目標</span>
+          <span class="ps-block-sub" id="psGoalSummary">可勾選 1–3 項本週實踐</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-E1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 每坐 30 分鐘起身活動 2–3 分</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>定時中斷久坐，不讓血糖整天居高不下。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-E2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 飯後 30–60 分散步 15–20 分</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>把握餐後黃金窗口平順壓低飯後血糖。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-E3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 每週 ≥ 150 分有氧不連休逾 2 天</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>保持胰島素敏感度 24–48 小時不斷線。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-E4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 每週 2 天非連續日大肌群肌力</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>有氧＋肌力並進，降 HbA1c 且保肌防肌少。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-E5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 每週 2–3 次柔軟度與平衡防跌</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>扶椅單腳站、太極與伸展維護關節安全。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-E6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 動前看血糖、帶糖、檢查鞋腳</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>口袋常備 15g 糖，運動後檢視雙腳無破皮。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>糖尿病安全運動指導｜血糖紅綠燈、併發症禁忌與運動紀錄</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、運動前血糖紅綠燈與夜間延遲性低血糖預防</span></div>
+        <ul class="ps-list">
+          <li><strong>&lt; 70 mg/dL：禁止運動</strong>，立即補 15g 糖並在 15 分鐘後複驗。</li>
+          <li><strong>70–99 mg/dL：警戒區</strong>，有打胰島素或吃 SU 藥者<strong>先補 15g 碳水化合物</strong>達 ≥ 100 再動。</li>
+          <li><strong>100–249 mg/dL：安全運動區</strong>；<strong>≥ 250 mg/dL</strong> 時第 1 型須驗酮體（<strong>酮體陽性嚴禁運動</strong>）。</li>
+          <li><strong>延遲性低血糖：</strong>用胰島素／SU 者傍晚劇烈運動後 <strong>12–24 小時（含半夜）</strong>仍可能掉血糖，睡前先測血糖；勿把胰島素打在即將劇烈運動的大腿肌肉上。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、糖尿病併發症運動調整關鍵提醒</span></div>
+        <ul class="ps-list">
+          <li><strong>視網膜病變（嚴重期）：</strong>禁止跑跳、憋氣舉重與頭低於心臟倒立動作（防眼底出血），先請眼科確認再溫和散步。</li>
+          <li><strong>足部神經病變：</strong>禁赤腳與高衝擊跳躍，穿寬楦氣墊鞋＋吸濕襪，改游泳或腳踏車並於運動前後檢查腳底。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>五、本週運動與運動前後血糖自我紀錄表</span></div>
+        <table class="ps-log-table">
+          <tbody>
+            <tr><th style="width:18%;">日期</th><th style="width:32%;">運動項目與分鐘數</th><th style="width:25%;">動前／動後血糖</th><th style="width:25%;">雙腳檢查／備註</th></tr>
+            <tr><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-danger-box">
+        <strong>🚨 立即停止與急診警訊：</strong>運動中若感<strong>胸悶痛、呼吸困難、頭暈眼前發黑、冒冷汗手抖或足部劇痛</strong>請立刻停下！若血糖 &lt; 70 且清醒吃 15g 純糖、15 分後指尖複驗；意識不清勿灌食並撥打 119。
+      </div>
+
+      <div class="ps-footer">
+        說明：本單依 ADA 2025 暨 ACSM／DAROC 臨床指引編製，個別胰島素劑量減調與心肺眼科運動許可請遵照診治團隊指示。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function evaluatePreExerciseBg() {
+      const raw = document.getElementById("bgInput").value.trim();
+      const hasMedRisk = document.getElementById("medRiskChk").checked;
+      const isT1d = document.getElementById("t1dChk").checked;
+
+      const medLabel = document.getElementById("medRiskChk").closest(".inline-check");
+      const t1dLabel = document.getElementById("t1dChk").closest(".inline-check");
+      if (medLabel) medLabel.classList.toggle("selected", hasMedRisk);
+      if (t1dLabel) t1dLabel.classList.toggle("selected", isT1d);
+
+      const box = document.getElementById("bgResultBox");
+      const psSummary = document.getElementById("psBgSummary");
+
+      if (raw === "") {
+        box.className = "result-box";
+        box.innerHTML =
+          "<strong>📋 安全判讀：</strong>輸入運動前血糖並勾選用藥型態後，系統將顯示<strong>是否適合立即運動、是否須先補 15 克糖或驗酮體</strong>（基準：100–249 mg/dL 最安全）。";
+        psSummary.textContent = "尚未輸入運動前血糖（標準安全區間：100–249 mg/dL；用胰島素或 SU 類若 < 100 須先補 15 克碳水化合物）。";
+        return;
+      }
+
+      const bg = parseFloat(raw);
+      if (Number.isNaN(bg) || bg <= 0) {
+        box.className = "result-box warn";
+        box.innerHTML = "<strong>⚠️ 請輸入大於 0 的有效血糖數值（mg/dL）。</strong>";
+        psSummary.textContent = "請輸入有效血糖數值。";
+        return;
+      }
+
+      const tagStr = [hasMedRisk ? "用胰島素／SU" : "", isT1d ? "第 1 型糖友" : ""].filter(Boolean).join("、");
+      const prefix = tagStr ? "（" + tagStr + "）" : "";
+
+      if (bg < 70) {
+        box.className = "result-box danger";
+        box.innerHTML =
+          "<strong>🔴 運動前血糖 " + bg + " mg/dL（低血糖，禁止運動！）：</strong>" +
+          "請立即中止運動計畫並執行「<strong>15-15 法則</strong>」：立刻補充 15 克速效純糖（葡萄糖錠／含糖果汁），15 分鐘後以指尖血糖複驗確認回升 &gt; 70 並穩定後再考慮後續活動。";
+        psSummary.textContent = "動前血糖 " + bg + " mg/dL" + prefix + "：🔴 禁止運動，立即補 15g 糖執行 15-15 法則。";
+      } else if (bg < 100) {
+        if (hasMedRisk || isT1d) {
+          box.className = "result-box warn";
+          box.innerHTML =
+            "<strong>🟡 運動前血糖 " + bg + " mg/dL" + prefix + "（偏低警戒）：</strong>" +
+            "因使用胰島素／磺醯脲類藥物，運動中容易掉血糖！建議<strong>先補充約 15 克碳水化合物</strong>（如半根香蕉、1 片吐司或 1 小瓶乳酸飲），待血糖升至 <strong>≥ 100 mg/dL</strong> 再開始運動，並隨身帶糖。";
+          psSummary.textContent = "動前血糖 " + bg + " mg/dL" + prefix + "：🟡 偏低，須先補 15g 碳水化合物達 ≥ 100 再運動。";
+        } else {
+          box.className = "result-box";
+          box.innerHTML =
+            "<strong>🟢 運動前血糖 " + bg + " mg/dL（未用胰島素／SU 類）：</strong>" +
+            "單用 Metformin、DPP-4i、SGLT2i 或 GLP-1 者通常較少運動低血糖，可先溫和開始活動，但若計畫長時間劇烈運動或感到頭暈手抖，仍請隨時補充少量點心與水分。";
+          psSummary.textContent = "動前血糖 " + bg + " mg/dL：未用胰島素／SU 者多可溫和開始，仍留意身體感受並補水。";
+        }
+      } else if (bg <= 249) {
+        box.className = "result-box";
+        box.innerHTML =
+          "<strong>🟢 運動前血糖 " + bg + " mg/dL" + prefix + "（安全理想運動區間）：</strong>" +
+          "非常適合依每週處方進行有氧與肌力訓練！記得適量補水，若將執行逾 45–60 分鐘中高強度運動（用胰島素者），仍須隨身備妥 15 克速效糖並留意延遲性低血糖。";
+        psSummary.textContent = "動前血糖 " + bg + " mg/dL" + prefix + "：🟢 安全理想區間，可依處方運動並適量補水。";
+      } else {
+        box.className = "result-box danger";
+        if (isT1d) {
+          box.innerHTML =
+            "<strong>🔴 運動前血糖 " + bg + " mg/dL（高血糖 ≥ 250，第 1 型糖友須測酮體！）：</strong>" +
+            "請先檢驗血液或尿液酮體：<strong>若酮體呈陽性，嚴禁運動</strong>（胰島素不足時運動會讓血糖與酮體飆更高，有酮酸中毒風險！）；若酮體陰性且無噁心嘔吐，待補水評估後再考慮輕度步行。";
+          psSummary.textContent = "動前血糖 " + bg + " mg/dL（T1D）：🔴 ≥ 250 須先驗酮體，酮體陽性嚴禁運動。";
+        } else {
+          box.className = "result-box warn";
+          box.innerHTML =
+            "<strong>⚠️ 運動前血糖 " + bg + " mg/dL" + prefix + "（偏高 ≥ 250 mg/dL）：</strong>" +
+            "若合併<strong>噁心、嘔吐、腹痛、極度口渴或呼吸急促</strong>，請<strong>禁止運動並立即就醫</strong>；若精神體力良好且確認無漏打胰島素／漏服藥，可先補充水分，從溫和慢走開始觀察血糖下降反應，避免過早做高強度劇烈運動。";
+          psSummary.textContent = "動前血糖 " + bg + " mg/dL" + prefix + "：⚠️ ≥ 250 有不適禁動；無不適先補水、僅宜溫和步行觀察。";
+        }
+      }
+    }
+
+    function clearBgEval() {
+      document.getElementById("bgInput").value = "";
+      document.getElementById("medRiskChk").checked = false;
+      document.getElementById("t1dChk").checked = false;
+      evaluatePreExerciseBg();
+    }
+
+    function updateExerciseGoals() {
+      let count = 0;
+      document.querySelectorAll(".ex-goal-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("goal-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) count++;
+      });
+      document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "已勾選 " + count + " 項優先實踐目標（黑粗框標示）"
+        : "可勾選 1–3 項本週實踐";
+    }
+
+    function clearExerciseGoals() {
+      document.querySelectorAll(".ex-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      updateExerciseGoals();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetToTwoPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    evaluatePreExerciseBg();
+    updateExerciseGoals();
+  </script>
+</body>
+</html>
