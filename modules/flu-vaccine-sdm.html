@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>流感疫苗選擇 SDM 與接種注意事項｜台灣疾管署 ACIP 指引</title>
+  <style>
+    :root {
+      --primary: #166534;
+      --primary-dark: #14532D;
+      --primary-soft: #DCFCE7;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(20, 83, 45, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(22, 101, 52, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #15803D 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.selfpay {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #86EFAC;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .cond-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .cond-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .cond-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sdm-suggest-box {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle);
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .lean-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lean-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 54px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .lean-card.selected {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .lean-card input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .q-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .q-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患決策與接種照護單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 9pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 6pt 10pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8pt;
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 9pt;
+      font-size: 12pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 6pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 5.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 9.5pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 11.5pt;
+      line-height: 1.46;
+    }
+
+    .ps-list li {
+      margin-bottom: 3pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 6pt;
+      text-align: left;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 24pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2,
+      .cond-grid,
+      .goal-grid,
+      .lean-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間流感疫苗 SDM 介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>流感疫苗 SDM</h2>
+          <span>台灣疾管署 ACIP 指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#intro" data-section="intro">① 接種對象與時機</a>
+          <a class="nav-link" href="#compare" data-section="compare">② 四大疫苗比較</a>
+          <a class="nav-link" href="#cost" data-section="cost">③ 公費與自費差異</a>
+          <a class="nav-link lifestyle-link" href="#values" data-section="values">④ ★ 您的條件與考量</a>
+          <a class="nav-link" href="#care" data-section="care">⑤ 決定與接種後照護</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">醫病共享決策 SDM｜台灣衛福部疾管署 (CDC) / ACIP 流感疫苗指引</span>
+        <h1>流感疫苗選擇 SDM 與接種後注意事項</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">接種頻率：<strong>每年接種 1 劑</strong></div>
+          <div class="kpi-pill">產生保護力：<strong>接種後約 2 週</strong></div>
+          <div class="kpi-pill">核心原則：<strong>準時打到合格疫苗 ＞ 空等特定廠牌</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 問題與公費／自費接種對象 -->
+      <article id="intro" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 為什麼要打流感疫苗？誰最需要加強保護？</h2>
+          <span class="tag">SDM 第一步</span>
+        </div>
+        <p style="margin-top:0;">流行性感冒不同於一般小感冒，對高齡長者、慢性病患者、孕婦與幼童容易引起肺炎、心肌炎或加重原本慢性病住院。因為流感病毒每年變異，<strong>每年秋季都需接種當季最新株型疫苗</strong>。</p>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="info-card">
+            <h3>🏥 台灣公費流感疫苗常見主要對象</h3>
+            <ul>
+              <li><strong>65 歲以上長者</strong>（55 歲以上原住民）。</li>
+              <li><strong>高風險慢性病人</strong>（如糖尿病、心血管、腎臟病、氣喘/COPD）、BMI ≥ 30、罕病／重大傷病者。</li>
+              <li><strong>孕婦及 6 個月內嬰兒父母</strong>、醫事防疫及長照機構人員。</li>
+              <li>幼兒（滿 6 個月以上至入學前）與國小至高中職學生（實際開打時程依疾管署當年度公告為準）。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>💡 為什麼會面臨「選哪一種疫苗」？</h3>
+            <ul>
+              <li>除了公費提供之標準劑量不活化疫苗外，近年台灣也引進<strong>細胞培養</strong>、以及專門針對長者免疫老化的<strong>佐劑加強型／高劑量抗原</strong>自費選擇。</li>
+              <li>只要符合合格檢驗之疫苗都有良好防護力；對 <strong>65 歲以上長者</strong>而言，有預算考量時可比較是否值得自費升級加強型疫苗。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-info">
+          <strong>🐣 雞蛋過敏迷思澄清：</strong>目前國際與台灣疾管署指引已明確指出，<strong>一般「吃蛋會起疹子」等輕微雞蛋過敏者，可以安全接種雞蛋培養流感疫苗</strong>（無須特別改打非雞蛋疫苗，僅須依一般規範接種後觀察）。只有曾對「流感疫苗成分」本身嚴重過敏休克者才列為禁忌。
+        </div>
+      </article>
+
+      <!-- ② 四大流感疫苗選項實證比較 -->
+      <article id="compare" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 四大流感疫苗選項實證與優缺點比較</h2>
+          <span class="tag">製程、年齡與反應比一比</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:20%;">疫苗類型</th>
+                <th style="width:17%;">製程與設計特點</th>
+                <th style="width:18%;">適用年齡／對象</th>
+                <th style="width:23%;">保護力與實證特色</th>
+                <th style="width:22%;">常見反應與注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 標準劑量雞蛋培養疫苗</strong><br /><span style="font-size:0.78rem;color:var(--muted);">多數公費／自費主力</span></td>
+                <td>傳統受精雞蛋培養（每株標準 15 µg 抗原）</td>
+                <td>滿 6 個月以上所有成人與長者</td>
+                <td>全球使用數十年，預防流感重症與住院實證穩健、安全紀錄最完整</td>
+                <td>注射處微痠紅腫、少數低燒倦怠 1–2 天內緩解；極罕見過敏</td>
+              </tr>
+              <tr>
+                <td><strong>2. 細胞培養疫苗</strong><br /><span style="font-size:0.78rem;color:var(--muted);">如輔流威適</span></td>
+                <td>哺乳動物細胞株培養（非雞蛋製程）</td>
+                <td>滿 6 個月以上（依台灣核准仿單）</td>
+                <td>減少病毒在雞蛋培養時產生的「雞蛋適應突變」，部分流行季株型吻合度較高</td>
+                <td>整體副作用率與標準雞蛋疫苗相當；不含雞蛋蛋白成分</td>
+              </tr>
+              <tr>
+                <td><strong>3. 佐劑加強型疫苗</strong><br /><span style="font-size:0.78rem;color:var(--muted);">如輔流安（含 MF59 佐劑）</span></td>
+                <td>添加 <strong>MF59 免疫佐劑</strong>放大免疫反應</td>
+                <td><strong>限 65 歲以上長者</strong></td>
+                <td>針對長者「免疫老化」，實證較標準疫苗引發更高抗體濃度與較佳防住院保護（且較能對抗輕微病毒變異）</td>
+                <td>因含佐劑，<strong>注射部位痠痛、紅腫或疲倦比例略高於一般疫苗</strong>（多於 1–3 天內消退）</td>
+              </tr>
+              <tr>
+                <td><strong>4. 高劑量／重組抗原加強型</strong><br /><span style="font-size:0.78rem;color:var(--muted);">4 倍抗原高劑量／3 倍重組蛋白</span></td>
+                <td>直接提高抗原劑量（4 倍或 3 倍）誘發較強抗體</td>
+                <td>高劑量限 <strong>65 歲以上</strong>；重組蛋白適用成人（18 歲以上依仿單）</td>
+                <td>大型隨機試驗證實於長者族群較標準劑量進一步降低流感感染與住院風險</td>
+                <td>局部痠痛紅腫比例略高於標準疫苗；<strong>須視當季台灣引進與各院所實際庫存</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-warn">
+          <strong>⚠️ 注意適用年齡限制：</strong>「佐劑加強型」與「高劑量抗原」在臨床設計與核准適應症上<strong>專為 65 歲以上長者</strong>打造，年輕成人並不需要也不適用這兩款；非公費年輕上班族若欲自費接種，以標準雞蛋培養、細胞培養或重組蛋白疫苗為主。
+        </div>
+      </article>
+
+      <!-- ③ 公費資格、自費預算與同時接種原則 -->
+      <article id="cost" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 公費資格、自費費用與同時接種原則</h2>
+          <span class="tag">荷包與排程評估</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>💰 公費 vs 自費怎麼選？</h3>
+            <ul>
+              <li><strong>公費接種（免疫苗藥費，僅依院所收掛號診察費）：</strong>每年政府採購多種合格廠牌（包含雞蛋培養與部分細胞培養，依當季配發為準）。符合公費資格者直接接種即可獲得核心保護。</li>
+              <li><strong>自費升級／非公費族群：</strong>一般自費標準／細胞疫苗約數百至千餘元；長者專屬之佐劑或高劑量加強型疫苗費用較高（約千餘至兩千多元不等，依各院所公告與當季供應為準）。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>💉 可否跟其他疫苗同一天打？</h3>
+            <ul>
+              <li>所有流感疫苗皆屬<strong>不活化疫苗</strong>，依疾管署指引可與 <strong>COVID-19 疫苗、肺炎鏈球菌疫苗或帶狀皰疹疫苗</strong>「同時接種於不同部位」（如左臂與右臂，或相距 2.5 公分以上）。</li>
+              <li>若長輩擔心兩種加強型疫苗（例如佐劑流感＋帶狀皰疹）同一天打手臂痠痛較明顯，也可與醫師討論間隔 1–2 週錯開。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 您的條件檢核與價值觀澄清 -->
+      <article id="values" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 您的條件檢核與價值觀澄清（互動評估）</h2>
+          <span class="tag lifestyle">SDM 核心步驟</span>
+        </div>
+
+        <p style="margin-top:0;"><strong>第一步：勾選符合您目前情況的條件（預設全未勾選）：</strong></p>
+        <div class="cond-grid">
+          <label class="cond-card" for="cond-65">
+            <input id="cond-65" class="sdm-cond-chk" type="checkbox" onchange="updateFluGuidance()" />
+            <span>我已滿 65 歲以上（符合公費且適用長者加強型評估）</span>
+          </label>
+          <label class="cond-card" for="cond-chronic">
+            <input id="cond-chronic" class="sdm-cond-chk" type="checkbox" onchange="updateFluGuidance()" />
+            <span>我有慢性病（如心臟病、糖尿病、腎臟病、肺病）或免疫較弱</span>
+          </label>
+          <label class="cond-card" for="cond-nonpub">
+            <input id="cond-nonpub" class="sdm-cond-chk" type="checkbox" onchange="updateFluGuidance()" />
+            <span>我不符合公費資格（例如 18–64 歲健康成人），打算自費接種</span>
+          </label>
+          <label class="cond-card" for="cond-allergy">
+            <input id="cond-allergy" class="sdm-cond-chk" type="checkbox" onchange="updateFluGuidance()" />
+            <span>曾對疫苗嚴重過敏休克，或曾於接種後 6 週內發生 GBS（格林-巴利症候群）</span>
+          </label>
+        </div>
+
+        <div class="goal-toolbar">
+          <strong style="color:var(--lifestyle);">第二步：勾選您選擇流感疫苗時最在意的考量（預設全不勾，同步至 A4 決策單）：</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="valCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearFluAll()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="val-F1">
+            <input id="val-F1" class="s-val-chk" type="checkbox" onchange="updateFluGuidance()" />
+            <div>
+              <div class="goal-title">1. 希望最快打到疫苗，越早建立保護力越好</div>
+              <div class="goal-desc">不刻意等待特定廠牌，只要現場有合格公費／自費疫苗就優先施打。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-F2">
+            <input id="val-F2" class="s-val-chk" type="checkbox" onchange="updateFluGuidance()" />
+            <div>
+              <div class="goal-title">2. 優先考量費用經濟，公費免費／低負擔為主</div>
+              <div class="goal-desc">符合公費即直接施打公費疫苗，不額外自費升級。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-F3">
+            <input id="val-F3" class="s-val-chk" type="checkbox" onchange="updateFluGuidance()" />
+            <div>
+              <div class="goal-title">3. 65 歲以上且重視加強免疫保護力（願自費）</div>
+              <div class="goal-desc">希望了解佐劑加強型或高劑量抗原疫苗是否能提供更高保護。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-F4">
+            <input id="val-F4" class="s-val-chk" type="checkbox" onchange="updateFluGuidance()" />
+            <div>
+              <div class="goal-title">4. 偏好「非雞蛋培養」製程（如細胞／重組）</div>
+              <div class="goal-desc">在意雞蛋適應突變問題，或心理上仍較安心使用非雞蛋製程。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-F5">
+            <input id="val-F5" class="s-val-chk" type="checkbox" onchange="updateFluGuidance()" />
+            <div>
+              <div class="goal-title">5. 在意打針後手臂痠痛或疲倦反應</div>
+              <div class="goal-desc">希望副作用越溫和越好，不影響隔天日常作息或工作。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-F6">
+            <input id="val-F6" class="s-val-chk" type="checkbox" onchange="updateFluGuidance()" />
+            <div>
+              <div class="goal-title">6. 想一次完成流感與其他成人疫苗接種</div>
+              <div class="goal-desc">希望評估同日左右手併用新冠、肺鏈或帶狀皰疹疫苗，少跑一趟。</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="sdm-suggest-box" id="sdmSuggestBox">
+          <strong>💬 建議優先與醫師討論的方向：</strong>勾選上方條件與在意考量後，系統會為您整理適合的選擇方向。
+        </div>
+      </article>
+
+      <!-- ⑤ 決定傾向、接種後注意事項與緊急警訊 -->
+      <article id="care" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 決定傾向、接種後注意事項與緊急警訊</h2>
+          <span class="tag">打針前中後安心指南</span>
+        </div>
+
+        <p style="margin-top:0;"><strong>您目前的決定傾向（單選，尚未決定也可以留白）：</strong></p>
+        <div class="lean-grid">
+          <label class="lean-card" for="lean-1">
+            <input id="lean-1" name="sdmLean" type="radio" value="傾向直接接種現場提供的合格公費流感疫苗，盡早建立保護力" onchange="syncDecision()" />
+            <span><strong>直接接種公費流感疫苗</strong><br /><span style="font-size:0.82rem;color:var(--muted);">快又經濟，準時保護過冬最重要</span></span>
+          </label>
+          <label class="lean-card" for="lean-2">
+            <input id="lean-2" name="sdmLean" type="radio" value="65 歲以上，傾向自費選擇佐劑加強型或高劑量抗原流感疫苗" onchange="syncDecision()" />
+            <span><strong>自費升級長者加強型（佐劑／高劑量）</strong><br /><span style="font-size:0.82rem;color:var(--muted);">確認本院所當季庫存與費用後接種</span></span>
+          </label>
+          <label class="lean-card" for="lean-3">
+            <input id="lean-3" name="sdmLean" type="radio" value="傾向自費選擇細胞培養或重組蛋白流感疫苗（非雞蛋製程）" onchange="syncDecision()" />
+            <span><strong>自費選擇細胞培養／重組蛋白疫苗</strong><br /><span style="font-size:0.82rem;color:var(--muted);">非雞蛋製程且局部反應溫和</span></span>
+          </label>
+          <label class="lean-card" for="lean-4">
+            <input id="lean-4" name="sdmLean" type="radio" value="想先確認發燒／過敏病史或同時接種其他疫苗之安排後再決定" onchange="syncDecision()" />
+            <span><strong>與醫師確認過敏史／同時接種安排後再決定</strong><br /><span style="font-size:0.82rem;color:var(--muted);">釐清是否須暫緩（如發高燒）或分次施打</span></span>
+          </label>
+        </div>
+
+        <p style="margin-bottom:8px;"><strong>勾選門診想問醫師的問題（將印在 A4 決策單）：</strong></p>
+        <div class="q-list">
+          <label class="q-item" for="q-1">
+            <input id="q-1" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>目前診間現場有哪些公費／自費流感疫苗廠牌與庫存？自費價格各是多少？</span>
+          </label>
+          <label class="q-item" for="q-2">
+            <input id="q-2" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>以我的年齡和慢性病狀況，醫師建議打公費就好，還是值得自費加強型？</span>
+          </label>
+          <label class="q-item" for="q-3">
+            <input id="q-3" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>今天可不可以同時施打肺炎鏈球菌、新冠或帶狀皰疹疫苗？</span>
+          </label>
+          <label class="q-item" for="q-4">
+            <input id="q-4" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>我目前有些輕微流鼻水／正在吃慢性病或抗凝血藥，今天適合打針嗎？</span>
+          </label>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="info-card">
+            <h3>🩹 接種後黃金照護 4 原則</h3>
+            <ul>
+              <li><strong>現場休息 15–30 分鐘：</strong>打完針勿立刻離開，在候診區觀察確認無立即過敏或不適再回家（有抗凝血藥者請輕壓針孔至少 2 分鐘，勿揉）。</li>
+              <li><strong>48 小時常見反應處理：</strong>注射手臂紅腫痠痛可<strong>冷敷／冰敷</strong>、勿用力搓揉；輕微疲倦或低燒多喝溫水休息，1–2 天內自然緩解。</li>
+              <li><strong>生活作息：</strong>當天可正常洗澡（勿用力搓洗針孔），避免劇烈手臂負重與過量飲酒。</li>
+              <li><strong>仍須落實衛生：</strong>接種後約 <strong>2 週</strong>才產生完整保護力，且仍要戴口罩、勤洗手。</li>
+            </ul>
+          </div>
+          <div class="info-card" style="border-color:#FCA5A5; background:#FEF2F2;">
+            <h3 style="color:var(--danger);">🚨 緊急就醫紅旗警訊</h3>
+            <ul>
+              <li><strong>嚴重過敏反應（多在數分鐘至數小時內）：</strong>呼吸困難、喘鳴、聲音沙啞、眼皮或嘴唇腫脹、全身大面積蕁麻疹、頭暈昏厥。</li>
+              <li><strong>異常持續反應：</strong>持續高燒超過 48 小時、意識混亂、嚴重胸痛，或接種後數週內出現雙腳進行性無力麻木。</li>
+              <li><strong>處置：</strong>出現上述警訊請<strong>立即就醫（或撥打 119）</strong>並主動告知疫苗接種日期與廠牌！</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="text-align:right;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 決策與照護單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：衛生福利部疾病管制署 (CDC) 暨傳染病防治諮詢會預防接種組 (ACIP) 流感疫苗接種建議｜本單旨在促進醫病溝通與接種後自我照護，實際廠牌庫存與施打評估請以院所為準。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患決策與接種照護單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="流感疫苗選擇 SDM 與接種照護 A4 重點單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">流感疫苗選擇 SDM 與接種照護單</h1>
+          <div class="ps-sub">依台灣疾管署 ACIP 指引編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          接種要訣：<br />
+          <strong>每年 1 劑・2 週起保護・準時打最好</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>個人條件檢核：</strong><span id="psCondText">尚未勾選（由醫師現場評估公費資格與過敏史）</span></span>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:8pt;">
+        <div class="ps-block-title">
+          <span>一、四大流感疫苗特色、適用年齡與公費／自費比較</span>
+          <span class="ps-block-sub">實際供貨廠牌與自費價依當季各院所公告為準</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:21%;">疫苗類型</th>
+              <th style="width:18%;">適用年齡</th>
+              <th style="width:27%;">保護特色</th>
+              <th style="width:17%;">常見反應</th>
+              <th style="width:17%;">費用型態</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 標準劑量雞蛋培養</strong></td>
+              <td>滿 6 個月以上全齡</td>
+              <td>安全紀錄最久，降重症住院實證明確（輕微雞蛋過敏可打）</td>
+              <td>手臂微痠 1–2 天</td>
+              <td>公費主力／或自費數百元起</td>
+            </tr>
+            <tr>
+              <td><strong>2. 細胞培養疫苗</strong><br />如輔流威適</td>
+              <td>滿 6 個月以上（依仿單）</td>
+              <td>非雞蛋製程，減少雞蛋適應突變、部分流行季吻合度佳</td>
+              <td>手臂微痠 1–2 天</td>
+              <td>部分公費配發／或自費</td>
+            </tr>
+            <tr>
+              <td><strong>3. 佐劑加強型</strong><br />如輔流安 (MF59)</td>
+              <td><strong>限 65 歲以上長者</strong></td>
+              <td>含 MF59 佐劑改善長者免疫老化，抗體與防住院較佳</td>
+              <td>局部痠痛紅腫疲倦略高 (1–3 天)</td>
+              <td>多為自費（依院所公告）</td>
+            </tr>
+            <tr>
+              <td><strong>4. 高劑量／重組抗原</strong></td>
+              <td>高劑量 <strong>≥ 65 歲</strong>；重組適用成人</td>
+              <td>3–4 倍抗原加強抗體，高齡族群保護力優於標準劑量</td>
+              <td>局部痠痛反應略高於標準型</td>
+              <td>多為自費（視當季引進庫存）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 我最在意的選擇考量</span>
+          <span class="ps-block-sub" id="psValSummary">請勾選您在意的考量</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-F1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 最快打到疫苗、早點有保護</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>不空等特定廠牌，現場有合格疫苗就優先接種。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-F2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 費用考量、優先選公費免費</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>符合公費資格直接施打公費疫苗。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-F3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 65 歲以上願自費加強保護</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>評估佐劑加強型或高劑量抗原疫苗。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-F4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 偏好非雞蛋製程（細胞/重組）</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>重視製程吻合度或無雞蛋蛋白成分。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-F5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 希望手臂痠痛等反應較溫和</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>希望較不影響隔天作息或工作。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-F6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 想同日併用新冠/肺鏈/皮蛇</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>不同部位可同日打，或討論是否錯開。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>流感疫苗選擇 SDM｜我的決定、接種後注意事項與紅旗警訊</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、目前決定傾向與門診提問</span></div>
+        <div style="font-size:11.5pt;margin-bottom:4pt;">
+          <strong>系統建議切入點：</strong><span id="psSuggestText">請確認是否符合公費資格與院所現有疫苗選項。</span>
+        </div>
+        <div style="font-size:11.5pt;margin-bottom:4pt;">
+          <strong>我的決定傾向：</strong><span id="psLeanText">尚未決定（將於診間與醫師確認後接種）</span>
+        </div>
+        <div style="font-size:11.5pt;">
+          <strong>門診提問：</strong>
+          <ul class="ps-list" id="psQuestionList">
+            <li>☐ 目前現場有哪些公費／自費疫苗廠牌？以我的年齡建議哪一種？</li>
+            <li>☐ 今天可否同時接種肺炎鏈球菌、新冠或帶狀皰疹疫苗？</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、接種後注意事項（打針後請帶回留意）</span></div>
+        <ul class="ps-list">
+          <li><strong>現場留觀 15–30 分鐘：</strong>確定無頭暈、呼吸不適或過敏再離開；服抗凝血藥者輕壓針孔至少 2 分鐘、勿揉。</li>
+          <li><strong>48 小時局部護理：</strong>手臂痠痛紅腫可<strong>冰敷</strong>（不可揉），微燒倦怠多喝溫水休息，1–2 天內多可自行消退。</li>
+          <li><strong>日常與防護：</strong>當日可正常淋浴（勿大力搓針孔），避劇烈用力與過量飲酒；疫苗約 <strong>2 週</strong>後產生完整保護力。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block" style="border:2pt solid #B91C1C; background:#FEF2F2;">
+        <div class="ps-block-title" style="color:#B91C1C;"><span>五、🚨 緊急就醫紅旗警訊</span></div>
+        <ul class="ps-list">
+          <li><strong>立即就醫（或撥 119）：</strong>呼吸困難喘鳴、臉唇眼皮腫脹、全身蕁麻疹、頭暈昏厥，或<strong>持續高燒逾 48 小時</strong>、雙腳無力麻木。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title"><span>六、本次流感疫苗接種紀錄欄</span></div>
+        <table class="ps-log-table">
+          <tbody>
+            <tr><th style="width:28%;">接種日期／接種部位</th><td style="width:72%;">202__ 年 __ 月 __ 日　☐ 左上臂　☐ 右上臂</td></tr>
+            <tr><th>接種疫苗廠牌／類型</th><td>☐ 公費　☐ 自費　廠牌：______________________</td></tr>
+            <tr><th>醫師提醒／併用其他疫苗</th><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function updateFluGuidance() {
+      const is65 = document.getElementById("cond-65").checked;
+      const isChronic = document.getElementById("cond-chronic").checked;
+      const isNonPub = document.getElementById("cond-nonpub").checked;
+      const hasAllergy = document.getElementById("cond-allergy").checked;
+
+      document.querySelectorAll(".sdm-cond-chk").forEach((chk) => {
+        const card = chk.closest(".cond-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+      });
+
+      const condLabels = [];
+      if (is65) condLabels.push("65 歲以上");
+      if (isChronic) condLabels.push("高風險慢性病");
+      if (isNonPub) condLabels.push("非公費擬自費");
+      if (hasAllergy) condLabels.push("曾有嚴重過敏／GBS 病史");
+      document.getElementById("psCondText").textContent =
+        condLabels.length > 0 ? condLabels.join("、") : "尚未勾選（由醫師現場評估公費資格與過敏史）";
+
+      let valCount = 0;
+      document.querySelectorAll(".s-val-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("val-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) valCount++;
+      });
+      document.getElementById("valCountBadge").textContent = "已選 " + valCount + " 項";
+      document.getElementById("psValSummary").textContent = valCount > 0
+        ? "已勾選 " + valCount + " 項在意考量（黑粗框標示）"
+        : "請勾選您在意的考量";
+
+      const f1 = document.getElementById("val-F1").checked;
+      const f2 = document.getElementById("val-F2").checked;
+      const f3 = document.getElementById("val-F3").checked;
+      const f4 = document.getElementById("val-F4").checked;
+      const f5 = document.getElementById("val-F5").checked;
+      const f6 = document.getElementById("val-F6").checked;
+
+      const hints = [];
+      if (hasAllergy) {
+        hints.push("<strong>重要安全評估：</strong>曾對流感疫苗嚴重過敏或曾發生 GBS 者，施打前務必由醫師詳細評估風險與過去病史再決定是否接種。");
+      }
+      if (is65 && f3) {
+        hints.push("您已滿 65 歲且重視加強保護，可詢問現場是否有自費<strong>佐劑加強型</strong>或<strong>高劑量抗原</strong>疫苗（注意局部痠痛感可能略高）。");
+      } else if ((is65 || isChronic) && (f1 || f2)) {
+        hints.push("您符合公費流感疫苗資格且重視即時／經濟保護，建議<strong>直接接種現場合格公費疫苗</strong>，盡早產生保護力。");
+      }
+      if (isNonPub && !is65) {
+        hints.push("提醒：佐劑與高劑量型多限 65 歲以上；18–64 歲自費接種建議選擇<strong>標準雞蛋培養、細胞培養或重組蛋白疫苗</strong>。");
+      }
+      if (f4) {
+        hints.push("因偏好非雞蛋製程，可詢問院所是否提供<strong>細胞培養或重組蛋白疫苗</strong>。");
+      }
+      if (f5 && f3) {
+        hints.push("提醒：長者加強型疫苗（佐劑／高劑量）的局部痠痛紅腫比例略高於標準型，多在 1–3 天內消退，可依對痠痛接受度取捨。");
+      }
+      if (f6) {
+        hints.push("流感疫苗可與新冠、肺炎鏈球菌或帶狀皰疹疫苗同日不同部位施打；若擔心雙臂痠痛也可隔開 1–2 週。");
+      }
+
+      const suggestBox = document.getElementById("sdmSuggestBox");
+      const psSuggest = document.getElementById("psSuggestText");
+      if (hints.length === 0) {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師討論的方向：</strong>勾選上方條件與在意考量後，系統會為您整理適合的選擇方向。";
+        psSuggest.textContent = "請確認是否符合公費資格與院所現有疫苗選項。";
+      } else {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師討論的方向：</strong><ul style='margin:6px 0 0;padding-left:20px;'>" +
+          hints.map((h) => "<li>" + h + "</li>").join("") + "</ul>";
+        psSuggest.innerHTML = hints.join(" ");
+      }
+    }
+
+    function syncDecision() {
+      let leanVal = "";
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        const card = r.closest(".lean-card");
+        if (card) card.classList.toggle("selected", r.checked);
+        if (r.checked) leanVal = r.value;
+      });
+      document.getElementById("psLeanText").textContent =
+        leanVal || "尚未決定（將於診間與醫師確認後接種）";
+
+      const selectedQs = [];
+      document.querySelectorAll(".sdm-q-chk").forEach((chk) => {
+        const item = chk.closest(".q-item");
+        if (item) item.classList.toggle("selected", chk.checked);
+        if (chk.checked && item) {
+          const span = item.querySelector("span");
+          if (span) selectedQs.push(span.textContent);
+        }
+      });
+
+      const qList = document.getElementById("psQuestionList");
+      if (selectedQs.length === 0) {
+        qList.innerHTML =
+          "<li>☐ 目前現場有哪些公費／自費疫苗廠牌？以我的年齡建議哪一種？</li>" +
+          "<li>☐ 今天可否同時接種肺炎鏈球菌、新冠或帶狀皰疹疫苗？</li>";
+      } else {
+        qList.innerHTML = selectedQs.map((q) => "<li>☑ " + q + "</li>").join("");
+      }
+    }
+
+    function clearFluAll() {
+      document.querySelectorAll(".sdm-cond-chk, .s-val-chk, .sdm-q-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        r.checked = false;
+      });
+      updateFluGuidance();
+      syncDecision();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    initScrollSpy();
+    updateFluGuidance();
+    syncDecision();
+  </script>
+</body>
+</html>

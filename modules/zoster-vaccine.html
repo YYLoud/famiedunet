@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>帶狀皰疹疫苗接種建議與注意事項｜成人疫苗接種指引</title>
+  <style>
+    :root {
+      --primary: #166534;
+      --primary-dark: #14532D;
+      --primary-soft: #DCFCE7;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(20, 83, 45, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(22, 101, 52, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #15803D 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #86EFAC;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 9pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 6pt 10pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 9pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 6pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 7pt 9pt;
+      background: #FFFFFF;
+      font-size: 12pt;
+      line-height: 1.46;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 9pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+
+    .ps-list li {
+      margin-bottom: 4pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 5pt 6pt;
+      text-align: left;
+      height: 32pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2,
+      .goal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>帶狀皰疹疫苗</h2>
+          <span>成人預防接種指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#who" data-section="who">① 風險與建議對象</a>
+          <a class="nav-link" href="#types" data-section="types">② 種類比較與時程</a>
+          <a class="nav-link" href="#cost" data-section="cost">③ 保護力、費用與併用</a>
+          <a class="nav-link lifestyle-link" href="#checklist" data-section="checklist">④ ★ 接種前個人檢核</a>
+          <a class="nav-link" href="#aftercare" data-section="aftercare">⑤ 接種後照護與警訊</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">疫苗專區｜台灣成人預防接種建議暨帶狀皰疹防治指引</span>
+        <h1>帶狀皰疹（皮蛇）疫苗接種建議與注意事項</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">建議對象：<strong>50 歲以上成人</strong>／<strong>18 歲以上高風險族群</strong></div>
+          <div class="kpi-pill">現用主力：<strong>重組次單位疫苗 (RZV) 完整 2 劑</strong></div>
+          <div class="kpi-pill">接種間隔：<strong>2–6 個月（高風險可 1–2 個月）</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 疾病風險與建議接種對象 -->
+      <article id="who" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 為什麼要防「皮蛇」？誰建議接種？</h2>
+          <span class="tag">預防神經痛最關鍵</span>
+        </div>
+        <p style="margin-top:0;">帶狀皰疹俗稱「皮蛇」，是小時候得過水痘後潛伏在神經節的病毒，隨年齡增長或免疫力下降而再度活化。統計上 <strong>每 3 人約有 1 人一生會發作一次</strong>，最怕的不是皮膚水泡，而是癒合後持續數月甚至數年的「<strong>帶狀皰疹後神經痛 (PHN)</strong>」，以及長在額頭眼周恐傷害視力的眼部併發症。</p>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>✅ 兩大建議接種對象</h3>
+            <ul>
+              <li><strong>50 歲以上所有成人：</strong>無論記不記得小時候有沒有長過水痘（台灣 50 歲以上超過 9 成曾感染），年齡越大越建議接種。</li>
+              <li><strong>18 歲以上高風險或免疫低下者：</strong>例如自體免疫疾病使用免疫抑制劑、癌症化療／移植後、HIV 感染、糖尿病或慢性腎臟病／洗腎族群（依醫師評估時機）。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>❓ 得過皮蛇還要不要打疫苗？</h3>
+            <ul>
+              <li><strong>要！得過一次仍可能復發。</strong></li>
+              <li>一般建議等到本次急性皮膚水泡結痂癒合、急性疼痛改善後再接種（依個別醫師建議間隔，通常痊癒後或數月內即可評估接種）。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 疫苗種類比較與兩劑接種時程 -->
+      <article id="types" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 疫苗種類比較與兩劑接種時程</h2>
+          <span class="tag">非活性兩劑是主流</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">項目比較</th>
+                <th style="width:42%;">重組次單位非活性疫苗 (RZV)<br /><span style="font-weight:400;font-size:0.8rem;">如欣剋疹 Shingrix（目前台灣主流）</span></th>
+                <th style="width:36%;">傳統活性減毒疫苗 (ZVL)<br /><span style="font-weight:400;font-size:0.8rem;">如伏帶疹（已逐步淡出或停產）</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>疫苗成分</strong></td>
+                <td><strong>非活性</strong>基因重組蛋白 ＋ 強力佐劑 (AS01B)</td>
+                <td>活性減毒水痘病毒</td>
+              </tr>
+              <tr>
+                <td><strong>接種劑數與間隔</strong></td>
+                <td><strong>共 2 劑</strong>（一般成人間隔 <strong>2–6 個月</strong>；18 歲以上免疫低下者依醫囑可縮短至 <strong>1–2 個月</strong>）</td>
+                <td>單劑 1 針</td>
+              </tr>
+              <tr>
+                <td><strong>保護力與持久度</strong></td>
+                <td>對 50–70 歲以上族群預防發作達 <strong>90% 以上</strong>，長期追蹤顯示保護力可維持 10 年以上</td>
+                <td>約 50–70%，且保護力隨年齡與時間下降較快</td>
+              </tr>
+              <tr>
+                <td><strong>免疫低下者可用？</strong></td>
+                <td><strong>✅ 可以！</strong>屬非活性疫苗，不會造成病毒感染</td>
+                <td><strong>❌ 禁忌！</strong>活性減毒疫苗不可用於嚴重免疫低下與孕婦</td>
+              </tr>
+              <tr>
+                <td><strong>曾打過舊型 ZVL 者</strong></td>
+                <td colspan="2">以前曾自費打過 1 劑活性減毒疫苗 (ZVL) 的長者，仍建議間隔後補接種完整 <strong>2 劑重組疫苗 (RZV)</strong> 以獲得長期高保護力。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-info">
+          <strong>⏰ 如果第 2 劑不小心超過 6 個月忘記打怎麼辦？</strong><br />
+          <strong>不用從第 1 劑重新來過！</strong>只要盡快回診<strong>補打第 2 劑</strong>即可完成全程防護（切勿自行放棄第 2 劑，只打 1 劑保護持久度會明顯打折）。
+        </div>
+      </article>
+
+      <!-- ③ 保護效益、自費費用與其他疫苗併用 -->
+      <article id="cost" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 費用補助、健保差異與其他疫苗併用</h2>
+          <span class="tag">荷包與排程評估</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>💰 費用與地方政府補助現況</h3>
+            <ul>
+              <li>台灣健保目前<strong>不給付</strong>常規成人帶狀皰疹疫苗，<strong>多數民眾須全額自費</strong>（RZV 每劑約數千至近萬元不等，兩劑完整約一萬數千至近兩萬元，實際價格依各醫療院所公告為準）。</li>
+              <li><strong>縣市補助：</strong>部分縣市政府針對設籍之低收入戶、中低收入戶或特定高齡慢性病長者提供免費或部分補助，建議打針前可先向戶籍地衛生局／衛生所確認。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>💉 可否與流感／新冠／肺鏈同日施打？</h3>
+            <ul>
+              <li>RZV 屬<strong>非活性疫苗</strong>，可與流感、肺炎鏈球菌或 COVID-19 疫苗「<strong>同時接種於不同部位</strong>（例如左臂打皮蛇、右臂打流感）」。</li>
+              <li><strong>小貼士：</strong>因 RZV 含有強效佐劑，本身手臂痠痛或微燒機率較高；若怕兩邊手臂同時痠痛太累，也可與醫師討論間隔 1–2 週錯開施打。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 接種前自我檢核與個人規劃 -->
+      <article id="checklist" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 接種前自我檢核與個人規劃</h2>
+          <span class="tag lifestyle">勾選同步 A4 單</span>
+        </div>
+
+        <div class="goal-toolbar">
+          <strong style="color:var(--lifestyle);">請於施打前逐項核對並勾選要提醒自己的重點（預設全不勾，將即時同步至 A4 列印單）：</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="goalCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearGoals()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="goal-Z1">
+            <input id="goal-Z1" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">1. 已確認年齡／高風險與地方補助資格</div>
+              <div class="goal-desc">年滿 50 歲或屬 18 歲以上高風險族群，並已了解院所自費價格或縣市補助。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-Z2">
+            <input id="goal-Z2" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">2. 目前無發高燒、也非急性皮蛇發作期</div>
+              <div class="goal-desc">若正在發高燒、嚴重急性病或身上水泡未癒合，先請醫師評估延後。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-Z3">
+            <input id="goal-Z3" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">3. 主動告知過敏史、用藥與免疫治療時程</div>
+              <div class="goal-desc">若有服用抗凝血藥、曾對疫苗嚴重過敏，或正接受免疫抑制／化療先告知醫師。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-Z4">
+            <input id="goal-Z4" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">4. 預留打針後 1–3 天不排重要出國／勞務</div>
+              <div class="goal-desc">因佐劑疫苗反應較明顯，避開出遠門、重要會議或大掃除前一天施打。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-Z5">
+            <input id="goal-Z5" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">5. 手機／行事曆預約第 2 劑（2–6 個月後）</div>
+              <div class="goal-desc">務必完成完整 2 劑才具長期高保護力；若逾期未打直接補打第 2 劑即可。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-Z6">
+            <input id="goal-Z6" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">6. 評估是否同日或錯開其他成人疫苗</div>
+              <div class="goal-desc">可與流感、肺鏈、新冠同日分部位接種，怕兩手痠痛亦可錯開 1–2 週。</div>
+            </div>
+          </label>
+        </div>
+      </article>
+
+      <!-- ⑤ 接種後注意事項、常見反應與緊急就醫警訊 -->
+      <article id="aftercare" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 接種後注意事項、常見反應與緊急警訊</h2>
+          <span class="tag">反應較明顯別慌張</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>🩹 為什麼打完特別容易「痠痛、像小感冒」？</h3>
+            <ul>
+              <li>因為重組疫苗 (RZV) 含強效免疫佐劑，約有<strong>多數人會覺得打針處疼痛紅腫（約 7–8 成），約 3–4 成可能出現疲倦、肌肉痠痛、頭痛、畏寒或微燒</strong>，這代表免疫系統正在努力製造抗體！</li>
+              <li><strong>舒緩方式：</strong>① 在院所休息 15–30 分鐘再離開；② 手臂腫痛可<strong>冰敷（勿揉）</strong>；③ 症狀通常在 <strong>1–3 天內完全退去</strong>，若非常不適可依醫囑服用退燒止痛藥（研究顯示不影響抗體產生）。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>🛁 日常生活照護與常見疑問</h3>
+            <ul>
+              <li><strong>洗澡與飲食：</strong>當天可正常淋浴，不要用力搓洗針孔；多喝白開水、早點休息、避免熬夜或過量飲酒。</li>
+              <li><strong>第 1 劑反應很大，第 2 劑還敢打嗎？</strong>第 2 劑仍可能出現類似 1–3 天短期反應，提前規劃休假與冰敷備藥即可；請勿因怕痠痛而漏打第 2 劑。</li>
+              <li><strong>會傳染給家裡小孩或孕婦嗎？</strong>不會！RZV 是非活性疫苗，完全不具活病毒傳染力。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 緊急就醫紅旗警訊：</strong>
+          若接種後出現<strong>呼吸困難喘鳴、眼皮／嘴唇／喉頭腫脹、全身大面積蕁麻疹、頭暈昏厥</strong>（立即過敏反應），或<strong>高燒超過 48 小時不退、持續劇烈頭痛、四肢無力麻木</strong>，請立刻就醫（或撥打 119）並告知近期曾接種帶狀皰疹疫苗！
+        </div>
+
+        <div style="text-align:right;margin-top:12px;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 接種衛教與時程卡</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：台灣成人預防接種建議暨帶狀皰疹防治指引｜本單僅供衛教與接種準備參考，實際劑量間隔、補助資格與施打評估請遵照醫師指示。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="帶狀皰疹疫苗接種建議與注意事項 A4 重點單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">帶狀皰疹（皮蛇）疫苗接種重點單</h1>
+          <div class="ps-sub">依台灣成人預防接種指引編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          標準主力方案：<br />
+          <strong>非活性重組疫苗 (RZV) 共 2 劑</strong>
+        </div>
+      </header>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、誰建議接種？為什麼要打滿 2 劑？</span>
+          <span class="ps-block-sub">預防長期「帶狀皰疹後神經痛」與眼部併發症</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>建議對象：</strong>① <strong>50 歲以上所有成人</strong>（不管記不記得曾得水痘）；② <strong>18 歲以上免疫低下或高風險慢性病族群</strong>；③ <strong>曾得過皮蛇者</strong>仍建議於水泡痊癒後接種防復發。</li>
+          <li><strong>兩劑時程：</strong>RZV 保護力超過 90% 且免疫低下者可用。一般間隔 <strong>2–6 個月</strong>打第 2 劑（免疫低下者可縮短至 1–2 個月）。<strong>忘記逾期也不用重頭打第 1 劑，盡快補打第 2 劑即可！</strong></li>
+          <li><strong>費用提醒：</strong>目前台灣多為自費接種；部分縣市對低收／中低收長者有補助，請洽戶籍地衛生局或各院所。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 接種前個人檢核與排程提醒</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選重要提醒項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-Z1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 確認年齡／高風險與補助資格</span><span class="ps-badge" style="display:none;">已確認</span></div>
+            <div>50 歲以上或 18 歲以上高風險族群，並了解院所價格／地方補助。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-Z2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 目前無高燒、非急性皮蛇期</span><span class="ps-badge" style="display:none;">已確認</span></div>
+            <div>發高燒、急性感染或皮蛇水泡未癒時須由醫師評估延後。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-Z3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 主動告知過敏、抗凝血與免疫藥</span><span class="ps-badge" style="display:none;">已確認</span></div>
+            <div>有吃抗凝血藥者打完須輕壓針孔至少 2 分鐘勿揉。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-Z4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 預留打完 1–3 天不排重要行程</span><span class="ps-badge" style="display:none;">已確認</span></div>
+            <div>避開出國、遠行或重勞務前一天施打，留出休息彈性。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-Z5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 預約第 2 劑日期（2–6 月後）</span><span class="ps-badge" style="display:none;">已確認</span></div>
+            <div>打滿 2 劑才有完整長效保護力，請於手機或桌曆記下日期。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-Z6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 規劃流感／肺鏈／新冠併用</span><span class="ps-badge" style="display:none;">已確認</span></div>
+            <div>非活性疫苗可同日分部位接種，怕雙臂痠痛也可錯開 1–2 週。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>帶狀皰疹疫苗｜接種後 1–3 天照護與兩劑時程紀錄卡</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、接種後注意事項與常見反應處理</span></div>
+        <ul class="ps-list">
+          <li><strong>現場留觀 15–30 分鐘：</strong>確認無過敏不適再返家；針孔保持乾淨，當日可淋浴但勿用力搓洗或揉按。</li>
+          <li><strong>1–3 天痠痛微燒屬正常免疫反應：</strong>因含強效佐劑，約 7–8 成手臂痠痛紅腫、3–4 成會覺疲倦畏寒微燒。手臂可<strong>冰敷</strong>、多喝水休息；若非常不適可依醫囑服退燒止痛藥，<strong>不會影響疫苗效果</strong>。</li>
+          <li><strong>不具傳染力：</strong>RZV 為非活性疫苗，打完可正常接觸家中嬰幼兒、孕婦或長者。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block" style="border:2pt solid #B91C1C; background:#FEF2F2;">
+        <div class="ps-block-title" style="color:#B91C1C;"><span>四、🚨 緊急就醫紅旗警訊</span></div>
+        <ul class="ps-list">
+          <li><strong>立即就醫（或撥 119）：</strong>呼吸困難、臉唇腫、全身蕁麻疹、頭暈昏厥，或<strong>高燒超過 48 小時不退</strong>、劇烈頭痛、肢體無力麻木。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>五、帶狀皰疹疫苗兩劑接種時程紀錄表（請妥善保存）</span>
+          <span class="ps-block-sub">第 1 劑後 2–6 個月打第 2 劑</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">劑別</th>
+              <th style="width:24%;">實際接種日期</th>
+              <th style="width:20%;">接種部位</th>
+              <th style="width:40%;">預計第 2 劑回診區間／備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第 1 劑</strong></td>
+              <td>202__ / __ / __</td>
+              <td>☐ 左臂　☐ 右臂</td>
+              <td>建議約於 202__ 年 __ 月 ～ __ 月打第 2 劑</td>
+            </tr>
+            <tr>
+              <td><strong>第 2 劑</strong></td>
+              <td>202__ / __ / __</td>
+              <td>☐ 左臂　☐ 右臂</td>
+              <td>☐ 已完成全程 2 劑保護</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-sub" style="text-align:center;margin-top:8pt;">
+        ※ 提醒：若第 2 劑不慎超過 6 個月忘記施打，不需重打第 1 劑，請直接預約回診補打第 2 劑即可。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function syncGoals() {
+      const checks = document.querySelectorAll(".s-goal-chk");
+      let count = 0;
+      checks.forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("goal-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) count++;
+      });
+      document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "已勾選 " + count + " 項重點提醒（黑粗框標示）"
+        : "請勾選重要提醒項目";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".s-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      syncGoals();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    initScrollSpy();
+    syncGoals();
+  </script>
+</body>
+</html>
