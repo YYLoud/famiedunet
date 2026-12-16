@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>骨質疏鬆與骨密度缺乏治療 SDM｜中華民國骨質疏鬆症學會指引</title>
+  <style>
+    :root {
+      --primary: #6B21A8;
+      --primary-dark: #4C1D95;
+      --primary-soft: #F5F3FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(76, 29, 149, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(107, 33, 168, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #7E22CE 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #DDD6FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* SDM 檢核與價值觀卡片 */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .cond-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .cond-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .cond-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sdm-suggest-box {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle);
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    /* 第 5 章：決定傾向與提問 */
+    .lean-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lean-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 54px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .lean-card.selected {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .lean-card input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .q-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .q-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患決策列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 9pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 6pt 10pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8pt;
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 9pt;
+      font-size: 12pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 9pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 6pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 5.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 7pt 9pt;
+      background: #FFFFFF;
+      font-size: 12pt;
+      line-height: 1.45;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 9pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+
+    .ps-list li {
+      margin-bottom: 4pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 5pt 6pt;
+      text-align: left;
+      height: 32pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2,
+      .grid-3,
+      .cond-grid,
+      .goal-grid,
+      .lean-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間醫病共享決策介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>骨質疏鬆治療 SDM</h2>
+          <span>骨鬆學會臨床指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#intro" data-section="intro">① 問題與適用對象</a>
+          <a class="nav-link" href="#compare" data-section="compare">② 治療選項實證比較</a>
+          <a class="nav-link" href="#cost" data-section="cost">③ 健保與自費差異</a>
+          <a class="nav-link lifestyle-link" href="#values" data-section="values">④ ★ 您的病況與考量</a>
+          <a class="nav-link" href="#decision" data-section="decision">⑤ 決定與討論清單</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">醫病共享決策 SDM｜中華民國骨質疏鬆症學會 (TOA) 臨床指引</span>
+        <h1>骨質疏鬆與骨密度缺乏治療選擇輔助單</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">骨鬆診斷：<strong>DXA T-score ≤ -2.5</strong>（或曾低創傷骨折）</div>
+          <div class="kpi-pill">骨質缺乏：<strong>T-score -1.0 ～ -2.5</strong>（看 FRAX 風險）</div>
+          <div class="kpi-pill">所有人的基石：<strong>足量鈣＋維生素 D＋防跌負重運動</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 認識問題與適用對象 -->
+      <article id="intro" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 認識問題與治療基石</h2>
+          <span class="tag">SDM 第一步</span>
+        </div>
+        <p style="margin-top:0;">檢查出「骨質缺乏（Osteopenia）」或「骨質疏鬆（Osteoporosis）」時，並非只有一種吃藥方式，也並非每個人都需要馬上打針。醫師會綜合雙能量 X 光骨密度儀（<strong>DXA T-score</strong>）、是否曾發生<strong>低創傷性骨折</strong>（例如站立高度跌倒就骨折）以及十年骨折風險（<strong>FRAX</strong>），與您一起決定最適合的護骨方案。</p>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="info-card">
+            <h3>1. 看懂 DXA T 值</h3>
+            <ul>
+              <li><strong>≥ -1.0：</strong>骨密度正常。</li>
+              <li><strong>-1.0 ～ -2.5：</strong><strong>骨質缺乏</strong>（依骨折風險決定追蹤或用藥）。</li>
+              <li><strong>≤ -2.5：</strong><strong>骨質疏鬆症</strong>（建議積極治療）。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. 不論用不用藥的共同基石</h3>
+            <ul>
+              <li>每日總鈣質約 <strong>1,000–1,200 mg</strong>（優先從牛奶、板豆腐、小魚乾、深綠蔬菜攝取）。</li>
+              <li>維生素 D 約 <strong>800–1,000 IU/天</strong>（適度日曬與補充），缺鈣缺 D 時骨鬆藥也難發揮全力。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 運動與用藥前牙科把關</h3>
+            <ul>
+              <li>規律<strong>負重與阻力運動</strong>（健走、彈力帶、太極練平衡防跌），搭配足量<strong>蛋白質</strong>維持肌力。</li>
+              <li>啟動雙磷酸鹽或 Denosumab 前，建議先完成<strong>拔牙或重大口腔手術</strong>並維持良好口腔衛生。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-info">
+          <strong>💡 重要提醒：</strong>即使骨密度還在「骨質缺乏 (-1.0 ～ -2.5)」，只要曾經發生過脊椎壓迫性骨折或髖部骨折，臨床上即屬<strong>骨質疏鬆症</strong>高風險族群，建議直接進入藥物保護評估！
+        </div>
+      </article>
+
+      <!-- ② 五大治療選項實證與優缺點比較 -->
+      <article id="compare" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 五大治療選項實證與優缺點比較</h2>
+          <span class="tag">藥效、用法與停藥規則</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">治療選項</th>
+                <th style="width:20%;">主要適用對象</th>
+                <th style="width:24%;">核心效益（防骨折部位）</th>
+                <th style="width:16%;">給藥頻率／方式</th>
+                <th style="width:22%;">須注意之副作用與限制</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 非藥物基礎＋定期追蹤</strong></td>
+                <td>低風險骨質缺乏且無骨折史者</td>
+                <td>補鈣、維生素 D、負重阻力運動與防跌，穩住骨質與肌力</td>
+                <td>每日生活落實；1–2 年追蹤 DXA</td>
+                <td>若已確診骨鬆或高風險，單靠飲食運動骨折下降幅度不足</td>
+              </tr>
+              <tr>
+                <td><strong>2. 雙磷酸鹽類</strong><br /><span style="font-size:0.78rem;color:var(--muted);">福善美口服 / 骨力強點滴</span></td>
+                <td>多數骨鬆患者第一線（腎功能 eGFR ≥ 30–35）</td>
+                <td>實證降低<strong>脊椎約 40–70%、髖部約 40%</strong> 骨折風險</td>
+                <td>每週口服 1 顆，或每年靜脈點滴 1 次</td>
+                <td>口服須<strong>空腹配大量白開水、直立 30 分鐘</strong>防食道灼傷；點滴首劑偶見短暫發燒痠痛；滿 3–5 年可評估藥物假期；極罕見顎骨壞死 (ONJ)</td>
+              </tr>
+              <tr>
+                <td><strong>3. Denosumab</strong><br /><span style="font-size:0.78rem;color:var(--muted);">保骼麗 Prolia</span></td>
+                <td>停經後／男性骨鬆；<strong>慢性腎臟病 (CKD) 亦可用</strong></td>
+                <td>強效抑制骨流失，持續提升骨密度，降脊椎約 68%、髖部約 40% 骨折</td>
+                <td>每 6 個月皮下注射 1 次</td>
+                <td><strong>⚠️ 絕對不可無故延遲或自行停針！</strong>停針超過時效會有「反彈效應」增高多發性脊椎骨折風險；停用須由醫師銜接藥物；極罕見 ONJ／低血鈣</td>
+              </tr>
+              <tr>
+                <td><strong>4. SERM</strong><br /><span style="font-size:0.78rem;color:var(--muted);">Raloxifene 鈣穩等</span></td>
+                <td>停經後較年輕婦女（主要防脊椎骨折）</td>
+                <td>降低脊椎骨折風險約 30–50%，且有助降低侵襲性乳癌風險、不增加 ONJ</td>
+                <td>每日口服 1 顆（不限空腹）</td>
+                <td>對<strong>髖部骨折保護力有限</strong>；可能增加靜脈血栓風險與潮熱、小腿抽筋</td>
+              </tr>
+              <tr>
+                <td><strong>5. 促造骨藥物</strong><br /><span style="font-size:0.78rem;color:var(--muted);">Romosozumab 益穩挺 / Teriparatide</span></td>
+                <td><strong>極高骨折風險</strong>（T-score 極低或多發骨折）</td>
+                <td>直接促進新骨生成，短時間內大幅增加骨密度與防骨折力</td>
+                <td>益穩挺每月 1 次打 12 個月；骨穩每日 1 針打 18–24 個月</td>
+                <td>療程結束<strong>必須銜接抗骨流失藥物</strong>鎖住成果；Romosozumab 禁用於過去 1 年內心肌梗塞或中風者</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 兩個最重要的用藥安全紅線：</strong><br />
+          ① <strong>保骼麗（Denosumab）絕不能說停就停：</strong>若因故須停藥或改藥，務必提前回診由醫師安排接續藥物（如雙磷酸鹽），避免骨密度快速反彈流失。<br />
+          ② <strong>顎骨壞死 (ONJ) 與非典型股骨骨折：</strong>發生率極低（萬分之幾以下），多與長期使用、拔牙植牙或口腔感染有關；看牙醫請主動告知正在使用骨鬆藥物，勿自行停藥也勿拖延牙科治療。
+        </div>
+      </article>
+
+      <!-- ③ 台灣健保給付與自費費用差異 -->
+      <article id="cost" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 台灣健保給付與自費費用差異</h2>
+          <span class="tag">給付門檻與荷包考量</span>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:10px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">藥物／項目</th>
+                <th style="width:42%;">台灣健保給付方向（依健保署條文審核）</th>
+                <th style="width:36%;">常見需自費情境與負擔參考</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>雙磷酸鹽類／Denosumab／SERM</strong></td>
+                <td>主要給付於<strong>已發生髖部／脊椎骨折</strong>之次級預防，或符合最新健保規定之<strong>高風險骨鬆患者</strong>（須附 DXA 報告並依 T-score／風險門檻審核）。</td>
+                <td><strong>單純「骨質缺乏」無骨折</strong>或未達健保規定時須自費；口服藥每月約數百至千餘元，半年針劑自費每針約數千至上萬元不等。</td>
+              </tr>
+              <tr>
+                <td><strong>促造骨藥物（Romosozumab／Teriparatide）</strong></td>
+                <td>屬高價藥物，健保採<strong>事前審查</strong>，限符合極嚴重骨鬆（如 T-score ≤ -3.0 且多處骨折或一線治療失敗）者給付固定療程。</td>
+                <td>若未符合事前審查極高風險門檻但希望先快速造骨，自費每月費用約上萬至數萬元不等（視藥品與劑型而異）。</td>
+              </tr>
+              <tr>
+                <td><strong>維生素 D／鈣片保健品</strong></td>
+                <td>多數一般營養補充劑屬於自費日常保健（特定活性維生素 D 藥品依腎病等適應症開立）。</td>
+                <td>建議優先由天然飲食補鈣，不足再依藥師／醫師建議挑選合適劑量補充，勿過量避免結石。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-warn">
+          <strong>⚠️ 健保與自費提醒：</strong>近年台灣健保已逐步放寬部分初級預防（尚未骨折但高風險）條件，實際是否符合健保給付與各院所自費藥價，請由主治醫師依據您的完整 DXA 報告與病史為您查詢試算。
+        </div>
+      </article>
+
+      <!-- ④ ★ 您的病況檢核與價值觀澄清 -->
+      <article id="values" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 您的病況檢核與價值觀澄清（互動評估）</h2>
+          <span class="tag lifestyle">SDM 核心步驟</span>
+        </div>
+
+        <p style="margin-top:0;"><strong>第一步：勾選符合您目前情況的條件（若不確定可留白，預設全未勾選）：</strong></p>
+        <div class="cond-grid">
+          <label class="cond-card" for="cond-ostpenia">
+            <input id="cond-ostpenia" class="sdm-cond-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <span>檢查屬於「骨質缺乏 (-1.0 ～ -2.5)」且尚未骨折</span>
+          </label>
+          <label class="cond-card" for="cond-ostpor">
+            <input id="cond-ostpor" class="sdm-cond-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <span>已達「骨質疏鬆 (T-score ≤ -2.5)」或曾脊椎／髖部骨折</span>
+          </label>
+          <label class="cond-card" for="cond-dental">
+            <input id="cond-dental" class="sdm-cond-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <span>近半年內預計要「拔牙、植牙或口腔手術」</span>
+          </label>
+          <label class="cond-card" for="cond-gerd">
+            <input id="cond-gerd" class="sdm-cond-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <span>有嚴重胃食道逆流，或服藥後無法直立坐站 30 分鐘</span>
+          </label>
+          <label class="cond-card" for="cond-ckd">
+            <input id="cond-ckd" class="sdm-cond-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <span>合併中重度慢性腎臟病（eGFR &lt; 35）</span>
+          </label>
+          <label class="cond-card" for="cond-cv">
+            <input id="cond-cv" class="sdm-cond-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <span>過去 1 年內曾發生心肌梗塞或腦中風</span>
+          </label>
+        </div>
+
+        <div class="goal-toolbar">
+          <strong style="color:var(--lifestyle);">第二步：勾選您在選擇治療時最在意的考量（預設全不勾，將同步至 A4 決策單）：</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="valCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearBoneAll()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="val-B1">
+            <input id="val-B1" class="s-val-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <div>
+              <div class="goal-title">1. 最重視最強的預防骨折保護力</div>
+              <div class="goal-desc">曾有骨折或骨密度偏低，希望優先選擇防骨折效果最明確的藥物。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-B2">
+            <input id="val-B2" class="s-val-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <div>
+              <div class="goal-title">2. 在意費用，希望優先符合健保或低負擔</div>
+              <div class="goal-desc">想先確認健保給付資格，若需自費也希望選擇經濟負擔較可接受的方案。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-B3">
+            <input id="val-B3" class="s-val-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <div>
+              <div class="goal-title">3. 偏好半年或一年打一次針，不想每週空腹吃藥</div>
+              <div class="goal-desc">擔心忘記每週口服或無法配合吃藥後直立 30 分鐘的限制。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-B4">
+            <input id="val-B4" class="s-val-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <div>
+              <div class="goal-title">4. 擔心「不能隨意停針」與停針反彈骨折</div>
+              <div class="goal-desc">害怕無法準時每半年回診打針，傾向可安排藥物假期或停藥較安全的選項。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-B5">
+            <input id="val-B5" class="s-val-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <div>
+              <div class="goal-title">5. 想先從鈣、維生素 D、運動與定期追蹤開始</div>
+              <div class="goal-desc">目前屬低風險骨質缺乏，希望先落實生活護骨再評估是否用藥。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-B6">
+            <input id="val-B6" class="s-val-chk" type="checkbox" onchange="updateBoneGuidance()" />
+            <div>
+              <div class="goal-title">6. 重視口腔牙科與腸胃／血管用藥安全</div>
+              <div class="goal-desc">希望優先避開可能影響腸胃、牙科治療或心血管風險的選項。</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="sdm-suggest-box" id="sdmSuggestBox">
+          <strong>💬 建議優先與醫師討論的方向：</strong>勾選上方病況與在意考量後，系統會為您整理合適的門診討論重點。
+        </div>
+      </article>
+
+      <!-- ⑤ 決定傾向與門診討論清單 -->
+      <article id="decision" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 決定傾向與門診討論清單</h2>
+          <span class="tag">帶進診間問醫師</span>
+        </div>
+
+        <p style="margin-top:0;"><strong>您目前的決定傾向（單選，尚未決定也可以留白）：</strong></p>
+        <div class="lean-grid">
+          <label class="lean-card" for="lean-1">
+            <input id="lean-1" name="sdmLean" type="radio" value="傾向開始使用抗骨流失藥物（雙磷酸鹽或半年一次 Denosumab 保骼麗）" onchange="syncDecision()" />
+            <span><strong>傾向開始使用抗骨流失藥物</strong><br /><span style="font-size:0.82rem;color:var(--muted);">與醫師確認口服／半年針劑／年度點滴何者最適合</span></span>
+          </label>
+          <label class="lean-card" for="lean-2">
+            <input id="lean-2" name="sdmLean" type="radio" value="因骨折風險極高，想進一步評估是否適用促造骨藥物及後續銜接計畫" onchange="syncDecision()" />
+            <span><strong>想評估是否需要促造骨藥物</strong><br /><span style="font-size:0.82rem;color:var(--muted);">確認健保事前審查資格或自費方案及療程後銜接</span></span>
+          </label>
+          <label class="lean-card" for="lean-3">
+            <input id="lean-3" name="sdmLean" type="radio" value="傾向先完成牙科處理或確認 FRAX 骨折風險與健保／自費費用後再決定" onchange="syncDecision()" />
+            <span><strong>先處理牙科或確認風險與費用後再決定</strong><br /><span style="font-size:0.82rem;color:var(--muted);">待拔牙植牙完成或帶回估價與家人討論</span></span>
+          </label>
+          <label class="lean-card" for="lean-4">
+            <input id="lean-4" name="sdmLean" type="radio" value="目前傾向先落實足量鈣質、維生素 D、負重運動防跌，並定期追蹤 DXA" onchange="syncDecision()" />
+            <span><strong>先靠足量鈣、維生素 D 與運動定期追蹤</strong><br /><span style="font-size:0.82rem;color:var(--muted);">請醫師確認目前骨折風險是否允許先觀察追蹤</span></span>
+          </label>
+        </div>
+
+        <p style="margin-bottom:8px;"><strong>勾選您這次門診想問醫師的問題（將一併印在 A4 決策單第 2 頁）：</strong></p>
+        <div class="q-list">
+          <label class="q-item" for="q-1">
+            <input id="q-1" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>以我的骨密度 T-score 與病史，我的十年骨折風險（FRAX）屬於高風險嗎？建議一定要用藥嗎？</span>
+          </label>
+          <label class="q-item" for="q-2">
+            <input id="q-2" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>我符合哪些骨鬆藥物的健保給付條件？若需自費，每年或每個月的費用大約是多少？</span>
+          </label>
+          <label class="q-item" for="q-3">
+            <input id="q-3" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>我近期有看牙齒或拔牙／植牙計畫，需要先做完牙科處置再開始用藥嗎？</span>
+          </label>
+          <label class="q-item" for="q-4">
+            <input id="q-4" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>如果選擇打針（例如半年一次保骼麗或造骨針），療程要打多久？以後如果想停藥要怎麼銜接？</span>
+          </label>
+          <label class="q-item" for="q-5">
+            <input id="q-5" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>除了藥物，我每天鈣片和維生素 D 應該補多少劑量才不會過量或不足？</span>
+          </label>
+        </div>
+
+        <div style="text-align:right;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 決策討論單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：中華民國骨質疏鬆症學會 (TOA) 台灣成人骨質疏鬆症防治共識及指引｜本輔助單旨在促進醫病溝通，實際治療與處方請遵照醫師專業評估。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁醫病共享決策列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="骨質疏鬆與骨密度缺乏治療 A4 決策單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">骨質疏鬆與骨密度缺乏治療 SDM 決策單</h1>
+          <div class="ps-sub">依中華民國骨質疏鬆症學會指引編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          共同治療基石：<br />
+          <strong>足量鈣＋維生素 D＋負重防跌＋牙科把關</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>勾選之個人病況：</strong><span id="psCondText">尚未勾選（由醫師評估 DXA T-score、骨折史與 FRAX 風險）</span></span>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>一、五大治療選項實證效益、用法與健保／自費比較</span>
+          <span class="ps-block-sub">實際健保資格與自費藥價以健保署及各院所公告為準</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">治療選項</th>
+              <th style="width:19%;">適用對象</th>
+              <th style="width:23%;">主要防骨折效益</th>
+              <th style="width:17%;">用法／注意事項</th>
+              <th style="width:23%;">台灣健保／自費</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 非藥物基礎＋追蹤</strong></td>
+              <td>低風險骨質缺乏且無骨折史</td>
+              <td>鈣 1,000–1,200 mg、D 800–1,000 IU 與阻力運動防跌</td>
+              <td>每日落實；1–2 年追蹤 DXA</td>
+              <td>飲食與日常保健多為自費</td>
+            </tr>
+            <tr>
+              <td><strong>2. 雙磷酸鹽類</strong><br />口服／年度點滴</td>
+              <td>多數骨鬆患者一線（eGFR ≥ 30–35）</td>
+              <td>降脊椎約 40–70%、髖部約 40% 骨折</td>
+              <td>口服須<strong>空腹配白開水直立 30 分</strong>；極罕見 ONJ</td>
+              <td>符合骨折／高風險門檻有健保；骨質缺乏多自費</td>
+            </tr>
+            <tr>
+              <td><strong>3. Denosumab</strong><br />保骼麗 Prolia</td>
+              <td>骨鬆（<strong>腎臟病 CKD 亦可用</strong>）</td>
+              <td>降脊椎約 68%、髖部約 40% 骨折</td>
+              <td>每 6 個月打 1 針；<strong>不可無故延遲或自行停針</strong>（防反彈骨折）</td>
+              <td>符合健保門檻給付；未達門檻則自費</td>
+            </tr>
+            <tr>
+              <td><strong>4. SERM</strong><br />鈣穩 Raloxifene</td>
+              <td>停經後較年輕婦女</td>
+              <td>降脊椎骨折約 30–50%，助降乳癌風險</td>
+              <td>每日口服 1 顆；對髖部保護有限；增靜脈血栓風險</td>
+              <td>符合健保規範給付；餘自費</td>
+            </tr>
+            <tr>
+              <td><strong>5. 促造骨藥物</strong><br />益穩挺 / 骨穩</td>
+              <td>極高骨折風險／多發性骨折</td>
+              <td>促進新骨生成，快速提升骨密度</td>
+              <td>療程 12–24 月結束<strong>必須銜接抗骨流失藥</strong>；益穩挺禁於近 1 年心肌梗塞/中風</td>
+              <td>事前審查給付極嚴重骨鬆；未達條件自費負擔較高</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>骨質疏鬆與骨密度缺乏治療 SDM｜我的考量與門診討論</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>二、★ 我最在意的考量（價值觀澄清）</span>
+          <span class="ps-block-sub" id="psValSummary">請勾選您在意的考量</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-B1">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 最重視最強預防骨折保護力</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>希望優先選擇降低脊椎與髖部骨折證據最強之治療。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-B2">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 在意費用、優先評估健保給付</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>想先確認健保給付資格，或評估長期可負擔之自費方案。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-B3">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 偏好半年／一年打針免空腹吃藥</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>擔心忘記每週服藥或無法配合口服後直立 30 分鐘。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-B4">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 擔心不能隨意停針與反彈骨折</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>偏好停藥較安全或可依醫囑評估藥物假期之選項。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-B5">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 想先從鈣、維生素 D 與運動追蹤</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>屬低風險骨質缺乏時，願先加強飲食運動再評估用藥。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-B6">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 重視牙科、腸胃與血管安全</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>希望避開不適合腸胃、口腔手術或心血管病史之選項。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、決定傾向與門診提問清單</span></div>
+        <div style="font-size:12pt;margin-bottom:6pt;">
+          <strong>系統建議討論切入點：</strong><span id="psSuggestText">可依個人 DXA 數值、骨折風險、牙科規劃與用藥便利性和醫師討論。</span>
+        </div>
+        <div style="font-size:12pt;margin-bottom:6pt;">
+          <strong>我的決定傾向：</strong><span id="psLeanText">尚未決定（將於診間與醫師討論後決定）</span>
+        </div>
+        <div style="font-size:12pt;">
+          <strong>我想問醫師的問題：</strong>
+          <ul class="ps-list" id="psQuestionList">
+            <li>☐ 我的骨折風險 (FRAX) 屬於高風險嗎？是否建議用藥？符合健保給付條件嗎？</li>
+            <li>☐ 若使用針劑或口服藥，要治療多久？看牙醫或想停藥時該注意什麼？</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title"><span>四、醫師建議與回家和家人討論備忘欄</span></div>
+        <table class="ps-log-table">
+          <tbody>
+            <tr><th style="width:28%;">本次 DXA T 值／醫師建議方案</th><td style="width:72%;"></td></tr>
+            <tr><th>每日鈣／維生素 D 劑量與牙科備註</th><td></td></tr>
+            <tr><th>下次打針／回診追蹤或費用備忘</th><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function updateBoneGuidance() {
+      const isOstpenia = document.getElementById("cond-ostpenia").checked;
+      const isOstpor = document.getElementById("cond-ostpor").checked;
+      const hasDental = document.getElementById("cond-dental").checked;
+      const hasGerd = document.getElementById("cond-gerd").checked;
+      const hasCkd = document.getElementById("cond-ckd").checked;
+      const hasCv = document.getElementById("cond-cv").checked;
+
+      document.querySelectorAll(".sdm-cond-chk").forEach((chk) => {
+        const card = chk.closest(".cond-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+      });
+
+      const condLabels = [];
+      if (isOstpenia) condLabels.push("骨質缺乏無骨折");
+      if (isOstpor) condLabels.push("骨質疏鬆或曾骨折");
+      if (hasDental) condLabels.push("半年內拔牙／植牙");
+      if (hasGerd) condLabels.push("胃食道逆流／無法直立 30 分");
+      if (hasCkd) condLabels.push("慢性腎臟病 eGFR < 35");
+      if (hasCv) condLabels.push("近 1 年曾心肌梗塞／中風");
+      document.getElementById("psCondText").textContent =
+        condLabels.length > 0 ? condLabels.join("、") : "尚未勾選（由醫師評估 DXA T-score、骨折史與 FRAX 風險）";
+
+      let valCount = 0;
+      document.querySelectorAll(".s-val-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("val-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) valCount++;
+      });
+      document.getElementById("valCountBadge").textContent = "已選 " + valCount + " 項";
+      document.getElementById("psValSummary").textContent = valCount > 0
+        ? "已勾選 " + valCount + " 項在意考量（黑粗框標示）"
+        : "請勾選您在意的考量";
+
+      const b1 = document.getElementById("val-B1").checked;
+      const b2 = document.getElementById("val-B2").checked;
+      const b3 = document.getElementById("val-B3").checked;
+      const b4 = document.getElementById("val-B4").checked;
+      const b5 = document.getElementById("val-B5").checked;
+
+      const hints = [];
+      if (isOstpenia && !isOstpor && b5) {
+        hints.push("若屬低骨折風險之「骨質缺乏」，可先與醫師計算 <strong>FRAX 風險</strong>，若未達治療門檻可先落實足量鈣質、維生素 D 與負重運動並定期追蹤。");
+      }
+      if (isOstpor || b1) {
+        hints.push("已達骨鬆或重視強效防骨折時，可討論一線抗骨流失藥（<strong>雙磷酸鹽</strong>或 <strong>Denosumab 保骼麗</strong>），若屬極高風險可進一步評估<strong>促造骨藥物</strong>。");
+      }
+      if (hasDental) {
+        hints.push("因近期預計拔牙或植牙，建議<strong>先完成口腔牙科治療並待傷口癒合</strong>，再由醫師決定何時啟動雙磷酸鹽或 Denosumab（或評估不受 ONJ 影響的選項）。");
+      }
+      if (hasGerd || b3) {
+        hints.push("因胃食道逆流或偏好免每週空腹服藥，較不適合每週口服雙磷酸鹽，可優先討論<strong>半年皮下注射 Denosumab 或年度靜脈點滴雙磷酸鹽</strong>。");
+      }
+      if (hasCkd) {
+        hints.push("因合併 eGFR &lt; 35 之慢性腎臟病，雙磷酸鹽類通常須避用，<strong>Denosumab 保骼麗</strong>較不受腎功能限制（須留意補鈣防低血鈣並準時施打）。");
+      }
+      if (hasCv) {
+        hints.push("提醒：過去 1 年內曾發生心肌梗塞或腦中風者，<strong>禁用 Romosozumab（益穩挺）</strong>，請與醫師討論其他安全護骨選項。");
+      }
+      if (b4) {
+        hints.push("若擔心無法準時每半年打針或憂心停針反彈骨折，雙磷酸鹽（滿 3–5 年可評估藥物假期）較不具停藥急遽反彈風險；若用 Denosumab 則須嚴守每 6 個月施打並預留銜接計畫。");
+      }
+      if (b2) {
+        hints.push("費用方面可請醫師先檢核最新健保給付門檻；若為自費預防，可一併比較年度點滴、每週口服或半年針劑之長期預算。");
+      }
+
+      const suggestBox = document.getElementById("sdmSuggestBox");
+      const psSuggest = document.getElementById("psSuggestText");
+      if (hints.length === 0) {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師討論的方向：</strong>勾選上方病況與在意考量後，系統會為您整理合適的門診討論重點。";
+        psSuggest.textContent = "可依個人 DXA 數值、骨折風險、牙科規劃與用藥便利性和醫師討論。";
+      } else {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師討論的方向：</strong><ul style='margin:6px 0 0;padding-left:20px;'>" +
+          hints.map((h) => "<li>" + h + "</li>").join("") + "</ul>";
+        psSuggest.innerHTML = hints.join(" ");
+      }
+    }
+
+    function syncDecision() {
+      let leanVal = "";
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        const card = r.closest(".lean-card");
+        if (card) card.classList.toggle("selected", r.checked);
+        if (r.checked) leanVal = r.value;
+      });
+      document.getElementById("psLeanText").textContent =
+        leanVal || "尚未決定（將於診間與醫師討論後決定）";
+
+      const selectedQs = [];
+      document.querySelectorAll(".sdm-q-chk").forEach((chk) => {
+        const item = chk.closest(".q-item");
+        if (item) item.classList.toggle("selected", chk.checked);
+        if (chk.checked && item) {
+          const span = item.querySelector("span");
+          if (span) selectedQs.push(span.textContent);
+        }
+      });
+
+      const qList = document.getElementById("psQuestionList");
+      if (selectedQs.length === 0) {
+        qList.innerHTML =
+          "<li>☐ 我的骨折風險 (FRAX) 屬於高風險嗎？是否建議用藥？符合健保給付條件嗎？</li>" +
+          "<li>☐ 若使用針劑或口服藥，要治療多久？看牙醫或想停藥時該注意什麼？</li>";
+      } else {
+        qList.innerHTML = selectedQs.map((q) => "<li>☑ " + q + "</li>").join("");
+      }
+    }
+
+    function clearBoneAll() {
+      document.querySelectorAll(".sdm-cond-chk, .s-val-chk, .sdm-q-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        r.checked = false;
+      });
+      updateBoneGuidance();
+      syncDecision();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    initScrollSpy();
+    updateBoneGuidance();
+    syncDecision();
+  </script>
+</body>
+</html>

@@ -21,7 +21,7 @@ index.html                              —— 首頁（科別分類、頁面類
 ├── modules/ckd-nutrition.html          —— 慢性腎臟病分期營養攝取建議         [已完成]
 ├── modules/ckd-meds-sdm.html           —— 慢性腎臟病護腎與自費藥物 SDM       [已完成]
 ├── modules/diabetes-nutrition.html     —— 糖尿病個人化營養建議               [已完成]
-├── modules/osteoporosis-sdm.html       —— 骨質疏鬆與骨密度缺乏治療 SDM       [規劃中]
+├── modules/osteoporosis-sdm.html       —— 骨質疏鬆與骨密度缺乏治療 SDM       [已完成]
 ├── modules/flu-vaccine-sdm.html        —— 流感疫苗選擇 SDM 與接種注意事項    [規劃中]
 └── modules/zoster-vaccine.html         —— 帶狀皰疹疫苗接種建議與注意事項     [規劃中]
 ```
@@ -50,7 +50,7 @@ index.html                              —— 首頁（科別分類、頁面類
 | **Phase 3** | 腎臟泌尿 | 營養專篇 | **慢性腎臟病分期營養攝取建議** | KDIGO 2024 / KDOQI / 國健署飲食指引 | 依期別試算每日蛋白質與熱量、禁用低鈉鹽、無機磷與川燙去鉀實戰 |
 | **Phase 3** | 腎臟泌尿 | 醫病共享決策 SDM | **慢性腎臟病護腎與自費藥物 SDM** | KDIGO 2024 / FLOW / 台灣健保給付規範 | SGLT2i、Finerenone、AST-120、Semaglutide 實證效益、健保／自費差異與價值澄清 |
 | **Phase 3** | 內分泌與代謝 | 營養專篇 | **糖尿病個人化營養建議** | DAROC / ADA 營養照護指引 | 211 餐盤與進食順序、熱量／醣類份數試算、隱藏澱粉辨識與台灣外食實戰 |
-| 規劃中 | 骨關節與骨鬆 | 醫病共享決策 SDM | 骨質疏鬆與骨密度缺乏治療 SDM | 中華民國骨質疏鬆症學會指引 | 雙磷酸鹽、Denosumab、Romosozumab、骨鬆針劑與口服選擇 SDM |
+| **Phase 3** | 骨關節與骨鬆 | 醫病共享決策 SDM | **骨質疏鬆與骨密度缺乏治療 SDM** | 中華民國骨質疏鬆症學會指引 | 評估骨折風險與鈣＋維生素 D 基礎、比較雙磷酸鹽／Denosumab／SERM／促造骨藥物、停針反彈與牙科把關 |
 | 規劃中 | 預防保健與疫苗 | 醫病共享決策 SDM | 流感疫苗選擇 SDM 與注意事項 | 台灣疾管署 ACIP 流感疫苗指引 | 一般四價／雞蛋培養 vs 細胞培養、佐劑加強型、高劑量抗原比較與接種後照護 |
 | 規劃中 | 預防保健與疫苗 | 疫苗專區 | 帶狀皰疹疫苗接種建議與注意事項 | 台灣皮蛇防治／ACIP 成人疫苗指引 | 重組次單位疫苗 (RZV) 兩劑間隔、保護力、自費評估與常見局部反應 |
 
