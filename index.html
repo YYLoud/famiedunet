@@ -151,6 +151,23 @@
       justify-content: space-between;
     }
 
+    .type-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #E5E7EB;
+    }
+
+    .type-bar-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
     .cat-pills {
       display: flex;
       flex-wrap: wrap;
@@ -181,6 +198,32 @@
       background: var(--primary);
       color: #FFFFFF;
       border-color: var(--primary);
+    }
+
+    .type-pill {
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #F9FAFB;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .type-pill:hover {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-color: var(--lifestyle-accent);
+    }
+
+    .type-pill.active {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
     }
 
     .result-meta {
@@ -222,6 +265,13 @@
       margin-bottom: 8px;
     }
 
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
     .cat-tag {
       font-size: 0.74rem;
       font-weight: 700;
@@ -229,6 +279,16 @@
       border-radius: 6px;
       background: var(--card-soft, var(--primary-soft));
       color: var(--card-accent, var(--primary));
+    }
+
+    .type-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #F3F4F6;
+      color: #374151;
+      border: 1px solid #D1D5DB;
     }
 
     .status-badge {
@@ -382,7 +442,12 @@
 
       <div class="category-bar">
         <div class="cat-pills" id="categoryPills"></div>
-        <div class="result-meta" id="resultCount">顯示 6 / 6 個主題</div>
+        <div class="result-meta" id="resultCount">顯示 12 / 12 個主題</div>
+      </div>
+
+      <div class="type-bar" aria-label="頁面類型篩選">
+        <span class="type-bar-label">類型：</span>
+        <div class="cat-pills" id="typePills"></div>
       </div>
     </section>
 
@@ -400,7 +465,17 @@
       "三高與心血管",
       "內分泌與代謝",
       "肝膽腸胃",
-      "腎臟泌尿"
+      "腎臟泌尿",
+      "骨關節與骨鬆",
+      "預防保健與疫苗"
+    ];
+
+    const CONTENT_TYPES = [
+      "全部類型",
+      "疾病衛教",
+      "營養專篇",
+      "醫病共享決策 SDM",
+      "疫苗專區"
     ];
 
     const TOPICS = [
@@ -409,6 +484,7 @@
         title: "高血壓",
         abbr: "HTN Hypertension",
         category: "三高與心血管",
+        type: "疾病衛教",
         guideline: "2022 TSOC / THS 高血壓指引",
         lifestyle: "S-ABCDE（限鈉、限酒、減重、戒菸、得舒飲食、運動）＋722 量測",
         keywords: ["722", "S-ABCDE", "減鹽", "得舒", "收縮壓", "舒張壓", "130/80"],
@@ -423,6 +499,7 @@
         title: "糖尿病",
         abbr: "DM Diabetes",
         category: "內分泌與代謝",
+        type: "疾病衛教",
         guideline: "DAROC 糖尿病臨床照護指引",
         lifestyle: "211 餐盤、醣類份量控制、餐後運動與體重管理",
         keywords: ["血糖", "HbA1c", "糖化血色素", "211", "低血糖", "15-15"],
@@ -437,6 +514,7 @@
         title: "高血脂",
         abbr: "Dyslipidemia LDL",
         category: "三高與心血管",
+        type: "疾病衛教",
         guideline: "台灣血脂管理臨床路徑共識",
         lifestyle: "好油換壞油、水溶性纖維、戒糖酒、有氧運動與減重",
         keywords: ["膽固醇", "三酸甘油酯", "LDL", "TG", "Statin", "紅麴", "蛋黃", "雞蛋"],
@@ -451,6 +529,7 @@
         title: "高尿酸與痛風",
         abbr: "Hyperuricemia Gout UA",
         category: "內分泌與代謝",
+        type: "疾病衛教",
         guideline: "台灣痛風與高尿酸血症診治指引",
         lifestyle: "足量喝水、戒果糖含糖飲與啤酒、豆腐香菇安心吃、溫和減重",
         keywords: ["尿酸", "痛風", "普林", "果糖", "啤酒", "豆腐", "痛風石", "HLA-B*5801"],
@@ -465,6 +544,7 @@
         title: "脂肪肝 (MASLD)",
         abbr: "MASLD NAFLD Fatty Liver",
         category: "肝膽腸胃",
+        type: "疾病衛教",
         guideline: "TASL / EASL / AASLD 指引",
         lifestyle: "減重 5–10%、地中海飲食、戒含糖果糖飲、有氧＋肌力、無糖黑咖啡",
         keywords: ["脂肪肝", "肝指數", "減重", "地中海飲食", "FIB-4", "MASH", "黑咖啡", "果糖", "Silymarin", "水飛薊素"],
@@ -479,6 +559,7 @@
         title: "慢性腎臟病 (CKD)",
         abbr: "CKD Chronic Kidney Disease",
         category: "腎臟泌尿",
+        type: "疾病衛教",
         guideline: "KDIGO 2024 / 台灣腎臟醫學會指引",
         lifestyle: "低鈉(禁用低鈉鹽)、分期調整蛋白質、控磷鉀、嚴禁楊桃與 NSAIDs",
         keywords: ["腎臟", "eGFR", "UACR", "蛋白尿", "洗腎", "NSAIDs", "楊桃", "泡水高貧倦", "SGLT2"],
@@ -487,15 +568,115 @@
         themeDark: "#0E4456",
         themeSoft: "#ECFEFF",
         href: "modules/ckd.html"
+      },
+      {
+        id: "ckd-nutrition",
+        title: "慢性腎臟病分期營養建議",
+        abbr: "CKD Nutrition Protein Potassium Phosphorus",
+        category: "腎臟泌尿",
+        type: "營養專篇",
+        focusLabel: "營養重點：",
+        guideline: "KDIGO 2024 / KDOQI 營養指引",
+        lifestyle: "依第 1–5 期與洗腎調整蛋白質克數、禁用低鈉鹽、避無機磷與蔬菜川燙去鉀",
+        keywords: ["腎臟病飲食", "低蛋白", "高鉀", "血磷", "低鈉鹽", "川燙", "外食", "eGFR", "洗腎"],
+        status: "live",
+        themeColor: "#155E75",
+        themeDark: "#0E4456",
+        themeSoft: "#ECFEFF",
+        href: "modules/ckd-nutrition.html"
+      },
+      {
+        id: "ckd-meds-sdm",
+        title: "慢性腎臟病護腎與自費藥物 SDM",
+        abbr: "CKD SDM SGLT2i Finerenone AST-120 Semaglutide",
+        category: "腎臟泌尿",
+        type: "醫病共享決策 SDM",
+        focusLabel: "決策重點：",
+        guideline: "KDIGO 2024 / FLOW / 健保給付共識",
+        lifestyle: "比較 SGLT2i、Finerenone、AST-120 與 Semaglutide 實證效益、健保／自費差異與價值澄清",
+        keywords: ["SDM", "自費", "SGLT2i", "finerenone", "AST-120", "Kremezin", "克裏美淨", "semaglutide", "腸泌素", "護腎"],
+        status: "live",
+        themeColor: "#155E75",
+        themeDark: "#0E4456",
+        themeSoft: "#ECFEFF",
+        href: "modules/ckd-meds-sdm.html"
+      },
+      {
+        id: "diabetes-nutrition",
+        title: "糖尿病個人化營養建議",
+        abbr: "DM Nutrition Carb Counting 211",
+        category: "內分泌與代謝",
+        type: "營養專篇",
+        focusLabel: "營養重點：",
+        guideline: "DAROC / ADA 營養照護指引",
+        lifestyle: "211 餐盤實作、六大類醣類代換份數試算、外食順序與低血糖點心準備",
+        keywords: ["糖尿病飲食", "211餐盤", "醣類計算", "GI值", "水果份量", "代糖", "外食"],
+        status: "soon",
+        themeColor: "#3730A3",
+        themeDark: "#251F75",
+        themeSoft: "#EEF2FF",
+        href: "modules/diabetes-nutrition.html"
+      },
+      {
+        id: "osteoporosis-sdm",
+        title: "骨質疏鬆與骨密度缺乏治療 SDM",
+        abbr: "Osteoporosis Osteopenia BMD DXA SDM",
+        category: "骨關節與骨鬆",
+        type: "醫病共享決策 SDM",
+        focusLabel: "決策重點：",
+        guideline: "中華民國骨質疏鬆症學會指引",
+        lifestyle: "評估骨折風險與鈣＋維生素 D 基礎、比較口服雙磷酸鹽／針劑療效、牙科評估與健保／自費選項",
+        keywords: ["骨鬆", "骨質疏鬆", "DXA", "T-score", "Denosumab", "Prolia", "雙磷酸鹽", "Evenity", "SDM"],
+        status: "soon",
+        themeColor: "#6B21A8",
+        themeDark: "#4C1D95",
+        themeSoft: "#F5F3FF",
+        href: "modules/osteoporosis-sdm.html"
+      },
+      {
+        id: "flu-vaccine-sdm",
+        title: "流感疫苗選擇 SDM 與接種注意事項",
+        abbr: "Influenza Flu Vaccine Adjuvanted High-dose SDM",
+        category: "預防保健與疫苗",
+        type: "醫病共享決策 SDM",
+        focusLabel: "決策重點：",
+        guideline: "台灣疾管署 ACIP 流感疫苗指引",
+        lifestyle: "比較公費／自費四價（雞蛋培養 vs 細胞培養）、佐劑加強型與高劑量抗原差異及接種後照護",
+        keywords: ["流感疫苗", "佐劑", "抗原加強", "高劑量", "細胞培養", "公費", "自費", "副作用", "SDM"],
+        status: "soon",
+        themeColor: "#166534",
+        themeDark: "#14532D",
+        themeSoft: "#DCFCE7",
+        href: "modules/flu-vaccine-sdm.html"
+      },
+      {
+        id: "zoster-vaccine",
+        title: "帶狀皰疹疫苗接種建議與注意事項",
+        abbr: "Herpes Zoster Shingles RZV Shingrix",
+        category: "預防保健與疫苗",
+        type: "疫苗專區",
+        focusLabel: "疫苗重點：",
+        guideline: "台灣皮蛇防治 / ACIP 成人疫苗指引",
+        lifestyle: "重組次單位疫苗 (RZV) 兩劑間隔 2–6 個月、高風險族群建議、自費考量與局部反應照護",
+        keywords: ["帶狀皰疹", "皮蛇", "Shingrix", "RZV", "兩劑", "神經痛", "自費疫苗"],
+        status: "soon",
+        themeColor: "#166534",
+        themeDark: "#14532D",
+        themeSoft: "#DCFCE7",
+        href: "modules/zoster-vaccine.html"
       }
     ];
 
     let activeCategory = "全部";
+    let activeType = "全部類型";
 
-    function filterTopics(topics, { category, query, onlyLive }) {
+    function filterTopics(topics, { category, type, query, onlyLive }) {
       const q = (query || "").trim().toLowerCase();
       return topics.filter((item) => {
         if (category && category !== "全部" && item.category !== category) {
+          return false;
+        }
+        if (type && type !== "全部類型" && item.type !== type) {
           return false;
         }
         if (onlyLive && item.status !== "live") {
@@ -506,6 +687,7 @@
           item.title,
           item.abbr,
           item.category,
+          item.type,
           item.guideline,
           item.lifestyle,
           ...(item.keywords || [])
@@ -534,11 +716,32 @@
       });
     }
 
+    function renderTypes() {
+      const bar = document.getElementById("typePills");
+      bar.innerHTML = "";
+      CONTENT_TYPES.forEach((tName) => {
+        const count = tName === "全部類型"
+          ? TOPICS.length
+          : TOPICS.filter((t) => t.type === tName).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "type-pill" + (activeType === tName ? " active" : "");
+        btn.textContent = tName + " (" + count + ")";
+        btn.onclick = () => {
+          activeType = tName;
+          renderTypes();
+          applyFilters();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
     function applyFilters() {
       const query = document.getElementById("searchInput").value;
       const onlyLive = document.getElementById("onlyLiveChk").checked;
       const filtered = filterTopics(TOPICS, {
         category: activeCategory,
+        type: activeType,
         query,
         onlyLive
       });
@@ -564,18 +767,22 @@
         const styleAttr = item.themeColor
           ? ' style="--card-accent:' + item.themeColor + ';--card-dark:' + (item.themeDark || item.themeColor) + ';--card-soft:' + (item.themeSoft || '#F3FBF9') + ';"'
           : '';
+        const focusLabel = item.focusLabel || "非藥物重點：";
         return (
           '<article class="topic-card ' + (isLive ? 'is-live' : '') + '"' + styleAttr + '>' +
             '<div>' +
               '<div class="card-meta">' +
-                '<span class="cat-tag">' + item.category + '</span>' +
+                '<div class="card-badges">' +
+                  '<span class="cat-tag">' + item.category + '</span>' +
+                  '<span class="type-tag">' + item.type + '</span>' +
+                '</div>' +
                 '<span class="status-badge ' + (isLive ? 'status-live' : 'status-soon') + '">' +
-                  (isLive ? '已上線' : '第二階段') +
+                  (isLive ? '已上線' : '規劃中') +
                 '</span>' +
               '</div>' +
               '<h2>' + item.title + '</h2>' +
               '<div class="topic-guideline">' + item.guideline + '</div>' +
-              '<div class="topic-focus"><strong>非藥物重點：</strong>' + item.lifestyle + '</div>' +
+              '<div class="topic-focus"><strong>' + focusLabel + '</strong>' + item.lifestyle + '</div>' +
             '</div>' +
             actionHtml +
           '</article>'
@@ -585,13 +792,16 @@
 
     function resetFilters() {
       activeCategory = "全部";
+      activeType = "全部類型";
       document.getElementById("searchInput").value = "";
       document.getElementById("onlyLiveChk").checked = false;
       renderCategories();
+      renderTypes();
       applyFilters();
     }
 
     renderCategories();
+    renderTypes();
     applyFilters();
   </script>
 </body>

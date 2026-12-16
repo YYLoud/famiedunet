@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>慢性腎臟病分期營養攝取建議｜KDIGO 2024 / KDOQI 指引</title>
+  <style>
+    :root {
+      --primary: #155E75;
+      --primary-dark: #0E4456;
+      --primary-soft: #ECFEFF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(14, 68, 86, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(21, 94, 117, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #0E7490 65%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    /* 期別切換與對照表 */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .stage-tab {
+      min-height: 54px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .stage-tab span {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stage-tab:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .stage-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .stage-tab.active span {
+      color: #E0F2FE;
+    }
+
+    .stage-detail-box {
+      background: var(--primary-soft);
+      border: 1.5px solid #99E2EE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .data-table tr.row-highlight td {
+      background: #F0FDFA;
+      font-weight: 600;
+    }
+
+    /* 互動試算器 */
+    .calc-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 15px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .calc-result {
+      background: #FFFFFF;
+      border: 1.5px solid #99E2EE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .calc-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .metric-box {
+      background: var(--primary-soft);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.86rem;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    /* 紅綠燈與外食卡片 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* 個人化勾選處方 */
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 9pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 6pt 10pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8pt;
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 9pt;
+      font-size: 12pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 9pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 6pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 7pt 9pt;
+      background: #FFFFFF;
+      font-size: 12pt;
+      line-height: 1.48;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 3pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 9pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+
+    .ps-list li {
+      margin-bottom: 4pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .stage-tabs,
+      .calc-grid,
+      .calc-metrics,
+      .grid-2,
+      .grid-3,
+      .goal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>慢性腎臟病營養</h2>
+          <span>KDIGO 2024 / KDOQI 指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#stages" data-section="stages">① 分期營養總覽</a>
+          <a class="nav-link" href="#calculator" data-section="calculator">② 蛋白質與熱量試算</a>
+          <a class="nav-link" href="#electrolytes" data-section="electrolytes">③ 鈉磷鉀與水分管理</a>
+          <a class="nav-link lifestyle-link" href="#practice" data-section="practice">④ ★ 外食與個人處方</a>
+          <a class="nav-link" href="#myths" data-section="myths">⑤ 常見迷思與追蹤</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="ckd.html">← 慢性腎臟病總覽</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">營養專篇｜KDIGO 2024 暨 KDOQI 慢性腎臟病臨床營養指引</span>
+        <h1>慢性腎臟病 (CKD) 分期營養攝取建議</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">核心原則：<strong>依期別調整蛋白質</strong></div>
+          <div class="kpi-pill">熱量必須夠：<strong>25–35 kcal/kg</strong>（防肌少）</div>
+          <div class="kpi-pill">共同原則：<strong>低鈉少鹽・禁用低鈉鹽</strong></div>
+          <div class="kpi-pill">絕對禁忌：<strong>嚴禁吃楊桃</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 腎臟病期別分層營養總覽 -->
+      <article id="stages" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 腎臟病期別分層營養總覽</h2>
+          <span class="tag">分期吃才對</span>
+        </div>
+        <p style="margin-top:0;">腎友不是「一確診就不能吃肉」，也不是「洗腎了還要低蛋白質」。請點選病患目前的腎功能階段查看重點（未洗腎期減少含氮廢物負擔；洗腎後反而需要補充蛋白質）：</p>
+
+        <div class="stage-tabs" role="group" aria-label="腎臟病期別選擇">
+          <button type="button" class="stage-tab" data-stage="s12" onclick="selectStage('s12')">
+            Stage 1–2（eGFR ≥ 60）
+            <span>早期護腎・控制三高</span>
+          </button>
+          <button type="button" class="stage-tab" data-stage="s3" onclick="selectStage('s3')">
+            Stage 3a–3b（eGFR 30–59）
+            <span>中度腎損・溫和控蛋白質</span>
+          </button>
+          <button type="button" class="stage-tab" data-stage="s45" onclick="selectStage('s45')">
+            Stage 4–5 未洗腎（eGFR &lt; 30）
+            <span>重度腎損・嚴謹低蛋白質＋高熱量</span>
+          </button>
+          <button type="button" class="stage-tab" data-stage="dialysis" onclick="selectStage('dialysis')">
+            透析期（血液／腹膜透析）
+            <span>洗腎流失多・需高蛋白質</span>
+          </button>
+        </div>
+
+        <div class="stage-detail-box" id="stageDetailBox">
+          請點選上方任一腎臟病期別卡片，系統將標示該期專屬的蛋白質、鈉、磷、鉀與水分重點。
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">腎病階段</th>
+                <th style="width:20%;">每日蛋白質（g/kg）</th>
+                <th style="width:16%;">每日熱量</th>
+                <th style="width:14%;">鈉（鹽分）</th>
+                <th style="width:16%;">磷／鉀原則</th>
+                <th style="width:16%;">水分原則</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-s12">
+                <td><strong>Stage 1–2</strong><br /><span style="font-size:0.78rem;color:var(--muted);">eGFR ≥ 60</span></td>
+                <td><strong>0.8–1.0 g/kg</strong><br />避免大魚大肉與高蛋白粉（不需刻意低蛋白）</td>
+                <td>維持理想體重<br />25–30 kcal/kg</td>
+                <td>限鹽 &lt; 5 g/天<br />（禁用低鈉鹽）</td>
+                <td>正常飲食；少加工無機磷</td>
+                <td>無水腫可適量飲水（約 1,500–2,000 mL）</td>
+              </tr>
+              <tr id="row-s3">
+                <td><strong>Stage 3a–3b</strong><br /><span style="font-size:0.78rem;color:var(--muted);">eGFR 30–59</span></td>
+                <td><strong>0.8 g/kg</strong><br />優先選魚、蛋、豆、白肉等優質蛋白質</td>
+                <td>25–35 kcal/kg<br />（不可挨餓減重）</td>
+                <td>限鹽 &lt; 5 g/天<br />少喝湯與醬料</td>
+                <td>避開無機磷加工品；依抽血決定是否限鉀</td>
+                <td>無水腫與少尿者正常喝水</td>
+              </tr>
+              <tr id="row-s45">
+                <td><strong>Stage 4–5（未洗腎）</strong><br /><span style="font-size:0.78rem;color:var(--muted);">eGFR &lt; 30</span></td>
+                <td><strong>0.6–0.8 g/kg</strong><br />（依醫囑及營養師評估，可搭配低蛋白澱粉與酮酸）</td>
+                <td><strong>30–35 kcal/kg</strong><br />熱量不足會消耗肌肉！</td>
+                <td>嚴格控鹽 &lt; 5 g/天</td>
+                <td>限制高磷食物；血鉀偏高時需川燙去鉀</td>
+                <td>若有水腫／少尿，依尿量調整飲水</td>
+              </tr>
+              <tr id="row-dialysis">
+                <td><strong>透析期（洗腎）</strong><br /><span style="font-size:0.78rem;color:var(--muted);">HD / PD</span></td>
+                <td><strong>1.0–1.2 g/kg</strong><br />洗腎會流失胺基酸，務必補充足夠蛋白質！</td>
+                <td>30–35 kcal/kg<br />（腹膜透析需計入透析液糖分熱量）</td>
+                <td>限鹽防口渴與體重暴增</td>
+                <td>嚴格控磷（常須配合磷結合劑）與控鉀</td>
+                <td>依每日尿量＋500–700 mL 控水（兩次洗腎間增重 &lt; 乾體重 5%）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ② 每日蛋白質與熱量試算 -->
+      <article id="calculator" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 每日蛋白質與熱量試算（診間互動工具）</h2>
+          <span class="tag">換算豆魚蛋肉份數</span>
+        </div>
+        <p style="margin-top:0;">輸入病患的<strong>標準／目標體重</strong>與<strong>腎病期別</strong>，即時換算每日蛋白質建議量（<strong>1 份豆魚蛋肉類 ≈ 7 克蛋白質</strong>，例如 1 顆雞蛋、半盒嫩豆腐、約 3 指寬魚肉）：</p>
+
+        <div class="calc-panel">
+          <div class="calc-grid">
+            <div class="field-group">
+              <label for="weightInput">標準／目標體重（公斤 kg）</label>
+              <input id="weightInput" class="field-input" type="number" min="30" max="150" step="0.5" placeholder="請輸入體重（例如 60）" oninput="updateNutritionCalc()" />
+            </div>
+            <div class="field-group">
+              <label for="stageSelect">目前慢性腎臟病期別</label>
+              <select id="stageSelect" class="field-select" onchange="onStageSelectChange()">
+                <option value="">-- 請選擇腎病期別 --</option>
+                <option value="s12">Stage 1–2（eGFR ≥ 60）</option>
+                <option value="s3">Stage 3a–3b（eGFR 30–59）</option>
+                <option value="s45">Stage 4–5 未洗腎（eGFR &lt; 30）</option>
+                <option value="dialysis">透析期（血液／腹膜透析）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <strong id="calcHeadline">請選擇期別並輸入體重以試算每日營養目標</strong>
+              <div id="calcNote" style="font-size:0.86rem;color:var(--muted);margin-top:2px;">
+                提醒：實際蛋白質克數應包含主食米飯麵條中的植物性蛋白質（約占每日 1/4–1/3），其餘分配給豆魚蛋肉類。
+              </div>
+            </div>
+            <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+
+            <div class="calc-metrics" id="calcMetrics" style="display:none;">
+              <div class="metric-box">
+                每日蛋白質總量
+                <strong id="metricProtein">-</strong>
+              </div>
+              <div class="metric-box">
+                約合豆魚蛋肉類
+                <strong id="metricPortions">-</strong>
+              </div>
+              <div class="metric-box">
+                每日熱量建議
+                <strong id="metricCalories">-</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 鈉、磷、鉀與水分紅綠燈管理 -->
+      <article id="electrolytes" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 鈉、磷、鉀與水分紅綠燈管理</h2>
+          <span class="tag">避開隱形地雷</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>🧂 鈉與鹽分：禁用低鈉鹽</h3>
+            <ul>
+              <li><strong>每日鹽分 &lt; 5 克</strong>（約 1 平茶匙食鹽，含鈉 &lt; 2,000 mg）。</li>
+              <li><strong>嚴禁「低鈉鹽／美味鹽」：</strong>這類鹽用氯化鉀取代氯化鈉，腎友食用恐引發致命<strong>高血鉀</strong>。</li>
+              <li><strong>減鈉訣竅：</strong>改用蔥、薑、蒜、九層塔、檸檬、白醋提味；湯底與沾醬是最大鈉來源。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>🦴 磷的控管：先戒「無機磷」</h3>
+            <ul>
+              <li><strong>無機磷（吸收率 90–100%）：</strong>香腸、火腿、貢丸、火鍋料、泡麵、可樂、三合一咖啡、起司加工品，優先完全避開。</li>
+              <li><strong>天然有機磷（吸收率 40–60%）：</strong>全穀雜糧、堅果、蛋黃、乳製品；第 4–5 期或血磷高時需減量。</li>
+              <li><strong>磷結合劑吃法：</strong>醫師開立之降磷藥須<strong>與食物一起吃（或咬碎隨第一口飯服下）</strong>才有效，空腹吃無效。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>🍌 鉀的控管：先看抽血再減鉀</h3>
+            <ul>
+              <li><strong>早期（Stage 1–3a）且血鉀正常：</strong>不需刻意避開天然蔬果（多吃蔬果反而有助抗發炎與控血壓）。</li>
+              <li><strong>Stage 3b–5 或血鉀 &gt; 5.0 mmol/L：</strong>
+                蔬菜<strong>先切小段、滾水川燙 3–5 分鐘、倒掉菜湯</strong>再拌油炒；不喝精力湯、肉湯、蔬菜湯、雞精與中藥湯。</li>
+              <li><strong>高鉀水果減量：</strong>香蕉、奇異果、木瓜、小番茄、哈密瓜、榴槤；可改選蘋果、水梨、蓮霧適量分次吃。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>💧 水分：看尿量與水腫決定</h3>
+            <ul>
+              <li><strong>無水腫、尿量正常：</strong>適量喝白開水（約 1,500–2,000 mL），有助預防泌尿道感染與結石。</li>
+              <li><strong>已有腳踝水腫、喘或尿量減少：</strong>不可猛灌水！需每天量體重，飲水量（含湯、飲料、稀飯水）應依醫囑限制。</li>
+              <li><strong>透析腎友：</strong>每日總水分約為「前一天尿量 ＋ 500–700 mL」。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚫 絕對禁忌 — 嚴禁食用任何楊桃與楊桃製品：</strong>
+          所有慢性腎臟病患者（無論期別）皆<strong>不可吃楊桃、楊桃汁或楊桃蜜餞</strong>。楊桃含神經毒素「Caramboxin」，腎功能不全者無法排出，可能導致打嗝不止、意識混亂、抽搐甚至死亡！
+        </div>
+      </article>
+
+      <!-- ④ ★ 台灣外食實戰與個人化飲食處方 -->
+      <article id="practice" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 台灣外食實戰與個人化飲食處方</h2>
+          <span class="tag lifestyle">生活處方重點</span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="info-card">
+            <h3>🍱 自助餐這樣夾</h3>
+            <ul>
+              <li>夾少醬清蒸魚、滷蛋／白斬雞肉，份量依「手掌心／指寬」拿捏。</li>
+              <li>避開紅燒勾芡、三杯、滷汁拌飯與香腸丸子。</li>
+              <li>須限鉀者，青菜請店家少淋滷汁並少夾菜盤底湯。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🍜 麵攤／便當族</h3>
+            <ul>
+              <li>湯麵只吃料與麵、<strong>不喝湯</strong>；乾麵請老闆「少醬、不要加肉燥滷汁」。</li>
+              <li>主菜若選炸排骨先去皮去粉；控磷者少選貢丸湯與火鍋餃類。</li>
+              <li>第 4–5 期低蛋白飲食者，可用冬粉、米粉或米苔目取代部分麵條（蛋白質較麵條低）。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🏪 超商補給站</h3>
+            <ul>
+              <li>口渴只選無糖白開水或淡茶（需限鉀／磷者避開拿鐵、濃奶茶、可樂與果汁）。</li>
+              <li>第 4–5 期熱量不足時，可依營養師建議搭配低蛋白點心（如純米粿、西谷米、冬粉）補充熱量而不增加腎臟負擔。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="goal-toolbar">
+          <strong style="color:var(--lifestyle);">請與醫師或營養師共同勾選本次優先實踐之飲食處方（預設全不勾，將即時同步至 A4 列印單）：</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="goalCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearGoals()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="goal-N1">
+            <input id="goal-N1" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">1. 低鈉少鹽、不用低鈉鹽</div>
+              <div class="goal-desc">每天食鹽 &lt; 5 克，不喝湯底與沾醬，家中絕不使用低鈉鹽／美味鹽。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-N2">
+            <input id="goal-N2" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">2. 依期別吃對優質蛋白質</div>
+              <div class="goal-desc">未洗腎定量不超標（避高蛋白粉）；透析者確實補充足量魚蛋豆肉。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-N3">
+            <input id="goal-N3" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">3. 吃到足夠熱量、拒絕肌少症</div>
+              <div class="goal-desc">不為控制指數而挨餓，善用植物好油與低蛋白澱粉維持理想體重與體力。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-N4">
+            <input id="goal-N4" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">4. 戒加工品無機磷＋正確吃降磷藥</div>
+              <div class="goal-desc">少吃火腿丸類泡麵可樂；有服用磷結合劑者務必隨餐第一口同服。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-N5">
+            <input id="goal-N5" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">5. 依血鉀決定是否「川燙倒菜湯」</div>
+              <div class="goal-desc">血鉀偏高時蔬菜切段川燙倒湯再炒，不喝雞精、精力湯與中藥湯。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-N6">
+            <input id="goal-N6" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">6. 禁楊桃與偏方、依尿量喝水</div>
+              <div class="goal-desc">楊桃及加工品全禁；有水腫或少尿者每日量體重並依醫囑控水。</div>
+            </div>
+          </label>
+        </div>
+      </article>
+
+      <!-- ⑤ 常見營養迷思與回診追蹤 -->
+      <article id="myths" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 常見營養迷思與回診追蹤</h2>
+          <span class="tag">營養師陪您調整</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>❌ 迷思一：「腎臟不好不能吃豆腐、豆漿」</h3>
+            <p style="margin:0;font-size:0.88rem;"><strong>✅ 正解：</strong>黃豆與傳統豆腐屬優質植物性蛋白質，相較紅肉更少產生酸性代謝物與高吸收磷，<strong>可納入每日蛋白質份數計算中</strong>，而非絕對不能吃。</p>
+          </div>
+          <div class="info-card">
+            <h3>❌ 迷思二：「為了降蛋白尿，乾脆完全不吃肉蛋」</h3>
+            <p style="margin:0;font-size:0.88rem;"><strong>✅ 正解：</strong>完全不吃蛋白質加上熱量不足，會分解自身肌肉造成<strong>營養不良與肌少症</strong>，反而加速腎功能與體力衰退，應吃「適量」而非吃「零」。</p>
+          </div>
+          <div class="info-card">
+            <h3>❌ 迷思三：「燉大骨湯、滴雞精很補，喝湯不吃肉」</h3>
+            <p style="margin:0;font-size:0.88rem;"><strong>✅ 正解：</strong>肉湯與雞精集中了大量的<strong>鉀、磷與鈉</strong>，營養蛋白質卻非常少，對第 3b–5 期腎友是雙重負擔。</p>
+          </div>
+          <div class="info-card">
+            <h3>🩺 回診應定期追蹤與營養門診時機</h3>
+            <p style="margin:0;font-size:0.88rem;">回診建議追蹤 <strong>eGFR、UACR（尿蛋白）、血鉀、血磷、白蛋白（Albumin）</strong>；若進入 Stage 3b–5、體重意外下降或合併糖尿病，建議轉介<strong>腎臟科營養師</strong>一對一調整菜單（健保初期／末期 CKD 照護方案多含衛教資源）。</p>
+          </div>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：KDIGO 2024 慢性腎臟病臨床指引、KDOQI 慢性腎臟病營養指引暨衛福部國健署腎病飲食衛教原則｜僅供衛教參考，請遵醫囑與營養師個別化建議。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="慢性腎臟病分期營養 A4 重點列印單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">慢性腎臟病 (CKD) 分期營養重點單</h1>
+          <div class="ps-sub">依 KDIGO 2024 暨 KDOQI 營養指引編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          目前評估期別：<br />
+          <strong id="psStageVal">尚未指定（依醫師／營養師評估）</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>個人化每日建議：</strong><span id="psNutriText">標準體重 ____ kg｜蛋白質 ____ g/天（約 ____ 份豆魚蛋肉）</span></span>
+        <span><strong>每日熱量：</strong><span id="psCalText">____ kcal/天</span></span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、各期別蛋白質與熱量速查（未洗腎減負、洗腎要補充）</span>
+          <span class="ps-block-sub">1 份豆魚蛋肉 ≈ 7 克蛋白質</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>Stage 1–2（eGFR ≥ 60）：</strong>蛋白質 0.8–1.0 g/kg，正常均衡飲食、不吃高蛋白粉、少鹽少加工品。</li>
+          <li><strong>Stage 3a–3b（eGFR 30–59）：</strong>蛋白質 0.8 g/kg；優選魚、蛋、豆、去皮白肉；熱量須達 25–35 kcal/kg。</li>
+          <li><strong>Stage 4–5 未洗腎（eGFR &lt; 30）：</strong>蛋白質 0.6–0.8 g/kg，熱量務必達 30–35 kcal/kg 防肌少，並控磷控鉀。</li>
+          <li><strong>透析期（血液／腹膜透析）：</strong>蛋白質提高至 <strong>1.0–1.2 g/kg</strong> 補回流失，嚴格控磷、控鉀與控水。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 個人化飲食優先處方</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選欲優先實踐之項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-N1">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 低鈉少鹽、不用低鈉鹽</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>每日鹽 &lt; 5 克，少喝湯底與沾醬；絕不使用含高鉀之「低鈉鹽／美味鹽」。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-N2">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 依期別吃對優質蛋白質</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>未洗腎定量分配魚、蛋、豆腐與白肉；洗腎後務必補充足量蛋白質。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-N3">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 吃夠熱量、拒絕肌少症</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>不可挨餓！適量植物好油與低蛋白澱粉（如冬粉、米粉）可補足熱量。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-N4">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 戒無機磷與正確吃降磷藥</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>避香腸火腿貢丸、泡麵與可樂；磷結合劑務必隨餐第一口同服或咬碎。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-N5">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 血鉀高時蔬菜川燙倒菜湯</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>先切段滾水燙 3–5 分鐘倒掉湯再炒；不喝精力湯、肉湯、雞精與中藥湯。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-N6">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 禁楊桃偏方、依尿量喝水</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>楊桃及加工品全禁；有水腫、喘或少尿者每日量體重並依醫囑限制水分。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>慢性腎臟病 (CKD) 營養重點單｜紅綠燈速查與居家飲食紀錄</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、台灣外食挑選與地雷食物速查</span></div>
+        <ul class="ps-list">
+          <li><strong>外食安心選：</strong>清蒸魚、滷蛋、板豆腐、去皮雞腿肉；湯麵不喝湯、乾麵少淋肉燥滷汁、便當少醬少醃菜。</li>
+          <li><strong>高磷加工紅燈：</strong>香腸、火腿、熱狗、貢丸火鍋料、泡麵、可樂、三合一咖啡、起司抹醬、內臟類。</li>
+          <li><strong>高鉀飲食對策（限鉀者）：</strong>少香蕉、奇異果、木瓜、小番茄與濃湯；改選蘋果、水梨、蓮霧適量分次吃。</li>
+          <li><strong>🚫 絕對禁止：</strong>楊桃／楊桃汁、低鈉鹽、來路不明草藥偏方、未經醫囑之高蛋白粉與止痛成藥。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:6pt;">
+        <div class="ps-block-title">
+          <span>四、7 天居家飲食、體重與水腫自我紀錄表（回診請攜回）</span>
+          <span class="ps-block-sub" style="white-space:nowrap;">每天量體重有助掌握水分平衡</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:14%;">日期</th>
+              <th style="width:16%;">晨起體重 (kg)</th>
+              <th style="width:22%;">今日豆魚蛋肉份數</th>
+              <th style="width:18%;">腳踝水腫／尿量</th>
+              <th style="width:30%;">飲食檢核或疑問備忘</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>第 1 天</td><td></td><td>早___ 午___ 晚___</td><td>☐ 無水腫 ☐ 有腫</td><td></td></tr>
+            <tr><td>第 2 天</td><td></td><td>早___ 午___ 晚___</td><td>☐ 無水腫 ☐ 有腫</td><td></td></tr>
+            <tr><td>第 3 天</td><td></td><td>早___ 午___ 晚___</td><td>☐ 無水腫 ☐ 有腫</td><td></td></tr>
+            <tr><td>第 4 天</td><td></td><td>早___ 午___ 晚___</td><td>☐ 無水腫 ☐ 有腫</td><td></td></tr>
+            <tr><td>第 5 天</td><td></td><td>早___ 午___ 晚___</td><td>☐ 無水腫 ☐ 有腫</td><td></td></tr>
+            <tr><td>第 6 天</td><td></td><td>早___ 午___ 晚___</td><td>☐ 無水腫 ☐ 有腫</td><td></td></tr>
+            <tr><td>第 7 天</td><td></td><td>早___ 午___ 晚___</td><td>☐ 無水腫 ☐ 有腫</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-sub" style="text-align:center;margin-top:6pt;">
+        ※ 建議每 3–6 個月追蹤 eGFR、UACR、血鉀、血磷與白蛋白；如體重非預期下降或食慾不振，請主動告知醫師安排營養師諮詢。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const STAGE_INFO = {
+      s12: {
+        label: "Stage 1–2（eGFR ≥ 60）",
+        detail: "<strong>Stage 1–2 重點：</strong>此階段不需刻意採取低蛋白質飲食，重點在於<strong>避免高蛋白粉與大魚大肉</strong>（每日約 0.8–1.0 g/kg）、嚴格減鈉少鹽（&lt; 5 g/天，禁用低鈉鹽），並控制好血壓與血糖。",
+        pMin: 0.8,
+        pMax: 1.0,
+        cMin: 25,
+        cMax: 30
+      },
+      s3: {
+        label: "Stage 3a–3b（eGFR 30–59）",
+        detail: "<strong>Stage 3a–3b 重點：</strong>建議溫和調整蛋白質至約 <strong>0.8 g/kg</strong>，優先挑選魚、蛋、豆類與去皮白肉，並完全避開香腸丸類與汽水等<strong>無機磷</strong>；若抽血血鉀偏高才需配合川燙去鉀。",
+        pMin: 0.8,
+        pMax: 0.8,
+        cMin: 25,
+        cMax: 35
+      },
+      s45: {
+        label: "Stage 4–5 未洗腎（eGFR < 30）",
+        detail: "<strong>Stage 4–5 未洗腎重點：</strong>為延緩尿毒累積，蛋白質需更嚴謹控制於 <strong>0.6–0.8 g/kg</strong>（可由醫師評估搭配低蛋白澱粉或酮酸胺基酸）；但<strong>每日熱量務必吃足 30–35 kcal/kg</strong>，否則身體分解肌肉反而產生更多毒素！",
+        pMin: 0.6,
+        pMax: 0.8,
+        cMin: 30,
+        cMax: 35
+      },
+      dialysis: {
+        label: "透析期（血液／腹膜透析）",
+        detail: "<strong>透析期重點：</strong>洗腎過程會流失大量蛋白質與胺基酸，此時<strong>不可再吃低蛋白飲食</strong>，反而需提高至 <strong>1.0–1.2 g/kg</strong>！同時需嚴格控磷（隨餐服降磷藥）、控鉀與依尿量控水。",
+        pMin: 1.0,
+        pMax: 1.2,
+        cMin: 30,
+        cMax: 35
+      }
+    };
+
+    function selectStage(stageKey) {
+      document.querySelectorAll(".stage-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.stage === stageKey);
+      });
+      ["s12", "s3", "s45", "dialysis"].forEach((key) => {
+        const row = document.getElementById("row-" + key);
+        if (row) row.classList.toggle("row-highlight", key === stageKey);
+      });
+      const info = STAGE_INFO[stageKey];
+      const box = document.getElementById("stageDetailBox");
+      if (info && box) {
+        box.innerHTML = info.detail;
+      }
+      const sel = document.getElementById("stageSelect");
+      if (sel && sel.value !== stageKey) {
+        sel.value = stageKey;
+        updateNutritionCalc();
+      }
+    }
+
+    function onStageSelectChange() {
+      const val = document.getElementById("stageSelect").value;
+      if (val && STAGE_INFO[val]) {
+        selectStage(val);
+      } else {
+        document.querySelectorAll(".stage-tab").forEach((btn) => btn.classList.remove("active"));
+        ["s12", "s3", "s45", "dialysis"].forEach((key) => {
+          const row = document.getElementById("row-" + key);
+          if (row) row.classList.remove("row-highlight");
+        });
+        document.getElementById("stageDetailBox").textContent =
+          "請點選上方任一腎臟病期別卡片，系統將標示該期專屬的蛋白質、鈉、磷、鉀與水分重點。";
+        updateNutritionCalc();
+      }
+    }
+
+    function formatRange(minVal, maxVal, unit, decimals) {
+      const factor = Math.pow(10, decimals);
+      const a = Math.round(minVal * factor) / factor;
+      const b = Math.round(maxVal * factor) / factor;
+      if (a === b) return a + " " + unit;
+      return a + "–" + b + " " + unit;
+    }
+
+    function updateNutritionCalc() {
+      const weight = parseFloat(document.getElementById("weightInput").value);
+      const stageKey = document.getElementById("stageSelect").value;
+      const info = STAGE_INFO[stageKey];
+
+      const headline = document.getElementById("calcHeadline");
+      const metrics = document.getElementById("calcMetrics");
+      const psStage = document.getElementById("psStageVal");
+      const psNutri = document.getElementById("psNutriText");
+      const psCal = document.getElementById("psCalText");
+
+      if (!info) {
+        headline.textContent = "請選擇期別並輸入體重以試算每日營養目標";
+        metrics.style.display = "none";
+        psStage.textContent = "尚未指定（依醫師／營養師評估）";
+        psNutri.textContent = "標準體重 ____ kg｜蛋白質 ____ g/天（約 ____ 份豆魚蛋肉）";
+        psCal.textContent = "____ kcal/天";
+        return;
+      }
+
+      psStage.textContent = info.label;
+
+      if (!weight || weight < 30 || weight > 150) {
+        headline.textContent = "已選擇「" + info.label + "」，請再輸入標準體重（30–150 kg）";
+        metrics.style.display = "none";
+        psNutri.textContent = "標準體重 ____ kg｜蛋白質目標 " + formatRange(info.pMin, info.pMax, "g/kg/天", 1);
+        psCal.textContent = formatRange(info.cMin, info.cMax, "kcal/kg/天", 0);
+        return;
+      }
+
+      const pMinG = weight * info.pMin;
+      const pMaxG = weight * info.pMax;
+      // 植物性主食約佔每日蛋白質 1/4–1/3，剩餘約 2/3–3/4 由豆魚蛋肉提供（每份 ≈ 7g）
+      const portionMin = Math.max(1, Math.round((pMinG * 0.67) / 7 * 2) / 2);
+      const portionMax = Math.max(portionMin, Math.round((pMaxG * 0.75) / 7 * 2) / 2);
+      const calMin = Math.round(weight * info.cMin / 50) * 50;
+      const calMax = Math.round(weight * info.cMax / 50) * 50;
+
+      const proteinStr = formatRange(pMinG, pMaxG, "克/天", 0);
+      const portionStr = portionMin === portionMax ? portionMin + " 份/天" : portionMin + "–" + portionMax + " 份/天";
+      const calStr = calMin === calMax ? calMin + " kcal/天" : calMin + "–" + calMax + " kcal/天";
+
+      headline.textContent = "試算結果（標準體重 " + weight + " kg・" + info.label + "）";
+      document.getElementById("metricProtein").textContent = proteinStr;
+      document.getElementById("metricPortions").textContent = portionStr + "（含主食外配額）";
+      document.getElementById("metricCalories").textContent = calStr;
+      metrics.style.display = "grid";
+
+      psNutri.textContent = "標準體重 " + weight + " kg｜蛋白質 " + proteinStr + "（豆魚蛋肉約 " + portionStr + "）";
+      psCal.textContent = calStr;
+    }
+
+    function syncGoals() {
+      const checks = document.querySelectorAll(".s-goal-chk");
+      let count = 0;
+      checks.forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("goal-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) count++;
+      });
+      document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "已勾選 " + count + " 項優先實踐目標（黑粗框標示）"
+        : "請勾選欲優先實踐之項目";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".s-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      syncGoals();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    initScrollSpy();
+    updateNutritionCalc();
+    syncGoals();
+  </script>
+</body>
+</html>

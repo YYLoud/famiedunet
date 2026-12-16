@@ -11,34 +11,48 @@
 ### 檔案與頁面階層
 
 ```text
-index.html                              —— 首頁（主題分類、關鍵字搜尋與狀態篩選）
-├── modules/hypertension.html           —— 高血壓 (Hypertension)  [已完成]
-├── modules/diabetes.html               —— 糖尿病 (Diabetes)      [已完成]
-├── modules/dyslipidemia.html           —— 高血脂 (Dyslipidemia)  [已完成]
-├── modules/gout.html                   —— 高尿酸與痛風 (Gout)    [已完成]
-├── modules/masld.html                  —— 脂肪肝 (MASLD)         [已完成]
-└── modules/ckd.html                    —— 慢性腎臟病 (CKD)       [已完成]
+index.html                              —— 首頁（科別分類、頁面類型、關鍵字搜尋與狀態篩選）
+├── modules/hypertension.html           —— 高血壓 (Hypertension)              [已完成]
+├── modules/diabetes.html               —— 糖尿病 (Diabetes)                  [已完成]
+├── modules/dyslipidemia.html           —— 高血脂 (Dyslipidemia)              [已完成]
+├── modules/gout.html                   —— 高尿酸與痛風 (Gout)                [已完成]
+├── modules/masld.html                  —— 脂肪肝 (MASLD)                     [已完成]
+├── modules/ckd.html                    —— 慢性腎臟病 (CKD)                   [已完成]
+├── modules/ckd-nutrition.html          —— 慢性腎臟病分期營養攝取建議         [已完成]
+├── modules/ckd-meds-sdm.html           —— 慢性腎臟病護腎與自費藥物 SDM       [已完成]
+├── modules/diabetes-nutrition.html     —— 糖尿病個人化營養建議               [規劃中]
+├── modules/osteoporosis-sdm.html       —— 骨質疏鬆與骨密度缺乏治療 SDM       [規劃中]
+├── modules/flu-vaccine-sdm.html        —— 流感疫苗選擇 SDM 與接種注意事項    [規劃中]
+└── modules/zoster-vaccine.html         —— 帶狀皰疹疫苗接種建議與注意事項     [規劃中]
 ```
 
 ### 主題分類架構與擴充方式（`index.html`）
 
-- **現有分類**：`三高與心血管`、`內分泌與代謝`、`肝膽腸胃`、`腎臟泌尿`（日後可直接於 `CATEGORIES` 陣列擴充 `呼吸道`、`骨關節`、`預防保健` 等）。
-- **搜尋能力**：同時比對中文主題名稱、英文縮寫（如 `HTN`、`DM`、`LDL`、`MASLD`、`CKD`）、指引名稱與關鍵字（如 `722`、`S-ABCDE`、`痛風`）。
+- **現有科別分類**：`三高與心血管`、`內分泌與代謝`、`肝膽腸胃`、`腎臟泌尿`、`骨關節與骨鬆`、`預防保健與疫苗`。
+- **頁面類型（`CONTENT_TYPES`）**：`疾病衛教`、`營養專篇`、`醫病共享決策 SDM`、`疫苗專區`。
+- **搜尋能力**：同時比對中文主題名稱、英文縮寫（如 `HTN`、`DM`、`LDL`、`MASLD`、`CKD`、`SGLT2i`）、指引名稱與關鍵字（如 `722`、`S-ABCDE`、`痛風`、`finerenone`、`AST-120`）。
 - **新增主題步驟**：
-  1. 依 `templates/topic-template.html` 建立 `modules/<topic>.html`。
-  2. 在 `index.html` 的 `TOPICS` 陣列新增一筆物件（`href: "modules/<topic>.html"`），即可自動產生分類計數與搜尋索引。
-  3. 同步更新本文件下表並 `git push`。
+  1. 依 `templates/topic-template.html` 與 `SKILL.md` 對應頁面類型規範建立 `modules/<topic>.html`。
+  2. 在 `index.html` 的 `TOPICS` 陣列新增一筆物件（含 `type` 與 `href: "modules/<topic>.html"`），即可自動產生分類／類型計數與搜尋索引。
+  3. 若為既有疾病之延伸專題或 SDM，於對應主疾病頁面加入互連入口。
+  4. 同步更新本文件下表並 `git push`。
 
-### 全站 6 大主題實證指引與非藥物重點
+### 全站衛教主題、實證指引與核心亮點
 
-| 階段 | 分類 | 主題 | 參考核心實證指引 | 非藥物治療核心亮點 |
-| :--- | :--- | :--- | :--- | :--- |
-| **Phase 1** | 三高與心血管 | **高血壓** | 2022 TSOC / THS 高血壓治療指引 | **S-ABCDE** 六大面向、外食減鈉、DASH 得舒飲食、規律運動 |
-| Phase 2 | 內分泌與代謝 | 糖尿病 | DAROC 糖尿病臨床照護指引 | 211 餐盤、醣類份量控制、餐後運動與體重管理 |
-| Phase 2 | 三高與心血管 | 高血脂 | 台灣血脂管理臨床路徑共識 | 減少飽和／反式脂肪、水溶性膳食纖維、減重、戒菸與有氧運動 |
-| Phase 2 | 內分泌與代謝 | 高尿酸與痛風 | 台灣痛風與高尿酸血症診治指引 | 足量飲水、戒果糖含糖飲與啤酒、高普林紅綠燈飲食、漸進減重 |
-| Phase 2 | 肝膽腸胃 | 脂肪肝 (MASLD) | TASL / 國際 MASLD 指引 | 減重 5–10%、地中海飲食、戒手搖含糖飲、有氧＋肌力訓練 |
-| Phase 2 | 腎臟泌尿 | 慢性腎臟病 (CKD) | TSN / KDIGO 腎臟病指引 | 分期調整蛋白／鈉／磷／鉀、充足飲水、避免腎毒性止痛藥與偏方 |
+| 階段 | 分類 | 類型 | 主題 | 參考核心實證指引 | 核心亮點 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Phase 1** | 三高與心血管 | 疾病衛教 | **高血壓** | 2022 TSOC / THS 高血壓治療指引 | **S-ABCDE** 六大面向、外食減鈉、DASH 得舒飲食、規律運動 |
+| Phase 2 | 內分泌與代謝 | 疾病衛教 | 糖尿病 | DAROC 糖尿病臨床照護指引 | 211 餐盤、醣類份量控制、餐後運動與體重管理 |
+| Phase 2 | 三高與心血管 | 疾病衛教 | 高血脂 | 台灣血脂管理臨床路徑共識 | 減少飽和／反式脂肪、水溶性膳食纖維、減重、戒菸與有氧運動 |
+| Phase 2 | 內分泌與代謝 | 疾病衛教 | 高尿酸與痛風 | 台灣痛風與高尿酸血症診治指引 | 足量飲水、戒果糖含糖飲與啤酒、高普林紅綠燈飲食、漸進減重 |
+| Phase 2 | 肝膽腸胃 | 疾病衛教 | 脂肪肝 (MASLD) | TASL / 國際 MASLD 指引 | 減重 5–10%、地中海飲食、戒手搖含糖飲、有氧＋肌力訓練 |
+| Phase 2 | 腎臟泌尿 | 疾病衛教 | 慢性腎臟病 (CKD) | TSN / KDIGO 腎臟病指引 | 分期調整蛋白／鈉／磷／鉀、充足飲水、避免腎毒性止痛藥與偏方 |
+| **Phase 3** | 腎臟泌尿 | 營養專篇 | **慢性腎臟病分期營養攝取建議** | KDIGO 2024 / KDOQI / 國健署飲食指引 | 依期別試算每日蛋白質與熱量、禁用低鈉鹽、無機磷與川燙去鉀實戰 |
+| **Phase 3** | 腎臟泌尿 | 醫病共享決策 SDM | **慢性腎臟病護腎與自費藥物 SDM** | KDIGO 2024 / FLOW / 台灣健保給付規範 | SGLT2i、Finerenone、AST-120、Semaglutide 實證效益、健保／自費差異與價值澄清 |
+| 規劃中 | 內分泌與代謝 | 營養專篇 | 糖尿病個人化營養建議 | DAROC / ADA 營養照護指引 | 211 餐盤、醣類代換份數試算、外食控糖與低血糖處置 |
+| 規劃中 | 骨關節與骨鬆 | 醫病共享決策 SDM | 骨質疏鬆與骨密度缺乏治療 SDM | 中華民國骨質疏鬆症學會指引 | 雙磷酸鹽、Denosumab、Romosozumab、骨鬆針劑與口服選擇 SDM |
+| 規劃中 | 預防保健與疫苗 | 醫病共享決策 SDM | 流感疫苗選擇 SDM 與注意事項 | 台灣疾管署 ACIP 流感疫苗指引 | 一般四價／雞蛋培養 vs 細胞培養、佐劑加強型、高劑量抗原比較與接種後照護 |
+| 規劃中 | 預防保健與疫苗 | 疫苗專區 | 帶狀皰疹疫苗接種建議與注意事項 | 台灣皮蛇防治／ACIP 成人疫苗指引 | 重組次單位疫苗 (RZV) 兩劑間隔、保護力、自費評估與常見局部反應 |
 
 ---
 

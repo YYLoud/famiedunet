@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>慢性腎臟病護腎與自費藥物 SDM｜KDIGO 2024 / 醫病共享決策</title>
+  <style>
+    :root {
+      --primary: #155E75;
+      --primary-dark: #0E4456;
+      --primary-soft: #ECFEFF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(14, 68, 86, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(21, 94, 117, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #0E7490 65%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.selfpay {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #99E2EE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* SDM 檢核與價值觀卡片 */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .cond-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .cond-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .cond-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sdm-suggest-box {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle);
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    /* 第 5 章：決定傾向與提問 */
+    .lean-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lean-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 54px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .lean-card.selected {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .lean-card input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .q-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .q-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患決策列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 9pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 6pt 10pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8pt;
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 9pt;
+      font-size: 12pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 9pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 6pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5pt;
+      line-height: 1.42;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 5pt 6pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 7pt 9pt;
+      background: #FFFFFF;
+      font-size: 12pt;
+      line-height: 1.45;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 9pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+
+    .ps-list li {
+      margin-bottom: 4pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 5pt 6pt;
+      text-align: left;
+      height: 32pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2,
+      .cond-grid,
+      .goal-grid,
+      .lean-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間醫病共享決策介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>CKD 護腎藥物 SDM</h2>
+          <span>KDIGO 2024 醫病共享決策</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#intro" data-section="intro">① 問題與適用對象</a>
+          <a class="nav-link" href="#compare" data-section="compare">② 四大藥物實證比較</a>
+          <a class="nav-link" href="#cost" data-section="cost">③ 健保與自費差異</a>
+          <a class="nav-link lifestyle-link" href="#values" data-section="values">④ ★ 您的考量與價值觀</a>
+          <a class="nav-link" href="#decision" data-section="decision">⑤ 決定與討論清單</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
+          <a class="btn btn-home" href="ckd.html">← 慢性腎臟病總覽</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">醫病共享決策 SDM｜KDIGO 2024 暨最新腎臟實證試驗</span>
+        <h1>慢性腎臟病 (CKD) 護腎與自費藥物選擇輔助單</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">討論藥物：<strong>SGLT2i・Finerenone・AST-120・Semaglutide</strong></div>
+          <div class="kpi-pill">重點觀念：<strong>部分藥物可依病況合併疊加</strong></div>
+          <div class="kpi-pill">目的：<strong>兼顧實證效益、健保資格與生活負擔</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 問題與適用對象 -->
+      <article id="intro" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 認識問題與適用對象</h2>
+          <span class="tag">SDM 第一步</span>
+        </div>
+        <p style="margin-top:0;">除了控制血壓（如 RASi 血壓藥）、血糖與飲食調整之外，近年有多種藥物在臨床上用於進一步延緩腎功能下降、降低蛋白尿或減輕尿毒負荷。本輔助工具協助您了解四類常見藥物（包含部分需自費之情境）的真實效益與副作用，和醫師一起做出最適合您的決定。</p>
+
+        <div class="callout-info">
+          <strong>💡 重要前提：不是只能「四選一」，而是依您的腎病條件「層層疊加」</strong><br />
+          依據 KDIGO 2024 慢性腎臟病治療指引，若有蛋白尿或合併第 2 型糖尿病，標準護腎治療可依序合併使用 <strong>RASi 血壓藥 ＋ SGLT2i ＋ Finerenone／GLP-1 腸泌素 (Semaglutide)</strong>；至於 <strong>AST-120</strong> 則主要作為中重度未洗腎腎友的輔助選擇。實際是否適用仍需由主治醫師評估抽血 eGFR、尿蛋白 (UACR) 與血鉀。
+        </div>
+      </article>
+
+      <!-- ② 四大藥物實證比較 -->
+      <article id="compare" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 四大護腎藥物實證與優缺點比較</h2>
+          <span class="tag">實證比一比</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:17%;">藥物類別／代表藥</th>
+                <th style="width:20%;">主要適用對象</th>
+                <th style="width:25%;">核心實證效益（延緩洗腎／護心）</th>
+                <th style="width:18%;">使用方式</th>
+                <th style="width:20%;">常見副作用與注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SGLT2i 排糖護腎藥</strong><br /><span style="font-size:0.78rem;color:var(--muted);">Dapagliflozin / Empagliflozin</span></td>
+                <td>CKD 合併或不合併糖尿病皆可（eGFR ≥ 20 啟動）</td>
+                <td><strong>KDIGO 第一線強推薦</strong>：實證明確降低約 30–40% 腎惡化與洗腎風險，並顯著減少心衰竭住院</td>
+                <td>每日口服 1 顆</td>
+                <td>初期 eGFR 微降屬正常保護機轉；須多喝水防泌尿／生殖器感染；發燒吐瀉時依「生病日法則」暫停</td>
+              </tr>
+              <tr>
+                <td><strong>Finerenone</strong><br /><span style="font-size:0.78rem;color:var(--muted);">非類固醇 MRA（可申達）</span></td>
+                <td><strong>第 2 型糖尿病合併蛋白尿</strong>之 CKD，且血鉀正常</td>
+                <td><strong>FIDELIO / FIGARO 試驗</strong>：在 RASi 基礎上額外降低腎衰竭與心血管事件，可與 SGLT2i 疊加</td>
+                <td>每日口服 1 顆</td>
+                <td>主要風險為<strong>血鉀升高</strong>（需定期抽血追蹤血鉀，初期依血鉀與 eGFR 調整）</td>
+              </tr>
+              <tr>
+                <td><strong>AST-120</strong><br /><span style="font-size:0.78rem;color:var(--muted);">口服活性碳（克裏美淨）</span></td>
+                <td>第 3b–5 期未洗腎腎友之輔助治療</td>
+                <td>於腸道吸附尿毒素前驅物排出，部分病人可減輕尿毒不適；<strong>註：大型國際試驗 (EPPIC) 未達延緩洗腎主要終點</strong></td>
+                <td>每日 3 次（每次 2g 顆粒或數顆膠囊）</td>
+                <td><strong>必須與其他慢性病藥物間隔 1–2 小時以上</strong>（否則會吸掉藥效）；常見便祕、腹脹與黑便</td>
+              </tr>
+              <tr>
+                <td><strong>Semaglutide</strong><br /><span style="font-size:0.78rem;color:var(--muted);">GLP-1 腸泌素（胰妥讚等）</span></td>
+                <td><strong>第 2 型糖尿病合併 CKD</strong>（特別是蛋白尿或體重過重）</td>
+                <td><strong>FLOW 試驗 (2024)</strong>：顯著降低 24% 主要腎臟事件與心血管死亡，兼顧降糖與減重</td>
+                <td>每週 1 次皮下注射（FLOW 實證為針劑）</td>
+                <td>初期常見噁心、飽脹、食慾降或輕微便祕／腹瀉，需從低劑量逐步調升；罕見胰臟炎警訊</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>1. SGLT2i（排糖護腎藥） <span class="pill-badge">實證等級最高</span></h3>
+            <ul>
+              <li><strong>機轉白話：</strong>透過排糖減輕腎絲球高壓，讓腎臟「降壓休息」，不管有沒有糖尿病都有效。</li>
+              <li><strong>關鍵提醒：</strong>服藥第 2–4 週抽血若見 eGFR 小幅下降，代表腎絲球壓力已獲得舒緩，<strong>不可自行停藥</strong>。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>2. Finerenone（非類固醇 MRA） <span class="pill-badge">抗腎臟發炎纖維化</span></h3>
+            <ul>
+              <li><strong>機轉白話：</strong>精準阻斷導致腎臟發炎與疤痕纖維化的受體，對仍有蛋白尿的糖腎病友特別關鍵。</li>
+              <li><strong>關鍵提醒：</strong>不吃高鉀食物／低鈉鹽，並依約抽血確認血鉀安全。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>3. AST-120（口服活性碳吸附劑） <span class="pill-badge selfpay">輔助吸附尿毒素</span></h3>
+            <ul>
+              <li><strong>機轉白話：</strong>不被腸道吸收，像海綿一樣在腸道吸附尿毒素前驅物後隨大便排出。</li>
+              <li><strong>關鍵提醒：</strong>服藥顆數／水量多且須與血壓藥、降糖藥<strong>嚴格錯開 1–2 小時</strong>，對吞嚥或作息是一項考驗。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>4. Semaglutide（每週一次腸泌素） <span class="pill-badge">護腎兼控糖減重</span></h3>
+            <ul>
+              <li><strong>機轉白話：</strong>促進胰島素分泌、保護血管內皮、降低腎臟發炎與體重負荷。</li>
+              <li><strong>關鍵提醒：</strong>針頭極細、每週只需打一次；吃太飽易噁心，建議進食放慢七分飽。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 台灣健保給付與自費費用差異 -->
+      <article id="cost" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 台灣健保給付與自費費用差異</h2>
+          <span class="tag">荷包與資格評估</span>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:10px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:20%;">藥物名稱</th>
+                <th style="width:42%;">台灣健保給付方向（依健保署規範審核）</th>
+                <th style="width:38%;">常見需自費情境與負擔考量</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SGLT2i</strong></td>
+                <td>已納入多項健保給付（包含第 2 型糖尿病、特定條件之慢性腎臟病與心衰竭），須符合抽血 eGFR 與尿蛋白門檻。</td>
+                <td>若未達健保給付條件（例如早期微量蛋白尿或部分非糖尿病門檻外情境），自費每月約數百至一千餘元。</td>
+              </tr>
+              <tr>
+                <td><strong>Finerenone</strong></td>
+                <td>已納入健保給付用於符合特定 eGFR／UACR／HbA1c 條件之第 2 型糖尿病合併慢性腎臟病患者（依最新健保規範開立）。</td>
+                <td>若數值未達健保給付門檻或尚未符合合併用藥規定時，則需由病患自費負擔。</td>
+              </tr>
+              <tr>
+                <td><strong>AST-120</strong></td>
+                <td><strong>目前健保不給付</strong>（屬全自費藥品）。</td>
+                <td>長期全自費支出較高（依每日包數／顆數及各院所藥價而定，常需評估長期經濟負擔）。</td>
+              </tr>
+              <tr>
+                <td><strong>Semaglutide</strong></td>
+                <td>健保給付主要針對<strong>符合特定血糖未達標條件之第 2 型糖尿病</strong>（常須先用足量口服藥且有併用限制）；單純減重不給付。</td>
+                <td>若不符合健保血糖／併用規定，或僅作自費護腎／體重管理使用，每月自費約數千元不等（依劑量而異）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-warn">
+          <strong>⚠️ 健保與自費說明：</strong>台灣健保給付條文會隨醫學證據定期修訂，且各醫療院所自費藥價略有差異；<strong>是否符合健保給付資格與實際每月藥費，請於診間請醫師或藥師協助試算確認</strong>。
+        </div>
+      </article>
+
+      <!-- ④ ★ 您的考量與價值觀澄清 -->
+      <article id="values" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 您的考量與價值觀澄清（互動評估）</h2>
+          <span class="tag lifestyle">SDM 核心步驟</span>
+        </div>
+
+        <p style="margin-top:0;"><strong>第一步：勾選您目前的腎臟或共病狀況（若不確定可留白，預設全未勾選）：</strong></p>
+        <div class="cond-grid">
+          <label class="cond-card" for="cond-dm">
+            <input id="cond-dm" class="sdm-cond-chk" type="checkbox" onchange="updateSdmGuidance()" />
+            <span>我有第 2 型糖尿病（需兼顧控糖）</span>
+          </label>
+          <label class="cond-card" for="cond-uacr">
+            <input id="cond-uacr" class="sdm-cond-chk" type="checkbox" onchange="updateSdmGuidance()" />
+            <span>醫師曾說我有「蛋白尿／白蛋白尿」</span>
+          </label>
+          <label class="cond-card" for="cond-late">
+            <input id="cond-late" class="sdm-cond-chk" type="checkbox" onchange="updateSdmGuidance()" />
+            <span>目前屬於第 3b–5 期未洗腎腎友</span>
+          </label>
+          <label class="cond-card" for="cond-wt">
+            <input id="cond-wt" class="sdm-cond-chk" type="checkbox" onchange="updateSdmGuidance()" />
+            <span>體重過重，希望兼顧減重保護關節與心腎</span>
+          </label>
+        </div>
+
+        <div class="goal-toolbar">
+          <strong style="color:var(--lifestyle);">第二步：勾選您在選擇藥物時最在意的考量（預設全不勾，將同步至 A4 決策單）：</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="valCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearSdmAll()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="val-V1">
+            <input id="val-V1" class="s-val-chk" type="checkbox" onchange="updateSdmGuidance()" />
+            <div>
+              <div class="goal-title">1. 最重視「大型實證延緩洗腎」證據</div>
+              <div class="goal-desc">希望優先使用全球指引強烈推薦、且已被證實能降低洗腎與心臟風險的藥物。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-V2">
+            <input id="val-V2" class="s-val-chk" type="checkbox" onchange="updateSdmGuidance()" />
+            <div>
+              <div class="goal-title">2. 在意費用，優先考慮健保或可負擔方案</div>
+              <div class="goal-desc">希望先確認哪些藥物符合健保給付，若有自費也需評估長期每月預算。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-V3">
+            <input id="val-V3" class="s-val-chk" type="checkbox" onchange="updateSdmGuidance()" />
+            <div>
+              <div class="goal-title">3. 希望服藥越簡單越好，不方便一天多次間隔</div>
+              <div class="goal-desc">偏好每天 1 顆藥，擔心無法配合每日三次或與他藥間隔 1–2 小時。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-V4">
+            <input id="val-V4" class="s-val-chk" type="checkbox" onchange="updateSdmGuidance()" />
+            <div>
+              <div class="goal-title">4. 可以接受每週打 1 針（若能兼顧控糖減重）</div>
+              <div class="goal-desc">不排斥極細針頭的每週皮下注射，希望能一併改善體重與血糖。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-V5">
+            <input id="val-V5" class="s-val-chk" type="checkbox" onchange="updateSdmGuidance()" />
+            <div>
+              <div class="goal-title">5. 可以配合定期回診抽血追蹤血鉀</div>
+              <div class="goal-desc">願意配合醫師時間表抽血檢查腎功能與血鉀，確保用藥安全。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-V6">
+            <input id="val-V6" class="s-val-chk" type="checkbox" onchange="updateSdmGuidance()" />
+            <div>
+              <div class="goal-title">6. 想在自費預算內多嘗試輔助減輕尿毒負荷</div>
+              <div class="goal-desc">已用標準護腎藥後，仍希望進一步了解口服活性碳輔助選項與實際成效。</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="sdm-suggest-box" id="sdmSuggestBox">
+          <strong>💬 建議優先與醫師討論的方向：</strong>勾選上方病況與在意考量後，系統會為您整理合適的門診切入點。
+        </div>
+      </article>
+
+      <!-- ⑤ 決定傾向與門診討論清單 -->
+      <article id="decision" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 決定傾向與門診討論清單</h2>
+          <span class="tag">帶進診間問醫師</span>
+        </div>
+
+        <p style="margin-top:0;"><strong>您目前的決定傾向（單選，尚未決定也可以留白）：</strong></p>
+        <div class="lean-grid">
+          <label class="lean-card" for="lean-1">
+            <input id="lean-1" name="sdmLean" type="radio" value="傾向依醫師建議，加入或優先使用實證護腎藥物（如 SGLT2i／Finerenone／Semaglutide）" onchange="syncDecision()" />
+            <span><strong>傾向開始／加上護腎藥物治療</strong><br /><span style="font-size:0.82rem;color:var(--muted);">請醫師依我的抽血報告選擇最適合的藥物</span></span>
+          </label>
+          <label class="lean-card" for="lean-2">
+            <input id="lean-2" name="sdmLean" type="radio" value="希望先確認是否符合健保給付條件，或由院所提供自費估算後再決定" onchange="syncDecision()" />
+            <span><strong>想先確認健保給付資格或自費價格</strong><br /><span style="font-size:0.82rem;color:var(--muted);">了解每月實際花費後再與家人商量</span></span>
+          </label>
+          <label class="lean-card" for="lean-3">
+            <input id="lean-3" name="sdmLean" type="radio" value="希望了解多種護腎藥物的合併順序與生病日／抽血追蹤注意事項" onchange="syncDecision()" />
+            <span><strong>想進一步了解合併用藥順序與安全監測</strong><br /><span style="font-size:0.82rem;color:var(--muted);">釐清是否可疊加用藥及何時須回診抽血</span></span>
+          </label>
+          <label class="lean-card" for="lean-4">
+            <input id="lean-4" name="sdmLean" type="radio" value="目前傾向先維持現有用藥與飲食生活控制，下次回診再重新評估" onchange="syncDecision()" />
+            <span><strong>暫時維持現有治療與飲食調整</strong><br /><span style="font-size:0.82rem;color:var(--muted);">先專注控鹽、控糖與血壓，下次再評估</span></span>
+          </label>
+        </div>
+
+        <p style="margin-bottom:8px;"><strong>勾選您這次門診想問醫師的問題（將一併印在 A4 決策單第 2 頁）：</strong></p>
+        <div class="q-list">
+          <label class="q-item" for="q-1">
+            <input id="q-1" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>以我目前的 eGFR 與尿蛋白 (UACR) 數值，哪些護腎藥物符合健保給付？</span>
+          </label>
+          <label class="q-item" for="q-2">
+            <input id="q-2" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>若需要自費使用，一個月的實際藥費大約是多少？需要服用多久？</span>
+          </label>
+          <label class="q-item" for="q-3">
+            <input id="q-3" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>我現在已經吃的藥物，能不能和 SGLT2i、Finerenone 或 Semaglutide 同時合併使用？</span>
+          </label>
+          <label class="q-item" for="q-4">
+            <input id="q-4" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>開始新藥後，大約幾週要回來抽血檢查腎功能與血鉀？</span>
+          </label>
+          <label class="q-item" for="q-5">
+            <input id="q-5" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>如果發生發燒、拉肚子或吃不下時，哪些腎臟與血糖藥要先暫停？</span>
+          </label>
+        </div>
+
+        <div style="text-align:right;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 決策討論單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：KDIGO 2024 慢性腎臟病臨床指引、FLOW / FIDELIO-DKD / EPPIC 臨床試驗暨台灣健保給付原則｜本輔助單旨在促進醫病溝通，實際處方請遵照醫師專業評估。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁醫病共享決策列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="慢性腎臟病護腎與自費藥物 A4 決策單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">慢性腎臟病 (CKD) 護腎藥物選擇 SDM 決策單</h1>
+          <div class="ps-sub">依 KDIGO 2024 指引暨醫病共享決策原則編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          決策原則：<br />
+          <strong>依病況可合併疊加，非單一四選一</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>勾選之病況條件：</strong><span id="psCondText">尚未勾選（由醫師於門診評估 eGFR、UACR 與血鉀）</span></span>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>一、四大護腎藥物實證效益、用法與健保／自費比較</span>
+          <span class="ps-block-sub">實際給付資格與藥價以健保署及各院所公告為準</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:17%;">藥物</th>
+              <th style="width:21%;">適用對象</th>
+              <th style="width:27%;">實證效益與注意事項</th>
+              <th style="width:14%;">用法</th>
+              <th style="width:21%;">台灣健保／自費</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SGLT2i</strong><br />排糖護腎藥</td>
+              <td>CKD 有無糖尿病皆可（eGFR ≥ 20 啟動）</td>
+              <td><strong>KDIGO 第一線強推薦</strong>：顯著降低腎惡化與心衰風險；初期 eGFR 微降屬正常；注意多喝水及生病日暫停</td>
+              <td>每日口服 1 顆</td>
+              <td>符合腎病／糖病／心衰門檻有健保給付；未達門檻則自費</td>
+            </tr>
+            <tr>
+              <td><strong>Finerenone</strong><br />非類固醇 MRA</td>
+              <td><strong>第 2 型糖尿病合併蛋白尿</strong>、血鉀正常</td>
+              <td>在血壓藥基礎上額外降低腎衰竭與心血管事件；可疊加 SGLT2i；<strong>須定期追蹤血鉀</strong></td>
+              <td>每日口服 1 顆</td>
+              <td>符合健保糖腎蛋白尿條件可給付；未達門檻則需自費</td>
+            </tr>
+            <tr>
+              <td><strong>AST-120</strong><br />口服活性碳</td>
+              <td>第 3b–5 期未洗腎輔助選項</td>
+              <td>吸附腸道尿毒素前驅物（大型試驗未達延緩洗腎主要終點）；<strong>須與他藥間隔 1–2 小時</strong>；易便祕黑便</td>
+              <td>每日 3 次顆粒／膠囊</td>
+              <td><strong>健保不給付</strong>（屬全自費藥品，長期負擔較高）</td>
+            </tr>
+            <tr>
+              <td><strong>Semaglutide</strong><br />GLP-1 腸泌素</td>
+              <td><strong>第 2 型糖尿病合併 CKD</strong></td>
+              <td><strong>FLOW 試驗</strong>證實降低腎臟事件與心血管死亡，兼顧降糖減重；初期留意噁心飽脹並漸進調量</td>
+              <td>每週 1 次皮下注射</td>
+              <td>符合健保特定控糖條件可給付；自費每月約數千元不等</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>慢性腎臟病護腎藥物 SDM 決策單｜我的考量與門診討論</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>二、★ 我最在意的考量（價值觀澄清）</span>
+          <span class="ps-block-sub" id="psValSummary">請勾選您在意的考量</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-V1">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 重視大型實證延緩洗腎證據</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>優先選擇全球指引強推薦且具大型臨床實證之藥物。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-V2">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 在意費用、優先評估健保給付</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>先確認是否符合健保資格，並評估長期自費預算。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-V3">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 希望服藥簡單、避免多次間隔</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>偏好每日一次口服，擔心無法配合每日三次間隔 1–2 小時。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-V4">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 可接受每週打 1 針兼控糖減重</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>不排斥每週一次細針注射，期待一併改善血糖與體重。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-V5">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 可配合定期回診抽血追蹤血鉀</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>願意配合抽血監測腎功能與血鉀確保用藥安全。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-V6">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 願於自費內嘗試輔助減尿毒負擔</span>
+              <span class="ps-badge" style="display:none;">我在意</span>
+            </div>
+            <div>標準用藥外想了解活性碳輔助選項與實際成效。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、目前決定傾向與門診提問清單</span></div>
+        <div style="font-size:12pt;margin-bottom:6pt;">
+          <strong>系統建議討論切入點：</strong><span id="psSuggestText">可依個人健保資格、抽血指標與用藥便利性與醫師討論。</span>
+        </div>
+        <div style="font-size:12pt;margin-bottom:6pt;">
+          <strong>我的決定傾向：</strong><span id="psLeanText">尚未決定（將於診間與醫師討論後決定）</span>
+        </div>
+        <div style="font-size:12pt;">
+          <strong>我想問醫師的問題：</strong>
+          <ul class="ps-list" id="psQuestionList">
+            <li>☐ 以目前的 eGFR 與尿蛋白數值，哪些護腎藥物符合健保給付？若自費每月約多少？</li>
+            <li>☐ 現有用藥能否與新藥物合併使用？何時須抽血追蹤？遇生病發燒吐瀉如何暫停？</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title"><span>四、診間醫師建議與回家和家人討論備忘欄</span></div>
+        <table class="ps-log-table">
+          <tbody>
+            <tr><th style="width:26%;">今日醫師建議之用藥方案</th><td style="width:74%;"></td></tr>
+            <tr><th>健保／自費估價與下次抽血日</th><td></td></tr>
+            <tr><th>回家與家人討論重點／備註</th><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function updateSdmGuidance() {
+      const hasDm = document.getElementById("cond-dm").checked;
+      const hasUacr = document.getElementById("cond-uacr").checked;
+      const isLate = document.getElementById("cond-late").checked;
+      const wantWt = document.getElementById("cond-wt").checked;
+
+      document.querySelectorAll(".sdm-cond-chk").forEach((chk) => {
+        const card = chk.closest(".cond-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+      });
+
+      const condLabels = [];
+      if (hasDm) condLabels.push("第 2 型糖尿病");
+      if (hasUacr) condLabels.push("蛋白尿／白蛋白尿");
+      if (isLate) condLabels.push("第 3b–5 期未洗腎");
+      if (wantWt) condLabels.push("減重需求");
+      document.getElementById("psCondText").textContent =
+        condLabels.length > 0 ? condLabels.join("、") : "尚未勾選（由醫師於門診評估 eGFR、UACR 與血鉀）";
+
+      let valCount = 0;
+      document.querySelectorAll(".s-val-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("val-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) valCount++;
+      });
+      document.getElementById("valCountBadge").textContent = "已選 " + valCount + " 項";
+      document.getElementById("psValSummary").textContent = valCount > 0
+        ? "已勾選 " + valCount + " 項在意考量（黑粗框標示）"
+        : "請勾選您在意的考量";
+
+      const v1 = document.getElementById("val-V1").checked;
+      const v2 = document.getElementById("val-V2").checked;
+      const v3 = document.getElementById("val-V3").checked;
+      const v4 = document.getElementById("val-V4").checked;
+      const v5 = document.getElementById("val-V5").checked;
+      const v6 = document.getElementById("val-V6").checked;
+
+      const hints = [];
+      if (v1 || hasUacr || hasDm || isLate) {
+        hints.push("<strong>SGLT2i 排糖護腎藥</strong> 具有最強的第一線實證延緩腎惡化與護心效益（且每日口服 1 顆），適合優先確認是否符合健保或啟動使用。");
+      }
+      if (hasDm && (hasUacr || v5)) {
+        hints.push("因具備<strong>糖尿病與蛋白尿／願追蹤血鉀</strong>考量，可進一步與醫師討論疊加 <strong>Finerenone</strong> 以降低腎臟發炎與心血管風險。");
+      }
+      if ((hasDm && wantWt) || v4) {
+        hints.push("若希望兼顧<strong>控糖、減重與護腎</strong>且能接受每週 1 針，可與醫師討論 <strong>Semaglutide (GLP-1)</strong> 之健保資格或自費方案。");
+      }
+      if (isLate && v6 && !v3) {
+        hints.push("若已用標準藥物且進入<strong>第 3b–5 期未洗腎</strong>，可詢問醫師是否適合自費加上 <strong>AST-120</strong> 輔助，但須評估每日三次間隔 1–2 小時之服藥便利性與費用。");
+      }
+      if (v3 && v6) {
+        hints.push("提醒：AST-120 需每日多次且與其他藥物間隔 1–2 小時，與「希望服藥簡單」的考量較衝突，建議優先以每日一次口服藥為主。");
+      }
+      if (v2) {
+        hints.push("在費用考量上，建議請醫師優先檢核 <strong>SGLT2i 與 Finerenone</strong> 的健保給付門檻，AST-120 目前為全自費。");
+      }
+
+      const suggestBox = document.getElementById("sdmSuggestBox");
+      const psSuggest = document.getElementById("psSuggestText");
+      if (hints.length === 0) {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師討論的方向：</strong>勾選上方病況與在意考量後，系統會為您整理合適的門診切入點。";
+        psSuggest.textContent = "可依個人健保資格、抽血指標與用藥便利性與醫師討論。";
+      } else {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師討論的方向：</strong><ul style='margin:6px 0 0;padding-left:20px;'>" +
+          hints.map((h) => "<li>" + h + "</li>").join("") + "</ul>";
+        psSuggest.innerHTML = hints.join(" ");
+      }
+    }
+
+    function syncDecision() {
+      let leanVal = "";
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        const card = r.closest(".lean-card");
+        if (card) card.classList.toggle("selected", r.checked);
+        if (r.checked) leanVal = r.value;
+      });
+      document.getElementById("psLeanText").textContent =
+        leanVal || "尚未決定（將於診間與醫師討論後決定）";
+
+      const selectedQs = [];
+      document.querySelectorAll(".sdm-q-chk").forEach((chk) => {
+        const item = chk.closest(".q-item");
+        if (item) item.classList.toggle("selected", chk.checked);
+        if (chk.checked && item) {
+          const span = item.querySelector("span");
+          if (span) selectedQs.push(span.textContent);
+        }
+      });
+
+      const qList = document.getElementById("psQuestionList");
+      if (selectedQs.length === 0) {
+        qList.innerHTML =
+          "<li>☐ 以目前的 eGFR 與尿蛋白數值，哪些護腎藥物符合健保給付？若自費每月約多少？</li>" +
+          "<li>☐ 現有用藥能否與新藥物合併使用？何時須抽血追蹤？遇生病發燒吐瀉如何暫停？</li>";
+      } else {
+        qList.innerHTML = selectedQs.map((q) => "<li>☑ " + q + "</li>").join("");
+      }
+    }
+
+    function clearSdmAll() {
+      document.querySelectorAll(".sdm-cond-chk, .s-val-chk, .sdm-q-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        r.checked = false;
+      });
+      updateSdmGuidance();
+      syncDecision();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    initScrollSpy();
+    updateSdmGuidance();
+    syncDecision();
+  </script>
+</body>
+</html>
