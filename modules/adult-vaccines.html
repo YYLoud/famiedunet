@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣成人與慢性病患疫苗接種指引｜CDC／ACIP 最新建議</title>
+  <style>
+    :root {
+      --primary: #166534;
+      --primary-dark: #14532D;
+      --primary-soft: #DCFCE7;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(22, 101, 52, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(22, 101, 52, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #15803D 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .pill-badge.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #BBF7D0;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* 第 4 章：翡翠綠個人化接種評估 */
+    .eval-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field-select {
+      min-width: 250px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 1.5px solid var(--lifestyle);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .field-select:focus {
+      outline: 3px solid rgba(31, 122, 110, 0.22);
+    }
+
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cond-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .cond-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .cond-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+    }
+
+    .cond-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .plan-result-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle);
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 5.5pt 9pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      margin-bottom: 8pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7.5pt 9.5pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+      line-height: 1.35;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6.5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.5pt;
+      line-height: 1.4;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.46;
+    }
+
+    .ps-list li {
+      margin-bottom: 3.5pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 6pt;
+      text-align: left;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-danger-box {
+      border: 1.8pt solid #B91C1C;
+      background: #FEF2F2;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      margin-bottom: 6pt;
+    }
+
+    .ps-footer {
+      font-size: 10.5pt;
+      color: #374151;
+      border-top: 1pt solid #CBD5E1;
+      padding-top: 5pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2,
+      .grid-3,
+      .cond-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間成人疫苗與慢性病預防接種介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>台灣成人疫苗指引</h2>
+          <span>CDC／ACIP ＆ 慢性病建議</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#overview" data-section="overview">① 成人疫苗總覽</a>
+          <a class="nav-link" href="#schedule" data-section="schedule">② 接種時程與公費</a>
+          <a class="nav-link" href="#chronic" data-section="chronic">③ 慢性病專屬處方</a>
+          <a class="nav-link lifestyle-link" href="#assessment" data-section="assessment">④ ★ 個人接種評估</a>
+          <a class="nav-link" href="#aftercare" data-section="aftercare">⑤ 同時接種與照護</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="flu-vaccine-sdm.html">→ 流感疫苗選擇 SDM</a>
+          <a class="btn btn-home" href="zoster-vaccine.html">→ 帶狀皰疹疫苗專區</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">預防保健與疫苗專區｜衛生福利部疾管署 (CDC)／ACIP 台灣成人預防接種指引</span>
+        <h1>台灣成年人與慢性病患疫苗接種建議指引</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">2026 公費肺鏈升級：<strong>PCV20／PCV21 一劑完整保護</strong></div>
+          <div class="kpi-pill">糖尿病・心肺腎肝：<strong>流感＋新冠＋肺鏈＋B 肝／帶狀皰疹／RSV</strong></div>
+          <div class="kpi-pill">十年常規補強：<strong>Tdap 百日咳・破傷風・白喉疫苗</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 成人疫苗總覽 -->
+      <article id="overview" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 為什麼成年人與慢性病患更需要打疫苗？</h2>
+          <span class="tag">預防重症與住院</span>
+        </div>
+        <p style="margin-top:0;">
+          隨年齡增加，免疫系統會自然退化（免疫衰老）；若同時有<strong>糖尿病、慢性腎臟病、心臟病、肺病或慢性肝病</strong>，一旦感染流感、肺炎鏈球菌、RSV 或帶狀皰疹，不但重症住院與死亡率顯著升高，還容易誘發心肌梗塞、血糖失控或腎功能惡化。成人接種疫苗是性價比極高的健康投資。
+        </p>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. 每年秋冬基本防線 <span class="pill-badge">公費優先涵蓋</span></h3>
+            <ul>
+              <li><strong>流感疫苗 ＋ 新冠疫苗：</strong>慢性病患與 50 歲以上多屬公費優先對象，每年秋冬接種，可左流右新同步施打。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. 2026 公費肺鏈升級 <span class="pill-badge warn">一劑搞定新制</span></h3>
+            <ul>
+              <li><strong>PCV20（20 價）／PCV21（21 價）：</strong>取代過去兩劑舊制，2026 年 8 月起 65 歲以上等公費對象<strong>接種 1 劑即達完整保護力</strong>。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 長效與慢性病補強 <span class="pill-badge">積極防護規劃</span></h3>
+            <ul>
+              <li>包含<strong>帶狀皰疹 (RZV)</strong>、<strong>RSV</strong>、<strong>B／A 型肝炎</strong>與 <strong>Tdap（每 10 年）</strong>，依慢性病風險逐項補齊免疫破口。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 接種時程與公費 vs 自費 -->
+      <article id="schedule" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 台灣成人建議接種時程總表（公費 vs 自費）</h2>
+          <span class="tag">CDC／ACIP 時程對照</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:19%;">疫苗種類</th>
+                <th style="width:27%;">建議接種對象與慢性病重點</th>
+                <th style="width:26%;">劑數與接種間隔</th>
+                <th style="width:28%;">台灣公費資格與自費說明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>季節性流感疫苗</strong></td>
+                <td>所有成人建議每年接種；<strong>50 歲以上、糖尿病、心肺腎肝等高風險慢性病、孕婦</strong>必打。</td>
+                <td>每年 <strong>1 劑</strong>（秋冬 10 月開打）。</td>
+                <td>符合高風險慢性病、≥ 50 歲或孕婦等條件享<strong>公費</strong>；想升級佐劑／細胞／高劑量可自費討論。</td>
+              </tr>
+              <tr>
+                <td><strong>新冠疫苗 (COVID-19)</strong></td>
+                <td>依疾管署當年度流行變異株建議；65 歲以上與慢性病患高度建議。</td>
+                <td>每年秋冬依當期公告接種 <strong>1 劑</strong>（部分免疫低下依醫囑追加）。</td>
+                <td>公費優先分階段施打（多為公費或依當期政府政策）。</td>
+              </tr>
+              <tr>
+                <td><strong>肺炎鏈球菌疫苗</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（PCV20 ／ PCV21）</span></td>
+                <td>65 歲以上長者；<strong>19–64 歲糖尿病／慢性心肺腎肝病／吸菸者</strong>亦強烈建議保護。</td>
+                <td>未打過者接種 <strong>1 劑 PCV20 或 PCV21</strong>；曾打過舊型 PPV23 或 PCV13/15 者依間隔補 1 劑。</td>
+                <td><strong>公費：</strong>≥ 65 歲、55–64 歲原住民、19–64 歲 IPD 極高風險（無脾、免疫不全等）；一般慢性病 &lt; 65 歲多為<strong>自費</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>帶狀皰疹疫苗</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（重組次單位 RZV）</span></td>
+                <td><strong>50 歲以上</strong>成人；18 歲以上<strong>免疫不全或糖尿病／慢性腎臟病／自體免疫病</strong>高風險者。</td>
+                <td>完整 <strong>2 劑</strong>，標準間隔 <strong>2–6 個月</strong>（免疫低下者可縮短為 1–2 個月）。</td>
+                <td>目前多屬<strong>自費</strong>（部分縣市提供長者或低收入戶局部補助）。</td>
+              </tr>
+              <tr>
+                <td><strong>RSV 呼吸道融合病毒疫苗</strong></td>
+                <td><strong>75 歲以上長者</strong>；以及 <strong>60–74 歲具糖尿病、心衰、COPD／氣喘、慢性腎臟病</strong>或長照機構住民。</td>
+                <td>目前成人建議<strong>單劑</strong>施打；孕婦亦可於懷孕後期自費評估母體保護選項。</td>
+                <td>目前台灣屬<strong>自費疫苗</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>破傷風／白喉／百日咳</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（Tdap ／ Td）</span></td>
+                <td>所有成人維持常規保護；<strong>孕婦、醫護與新生兒照顧者（爸媽、阿公阿嬤、保母）</strong>強烈建議 Tdap。</td>
+                <td>每 <strong>10 年追加 1 劑</strong>（至少換 1 劑 Tdap）；<strong>孕婦每次懷孕第 28–36 週打 1 劑 Tdap</strong>。</td>
+                <td>成人常規追加與新生兒同住照顧者多為<strong>自費</strong>（傷口急診評估破傷風依臨床適應症）。</td>
+              </tr>
+              <tr>
+                <td><strong>B 型肝炎 ／ A 型肝炎</strong></td>
+                <td><strong>B 肝：</strong>抽血無抗體之<strong>糖尿病（尤其 19–59 歲）</strong>、慢性肝病、CKD／洗腎患者。<br /><strong>A 肝：</strong>慢性肝病無抗體或赴流行區旅遊者。</td>
+                <td>• <strong>B 肝：3 劑</strong>（0、1、6 個月）<br />• <strong>A 肝：2 劑</strong>（間隔 6–12 個月）</td>
+                <td>一般成人多為<strong>自費</strong>；洗腎或特定急性 A 肝接觸／公費計畫依衛生單位規定。</td>
+              </tr>
+              <tr>
+                <td><strong>HPV ＆ MMR</strong></td>
+                <td><strong>HPV：</strong>9–26 歲建議，27–45 歲評估。<br /><strong>MMR：</strong>1981 年後出生無抗體、育齡婦女（接種後避孕 1 月）、赴麻疹流行區。</td>
+                <td>• HPV：2–3 劑（成人多 3 劑）<br />• MMR：1–2 劑（<strong>活毒疫苗，孕婦與嚴重免疫低下禁用</strong>）</td>
+                <td>成人多屬<strong>自費</strong>（特定公費對象依疾管署公告）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-info" style="margin-top:0;">
+          <strong>🔄 2026 台灣公費肺炎鏈球菌（PCV20／PCV21）「一劑新制」銜接速查（2026 年 8 月 10 日起適用）：</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li><strong>從未打過任何肺鏈疫苗：</strong>公費對象可直接接種 <strong>1 劑 PCV20 或 PCV21</strong>。</li>
+            <li><strong>以前僅打過 PPV23（23 價多醣體）或僅打過 PCV13／PCV15：</strong>間隔滿 <strong>1 年以上</strong>（IPD 高風險、洗腎與機構住民僅需間隔 <strong>8 週</strong>）補打 1 劑 PCV20／PCV21 即達完整保護。</li>
+            <li><strong>以前已完成「PCV13/15 ＋ PPV23」兩劑者</strong>（或已打過 PCV20／PCV21）：已具完整保護力，<strong>無需再重複施打</strong>。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ③ 慢性病患者專屬疫苗處方 -->
+      <article id="chronic" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 慢性病患者專屬疫苗處方（以糖尿病等共病為例）</h2>
+          <span class="tag">五大慢性病分類對照</span>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:19%;">慢性病族群</th>
+                <th style="width:27%;">每年／基礎優先疫苗</th>
+                <th style="width:31%;">此疾病特別推薦補強的疫苗</th>
+                <th style="width:23%;">臨床把關與安全禁忌</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>糖尿病 (DM)</strong></td>
+                <td>• <strong>流感 ＋ 新冠</strong>（每年）<br />• <strong>Tdap／Td</strong>（每 10 年）</td>
+                <td>• <strong>肺炎鏈球菌 PCV20/21</strong>（即使未滿 65 歲亦強烈建議自費 1 劑）<br />• <strong>B 型肝炎</strong>（無抗體者，尤其 19–59 歲）<br />• <strong>帶狀皰疹 RZV</strong>（≥ 50 歲）＆ <strong>RSV</strong>（≥ 60 歲）</td>
+                <td>高血糖易使感染重症或誘發酮酸血症；打完疫苗 1–2 天內血糖可能微升，依常規監測勿自行停藥。</td>
+              </tr>
+              <tr>
+                <td><strong>慢性腎臟病 (CKD) ＆ 洗腎</strong></td>
+                <td>• <strong>流感 ＋ 新冠</strong>（每年）<br />• <strong>肺炎鏈球菌</strong>（高保護優先）</td>
+                <td>• <strong>B 型肝炎：</strong>透析前及早施打最易產生抗體，定期追蹤 <strong>Anti-HBs ≥ 10</strong><br />• <strong>帶狀皰疹 RZV</strong>（50 歲以上強烈建議）＆ <strong>RSV</strong>（≥ 60 歲）</td>
+                <td>洗腎病患曾打 PCV13/15 者，間隔僅需 <strong>8 週</strong> 即可公費銜接 PCV20/21；部分透析病人 B 肝需加強劑量。</td>
+              </tr>
+              <tr>
+                <td><strong>慢性心臟病／肺病</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（心衰、COPD、氣喘）</span></td>
+                <td>• <strong>流感 ＋ 新冠</strong>（每年）<br />• <strong>肺炎鏈球菌 PCV20/21</strong></td>
+                <td>• <strong>RSV 疫苗（≥ 60 歲高度優先）：</strong>防急性惡化與心衰住院<br />• <strong>帶狀皰疹 RZV</strong>（≥ 50 歲）<br />• <strong>Tdap</strong>（預防百日咳劇咳喘鳴）</td>
+                <td>打流感疫苗可顯著降低心肌梗塞與心衰竭住院風險；氣喘穩定控制者皆可安全施打非活性疫苗。</td>
+              </tr>
+              <tr>
+                <td><strong>慢性肝病</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（B/C 肝帶原、脂肪肝、肝硬化）</span></td>
+                <td>• <strong>流感 ＋ 新冠</strong>（每年）<br />• <strong>肺炎鏈球菌 PCV20/21</strong></td>
+                <td>• <strong>A 型肝炎（2 劑）：</strong>防急性 A 肝重疊感染引發猛爆性肝炎<br />• <strong>B 型肝炎（3 劑）：</strong>未具抗體之 C 肝或脂肪肝硬化必打<br />• <strong>帶狀皰疹 RZV</strong>（≥ 50 歲）</td>
+                <td>肝硬化患者對細菌與病毒免疫力較差，肺炎鏈球菌與 A/B 肝防線尤為關鍵。</td>
+              </tr>
+              <tr>
+                <td><strong>免疫低下／癌症／無脾臟</strong></td>
+                <td>• <strong>流感 ＋ 新冠</strong>（每年，勿打活毒鼻噴）<br />• <strong>肺炎鏈球菌</strong>（19–64 歲即享公費）</td>
+                <td>• <strong>重組帶狀皰疹 RZV（18 歲起即可評估）：</strong>屬非活性疫苗，可安心施打（2 劑間隔可縮為 1–2 月）<br />• <strong>RSV</strong>（依高風險年齡評估）</td>
+                <td><strong>🚨 嚴禁「活性減毒疫苗」</strong>（MMR、水痘、活性皮蛇 ZVL）；化療前 2–4 週先打完最理想。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ④ ★ 個人化成人疫苗接種評估器（翡翠綠強化區） -->
+      <article id="assessment" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 個人化成人疫苗接種評估器</h2>
+          <span class="tag lifestyle">量身產出建議清單</span>
+        </div>
+
+        <div class="eval-toolbar">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <label for="ageGroupSelect" style="font-weight:700;color:var(--lifestyle);">1. 選擇年齡層：</label>
+            <select id="ageGroupSelect" class="field-select" onchange="evaluateAdultVaccines()">
+              <option value="">-- 請選擇目前年齡層 --</option>
+              <option value="19-49">19–49 歲（青壯年成人）</option>
+              <option value="50-59">50–59 歲（熟齡成人）</option>
+              <option value="60-64">60–64 歲（準長者族群）</option>
+              <option value="65+">65 歲以上（高齡長者・公費多項涵蓋）</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="clearVaccineEval()">重設評估</button>
+        </div>
+
+        <p style="margin:0 0 8px;font-weight:700;color:var(--lifestyle);">2. 勾選您目前符合的健康狀況或生活情境（可複選，預設全不勾）：</p>
+        <div class="cond-grid">
+          <label class="cond-card" for="cond-dm">
+            <input id="cond-dm" class="vac-cond-chk" type="checkbox" onchange="evaluateAdultVaccines()" />
+            <span>糖尿病（第 1 型或第 2 型）</span>
+          </label>
+          <label class="cond-card" for="cond-ckd">
+            <input id="cond-ckd" class="vac-cond-chk" type="checkbox" onchange="evaluateAdultVaccines()" />
+            <span>慢性腎臟病（CKD）或接受透析治療</span>
+          </label>
+          <label class="cond-card" for="cond-cp">
+            <input id="cond-cp" class="vac-cond-chk" type="checkbox" onchange="evaluateAdultVaccines()" />
+            <span>慢性心臟病、心衰竭、氣喘或 COPD</span>
+          </label>
+          <label class="cond-card" for="cond-liver">
+            <input id="cond-liver" class="vac-cond-chk" type="checkbox" onchange="evaluateAdultVaccines()" />
+            <span>慢性肝病（B／C 肝帶原、脂肪肝硬化）</span>
+          </label>
+          <label class="cond-card" for="cond-immuno">
+            <input id="cond-immuno" class="vac-cond-chk" type="checkbox" onchange="evaluateAdultVaccines()" />
+            <span>免疫功能低下、癌症治療中或脾臟缺損</span>
+          </label>
+          <label class="cond-card" for="cond-preg">
+            <input id="cond-preg" class="vac-cond-chk" type="checkbox" onchange="evaluateAdultVaccines()" />
+            <span>懷孕中，或為新生兒同住照顧者（父母／祖父母）</span>
+          </label>
+        </div>
+
+        <div id="vaccinePlanBox" class="plan-result-box">
+          <strong>🩺 個人化接種規劃整理：</strong>請先選擇上方<strong>年齡層</strong>並勾選符合的慢性病或情境，系統將整理「公費優先接種」、「強烈建議自費討論」與「安全禁忌提醒」，並同步標記於 A4 重點單。
+        </div>
+      </article>
+
+      <!-- ⑤ 同時接種原則與接種後注意事項 -->
+      <article id="aftercare" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 同時接種原則、暫緩禁忌與接種後注意事項</h2>
+          <span class="tag">安全完成接種</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="info-card">
+            <h3>💉 同時接種與間隔原則</h3>
+            <ul>
+              <li><strong>非活性疫苗可「同日不同部位」施打：</strong>如流感、新冠、肺炎鏈球菌、RZV、RSV、Tdap、B／A 肝多屬非活性疫苗，可同一天分開左右手臂施打，或間隔任意天數，不須等滿 1 個月。</li>
+              <li><strong>活性減毒疫苗（如 MMR、水痘）：</strong>可同日不同部位接種；若未同日施打，兩種活毒針之間須<strong>間隔 ≥ 28 天</strong>。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>⏸️ 接種前暫緩與禁忌確認</h3>
+            <ul>
+              <li><strong>暫緩接種：</strong>急性中重度疾病、發燒（≥ 38°C）或糖尿病血糖極度不穩（如急性酮酸中毒）時應先治療穩定再打。</li>
+              <li><strong>絕對禁忌：</strong>過去曾對該疫苗成分發生嚴重過敏（休克、呼吸困難）者禁用；<strong>懷孕中或嚴重免疫低下者禁打活毒疫苗（如 MMR）</strong>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-danger" style="margin-top:0;">
+          <strong>🚨 接種後觀察與緊急就醫警訊：</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li><strong>現場留觀與 1–3 天常見反應：</strong>接種後建議於現場休息 <strong>15–30 分鐘</strong>；返家 1–3 天內可能有注射手臂紅腫痠痛（尤其 RZV、PCV20 或 Tdap）、輕微疲倦或微燒，可局部冰敷、多喝開水、適度休息（必要時依醫囑服解熱止痛藥）。</li>
+            <li><strong>緊急警訊：</strong>若出現<strong>呼吸困難、喘鳴、嘴唇眼皮腫脹、全身蕁麻疹、嚴重頭暈昏厥</strong>，或持續高燒超過 48 小時、胸悶心悸（極罕見心肌炎徵兆），請立即就醫。</li>
+          </ul>
+        </div>
+
+        <div style="text-align:right;margin-top:14px;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 疫苗重點單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：衛生福利部疾病管制署 (CDC) 暨傳染病防治諮詢會預防接種組 (ACIP) 成人預防接種建議暨 2026 肺鏈公費升級公告｜實際公費資格與自費疫苗品項依衛生機關及各醫療院所公告與醫師評估為準。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁成人疫苗衛教列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="台灣成人與慢性病疫苗接種建議 A4 重點單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">台灣成人與慢性病疫苗接種重點單</h1>
+          <div class="ps-sub">依衛生福利部疾管署 CDC／ACIP 指引編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          成人健康核心：<br />
+          <strong>依年齡與共病補齊疫苗防線</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <strong>個人化條件與接種提醒：</strong><span id="psProfileSummary">尚未選取年齡層與健康條件（回診請攜帶健保卡與過去接種紀錄，由家醫科醫師評估公費與自費優先順序）。</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、台灣成人核心疫苗接種速查表（公費 vs 自費）</span>
+          <span class="ps-block-sub">實際公費資格與藥價依疾管署及院所公告為準</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">疫苗種類</th>
+              <th style="width:32%;">主要建議對象（含糖尿病等慢性病）</th>
+              <th style="width:24%;">劑數與時程</th>
+              <th style="width:24%;">台灣公費／自費方向</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>流感 ＋ 新冠</strong></td>
+              <td>≥ 50 歲、糖尿病、心肺腎肝等慢性病、孕婦</td>
+              <td>每年秋冬各 <strong>1 劑</strong></td>
+              <td>符合高風險／年齡條件<strong>公費</strong></td>
+            </tr>
+            <tr>
+              <td><strong>肺炎鏈球菌</strong><br />PCV20／PCV21</td>
+              <td>≥ 65 歲；19–64 歲糖尿病與慢性病強烈建議</td>
+              <td>未打過 <strong>1 劑</strong>；舊疫苗依間隔補 1 劑</td>
+              <td>≥ 65 歲／55–64 原住民／19–64 IPD 高風險<strong>公費</strong>；餘自費</td>
+            </tr>
+            <tr>
+              <td><strong>帶狀皰疹 (RZV)</strong></td>
+              <td>≥ 50 歲；≥ 18 歲免疫低下或高風險慢性病</td>
+              <td><strong>2 劑</strong>（間隔 2–6 個月）</td>
+              <td><strong>自費</strong>（部分縣市有局部補助）</td>
+            </tr>
+            <tr>
+              <td><strong>RSV 疫苗</strong></td>
+              <td>≥ 75 歲；60–74 歲具糖尿病、心肺腎病或長照</td>
+              <td>成人目前建議<strong>單劑</strong></td>
+              <td><strong>自費品項</strong></td>
+            </tr>
+            <tr>
+              <td><strong>B 肝 ／ A 肝</strong></td>
+              <td>無抗體之<strong>糖尿病 (B 肝)</strong>、CKD／慢性肝病</td>
+              <td>B 肝 <strong>3 劑</strong> (0-1-6 月)；A 肝 <strong>2 劑</strong></td>
+              <td>多屬<strong>自費</strong>（依抽血抗體決定）</td>
+            </tr>
+            <tr>
+              <td><strong>Tdap 百日咳／破傷風</strong></td>
+              <td>所有成人每 10 年；孕婦 28–36 週與新生兒照顧者</td>
+              <td>每 <strong>10 年 1 劑</strong>（孕婦每胎 1 劑）</td>
+              <td>成人補強與照顧者多為<strong>自費</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 我的個人化建議優先評估疫苗清單</span>
+          <span class="ps-block-sub" id="psPlanSummary">黑粗框標示為您重點評估項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-V1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 每年流感 ＋ 新冠疫苗</span><span class="ps-badge" style="display:none;">優先評估</span></div>
+            <div>秋冬左右手可同步接種，防呼吸道重症。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-V2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 肺炎鏈球菌 PCV20／21</span><span class="ps-badge" style="display:none;">優先評估</span></div>
+            <div>2026 升級一劑完整保護；慢性病 &lt; 65 歲亦建議。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-V3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 帶狀皰疹重組疫苗 (RZV)</span><span class="ps-badge" style="display:none;">優先評估</span></div>
+            <div>2 劑間隔 2–6 月；糖友、腎友與 50 歲以上推薦。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-V4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> RSV 呼吸道融合病毒疫苗</span><span class="ps-badge" style="display:none;">優先評估</span></div>
+            <div>75 歲以上及 60–74 歲心肺腎／糖友防住院。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-V5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> B 肝 ／ A 型肝炎疫苗</span><span class="ps-badge" style="display:none;">優先評估</span></div>
+            <div>糖尿病、洗腎與慢性肝病若無抗體建議補打。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-V6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> Tdap 破傷風白喉百日咳</span><span class="ps-badge" style="display:none;">優先評估</span></div>
+            <div>每 10 年追加 1 劑；孕婦 28–36 週與抱嬰必打。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>台灣成人疫苗指引｜2026 肺鏈銜接、同時接種與接種紀錄</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、2026 公費肺鏈（PCV20／PCV21）銜接與慢性病重點</span></div>
+        <ul class="ps-list">
+          <li><strong>2026 年 8 月起新制：</strong>公費對象（≥ 65 歲、55–64 原住民、19–64 IPD 高風險）從未打過直接施打 <strong>1 劑 PCV20 或 PCV21</strong> 即完成。</li>
+          <li><strong>舊疫苗銜接：</strong>僅打過 PPV23 或 PCV13/15 且滿 <strong>1 年</strong>（高風險／洗腎／長照機構滿 <strong>8 週</strong>）補 1 劑 PCV20/21；已完成兩劑者無需重打。</li>
+          <li><strong>糖尿病與免疫低下：</strong>糖尿病除流感／新冠／肺鏈外，建議檢驗 B 肝抗體並補打 3 劑；<strong>免疫低下及孕婦嚴禁活毒疫苗（如 MMR）</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、同時接種原則與接種後照護</span></div>
+        <ul class="ps-list">
+          <li><strong>同時接種：</strong>流感、新冠、肺鏈、RZV、RSV、Tdap 與 B/A 肝屬非活性疫苗，可同日分開不同手臂施打或間隔任意天數。</li>
+          <li><strong>常見反應照護：</strong>留觀 15–30 分鐘；1–3 天手臂痠痛紅腫或微燒可冰敷休息與多喝水；發燒 ≥ 38°C 急性期先暫緩接種。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>五、個人成人疫苗接種紀錄與預約備忘欄</span></div>
+        <table class="ps-log-table">
+          <tbody>
+            <tr><th style="width:28%;">本次已完成接種疫苗／日期</th><td style="width:72%;"></td></tr>
+            <tr><th>預計第 2 劑或下次接種日期</th><td></td></tr>
+            <tr><th>醫師補充（抗體／自費估價）</th><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-danger-box">
+        <strong>🚨 緊急就醫警訊：</strong>接種後若出現<strong>呼吸困難、喉頭緊縮、嘴唇眼皮浮腫、全身蕁麻疹、昏厥</strong>，或持續高燒逾 48 小時、胸悶心悸，請立即就醫。
+      </div>
+
+      <div class="ps-footer">
+        說明：本單依衛生福利部疾管署 CDC／ACIP 成人預防接種建議編製，實際公費資格、縣市補助與疫苗庫存依衛生機關及各醫療院所公告為準。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function evaluateAdultVaccines() {
+      const age = document.getElementById("ageGroupSelect").value;
+      const isDm = document.getElementById("cond-dm").checked;
+      const isCkd = document.getElementById("cond-ckd").checked;
+      const isCp = document.getElementById("cond-cp").checked;
+      const isLiver = document.getElementById("cond-liver").checked;
+      const isImmuno = document.getElementById("cond-immuno").checked;
+      const isPreg = document.getElementById("cond-preg").checked;
+
+      document.querySelectorAll(".vac-cond-chk").forEach((chk) => {
+        const card = chk.closest(".cond-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+      });
+
+      const anyCond = isDm || isCkd || isCp || isLiver || isImmuno || isPreg;
+      const box = document.getElementById("vaccinePlanBox");
+      const psProfile = document.getElementById("psProfileSummary");
+      const psPlanSummary = document.getElementById("psPlanSummary");
+
+      const activeKeys = new Set();
+      if (!age && !anyCond) {
+        for (let i = 1; i <= 6; i++) {
+          const el = document.getElementById("ps-item-V" + i);
+          if (el) {
+            el.classList.remove("ps-priority");
+            const mark = el.querySelector(".ps-check-mark");
+            const badge = el.querySelector(".ps-badge");
+            if (mark) mark.textContent = "☐";
+            if (badge) badge.style.display = "none";
+          }
+        }
+        box.innerHTML =
+          "<strong>🩺 個人化接種規劃整理：</strong>請先選擇上方<strong>年齡層</strong>並勾選符合的慢性病或情境，系統將整理「公費優先接種」、「強烈建議自費討論」與「安全禁忌提醒」，並同步標記於 A4 重點單。";
+        psProfile.textContent =
+          "尚未選取年齡層與健康條件（回診請攜帶健保卡與過去接種紀錄，由家醫科醫師評估公費與自費優先順序）。";
+        psPlanSummary.textContent = "可勾選或依系統建議標示優先規劃項目";
+        return;
+      }
+
+      const ageMap = {
+        "19-49": "19–49 歲",
+        "50-59": "50–59 歲",
+        "60-64": "60–64 歲",
+        "65+": "65 歲以上"
+      };
+      const condLabels = [];
+      if (isDm) condLabels.push("糖尿病");
+      if (isCkd) condLabels.push("慢性腎臟病／洗腎");
+      if (isCp) condLabels.push("慢性心肺疾病");
+      if (isLiver) condLabels.push("慢性肝病");
+      if (isImmuno) condLabels.push("免疫低下／癌症／無脾臟");
+      if (isPreg) condLabels.push("懷孕或新生兒照顧者");
+
+      const hasChronic = isDm || isCkd || isCp || isLiver || isImmuno;
+      const freeList = [];
+      const selfPayList = [];
+      const warnList = [];
+
+      // V1: Flu + COVID
+      activeKeys.add("V1");
+      if (age === "50-59" || age === "60-64" || age === "65+" || hasChronic || isPreg) {
+        freeList.push("<strong>季節性流感 ＋ 新冠疫苗（公費對象）：</strong>每年秋冬接種，降低重症與住院風險。");
+      } else {
+        selfPayList.push("<strong>季節性流感疫苗：</strong>建議每年秋冬評估接種以保護自己與同住家人。");
+      }
+
+      // V2: Pneumococcal PCV20 / PCV21
+      if (age === "65+" || isImmuno) {
+        activeKeys.add("V2");
+        freeList.push("<strong>肺炎鏈球菌 PCV20／PCV21（公費）：</strong>2026 年 8 月起新制，未打過僅需 1 劑；曾打舊型者依間隔（高風險／洗腎滿 8 週，餘滿 1 年）補 1 劑即完成。");
+      } else if (isDm || isCkd || isCp || isLiver) {
+        activeKeys.add("V2");
+        selfPayList.push("<strong>肺炎鏈球菌 PCV20／PCV21（強烈建議自費）：</strong>雖未滿 65 歲，但糖尿病／慢性心肺腎肝病患侵襲性肺炎風險高，建議自費接種 1 劑防護。");
+      }
+
+      // V3: Zoster RZV
+      if (age === "50-59" || age === "60-64" || age === "65+" || isImmuno || isDm || isCkd) {
+        activeKeys.add("V3");
+        selfPayList.push("<strong>帶狀皰疹重組疫苗 RZV（自費 2 劑）：</strong>50 歲以上與糖尿病／腎病／免疫低下者風險高（一般間隔 2–6 月；免疫低下可縮為 1–2 月）。");
+      }
+
+      // V4: RSV
+      if (age === "65+" || (age === "60-64" && (isDm || isCkd || isCp)) || (isPreg)) {
+        activeKeys.add("V4");
+        if (isPreg) {
+          selfPayList.push("<strong>RSV 呼吸道融合病毒疫苗（孕婦自費選項）：</strong>可與產檢／家醫科醫師討論於孕期特定週數評估母體保護新生兒。");
+        } else {
+          selfPayList.push("<strong>RSV 呼吸道融合病毒疫苗（自費單劑）：</strong>尤其建議 60 歲以上具心肺腎病／糖尿病或 75 歲以上長者評估，預防嚴重下呼吸道感染。");
+        }
+      }
+
+      // V5: HBV / HAV
+      if (isDm || isCkd || isLiver) {
+        activeKeys.add("V5");
+        const hepItems = [];
+        if (isDm || isCkd || isLiver) hepItems.push("B 型肝炎（無抗體者補打 3 劑；洗腎者追蹤 Anti-HBs ≥ 10）");
+        if (isLiver) hepItems.push("A 型肝炎（慢性肝病無抗體者補打 2 劑防猛爆性肝炎）");
+        selfPayList.push("<strong>B 型／A 型肝炎防護：</strong>建議抽血確認抗體，無保護力者規劃 " + hepItems.join("與 ") + "。");
+      }
+
+      // V6: Tdap
+      activeKeys.add("V6");
+      if (isPreg) {
+        selfPayList.push("<strong>Tdap 破傷風白喉百日咳（高度建議）：</strong>孕婦每次懷孕第 28–36 週接種 1 劑，同住照顧者（爸媽／阿公阿嬤）亦應補打 1 劑形成「包繭防護」。");
+      } else {
+        selfPayList.push("<strong>Tdap／Td（常規每 10 年補強）：</strong>確認近 10 年內是否已追加破傷風，若未打過 Tdap 建議以 Tdap 取代 1 劑。");
+      }
+
+      // Safety warnings
+      if (isImmuno || isPreg) {
+        warnList.push("🚨 <strong>嚴禁活性減毒疫苗：</strong>懷孕中或免疫功能低下者，不可接種 MMR（麻疹腮腺炎德國麻疹）、水痘或活性減毒帶狀皰疹疫苗；但所有非活性疫苗（流感針劑、PCV20、RZV、Tdap）皆可安全評估。");
+      }
+      if (isDm) {
+        warnList.push("💡 <strong>糖友打針小提醒：</strong>部分疫苗接種後 1–2 天血糖可能短暫微升，請維持規律監測並照常服用控糖藥物。");
+      }
+
+      for (let i = 1; i <= 6; i++) {
+        const key = "V" + i;
+        const el = document.getElementById("ps-item-" + key);
+        if (!el) continue;
+        const hit = activeKeys.has(key);
+        el.classList.toggle("ps-priority", hit);
+        const mark = el.querySelector(".ps-check-mark");
+        const badge = el.querySelector(".ps-badge");
+        if (mark) mark.textContent = hit ? "☑" : "☐";
+        if (badge) badge.style.display = hit ? "inline-block" : "none";
+      }
+
+      let html = "<strong>🩺 您的個人化接種規劃整理（" +
+        [age ? ageMap[age] : "", condLabels.length ? condLabels.join("、") : ""].filter(Boolean).join("｜") +
+        "）：</strong>";
+      if (freeList.length > 0) {
+        html += "<div style='margin-top:6px;font-weight:700;color:var(--primary);'>✅ 公費優先核對項目：</div><ul style='margin:2px 0 6px;padding-left:20px;'>" +
+          freeList.map((x) => "<li>" + x + "</li>").join("") + "</ul>";
+      }
+      if (selfPayList.length > 0) {
+        html += "<div style='margin-top:6px;font-weight:700;color:var(--lifestyle);'>📌 強烈建議評估／補強項目（多屬自費或依抽血結果）：</div><ul style='margin:2px 0 6px;padding-left:20px;'>" +
+          selfPayList.map((x) => "<li>" + x + "</li>").join("") + "</ul>";
+      }
+      if (warnList.length > 0) {
+        html += "<div style='margin-top:6px;background:#FEF2F2;border:1px solid #FCA5A5;border-radius:8px;padding:8px 10px;'>" +
+          warnList.join("<br />") + "</div>";
+      }
+      box.innerHTML = html;
+
+      psProfile.textContent = [
+        age ? "年齡層：" + ageMap[age] : "",
+        condLabels.length ? "健康情境：" + condLabels.join("、") : ""
+      ].filter(Boolean).join("｜") + "（已於下方以黑粗框標示建議評估之重點疫苗，請攜帶過往紀錄由醫師核對）";
+      psPlanSummary.textContent = "已依您的條件標示 " + activeKeys.size + " 類優先評估疫苗（黑粗框標示）";
+    }
+
+    function clearVaccineEval() {
+      document.getElementById("ageGroupSelect").value = "";
+      document.querySelectorAll(".vac-cond-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      evaluateAdultVaccines();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetToTwoPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    evaluateAdultVaccines();
+  </script>
+</body>
+</html>
