@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大腸鏡清腸準備藥物 SDM 與使用指導｜Fulisay・Bowklean・GI Klean</title>
+  <style>
+    :root {
+      --primary: #854D0E;
+      --primary-dark: #5C3409;
+      --primary-soft: #FEFCE8;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(92, 52, 9, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(133, 77, 14, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #A16207 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .pill-badge.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .calc-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .field-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .schedule-box {
+      background: #FFFFFF;
+      border: 1.5px solid #FDE047;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.9rem;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #FDE047;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .cond-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .cond-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .cond-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sdm-suggest-box {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle);
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .lean-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lean-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 54px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .lean-card.selected {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .lean-card input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .q-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .q-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患決策與清腸指導單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 6pt 10pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8pt;
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 6pt 10pt;
+      margin-bottom: 8pt;
+      font-size: 11.5pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 14.5pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 5.5pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.5pt;
+      line-height: 1.4;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 9.5pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 11.5pt;
+      line-height: 1.46;
+    }
+
+    .ps-list li {
+      margin-bottom: 3pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 6pt;
+      text-align: left;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 24pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .calc-grid,
+      .grid-2,
+      .grid-3,
+      .cond-grid,
+      .goal-grid,
+      .lean-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間大腸鏡清腸 SDM 與使用指導介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>大腸鏡清腸 SDM</h2>
+          <span>Fulisay・Bowklean・GI Klean</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#diet" data-section="diet">① 前 2 天飲食準備</a>
+          <a class="nav-link" href="#compare" data-section="compare">② 三大清腸藥比較</a>
+          <a class="nav-link" href="#guide" data-section="guide">③ 分段服藥與時間表</a>
+          <a class="nav-link lifestyle-link" href="#values" data-section="values">④ ★ 安全檢核與考量</a>
+          <a class="nav-link" href="#care" data-section="care">⑤ 決定與注意事項</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 指導單</button>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">醫病共享決策 SDM ＋ 用藥指導｜消化系內視鏡清腸準備指南</span>
+        <h1>大腸鏡腸胃道準備藥物 SDM 與使用指導</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">三大藥物：<strong>Fulisay（富利瀉）・Bowklean（保可淨）・GI Klean（腸見淨）</strong></div>
+          <div class="kpi-pill">核心原則：<strong>分段喝最乾淨・腎病心衰嚴選安全藥</strong></div>
+          <div class="kpi-pill">檢查達標：<strong>排便呈清澈淡黃水樣、無糞渣</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 清腸重要性與檢查前 2 天飲食準備 -->
+      <article id="diet" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 清腸重要性與檢查前 2 天飲食準備</h2>
+          <span class="tag">吃錯食物清不乾淨</span>
+        </div>
+        <p style="margin-top:0;">腸道準備越乾淨，醫師越能看清微小息肉並安全切除，也能縮短檢查時間與不適。無論選擇哪一種清腸藥，<strong>前兩天的飲食控制都同樣重要</strong>：</p>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>🍚 檢查前 2 天：低渣飲食</h3>
+            <ul>
+              <li><strong>✅ 可以吃：</strong>白稀飯、白吐司、白麵條、蒸蛋、嫩豆腐、去皮雞肉／魚肉、去籽瓜果（少油少纖維）。</li>
+              <li><strong>❌ 禁吃高纖與帶籽食物：</strong>青菜、竹筍、菇類、海帶、堅果、糙米雜糧，以及<strong>火龍果、奇異果、芭樂、西瓜、番茄</strong>（籽與纖維會卡住鏡檢鏡頭）。</li>
+              <li><strong>❌ 禁吃奶類與油炸：</strong>牛奶、優酪乳、起司、豆漿、油炸肉類。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🥤 檢查前 1 天：無渣清流質飲食</h3>
+            <ul>
+              <li><strong>✅ 可以喝：</strong>白開水、濾渣清雞湯／魚湯（去油）、無果肉運動飲料、蜂蜜水、冬瓜茶、濾渣蘋果汁。</li>
+              <li><strong>❌ 絕對禁喝：</strong>牛奶、豆漿、濃湯、有果肉果汁，以及<strong>紅色／紫色／深色飲料</strong>（易誤認成腸道出血）。</li>
+              <li><strong>⚠️ 麻醉前禁水：</strong>若做<strong>無痛（舒眠）大腸鏡</strong>，檢查前通常須依院所規定<strong>完全禁水 2–4 小時</strong>（含第 2 劑也須提前喝完）。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 三大清腸藥物實證與安全比較 -->
+      <article id="compare" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 三大清腸藥物實證、口感與安全比較</h2>
+          <span class="tag">安全第一・選藥比一比</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">藥品名稱／成分</th>
+                <th style="width:19%;">藥水量與泡製</th>
+                <th style="width:17%;">口感與接受度</th>
+                <th style="width:26%;">重要安全性與禁忌族群（關鍵）</th>
+                <th style="width:20%;">健保／自費方向</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fulisay 富利瀉</strong><br /><span style="font-size:0.78rem;color:var(--muted);">磷酸鈉內服液 (45 mL×2 瓶)</span></td>
+                <td>藥水少：每瓶加 250 mL 冷水／甜飲稀釋；<strong>服後須大量喝水 1,500–2,000 mL</strong></td>
+                <td>鹹苦味較重，建議配冰冬瓜茶或運動飲料用吸管喝</td>
+                <td><strong>⚠️ 禁忌最嚴格：</strong>高滲透壓且含高鈉高磷。<strong>腎臟病、心衰竭、肝硬化腹水、嚴重高血壓限鈉及 ≥ 65 歲高齡者應避用</strong>（防急性磷酸鹽腎病變與休克）。</td>
+                <td>多為院所配合之健保或低價選項（依院所規範）</td>
+              </tr>
+              <tr>
+                <td><strong>Bowklean 保可淨</strong><br /><span style="font-size:0.78rem;color:var(--muted);">Picosulfate ＋ 檸檬酸鎂 (2 包)</span></td>
+                <td>藥水最少：每包溶於 <strong>150 mL 常溫水</strong>；<strong>服後再分次補水 1,500–2,000 mL</strong></td>
+                <td>淡柑橘水果味、最好喝、接受度最高</td>
+                <td><strong>⚠️ 含鎂離子：</strong><strong>嚴重腎臟病（eGFR / Ccr &lt; 30 或洗腎）禁用</strong>（防高血鎂症）；中度腎病或心衰須由醫師審慎評估；粉劑溶水會微發熱，待冷卻再喝。</td>
+                <td>多屬<strong>全自費</strong>品項（約數百元，依各院所藥價）</td>
+              </tr>
+              <tr>
+                <td><strong>GI Klean 腸見淨</strong><br /><span style="font-size:0.78rem;color:var(--muted);">PEG-3350 ＋ 電解質 (2 包)</span></td>
+                <td>藥水量大：每包溶於 <strong>1,000 mL 冷水</strong>（共 2,000 mL 藥水）</td>
+                <td>微鹹塑膠味，較難喝完；可先冷藏冰鎮或少許無渣運動飲料調味</td>
+                <td><strong>✅ 安全性最高：</strong>大分子等滲透壓物質<strong>不被腸道吸收</strong>，不引起電解質失衡；<strong>腎臟病、洗腎、心衰竭、肝硬化與高齡長者首選</strong>（限水者依醫囑調整喝法）。</td>
+                <td>部分醫院健保給付或低自費（依院所規定）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. Fulisay 富利瀉 <span class="pill-badge danger">腎心肝高齡避用</span></h3>
+            <ul>
+              <li>優點是藥水本體小瓶、總液體較好配甜飲喝下。</li>
+              <li><strong>安全紅線：</strong>絕對不可因怕喝大桶水而隱瞞腎功能不佳或心臟病史選用富利瀉！</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. Bowklean 保可淨 <span class="pill-badge">口感佳・多自費</span></h3>
+            <ul>
+              <li>一次只要喝 150 mL 藥水再配清流質水或運動飲料，噁心嘔吐感最低。</li>
+              <li><strong>安全紅線：</strong>不可直接乾吞粉劑；嚴重腎功能不全禁用；若心衰限水也須醫師評估。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. GI Klean 腸見淨 <span class="pill-badge ok">共病長者最安全</span></h3>
+            <ul>
+              <li>雖然要喝 2,000 mL 藥水比較辛苦，但不進血液循環、對腎臟與心臟最溫和。</li>
+              <li><strong>小撇步：</strong>冰鎮後每 10–15 分鐘喝 250 mL 並搭配來回走動，較不易脹氣吐出。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 分段服藥使用指導與慢性病藥提醒 -->
+      <article id="guide" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 分段服藥使用指導與慢性病藥提醒</h2>
+          <span class="tag">客製化服藥時間表</span>
+        </div>
+
+        <div class="calc-panel">
+          <strong style="display:block;margin-bottom:8px;color:var(--primary);">產生專屬清腸步驟與時間表（預設未選，選擇後同步至 A4 指導單第 2 頁）</strong>
+          <div class="calc-grid">
+            <div class="field-group">
+              <label for="prepDrugSelect">1. 本次選用／醫師開立清腸藥品</label>
+              <select id="prepDrugSelect" class="field-select" onchange="updatePrepSchedule()">
+                <option value="">-- 請選擇清腸藥品 --</option>
+                <option value="fulisay">Fulisay（富利瀉內服液 45 mL × 2 瓶）</option>
+                <option value="bowklean">Bowklean（保可淨散劑 × 2 包）</option>
+                <option value="giklean">GI Klean（腸見淨粉劑 × 2 包）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="examSlotSelect">2. 預約大腸鏡檢查時段</label>
+              <select id="examSlotSelect" class="field-select" onchange="updatePrepSchedule()">
+                <option value="">-- 請選擇檢查時段 --</option>
+                <option value="am">上午檢查（約 08:30–12:00）</option>
+                <option value="pm">下午檢查（約 13:30–17:00）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="schedule-box" id="scheduleResultBox">
+            請於上方選擇<strong>清腸藥品</strong>與<strong>檢查時段</strong>，系統將顯示對應泡製方式、分段服藥時間與補水建議（實際服藥時間仍請以檢查院所發給之個人衛教通知單為準）。
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>💊 檢查前慢性病藥物調整原則</h3>
+            <ul>
+              <li><strong>抗凝血／抗血小板藥</strong>（如 Aspirin、Clopidogrel、Warfarin、NOAC）：若有息肉切除需求，請<strong>提前 5–7 天</strong>詢問開藥醫師是否須暫停或橋接，切勿自行停藥！</li>
+              <li><strong>鐵劑與維他命／中藥：</strong>檢查前 <strong>5–7 天停用鐵劑</strong>（會讓糞便變黑且殘渣黏附腸壁）。</li>
+              <li><strong>糖尿病藥與降血壓藥：</strong>檢查當天早上一旦禁食，<strong>降血糖藥／胰島素暫停</strong>防低血糖；<strong>高血壓藥可於清晨配一小口白開水服用</strong>。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🚽 如何判斷清腸「乾淨達標」？</h3>
+            <ul>
+              <li><strong>❌ 不合格：</strong>深褐色混濁水、有明顯糞渣或菜渣 → 請趕快多喝清流質白開水並多走動、順時針按摩肚子。</li>
+              <li><strong>✅ 乾淨達標：</strong>排出如<strong>「清澈淡黃色尿液／淡茶水」</strong>般透明水樣液體、看得到馬桶底部且無固體殘渣。</li>
+              <li>若到檢查當天仍持續未排便或仍混濁，請提前致電檢查室評估是否需加用甘油灌腸。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 您的安全條件檢核與選擇考量 -->
+      <article id="values" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 您的安全條件檢核與選擇考量（SDM 互動評估）</h2>
+          <span class="tag lifestyle">安全把關最重要</span>
+        </div>
+
+        <p style="margin-top:0;"><strong>第一步：勾選符合您目前情況的安全條件（預設全未勾選）：</strong></p>
+        <div class="cond-grid">
+          <label class="cond-card" for="cond-ckd">
+            <input id="cond-ckd" class="sdm-cond-chk" type="checkbox" onchange="updatePrepGuidance()" />
+            <span>我有慢性腎臟病（eGFR 偏低）或正在洗腎</span>
+          </label>
+          <label class="cond-card" for="cond-cv">
+            <input id="cond-cv" class="sdm-cond-chk" type="checkbox" onchange="updatePrepGuidance()" />
+            <span>我有心衰竭、肝硬化腹水或需嚴格限鈉限水</span>
+          </label>
+          <label class="cond-card" for="cond-65">
+            <input id="cond-65" class="sdm-cond-chk" type="checkbox" onchange="updatePrepGuidance()" />
+            <span>我已滿 65 歲以上，或平常容易脫水頭暈</span>
+          </label>
+          <label class="cond-card" for="cond-meds">
+            <input id="cond-meds" class="sdm-cond-chk" type="checkbox" onchange="updatePrepGuidance()" />
+            <span>我有在吃抗凝血藥、血糖藥或預計做無痛麻醉</span>
+          </label>
+        </div>
+
+        <div class="goal-toolbar">
+          <strong style="color:var(--lifestyle);">第二步：勾選您選擇清腸藥時最在意的考量（預設全不勾，同步至 A4 指導單）：</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="valCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearPrepAll()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="val-C1">
+            <input id="val-C1" class="s-val-chk" type="checkbox" onchange="updatePrepGuidance()" />
+            <div>
+              <div class="goal-title">1. 安全第一，優先避開腎臟與電解質風險</div>
+              <div class="goal-desc">就算藥水多一點或口味鹹，也希望選對身體負擔最低的清腸劑。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C2">
+            <input id="val-C2" class="s-val-chk" type="checkbox" onchange="updatePrepGuidance()" />
+            <div>
+              <div class="goal-title">2. 害怕喝 2,000 mL 藥水、怕反胃吐出來</div>
+              <div class="goal-desc">希望藥水本體越少越好、口感較順口（如無腎心肝禁忌再考慮自費選項）。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C3">
+            <input id="val-C3" class="s-val-chk" type="checkbox" onchange="updatePrepGuidance()" />
+            <div>
+              <div class="goal-title">3. 在意費用，希望優先使用健保或低負擔藥品</div>
+              <div class="goal-desc">希望盡量以健保品項為主，不額外自費升級。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C4">
+            <input id="val-C4" class="s-val-chk" type="checkbox" onchange="updatePrepGuidance()" />
+            <div>
+              <div class="goal-title">4. 曾做大腸鏡清不乾淨，這次希望清得徹底</div>
+              <div class="goal-desc">願意嚴格執行前 2 天低渣飲食與分段喝藥，確保檢查一次成功。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C5">
+            <input id="val-C5" class="s-val-chk" type="checkbox" onchange="updatePrepGuidance()" />
+            <div>
+              <div class="goal-title">5. 需要家屬協助照顧服藥與如廁</div>
+              <div class="goal-desc">希望時間表清楚印出，方便家人按時提醒補水與準備清流質食物。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C6">
+            <input id="val-C6" class="s-val-chk" type="checkbox" onchange="updatePrepGuidance()" />
+            <div>
+              <div class="goal-title">6. 想一併確認抗凝血藥與無痛禁水時間</div>
+              <div class="goal-desc">擔心停藥風險或麻醉安全，希望開藥前一次核對清楚。</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="sdm-suggest-box" id="sdmSuggestBox">
+          <strong>💬 建議優先與醫師確認的方向：</strong>勾選上方安全條件與在意考量後，系統會為您整理適合的選擇與安全提醒。
+        </div>
+      </article>
+
+      <!-- ⑤ 決定傾向、不適處理與緊急警訊 -->
+      <article id="care" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 決定傾向、清腸不適處理與緊急警訊</h2>
+          <span class="tag">安全完成清腸</span>
+        </div>
+
+        <p style="margin-top:0;"><strong>您目前的決定傾向（單選，尚未決定也可以留白）：</strong></p>
+        <div class="lean-grid">
+          <label class="lean-card" for="lean-1">
+            <input id="lean-1" name="sdmLean" type="radio" value="經安全評估無腎心肝禁忌，傾向自費選擇 Bowklean 保可淨（水量少、口感佳）" onchange="syncDecision()" />
+            <span><strong>自費選用 Bowklean 保可淨</strong><br /><span style="font-size:0.82rem;color:var(--muted);">藥水量少口感佳，確認腎功能許可後使用</span></span>
+          </label>
+          <label class="lean-card" for="lean-2">
+            <input id="lean-2" name="sdmLean" type="radio" value="安全優先（或具腎心肝高齡考量），傾向選用 GI Klean 腸見淨" onchange="syncDecision()" />
+            <span><strong>安全優先選用 GI Klean 腸見淨</strong><br /><span style="font-size:0.82rem;color:var(--muted);">等滲透壓不被吸收，對腎臟心臟最溫和</span></span>
+          </label>
+          <label class="lean-card" for="lean-3">
+            <input id="lean-3" name="sdmLean" type="radio" value="無禁忌考量下，傾向配合院所安排使用 Fulisay 富利瀉並確實大量補水" onchange="syncDecision()" />
+            <span><strong>配合院所使用 Fulisay 富利瀉</strong><br /><span style="font-size:0.82rem;color:var(--muted);">先確認無腎心肝及高齡風險，且確實補水</span></span>
+          </label>
+          <label class="lean-card" for="lean-4">
+            <input id="lean-4" name="sdmLean" type="radio" value="先請醫師評估我的腎功能抽血、慢性病用藥及自費藥價後再決定" onchange="syncDecision()" />
+            <span><strong>先請醫師確認抽血與用藥後再決定</strong><br /><span style="font-size:0.82rem;color:var(--muted);">順便確認抗凝血藥停藥天數與禁水時間</span></span>
+          </label>
+        </div>
+
+        <p style="margin-bottom:8px;"><strong>勾選門診想問醫師的問題（將印在 A4 指導單）：</strong></p>
+        <div class="q-list">
+          <label class="q-item" for="q-1">
+            <input id="q-1" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>以我目前的腎功能與慢性病史，哪一種清腸藥最安全？自費價格是多少？</span>
+          </label>
+          <label class="q-item" for="q-2">
+            <input id="q-2" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>我吃的抗凝血藥／降血糖藥／鐵劑，檢查前幾天要怎麼調整或暫停？</span>
+          </label>
+          <label class="q-item" for="q-3">
+            <input id="q-3" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>我的檢查是上午還是下午？第 2 劑最晚幾點要喝完才不會影響無痛麻醉禁水？</span>
+          </label>
+          <label class="q-item" for="q-4">
+            <input id="q-4" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>如果喝藥水喝到一半想吐，或清腸到當天還是混濁怎麼辦？</span>
+          </label>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="info-card">
+            <h3>🤢 喝清腸藥想吐／肛門紅痛怎麼辦？</h3>
+            <ul>
+              <li><strong>噁心腹脹時：</strong>先暫停喝藥 <strong>20–30 分鐘</strong>，起來緩慢走動、順時針輕揉肚子、含無色硬糖或酸梅去味（不可吞籽），等胃舒緩再小口慢喝。</li>
+              <li><strong>肛門破皮紅痛：</strong>排便後改用<strong>溫水沖洗或濕式衛生紙輕拍</strong>，少用力擦拭，可塗薄層凡士林保護。</li>
+            </ul>
+          </div>
+          <div class="info-card" style="border-color:#FCA5A5; background:#FEF2F2;">
+            <h3 style="color:var(--danger);">🚨 清腸期間緊急就醫紅旗警訊</h3>
+            <ul>
+              <li>出現<strong>持續劇烈腹痛、腹部脹硬如鼓卻完全無法排便排氣</strong>。</li>
+              <li>出現<strong>連續劇烈嘔吐無法進水、吐血或解大量鮮血便</strong>。</li>
+              <li>出現<strong>嚴重頭暈冒冷汗、心跳過快或意識昏沉</strong>（嚴重脫水或低血糖／電解質失衡）。</li>
+              <li>請<strong>停止續喝清腸藥並立即就醫</strong>！</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="text-align:right;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 決策與清腸指導單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：台灣消化系內視鏡醫學會清腸指引暨 Fulisay／Bowklean／GI Klean 藥品仿單安全規範｜實際服藥時間與停藥指示請以檢查院所發給之正式通知單為準。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患決策與清腸指導單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="大腸鏡清腸準備 SDM 與使用指導 A4 重點單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">大腸鏡清腸藥物 SDM 與準備指導單</h1>
+          <div class="ps-sub">比較 Fulisay・Bowklean・GI Klean｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          選用藥物與時段：<br />
+          <strong id="psSelectedSummary">尚未指定（由門診確認）</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>安全條件檢核：</strong><span id="psCondText">尚未勾選（開藥前請務必確認腎功能、心肝病史與用藥）</span></span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、三大清腸藥物比較（安全把關最重要）</span>
+          <span class="ps-block-sub">實際費用與配藥依各醫療院所為準</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:19%;">藥品名稱</th>
+              <th style="width:23%;">泡製與補水量</th>
+              <th style="width:17%;">口感特色</th>
+              <th style="width:27%;">重要禁忌與安全性</th>
+              <th style="width:14%;">給付方向</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fulisay 富利瀉</strong><br />磷酸鈉內服液</td>
+              <td>每瓶加 250 mL 水／甜飲；服後再喝 1,500–2,000 mL 水</td>
+              <td>鹹苦味較重</td>
+              <td><strong>腎病、心衰、肝硬化腹水、限鈉及 ≥ 65 歲避用</strong>（防急性腎病變）</td>
+              <td>多為健保／低價選項</td>
+            </tr>
+            <tr>
+              <td><strong>Bowklean 保可淨</strong><br />Picosulfate+鎂鹽</td>
+              <td>每包溶於 <strong>150 mL 常溫水</strong>；服後再分次補水 1.5–2 L</td>
+              <td>淡柑橘味、最好喝、水量最少</td>
+              <td><strong>嚴重腎病 (Ccr &lt; 30/洗腎) 禁用</strong>（防高血鎂）；溶水微熱待冷再喝</td>
+              <td>多屬全自費（數百元）</td>
+            </tr>
+            <tr>
+              <td><strong>GI Klean 腸見淨</strong><br />PEG 等滲透壓</td>
+              <td>每包溶於 1,000 mL 冷水（共 2,000 mL 藥水）</td>
+              <td>微鹹量大（冰鎮較好喝）</td>
+              <td><strong>不被吸收，腎病、洗腎、心衰、高齡最安全首選</strong></td>
+              <td>健保／或低自費</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:6pt;">
+        <div class="ps-block-title">
+          <span>二、★ 我在意的選擇考量</span>
+          <span class="ps-block-sub" id="psValSummary">請勾選您在意的考量</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-C1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 安全第一、避開腎臟電解質風險</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>優先選擇對腎心負擔最低之清腸藥。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 怕喝 2,000 mL 藥水、怕反胃想吐</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>無禁忌時偏好藥水少、口感較順口者。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 在意費用、優先健保低負擔</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>優先選用健保給付品項。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 曾清不乾淨，希望一次清徹底</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>願嚴格低渣飲食並分段確實喝完。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 需家屬協助提醒服藥與備餐</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>依第 2 頁專屬時間表按時提醒喝水。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 一併確認停藥與無痛禁水時間</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>核對抗凝血藥、血糖藥與禁水點。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title"><span>三、目前決定傾向與系統提醒</span></div>
+        <div style="font-size:11.5pt;margin-bottom:3pt;"><strong>安全提示：</strong><span id="psSuggestText">請於開藥前主動告知腎功能、心衰竭、肝硬化病史及慢性病用藥。</span></div>
+        <div style="font-size:11.5pt;"><strong>我的決定傾向：</strong><span id="psLeanText">尚未決定（將於診間與醫師確認後開立）</span></div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>大腸鏡清腸準備指導單｜專屬服藥步驟、飲食禁忌與檢查備忘</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>四、我的分段服藥與補水使用指導</span>
+          <span class="ps-block-sub" id="psScheduleTarget">請依檢查院所正式時間單微調</span>
+        </div>
+        <div id="psScheduleBody" style="font-size:11.5pt;line-height:1.48;">
+          <ul class="ps-list">
+            <li><strong>尚未指定藥品與時段：</strong>請於網頁第 ③ 章選擇本次清腸藥與檢查時段，或依醫院給藥衛教單執行分段（前晚第 1 劑＋當日凌晨/清晨第 2 劑）服藥。</li>
+            <li><strong>達標標準：</strong>排出如<strong>清澈淡黃色尿液般透明水樣</strong>且無固體糞渣。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>五、檢查前 2 天飲食與慢性病藥檢核</span></div>
+        <ul class="ps-list">
+          <li><strong>前 2 天低渣飲食：</strong>只吃白稀飯、白麵、白吐司、蒸蛋、嫩豆腐、去皮魚肉；<strong>禁青菜、菇類海帶、堅果、帶籽水果（火龍果/奇異果/芭樂/番茄）及奶類豆漿</strong>。</li>
+          <li><strong>前 1 天無渣清流質：</strong>白開水、濾渣清湯、運動飲料、無渣冬瓜茶／蘋果汁；<strong>禁奶類、豆漿、有果肉汁與紅紫色飲料</strong>。</li>
+          <li><strong>慢性病用藥：</strong>提前 5–7 天停鐵劑；抗凝血／抗血小板藥提前問醫師；檢查當日禁食時<strong>停降血糖藥／胰島素</strong>，血壓藥配一口水吃。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block" style="border:2pt solid #B91C1C; background:#FEF2F2;">
+        <div class="ps-block-title" style="color:#B91C1C;"><span>六、🚨 緊急就醫警訊與不適處理</span></div>
+        <ul class="ps-list">
+          <li>想吐時先暫停喝藥 20–30 分鐘、走動揉肚再小口喝；肛門紅痛改溫水沖洗輕拍並塗凡士林。</li>
+          <li>若出現<strong>劇烈腹痛腹脹完全沒排便排氣、連續嘔吐無法進水、吐血／大量血便或嚴重頭暈昏厥</strong>，請停藥立即就醫！</li>
+        </ul>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title"><span>七、門診提問與檢查預約備忘欄</span></div>
+        <div style="font-size:11pt;margin-bottom:4pt;" id="psQuestionSummary"><strong>門診想問的問題：</strong>尚未勾選（可手寫補充）</div>
+        <table class="ps-log-table">
+          <tbody>
+            <tr><th style="width:28%;">大腸鏡檢查日期與報到時間</th><td style="width:72%;">202__ 年 __ 月 __ 日　☐ 上午　☐ 下午　報到：____:____</td></tr>
+            <tr><th>醫師指定抗凝血藥停藥日／禁水時間</th><td>停藥起始日：____/____　檢查當日 ____:____ 起禁食禁水</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const PREP_PROTOCOLS = {
+      fulisay: {
+        name: "Fulisay 富利瀉內服液",
+        mix: "將 1 瓶（45 mL）倒入約 250 mL 冷開水或無渣甜飲（如冬瓜茶、運動飲料、蜜茶）稀釋，使用吸管於 30 分鐘內慢慢喝完。",
+        am: {
+          d1: "檢查前一日傍晚 18:00–19:00 喝第 1 瓶稀釋液，隨後 2–3 小時內分次補充 1,500–2,000 mL 開水或清流質。",
+          d2: "檢查當日凌晨 03:30–04:30 喝第 2 瓶稀釋液，隨後再補約 1,000 mL 白開水（並於無痛麻醉前 2–4 小時準時停止喝水）。"
+        },
+        pm: {
+          d1: "檢查前一日晚上 19:00–20:00 喝第 1 瓶稀釋液，隨後 2–3 小時內分次補充 1,500 mL 以上開水或清流質。",
+          d2: "檢查當日清晨 06:30–07:30 喝第 2 瓶稀釋液，隨後再分次補約 1,500 mL 水分（須於檢查／麻醉前 2–4 小時停水）。"
+        },
+        warn: "⚠️ 提醒：腎臟病、心衰竭、肝硬化腹水、限鈉及 ≥ 65 歲長者應避用本藥；服後務必喝足水分防脫水。"
+      },
+      bowklean: {
+        name: "Bowklean 保可淨散劑",
+        mix: "將 1 包倒入約 150 mL 常溫白開水攪拌約 2–3 分鐘至完全溶解（溶解時杯身會微發熱，待冷卻變涼再一次喝完；不可直接乾吞粉劑）。",
+        am: {
+          d1: "檢查前一日傍晚 17:00–18:00 喝第 1 包泡製液；1 小時後起分次喝完 1,500–2,000 mL 清流質水／運動飲料（每 15–20 分喝 250 mL）。",
+          d2: "檢查當日凌晨 03:30–04:30 喝第 2 包泡製液，再分次補充約 1,000–1,250 mL 白開水（並於麻醉前 2–4 小時停水）。"
+        },
+        pm: {
+          d1: "檢查前一日晚上 19:00–20:00 喝第 1 包泡製液，隨後 3 小時內分次補充 1,500–2,000 mL 水分或清流質。",
+          d2: "檢查當日清晨 06:30–07:30 喝第 2 包泡製液，隨後分次補充約 1,500 mL 白開水（須於檢查／麻醉前 2–4 小時停水）。"
+        },
+        warn: "⚠️ 提醒：嚴重腎臟病 (Ccr < 30/洗腎) 禁用；服後務必確實補充清流質水分才能發揮完整清腸效果。"
+      },
+      giklean: {
+        name: "GI Klean 腸見淨粉劑",
+        mix: "每 1 包倒入專用袋／水壺加冷開水至 1,000 mL 搖勻溶解（可先放冰箱冷藏較順口，勿加牛奶或有渣飲料），每 10–15 分鐘喝約 250 mL。",
+        am: {
+          d1: "檢查前一日傍晚 18:00–20:00 喝完第 1 包（1,000 mL 藥水），可配少量白開水與走動按摩腹部。",
+          d2: "檢查當日凌晨 03:30–05:00 喝完第 2 包（1,000 mL 藥水），並於無痛麻醉前 2–4 小時起全面禁水。"
+        },
+        pm: {
+          d1: "檢查前一日晚上 19:00–21:00 喝完第 1 包（1,000 mL 藥水），期間可適量走動幫助腸胃蠕動。",
+          d2: "檢查當日清晨 06:30–08:30 喝完第 2 包（1,000 mL 藥水），並於無痛麻醉前 2–4 小時起準時停止喝水。"
+        },
+        warn: "✅ 提醒：等滲透壓不被吸收，對腎臟、心臟與高齡長者最安全；若喝到想吐可暫停 20 分鐘再小口慢喝。"
+      }
+    };
+
+    function updatePrepSchedule() {
+      const drugKey = document.getElementById("prepDrugSelect").value;
+      const slotKey = document.getElementById("examSlotSelect").value;
+      const box = document.getElementById("scheduleResultBox");
+      const psSummary = document.getElementById("psSelectedSummary");
+      const psTarget = document.getElementById("psScheduleTarget");
+      const psBody = document.getElementById("psScheduleBody");
+
+      const drug = PREP_PROTOCOLS[drugKey];
+      const slotLabel = slotKey === "am" ? "上午檢查" : (slotKey === "pm" ? "下午檢查" : "");
+
+      if (!drug || !slotKey) {
+        psSummary.textContent = drug ? drug.name + "（待選時段）" : "尚未指定（由門診確認）";
+        psTarget.textContent = "請依檢查院所正式時間單微調";
+        box.innerHTML = "請於上方選擇<strong>清腸藥品</strong>與<strong>檢查時段</strong>，系統將顯示對應泡製方式、分段服藥時間與補水建議（實際服藥時間仍請以檢查院所發給之個人衛教通知單為準）。";
+        psBody.innerHTML =
+          '<ul class="ps-list">' +
+            '<li><strong>尚未指定藥品與時段：</strong>請於網頁第 ③ 章選擇本次清腸藥與檢查時段，或依醫院給藥衛教單執行分段（前晚第 1 劑＋當日凌晨/清晨第 2 劑）服藥。</li>' +
+            '<li><strong>達標標準：</strong>排出如<strong>清澈淡黃色尿液般透明水樣</strong>且無固體糞渣。</li>' +
+          '</ul>';
+        return;
+      }
+
+      const timing = drug[slotKey];
+      psSummary.textContent = drug.name + "｜" + slotLabel;
+      psTarget.textContent = drug.name + "（" + slotLabel + "參考時程，依院所單微調）";
+
+      const listHtml =
+        '<ul style="margin:6px 0 0;padding-left:20px;">' +
+          '<li><strong>泡製方式：</strong>' + drug.mix + '</li>' +
+          '<li><strong>第 1 劑（檢查前晚）：</strong>' + timing.d1 + '</li>' +
+          '<li><strong>第 2 劑（檢查當日）：</strong>' + timing.d2 + '</li>' +
+          '<li><strong>排便達標：</strong>直到排出<strong>清澈淡黃水樣液體（無糞渣）</strong>為止。</li>' +
+        '</ul>' +
+        '<div style="margin-top:8px;font-size:0.86rem;color:var(--primary-dark);font-weight:600;">' + drug.warn + '</div>';
+
+      box.innerHTML = '<strong>📅 專屬清腸指導（' + drug.name + '・' + slotLabel + '）：</strong>' + listHtml;
+
+      psBody.innerHTML =
+        '<ul class="ps-list">' +
+          '<li><strong>泡製喝法：</strong>' + drug.mix + '</li>' +
+          '<li><strong>第 1 劑：</strong>' + timing.d1 + '</li>' +
+          '<li><strong>第 2 劑：</strong>' + timing.d2 + '</li>' +
+          '<li><strong>注意事項：</strong>' + drug.warn + '（實際精確幾點停水仍以院所通知單為準）</li>' +
+        '</ul>';
+    }
+
+    function updatePrepGuidance() {
+      const hasCkd = document.getElementById("cond-ckd").checked;
+      const hasCv = document.getElementById("cond-cv").checked;
+      const is65 = document.getElementById("cond-65").checked;
+      const hasMeds = document.getElementById("cond-meds").checked;
+
+      document.querySelectorAll(".sdm-cond-chk").forEach((chk) => {
+        const card = chk.closest(".cond-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+      });
+
+      const condLabels = [];
+      if (hasCkd) condLabels.push("慢性腎臟病／洗腎");
+      if (hasCv) condLabels.push("心衰竭／肝硬化／限鈉水");
+      if (is65) condLabels.push("65 歲以上高齡");
+      if (hasMeds) condLabels.push("抗凝血／降糖藥或無痛麻醉");
+      document.getElementById("psCondText").textContent =
+        condLabels.length > 0 ? condLabels.join("、") : "尚未勾選（開藥前請務必確認腎功能、心肝病史與用藥）";
+
+      let valCount = 0;
+      document.querySelectorAll(".s-val-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("val-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) valCount++;
+      });
+      document.getElementById("valCountBadge").textContent = "已選 " + valCount + " 項";
+      document.getElementById("psValSummary").textContent = valCount > 0
+        ? "已勾選 " + valCount + " 項在意考量（黑粗框標示）"
+        : "請勾選您在意的考量";
+
+      const c1 = document.getElementById("val-C1").checked;
+      const c2 = document.getElementById("val-C2").checked;
+      const c3 = document.getElementById("val-C3").checked;
+      const c4 = document.getElementById("val-C4").checked;
+
+      const hints = [];
+      if (hasCkd || hasCv || is65) {
+        hints.push("<strong>安全把關首選 GI Klean 腸見淨：</strong>因具腎臟、心血管、肝硬化或高齡考量，<strong>應避用 Fulisay 富利瀉</strong>；若腎功能嚴重不全（Ccr &lt; 30/洗腎）亦<strong>禁用 Bowklean 保可淨</strong>，GI Klean 最安全（若需限水請依醫囑調整喝法）。");
+      } else if (c2) {
+        hints.push("若經醫師確認<strong>無腎臟、心衰竭、肝硬化及高齡禁忌</strong>，且最在意喝太多藥水反胃，可討論自費選用 <strong>Bowklean 保可淨</strong>（150 mL 藥水、口感較佳）。");
+      }
+      if (c1 && !hasCkd && !hasCv && !is65) {
+        hints.push("重視對身體電解質負擔最低時，<strong>GI Klean 腸見淨</strong>因不被腸道吸收，安全性最高。");
+      }
+      if (c3) {
+        hints.push("以健保低負擔為優先時，請詢問醫師您較適合 <strong>GI Klean 腸見淨</strong> 或 <strong>Fulisay 富利瀉</strong>（依個人安全條件決定）。");
+      }
+      if (hasMeds) {
+        hints.push("因有使用抗凝血藥、血糖藥或安排無痛麻醉，開藥時請務必確認<strong>抗凝血藥停藥日、檢查當日停降血糖藥及最晚禁水時間</strong>。");
+      }
+      if (c4) {
+        hints.push("曾清腸不佳者，建議前 2 天嚴格低渣飲食＋分段服藥＋喝後多走動，確保排便成透明淡黃水樣。");
+      }
+
+      const suggestBox = document.getElementById("sdmSuggestBox");
+      const psSuggest = document.getElementById("psSuggestText");
+      if (hints.length === 0) {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師確認的方向：</strong>勾選上方安全條件與在意考量後，系統會為您整理適合的選擇與安全提醒。";
+        psSuggest.textContent = "請於開藥前主動告知腎功能、心衰竭、肝硬化病史及慢性病用藥。";
+      } else {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師確認的方向：</strong><ul style='margin:6px 0 0;padding-left:20px;'>" +
+          hints.map((h) => "<li>" + h + "</li>").join("") + "</ul>";
+        psSuggest.innerHTML = hints.join(" ");
+      }
+    }
+
+    function syncDecision() {
+      let leanVal = "";
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        const card = r.closest(".lean-card");
+        if (card) card.classList.toggle("selected", r.checked);
+        if (r.checked) leanVal = r.value;
+      });
+      document.getElementById("psLeanText").textContent =
+        leanVal || "尚未決定（將於診間與醫師確認後開立）";
+
+      const selectedQs = [];
+      document.querySelectorAll(".sdm-q-chk").forEach((chk) => {
+        const item = chk.closest(".q-item");
+        if (item) item.classList.toggle("selected", chk.checked);
+        if (chk.checked && item) {
+          const span = item.querySelector("span");
+          if (span) selectedQs.push(span.textContent);
+        }
+      });
+
+      const qSum = document.getElementById("psQuestionSummary");
+      if (selectedQs.length === 0) {
+        qSum.innerHTML = "<strong>門診想問的問題：</strong>尚未勾選（可手寫補充）";
+      } else {
+        qSum.innerHTML = "<strong>門診想問的問題：</strong>" + selectedQs.map((q) => "☑ " + q).join("　");
+      }
+    }
+
+    function clearPrepAll() {
+      document.querySelectorAll(".sdm-cond-chk, .s-val-chk, .sdm-q-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        r.checked = false;
+      });
+      updatePrepGuidance();
+      syncDecision();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetToTwoPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    updatePrepSchedule();
+    updatePrepGuidance();
+    syncDecision();
+  </script>
+</body>
+</html>

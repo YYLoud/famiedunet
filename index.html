@@ -505,7 +505,7 @@
             oninput="applyFilters()"
           />
         </div>
-        <div class="result-meta" id="resultCount">顯示 13 / 13 個主題</div>
+        <div class="result-meta" id="resultCount">顯示 14 / 14 個主題</div>
       </div>
 
       <div class="filter-rows">
@@ -533,7 +533,7 @@
     const CLINICAL_GROUPS = [
       { id: "全部", title: "全部臨床群組", sub: "" },
       { id: "metabolic", title: "🩺 三高與心血管代謝", sub: "高血壓、高血脂、痛風、糖尿病與控糖營養" },
-      { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃", sub: "慢性腎臟病總覽、分期營養、護腎藥物 SDM 與脂肪肝" },
+      { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃", sub: "慢性腎臟病總覽、分期營養、護腎藥物 SDM、脂肪肝與大腸鏡清腸 SDM" },
       { id: "bone", title: "🦴 骨關節與高齡照護", sub: "骨質疏鬆與骨密度缺乏 SDM、肌少症診療與增肌處方" },
       { id: "vaccine", title: "💉 成人疫苗與預防保健", sub: "流感疫苗選擇 SDM 與帶狀皰疹疫苗" }
     ];
@@ -699,6 +699,23 @@
         themeDark: "#5C3409",
         themeSoft: "#FEFCE8",
         href: "modules/masld.html"
+      },
+      {
+        id: "colonoscopy-prep-sdm",
+        group: "renal-gi",
+        title: "大腸鏡清腸藥物 SDM 與使用指導",
+        shortAbbr: "Fulisay / Bowklean / GI Klean",
+        abbr: "Colonoscopy Bowel Prep Fulisay Bowklean GI Klean PEG SDM",
+        category: "肝膽腸胃",
+        type: "醫病共享決策 SDM",
+        guideline: "消化系內視鏡清腸指引",
+        lifestyle: "比較 Fulisay、Bowklean 與 GI Klean 安全性及自費差異，附低渣飲食與分段時間表。",
+        keywords: ["大腸鏡", "清腸", "Fulisay", "富利瀉", "Bowklean", "保可淨", "GI Klean", "腸見淨", "低渣飲食", "清流質", "SDM"],
+        status: "live",
+        themeColor: "#854D0E",
+        themeDark: "#5C3409",
+        themeSoft: "#FEFCE8",
+        href: "modules/colonoscopy-prep-sdm.html"
       },
       {
         id: "osteoporosis-sdm",
