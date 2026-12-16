@@ -610,6 +610,54 @@
       cursor: pointer;
     }
 
+    .md-ref-details {
+      margin-top: 12px;
+      border: 1.5px dashed var(--primary);
+      border-radius: 10px;
+      background: #F8FAFC;
+      overflow: hidden;
+    }
+
+    .md-ref-details summary {
+      min-height: 46px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .md-ref-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .md-ref-details summary::after {
+      content: "展開查閱 ▾";
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .md-ref-details[open] summary::after {
+      content: "收合指引 ▴";
+    }
+
+    .md-ref-body {
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      border-top: 1px solid #CBD5E1;
+    }
+
     .site-footer {
       text-align: center;
       color: var(--muted);
@@ -1092,10 +1140,55 @@
             <h3>3. 吸入性肺炎高風險禁忌 <span class="pill-badge danger">慎選或避用</span></h3>
             <ul>
               <li><strong>急性大量吐血、嚴重胃排空障礙或腸阻塞</strong>：胃內積食液體多，靜脈麻醉易喪失嗆咳保護反射而嗆入肺部。</li>
+              <li><strong>使用 GLP-1 RA 瘦瘦針／腸泌素者</strong>（如胰妥讚 Ozempic、週纖達 Wegovy、猛健樂 Mounjaro、善纖達 Saxenda、瑞倍適 Rybelsus）：會延緩胃排空，即使空腹 6–8 小時仍可能有胃殘渣，須提前告知團隊依風險決定續用或停藥。</li>
               <li><strong>未禁食禁水</strong>者絕對不可直接做舒眠麻醉。</li>
             </ul>
           </div>
         </div>
+
+        <details class="md-ref-details">
+          <summary>🩺 門診醫師快速參考：GLP-1 RA（瘦瘦針／腸泌素）術前停藥與清流質指引（2024–2025 ASA／AGA／ASGE 多學會共識）</summary>
+          <div class="md-ref-body">
+            <p style="margin-top:0;">
+              <strong>最新臨床轉向：</strong>2024–2025 多學會共識（ASA／AGA／ASGE／ASMBS／SAGES）不再一律強制所有患者停藥，改採<strong>風險分層與個人化處置</strong>，兼顧糖尿病患血糖穩定與降低吸入性肺炎風險。
+            </p>
+            <div class="table-wrap" style="margin-bottom:8px;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:24%;">風險分層與臨床情境</th>
+                    <th style="width:28%;">停藥與否建議</th>
+                    <th style="width:26%;">術前飲食／保護策略</th>
+                    <th style="width:22%;">控糖安全與當日應變</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>低風險</strong><br />穩定維持劑量，且<strong>無</strong>噁心、嘔吐、嚴重腹脹或早期飽足感</td>
+                    <td><strong>多數可續用 GLP-1 RA</strong>（不必常規提前 1 週停藥）</td>
+                    <td>單純大腸鏡前日已為清流質；若合併無痛胃鏡或擔憂殘留，可搭配<strong>術前 24 小時清流質飲食</strong></td>
+                    <td>照常控糖避免反彈高血糖；術前依麻醉規定禁食禁水</td>
+                  </tr>
+                  <tr>
+                    <td><strong>高風險／院所保守規範</strong><br />剛開始用藥或<strong>近期剛調升劑量</strong>、高劑量、胃輕癱，或依麻醉科規定採停藥者</td>
+                    <td>若決定停藥：<br />• 每週針劑（Ozempic／Wegovy／Mounjaro／Trulicity）<strong>術前停 1 週（7 天）</strong><br />• 每日劑型（Saxenda／Victoza／Rybelsus）<strong>檢查當日停用</strong></td>
+                    <td>強烈建議搭配<strong>術前 24 小時清流質飲食</strong>（尤其準備做無痛胃鏡者）</td>
+                    <td>減重用途停藥無高血糖風險；<strong>控糖用途切勿自行停藥</strong>，須協調原處方醫師替代控糖方案</td>
+                  </tr>
+                  <tr>
+                    <td><strong>當日已有明顯腸胃症狀</strong><br />噁心、嘔吐、嚴重腹脹、腹部膨滿感</td>
+                    <td>視為滿胃高風險狀態（不應直接常規鎮靜）</td>
+                    <td>報到時立刻告知麻醉與內視鏡醫師</td>
+                    <td>可考慮<strong>胃部超音波（POCUS）</strong>評估殘留量，或<strong>延後非緊急無痛檢查</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:0;color:var(--muted);">
+              <strong>門診實務補充：</strong>開單時請確認藥名、劑量、最後施打日與近期是否調量；實際是否要求停藥 1 週，仍應遵循各醫療院所麻醉科最新標準作業流程。
+            </p>
+          </div>
+        </details>
       </article>
 
       <!-- ④ 安全檢核與考量（翡翠綠強化區） -->
@@ -1117,7 +1210,7 @@
           </label>
           <label class="cond-card" for="risk-3">
             <input id="risk-3" class="sdm-risk-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
-            <span>服用抗凝血／抗血小板藥（如阿斯匹靈、保栓通）或血糖藥</span>
+            <span>服用抗凝血／抗血小板藥、血糖藥或 <strong>GLP-1 RA 瘦瘦針</strong>（如胰妥讚、猛健樂、週纖達）</span>
           </label>
           <label class="cond-card" for="risk-4">
             <input id="risk-4" class="sdm-risk-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
@@ -1235,7 +1328,7 @@
           </label>
           <label class="q-item" for="q-3">
             <input id="q-3" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
-            <span>我吃的抗凝血藥／阿斯匹靈／降血糖藥，若檢查中需要切除息肉，檢查前幾天要如何停藥？</span>
+            <span>我吃的抗凝血藥／降血糖藥／GLP-1 瘦瘦針，若切息肉或無痛麻醉前要如何調整或停藥？</span>
           </label>
           <label class="q-item" for="q-4">
             <input id="q-4" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
@@ -1249,7 +1342,7 @@
             <ul style="margin:6px 0 0;padding-left:18px;">
               <li><strong>嚴格禁食禁水：</strong>常須空腹 6–8 小時；做無痛大腸鏡者，<strong>清腸補水也必須在麻醉前 2–4 小時完全停止</strong>（依各院所麻醉單規定，防嗆咳吸入性肺炎）。</li>
               <li><strong>卸除指甲油與飾品：</strong>至少留一指純淨自然甲以利血氧監測；取下活動假牙、隱形眼鏡與金屬飾品。</li>
-              <li><strong>核對停藥與報到：</strong>高血壓藥檢查當早常可配一口水照常服用；降血糖藥與抗凝血藥須依醫囑停用。</li>
+              <li><strong>核對停藥與報到：</strong>高血壓藥檢查當早常可配一口水照常服用；降血糖藥與抗凝血藥須依醫囑調整；有使用 <strong>GLP-1 瘦瘦針</strong>者請告知最後施打日與是否有噁心腹脹，依醫囑配合前 24 小時清流質或停藥。</li>
               <li><strong>帶成年陪同者報到：</strong>部分院所若無陪同者現場會拒絕施作舒眠麻醉。</li>
             </ul>
           </div>
@@ -1395,7 +1488,7 @@
       <div class="ps-block">
         <div class="ps-block-title"><span>四、無痛（舒眠）檢查前後安全 4 守則</span></div>
         <ul class="ps-list">
-          <li><strong>嚴格禁食禁水：</strong>空腹 6–8 小時；做大腸鏡者<strong>最後喝完清腸藥水時間也須在麻醉前 2–4 小時停止</strong>（依院所單張），防麻醉嘔吐吸入性肺炎。</li>
+          <li><strong>嚴格禁食禁水與 GLP-1 瘦瘦針：</strong>空腹 6–8 小時（大腸鏡清腸水亦須於麻醉前 2–4 小時停止）；使用<strong>瘦瘦針／腸泌素</strong>且穩定無腸胃不適者多可續用或搭前 24 時清流質，剛調量或高風險依醫囑停藥，控糖者勿自行停用。</li>
           <li><strong>卸甲與移除假牙：</strong>卸除指甲油／光療美甲利於血氧監測；取下活動假牙、隱形眼鏡。</li>
           <li><strong>強制親友陪同：</strong>無痛受檢當日須由<strong>成年親友陪同返家</strong>，並<strong>嚴禁自行開車、騎機車、坐機車後座</strong>。</li>
           <li><strong>飲食與息肉照護：</strong>喉嚨麻藥退去後再喝溫水試吞；若有息肉切除依醫囑改溫涼軟食並暫避重物。</li>
@@ -1408,7 +1501,7 @@
           <tbody>
             <tr><th style="width:30%;">檢查日期／報到與最晚禁水時間</th><td style="width:70%;"></td></tr>
             <tr><th>本次選擇方案／預估麻醉自費</th><td></td></tr>
-            <tr><th>抗凝血／血糖藥停藥日與陪同人</th><td></td></tr>
+            <tr><th>抗凝血／GLP-1／血糖藥與陪同人</th><td></td></tr>
           </tbody>
         </table>
       </div>
@@ -1440,7 +1533,7 @@
       const riskLabels = [];
       if (r1) riskLabels.push("嚴重打呼／OSA／BMI ≥ 35");
       if (r2) riskLabels.push("嚴重心肺疾病");
-      if (r3) riskLabels.push("服用抗凝血／血糖藥");
+      if (r3) riskLabels.push("服用抗凝血／血糖藥／GLP-1 瘦瘦針");
       if (r4) riskLabels.push("麻醉過敏史／一般鏡檢曾失敗");
       if (r5) riskLabels.push("當日無成年親友陪同／須自駕");
       if (r6) riskLabels.push("懷孕／持續嘔吐胃排空不良");
@@ -1483,7 +1576,7 @@
         hints.push("當日無親友陪同或必須自行返家／開車者：<strong>不適合做無痛舒眠麻醉</strong>，請優先考慮「一般清醒內視鏡」，或重新調整家人陪同時間。");
       }
       if (r3) {
-        hints.push("有服用抗凝血／抗血小板藥或血糖藥者：開單時務必確認若發現息肉須切除時，<strong>需提前幾天停藥</strong>，以及麻醉禁食當天降血糖藥怎麼調整。");
+        hints.push("有服用抗凝血藥、血糖藥或 GLP-1 RA 瘦瘦針者：開單時務必確認是否須停抗凝血藥，並告知瘦瘦針最後施打日與有無噁心腹脹（穩定無症狀者多可續用或搭配術前 24 小時清流質；剛調量／高風險依院所麻醉科指示停藥 1 週或當日停用，控糖者切勿自行停藥）。");
       }
       if (r4) {
         hints.push("若曾對麻醉藥／相關成分過敏請告知麻醉醫師換藥評估；若先前做一般鏡檢因極度不適而中止，可積極與醫師討論評估無痛（舒眠）方案。");
