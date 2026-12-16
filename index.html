@@ -533,7 +533,7 @@
     const CLINICAL_GROUPS = [
       { id: "全部", title: "全部臨床群組", sub: "" },
       { id: "metabolic", title: "🩺 三高與心血管代謝", sub: "高血壓、高血脂、痛風、糖尿病與控糖營養" },
-      { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃", sub: "慢性腎臟病總覽、分期營養、護腎藥物 SDM、脂肪肝與大腸鏡清腸 SDM" },
+      { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃", sub: "慢性腎臟病總覽、分期營養、護腎藥物 SDM、脂肪肝、大腸鏡清腸與無痛內視鏡 SDM" },
       { id: "bone", title: "🦴 骨關節與高齡照護", sub: "骨質疏鬆與骨密度缺乏 SDM、肌少症診療與增肌處方" },
       { id: "vaccine", title: "💉 成人疫苗與預防保健", sub: "流感疫苗選擇 SDM、帶狀皰疹疫苗與電腦斷層對比劑 SDM" }
     ];
@@ -716,6 +716,23 @@
         themeDark: "#5C3409",
         themeSoft: "#FEFCE8",
         href: "modules/colonoscopy-prep-sdm.html"
+      },
+      {
+        id: "sedated-endoscopy-sdm",
+        group: "renal-gi",
+        title: "無痛（舒眠）胃鏡與大腸鏡 SDM",
+        shortAbbr: "無痛胃腸鏡 / 舒眠",
+        abbr: "Sedated Endoscopy EGD Colonoscopy Anesthesia Propofol SDM",
+        category: "肝膽腸胃",
+        type: "醫病共享決策 SDM",
+        guideline: "消化系內視鏡／麻醉醫學會",
+        lifestyle: "比較一般清醒、輕度鎮靜與無痛舒眠麻醉，含 ASA 高風險、自費、禁水與陪同鐵則。",
+        keywords: ["無痛", "舒眠", "胃鏡", "大腸鏡", "內視鏡", "麻醉", "Propofol", "Midazolam", "OSA", "呼吸中止", "禁食", "禁水", "陪同", "自費", "SDM"],
+        status: "live",
+        themeColor: "#854D0E",
+        themeDark: "#5C3409",
+        themeSoft: "#FEFCE8",
+        href: "modules/sedated-endoscopy-sdm.html"
       },
       {
         id: "osteoporosis-sdm",

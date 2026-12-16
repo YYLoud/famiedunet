@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>無痛（舒眠）胃鏡與大腸鏡 SDM｜台灣消化系內視鏡與麻醉醫學會共識</title>
+  <style>
+    :root {
+      --primary: #854D0E;
+      --primary-dark: #5C3409;
+      --primary-soft: #FEFCE8;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(133, 77, 14, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(133, 77, 14, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #A16207 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .pill-badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .pill-badge.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #FDE68A;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* SDM 檢核與價值觀卡片 */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .cond-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .cond-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .cond-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sdm-suggest-box {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle);
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    /* 第 5 章：決定傾向、提問與安全守則 */
+    .lean-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lean-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 54px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .lean-card.selected {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .lean-card input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .q-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .q-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患決策列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 5.5pt 9pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      margin-bottom: 8pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7.5pt 9.5pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 5.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6.5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.48;
+    }
+
+    .ps-list li {
+      margin-bottom: 3.5pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 6pt;
+      text-align: left;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-danger-box {
+      border: 1.8pt solid #B91C1C;
+      background: #FEF2F2;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      margin-bottom: 6pt;
+    }
+
+    .ps-footer {
+      font-size: 10.5pt;
+      color: #374151;
+      border-top: 1pt solid #CBD5E1;
+      padding-top: 5pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2,
+      .grid-3,
+      .cond-grid,
+      .goal-grid,
+      .lean-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間醫病共享決策介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>無痛胃腸鏡 SDM</h2>
+          <span>一般 vs 舒眠麻醉決策</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#intro" data-section="intro">① 一般 vs 無痛簡介</a>
+          <a class="nav-link" href="#compare" data-section="compare">② 三種方案實證比較</a>
+          <a class="nav-link" href="#safety" data-section="safety">③ 風險族群與自費差異</a>
+          <a class="nav-link lifestyle-link" href="#values" data-section="values">④ ★ 安全檢核與考量</a>
+          <a class="nav-link" href="#care" data-section="care">⑤ 決定與前後安全守則</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
+          <a class="btn btn-home" href="colonoscopy-prep-sdm.html">→ 大腸鏡清腸藥物 SDM</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">醫病共享決策 SDM｜台灣消化系內視鏡醫學會 ＆ 台灣麻醉醫學會共識</span>
+        <h1>無痛（舒眠）胃鏡與大腸鏡檢查選擇輔助單</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">兩難核心：<strong>零麻醉風險（一般）</strong> vs <strong>睡著無痛完成（舒眠）</strong></div>
+          <div class="kpi-pill">麻醉特性：<strong>短效靜脈麻醉（維持自主呼吸）</strong>，屬自費項目</div>
+          <div class="kpi-pill">無痛鐵則：<strong>強制親友陪同 ＋ 當日 24 小時嚴禁自駕</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 一般 vs 無痛簡介 -->
+      <article id="intro" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 為什麼面臨選擇？認識一般鏡檢與無痛（舒眠）鏡檢</h2>
+          <span class="tag">了解舒眠麻醉本質</span>
+        </div>
+        <p style="margin-top:0;">
+          安排<strong>胃鏡、大腸鏡，或胃腸鏡一次同時檢查</strong>時，您可選擇清醒完成，或搭配靜脈鎮靜／麻醉藥進入淺中度睡眠後檢查。<strong>「舒眠麻醉」</strong>學理上多採短效靜脈麻醉藥（如 Propofol 丙泊酚，常視情況併用止痛或抗焦慮藥），多數病患能維持自主呼吸、無須像開大刀一樣氣管插管，醒來後幾乎沒有不適記憶。
+        </p>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. 一般清醒內視鏡 <span class="pill-badge ok">零麻醉風險</span></h3>
+            <ul>
+              <li>胃鏡僅噴喉嚨局部麻醉藥、大腸鏡不麻醉（視需要給腸胃解痙或止痛藥）。</li>
+              <li>清醒過程常伴隨咽喉作嘔反射或腸道充氣腹脹感，但完全避開麻醉副作用。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. 無痛（舒眠）內視鏡 <span class="pill-badge">舒適度最高</span></h3>
+            <ul>
+              <li>由麻醉專科團隊全程監測生命徵象並給藥，在睡夢中完成檢查。</li>
+              <li>特別適合極度恐懼、作嘔反射強、或計畫<strong>一次同時做胃鏡＋大腸鏡</strong>者。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 關鍵安全提醒 <span class="pill-badge warn">須術前評估</span></h3>
+            <ul>
+              <li>只要使用鎮靜或麻醉藥物就<strong>不是零風險</strong>，事前須依美國麻醉醫學會（ASA）分級評估心肺與氣道條件。</li>
+              <li>若評估為高風險，一般鏡檢反而是更安全的選擇。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 三種方案實證比較 -->
+      <article id="compare" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 三種檢查與鎮靜方式實證比較</h2>
+          <span class="tag">優缺點與限制對照</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:20%;">檢查鎮靜方案</th>
+                <th style="width:21%;">用藥與執行方式</th>
+                <th style="width:22%;">檢查體感與操作優點</th>
+                <th style="width:22%;">潛在風險與當日限制</th>
+                <th style="width:15%;">健保／自費</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>方案 A：一般清醒內視鏡</strong></td>
+                <td>胃鏡用咽喉局部麻醉噴劑；大腸鏡無麻醉（或少量止痛解痙劑）。</td>
+                <td><strong>無麻醉風險</strong>；可立即配合醫師深呼吸或翻身；檢查完休息片刻即可自行返家工作。</td>
+                <td>胃鏡易有明顯噁心作嘔；大腸鏡轉彎或充氣時易感腹痛脹氣，極少數因劇痛中止。</td>
+                <td>符合適應症或國健署篩檢<strong>健保給付</strong></td>
+              </tr>
+              <tr>
+                <td><strong>方案 B：輕中度清醒鎮靜</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（視各醫療院所提供狀況）</span></td>
+                <td>靜脈給予短效抗焦慮／止痛藥（如 Midazolam、Fentanyl），保持微清醒可呼喚。</td>
+                <td>緊張感與痛感較一般鏡檢減輕，仍可配合翻身。</td>
+                <td>部分人仍記得部分不適；仍有輕微呼吸抑制與嗜睡風險，<strong>當日仍不可自行駕車</strong>。</td>
+                <td>多屬自費鎮靜項目或部分院所方案</td>
+              </tr>
+              <tr>
+                <td><strong>方案 C：無痛（舒眠）靜脈鎮靜麻醉</strong></td>
+                <td>短效靜脈麻醉藥（<strong>Propofol</strong> 為主），<strong>麻醉專科團隊全程監測</strong>血氧、心電圖與血壓。</td>
+                <td><strong>舒適無痛、醒來無記憶</strong>；病人不亂動，利於醫師從容細看病灶與切除息肉；適合胃腸鏡合併檢查。</td>
+                <td>少見血壓下降、呼吸變慢、心肺併發症或嗆咳（吸入性肺炎）；<strong>強制需成年親友陪同且 24 小時禁駕</strong>。</td>
+                <td><strong>舒眠麻醉費皆為自費</strong>（數千元不等，依院所公告）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout-info" style="margin-top:0;">
+            <strong>🩺 麻醉全程都在監測什麼？</strong>
+            無痛鏡檢時會持續監測<strong>血氧飽和度、心電圖、血壓與呼吸通氣</strong>，並常給予鼻導管氧氣；部分院所大腸鏡另採<strong>二氧化碳（CO₂）充氣</strong>（自費或常規依院所規定），可比一般空氣快吸收排出，減少檢查後脹氣腹痛。
+          </div>
+          <div class="callout-warn" style="margin-top:0;">
+            <strong>💰 檢查費與麻醉費要分開看：</strong>
+            若您因症狀就診或<strong>國健署糞便潛血陽性</strong>檢查，「胃鏡／大腸鏡檢查本體」符合條件可健保給付（純自費健檢則不含）；但<strong>「舒眠麻醉」目前台灣皆為自費項目</strong>（包含藥物、麻醉醫師與監測設備費）。
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 高風險族群與自費差異 -->
+      <article id="safety" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 麻醉高風險族群、誤吸禁忌與關鍵評估</h2>
+          <span class="tag">安全紅線不可不知</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. 氣道與睡眠呼吸問題 <span class="pill-badge warn">重點評估</span></h3>
+            <ul>
+              <li><strong>重度阻塞性睡眠呼吸中止症（OSA）</strong>、嚴重打呼或病態性肥胖（BMI ≥ 35）。</li>
+              <li>曾接受頭頸部放射治療、下巴過小或頸部活動受限，麻醉時氣道較易阻塞，須麻醉醫師事前審慎評估。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. 嚴重心肺疾病與高齡 <span class="pill-badge warn">ASA 分級把關</span></h3>
+            <ul>
+              <li>控制不良的心衰竭、近 3–6 個月曾心肌梗塞或中風、嚴重心律不整。</li>
+              <li>嚴重氣喘發作期或慢性阻塞性肺病（COPD）依賴氧氣者、重度肝腎衰竭或高齡明顯衰弱者。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 吸入性肺炎高風險禁忌 <span class="pill-badge danger">慎選或避用</span></h3>
+            <ul>
+              <li><strong>急性大量吐血、嚴重胃排空障礙或腸阻塞</strong>：胃內積食液體多，靜脈麻醉易喪失嗆咳保護反射而嗆入肺部。</li>
+              <li><strong>未禁食禁水</strong>者絕對不可直接做舒眠麻醉。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ 安全檢核與考量（翡翠綠強化區） -->
+      <article id="values" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 您的麻醉安全檢核與考量（價值澄清）</h2>
+          <span class="tag lifestyle">翡翠綠自我檢核</span>
+        </div>
+
+        <p style="margin-top:0;font-weight:700;">步驟 A：請勾選您目前的健康條件或配合限制（可複選，皆無可不勾）：</p>
+        <div class="cond-grid">
+          <label class="cond-card" for="risk-1">
+            <input id="risk-1" class="sdm-risk-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <span>有嚴重打呼、睡眠呼吸中止症（OSA）或 BMI ≥ 35</span>
+          </label>
+          <label class="cond-card" for="risk-2">
+            <input id="risk-2" class="sdm-risk-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <span>有心臟衰竭、近期心梗／中風、嚴重氣喘或肺病</span>
+          </label>
+          <label class="cond-card" for="risk-3">
+            <input id="risk-3" class="sdm-risk-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <span>服用抗凝血／抗血小板藥（如阿斯匹靈、保栓通）或血糖藥</span>
+          </label>
+          <label class="cond-card" for="risk-4">
+            <input id="risk-4" class="sdm-risk-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <span>曾對麻醉藥／大豆或蛋製品嚴重過敏，或曾做一般鏡檢中途失敗</span>
+          </label>
+          <label class="cond-card" for="risk-5">
+            <input id="risk-5" class="sdm-risk-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <span>檢查當日<strong>無法安排成年親友陪同返家</strong>，或須自己開車騎車</span>
+          </label>
+          <label class="cond-card" for="risk-6">
+            <input id="risk-6" class="sdm-risk-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <span>目前懷孕中，或近期有持續嘔吐／胃排空不良症狀</span>
+          </label>
+        </div>
+
+        <div class="goal-toolbar">
+          <span style="font-weight:700;">步驟 B：勾選您做這項決定時最在意的考量（同步印於 A4 決策單）：</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="pill-badge" id="valCountBadge">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearEndoscopyAll()">重設全部選項</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="val-C1">
+            <input id="val-C1" class="s-val-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <div>
+              <div class="goal-title">1. 非常害怕作嘔或腸鏡腹痛，希望睡著完成</div>
+              <div class="goal-desc">不想承受緊張與疼痛記憶，只要麻醉評估安全願意選擇舒眠。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C2">
+            <input id="val-C2" class="s-val-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <div>
+              <div class="goal-title">2. 希望零麻醉風險，清醒配合檢查最放心</div>
+              <div class="goal-desc">寧可忍受短暫不適，也不想承擔麻醉血壓下降或呼吸抑制風險。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C3">
+            <input id="val-C3" class="s-val-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <div>
+              <div class="goal-title">3. 在意費用，希望以健保給付為主、不額外自費</div>
+              <div class="goal-desc">舒眠麻醉須全額自費數千元，希望先了解費用或選一般健保鏡檢。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C4">
+            <input id="val-C4" class="s-val-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <div>
+              <div class="goal-title">4. 計畫一次同時做「胃鏡＋大腸鏡」</div>
+              <div class="goal-desc">兩項一起檢查時間較長，希望在舒適狀態下一次完成並減少折騰。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C5">
+            <input id="val-C5" class="s-val-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <div>
+              <div class="goal-title">5. 當日還須自行返家／工作，無法請親友陪同</div>
+              <div class="goal-desc">生活上找不到成年人接送，或檢查後幾小時須恢復清醒行動。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C6">
+            <input id="val-C6" class="s-val-chk" type="checkbox" onchange="updateEndoscopyGuidance()" />
+            <div>
+              <div class="goal-title">6. 有心肺共病、打呼或高齡，想先確認麻醉風險</div>
+              <div class="goal-desc">希望先看過麻醉前評估門診，再決定要不要做無痛舒眠。</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="sdm-suggest-box" id="sdmSuggestBox">
+          <strong>💬 建議優先與醫師確認的方向：</strong>勾選上方安全條件與在意考量後，系統會為您整理合適的門診討論重點。
+        </div>
+      </article>
+
+      <!-- ⑤ 決定傾向與前後安全守則 -->
+      <article id="care" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 決定傾向、檢查前後安全守則與緊急警訊</h2>
+          <span class="tag">安全完成鏡檢</span>
+        </div>
+
+        <p style="margin-top:0;"><strong>您目前的決定傾向（單選，尚未決定也可以留白）：</strong></p>
+        <div class="lean-grid">
+          <label class="lean-card" for="lean-1">
+            <input id="lean-1" name="sdmLean" type="radio" value="經麻醉評估安全後，傾向自費選擇無痛（舒眠）內視鏡檢查並安排親友陪同" onchange="syncDecision()" />
+            <span><strong>傾向自費無痛（舒眠）內視鏡</strong><br /><span style="font-size:0.82rem;color:var(--muted);">確認心肺氣道安全，並已安排成年親友當日陪同</span></span>
+          </label>
+          <label class="lean-card" for="lean-2">
+            <input id="lean-2" name="sdmLean" type="radio" value="重視零麻醉風險或費用考量，傾向選擇一般清醒內視鏡檢查" onchange="syncDecision()" />
+            <span><strong>傾向一般清醒內視鏡</strong><br /><span style="font-size:0.82rem;color:var(--muted);">零麻醉藥物風險、健保規範下免自費麻醉、可直接返家</span></span>
+          </label>
+          <label class="lean-card" for="lean-3">
+            <input id="lean-3" name="sdmLean" type="radio" value="想詢問院所是否提供輕中度清醒鎮靜，或單項無痛／單項一般搭配方案" onchange="syncDecision()" />
+            <span><strong>想討論輕度鎮靜或分段安排</strong><br /><span style="font-size:0.82rem;color:var(--muted);">了解折衷方案或胃鏡／大腸鏡分開處理之可行性</span></span>
+          </label>
+          <label class="lean-card" for="lean-4">
+            <input id="lean-4" name="sdmLean" type="radio" value="尚未決定，先請醫師評估心肺／ASA 分級、抗凝血藥與實際費用後再決定" onchange="syncDecision()" />
+            <span><strong>尚未決定，先請醫師評估風險與費用</strong><br /><span style="font-size:0.82rem;color:var(--muted);">待完成術前評估與報價確認後再簽署同意書</span></span>
+          </label>
+        </div>
+
+        <p style="margin-bottom:8px;"><strong>勾選門診想問醫師的問題（同步印於 A4 決策單）：</strong></p>
+        <div class="q-list">
+          <label class="q-item" for="q-1">
+            <input id="q-1" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>以我的年齡與心肺／打呼狀況，做無痛舒眠麻醉的風險高嗎？需要先掛麻醉評估門診嗎？</span>
+          </label>
+          <label class="q-item" for="q-2">
+            <input id="q-2" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>這次單做一項或胃鏡＋大腸鏡一起做，舒眠麻醉與二氧化碳充氣的自費金額各是多少？</span>
+          </label>
+          <label class="q-item" for="q-3">
+            <input id="q-3" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>我吃的抗凝血藥／阿斯匹靈／降血糖藥，若檢查中需要切除息肉，檢查前幾天要如何停藥？</span>
+          </label>
+          <label class="q-item" for="q-4">
+            <input id="q-4" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>如果做無痛大腸鏡，喝完清腸藥與水後，最晚幾點前必須完全禁水才不會影響麻醉安全？</span>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout-info" style="margin-top:0;">
+            <strong>📋 無痛檢查前 4 大安全準備：</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li><strong>嚴格禁食禁水：</strong>常須空腹 6–8 小時；做無痛大腸鏡者，<strong>清腸補水也必須在麻醉前 2–4 小時完全停止</strong>（依各院所麻醉單規定，防嗆咳吸入性肺炎）。</li>
+              <li><strong>卸除指甲油與飾品：</strong>至少留一指純淨自然甲以利血氧監測；取下活動假牙、隱形眼鏡與金屬飾品。</li>
+              <li><strong>核對停藥與報到：</strong>高血壓藥檢查當早常可配一口水照常服用；降血糖藥與抗凝血藥須依醫囑停用。</li>
+              <li><strong>帶成年陪同者報到：</strong>部分院所若無陪同者現場會拒絕施作舒眠麻醉。</li>
+            </ul>
+          </div>
+          <div class="callout-info" style="margin-top:0;background:#F8FAFC;border-color:#CBD5E1;border-left-color:var(--lifestyle);">
+            <strong>🏠 檢查後 24 小時安全守則：</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li><strong>必須親友陪同返家：</strong>麻藥消退期間反應與判斷力仍會下降。</li>
+              <li><strong>24 小時嚴禁操作風險行為：</strong>絕對不可自行開車、騎機車、坐機車後座、操作機械、飲酒或簽署重要法律文件。</li>
+              <li><strong>分段恢復飲食：</strong>待清醒且喉嚨麻藥退去（吞水不嗆）再先喝少許溫水，確認無不適再吃清淡食物；若有切息肉依醫囑吃溫涼軟食並暫避重物與遠行。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 返家後緊急就醫警訊（出現任一項請立即就醫）：</strong>
+          呼吸困難、嘴唇發紫或異常嗜睡叫不醒；持續加劇的劇烈腹痛、腹部僵硬；大量解血便、吐血或解黑便；反覆嘔吐或發燒畏寒（體溫 &gt; 38°C）。
+        </div>
+
+        <div style="text-align:right;margin-top:14px;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 決策單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：台灣消化系內視鏡醫學會 (DEST) 與台灣麻醉醫學會 (TSA) 鎮靜麻醉共識｜本輔助單旨在促進醫病溝通，實際檢查適應症、麻醉評估與用藥調整請遵照醫師專業評估。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁醫病共享決策列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="無痛胃鏡與大腸鏡 SDM A4 決策單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">無痛（舒眠）胃鏡與大腸鏡 SDM 決策單</h1>
+          <div class="ps-sub">依消化系內視鏡與麻醉醫學會共識編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          選擇核心平衡：<br />
+          <strong>零麻醉風險 vs 睡著無痛完成</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <strong>已勾選安全與配合條件：</strong><span id="psRiskSummary">尚未勾選（請確認打呼／OSA、心肺疾病、抗凝血與血糖藥、以及當日親友陪同與交通規劃）</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、一般清醒 vs 輕度鎮靜 vs 無痛（舒眠）比較表</span>
+          <span class="ps-block-sub">實際健保與自費項目依健保署及各醫療院所公告為準</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">方案選擇</th>
+              <th style="width:22%;">方式與用藥</th>
+              <th style="width:22%;">體感與優點</th>
+              <th style="width:22%;">風險與當日限制</th>
+              <th style="width:14%;">健保／自費</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 一般清醒內視鏡</strong></td>
+              <td>胃鏡咽喉局麻；大腸鏡無麻醉或少量解痙藥。</td>
+              <td><strong>零麻醉風險</strong>，可配合呼吸翻身，結束可自行回家。</td>
+              <td>胃鏡易作嘔噁心；大腸鏡充氣轉彎易有腹脹痛感。</td>
+              <td>符合適應症<strong>健保給付</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2. 輕中度清醒鎮靜</strong></td>
+              <td>靜脈抗焦慮／止痛藥（視院所提供）。</td>
+              <td>減少緊張與部分痛感，仍保持微清醒配合。</td>
+              <td>可能殘留部分不適記憶；當日仍不可自行開車騎車。</td>
+              <td>多屬自費鎮靜方案</td>
+            </tr>
+            <tr>
+              <td><strong>3. 無痛（舒眠）麻醉</strong></td>
+              <td>Propofol 等短效靜脈麻醉＋<strong>麻醉團隊監測</strong>。</td>
+              <td><strong>無痛無記憶</strong>；適合一次完成胃鏡＋大腸鏡。</td>
+              <td>少見低血壓／呼吸抑制／嗆咳；<strong>強制親友陪同＋24 時禁駕</strong>。</td>
+              <td><strong>麻醉費全為自費</strong>（數千元）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 我最在意的選擇考量（價值澄清）</span>
+          <span class="ps-block-sub" id="psValSummary">請勾選您在意的考量</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-C1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 怕作嘔／腹痛，想睡著完成</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>安全許可下希望免除疼痛與恐懼。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 零麻醉風險最安心</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>願忍受短暫不適，避開麻藥副作用。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 在意費用、優先健保方案</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>不額外自費數千元麻醉費用。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 一次做「胃鏡＋大腸鏡」</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>檢查時間較長，希望輕鬆一次完成。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 無人陪同或須自行返家</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>無人接送或當日還須處理工作交通。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 有心肺／打呼想先做評估</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>想先確認 ASA 麻醉風險再決定。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>無痛胃腸鏡 SDM｜決定傾向、前後安全鐵則與門診備忘</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、我的決定傾向與診間討論重點</span></div>
+        <div style="font-size:11.5pt;margin-bottom:5pt;">
+          <strong>系統建議確認方向：</strong><span id="psSuggestText">請於門診主動告知睡眠打呼狀況、心肺共病、抗凝血與降血糖藥，以及檢查當日是否有成年親友可陪同。</span>
+        </div>
+        <div style="font-size:11.5pt;margin-bottom:5pt;">
+          <strong>我的決定傾向：</strong><span id="psLeanText">尚未決定（將於診間評估麻醉風險與費用後決定）</span>
+        </div>
+        <div style="font-size:11.5pt;">
+          <strong>我想問醫師的問題：</strong>
+          <ul class="ps-list" id="psQuestionList">
+            <li>☐ 以我的身體條件，做無痛舒眠麻醉的風險如何？需要掛麻醉評估門診嗎？</li>
+            <li>☐ 舒眠麻醉與二氧化碳充氣自費多少？我的抗凝血藥／血糖藥需提前停嗎？</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、無痛（舒眠）檢查前後安全 4 守則</span></div>
+        <ul class="ps-list">
+          <li><strong>嚴格禁食禁水：</strong>空腹 6–8 小時；做大腸鏡者<strong>最後喝完清腸藥水時間也須在麻醉前 2–4 小時停止</strong>（依院所單張），防麻醉嘔吐吸入性肺炎。</li>
+          <li><strong>卸甲與移除假牙：</strong>卸除指甲油／光療美甲利於血氧監測；取下活動假牙、隱形眼鏡。</li>
+          <li><strong>強制親友陪同：</strong>無痛受檢當日須由<strong>成年親友陪同返家</strong>，並<strong>嚴禁自行開車、騎機車、坐機車後座</strong>。</li>
+          <li><strong>飲食與息肉照護：</strong>喉嚨麻藥退去後再喝溫水試吞；若有息肉切除依醫囑改溫涼軟食並暫避重物。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>五、門診預約、禁水時間與停藥備忘欄</span></div>
+        <table class="ps-log-table">
+          <tbody>
+            <tr><th style="width:30%;">檢查日期／報到與最晚禁水時間</th><td style="width:70%;"></td></tr>
+            <tr><th>本次選擇方案／預估麻醉自費</th><td></td></tr>
+            <tr><th>抗凝血／血糖藥停藥日與陪同人</th><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-danger-box">
+        <strong>🚨 緊急就醫警訊：</strong>返家後若出現<strong>呼吸困難、嘴唇發紫或嗜睡叫不醒、持續劇烈腹痛腹硬、大量血便／吐血／黑便</strong>，或高燒畏寒（&gt; 38°C），請立即就醫。
+      </div>
+
+      <div class="ps-footer">
+        說明：本單依台灣消化系內視鏡醫學會與麻醉醫學會共識編製，實際檢查適應症、停藥天數與自費收費以各院所醫囑與公告為準。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function updateEndoscopyGuidance() {
+      const r1 = document.getElementById("risk-1").checked;
+      const r2 = document.getElementById("risk-2").checked;
+      const r3 = document.getElementById("risk-3").checked;
+      const r4 = document.getElementById("risk-4").checked;
+      const r5 = document.getElementById("risk-5").checked;
+      const r6 = document.getElementById("risk-6").checked;
+
+      document.querySelectorAll(".sdm-risk-chk").forEach((chk) => {
+        const card = chk.closest(".cond-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+      });
+
+      const riskLabels = [];
+      if (r1) riskLabels.push("嚴重打呼／OSA／BMI ≥ 35");
+      if (r2) riskLabels.push("嚴重心肺疾病");
+      if (r3) riskLabels.push("服用抗凝血／血糖藥");
+      if (r4) riskLabels.push("麻醉過敏史／一般鏡檢曾失敗");
+      if (r5) riskLabels.push("當日無成年親友陪同／須自駕");
+      if (r6) riskLabels.push("懷孕／持續嘔吐胃排空不良");
+      document.getElementById("psRiskSummary").textContent = riskLabels.length > 0
+        ? riskLabels.join("、")
+        : "尚未勾選（請確認打呼／OSA、心肺疾病、抗凝血與血糖藥、以及當日親友陪同與交通規劃）";
+
+      let valCount = 0;
+      document.querySelectorAll(".s-val-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("val-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) valCount++;
+      });
+      document.getElementById("valCountBadge").textContent = "已選 " + valCount + " 項";
+      document.getElementById("psValSummary").textContent = valCount > 0
+        ? "已勾選 " + valCount + " 項在意考量（黑粗框標示）"
+        : "請勾選您在意的考量";
+
+      const c1 = document.getElementById("val-C1").checked;
+      const c2 = document.getElementById("val-C2").checked;
+      const c3 = document.getElementById("val-C3").checked;
+      const c4 = document.getElementById("val-C4").checked;
+      const c5 = document.getElementById("val-C5").checked;
+      const c6 = document.getElementById("val-C6").checked;
+
+      const hints = [];
+      if (r1 || r2 || c6) {
+        hints.push("有嚴重打呼／OSA、BMI ≥ 35 或心肺疾病者：靜脈麻醉發生氣道阻塞或血氧下降風險較高，<strong>建議先完成麻醉前評估（ASA 分級）</strong>再決定是否做無痛舒眠。");
+      }
+      if (r5 || c5) {
+        hints.push("當日無親友陪同或必須自行返家／開車者：<strong>不適合做無痛舒眠麻醉</strong>，請優先考慮「一般清醒內視鏡」，或重新調整家人陪同時間。");
+      }
+      if (r3) {
+        hints.push("有服用抗凝血／抗血小板藥或血糖藥者：開單時務必確認若發現息肉須切除時，<strong>需提前幾天停藥</strong>，以及麻醉禁食當天降血糖藥怎麼調整。");
+      }
+      if (r4) {
+        hints.push("若曾對麻醉藥／相關成分過敏請告知麻醉醫師換藥評估；若先前做一般鏡檢因極度不適而中止，可積極討論無痛或輕度鎮靜方案。");
+      }
+      if (r6) {
+        hints.push("懷孕或有嘔吐／胃排空不良者：胃內殘留物易致嗆咳吸入性肺炎，應由醫師審慎評估檢查必要性與是否避用鎮靜麻醉。");
+      }
+      if ((c1 || c4) && !r5 && !c5) {
+        hints.push("若無氣道或心肺禁忌且安排好陪同者，<strong>無痛（舒眠）麻醉</strong>最適合怕痛怕作嘔或計畫「胃鏡＋大腸鏡」一次完成者。");
+      }
+      if (c2 || c3) {
+        hints.push("重視零麻醉風險或希望不額外自費數千元麻醉費時，<strong>一般清醒內視鏡</strong>是最穩妥且符合健保條件的選擇（大腸鏡亦可搭配大腸鏡清腸藥指導做好準備減少操作拉扯）。");
+      }
+
+      const suggestBox = document.getElementById("sdmSuggestBox");
+      const psSuggest = document.getElementById("psSuggestText");
+      if (hints.length === 0) {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師確認的方向：</strong>勾選上方安全條件與在意考量後，系統會為您整理合適的門診討論重點。";
+        psSuggest.textContent = "請於門診主動告知睡眠打呼狀況、心肺共病、抗凝血與降血糖藥，以及檢查當日是否有成年親友可陪同。";
+      } else {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師確認的方向：</strong><ul style='margin:6px 0 0;padding-left:20px;'>" +
+          hints.map((h) => "<li>" + h + "</li>").join("") + "</ul>";
+        psSuggest.innerHTML = hints.join(" ");
+      }
+    }
+
+    function syncDecision() {
+      let leanVal = "";
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        const card = r.closest(".lean-card");
+        if (card) card.classList.toggle("selected", r.checked);
+        if (r.checked) leanVal = r.value;
+      });
+      document.getElementById("psLeanText").textContent =
+        leanVal || "尚未決定（將於診間評估麻醉風險與費用後決定）";
+
+      const selectedQs = [];
+      document.querySelectorAll(".sdm-q-chk").forEach((chk) => {
+        const item = chk.closest(".q-item");
+        if (item) item.classList.toggle("selected", chk.checked);
+        if (chk.checked && item) {
+          const span = item.querySelector("span");
+          if (span) selectedQs.push(span.textContent);
+        }
+      });
+
+      const qList = document.getElementById("psQuestionList");
+      if (selectedQs.length === 0) {
+        qList.innerHTML =
+          "<li>☐ 以我的身體條件，做無痛舒眠麻醉的風險如何？需要掛麻醉評估門診嗎？</li>" +
+          "<li>☐ 舒眠麻醉與二氧化碳充氣自費多少？我的抗凝血藥／血糖藥需提前停嗎？</li>";
+      } else {
+        qList.innerHTML = selectedQs.map((q) => "<li>☑ " + q + "</li>").join("");
+      }
+    }
+
+    function clearEndoscopyAll() {
+      document.querySelectorAll(".sdm-risk-chk, .s-val-chk, .sdm-q-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        r.checked = false;
+      });
+      updateEndoscopyGuidance();
+      syncDecision();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetToTwoPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    updateEndoscopyGuidance();
+    syncDecision();
+  </script>
+</body>
+</html>
