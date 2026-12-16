@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>糖尿病個人化營養建議｜DAROC / ADA 營養照護指引</title>
+  <style>
+    :root {
+      --primary: #3730A3;
+      --primary-dark: #251F75;
+      --primary-soft: #EEF2FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(37, 31, 117, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(55, 48, 163, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #4338CA 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    /* 族群切換按鈕與重點盒 */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .stage-tab {
+      min-height: 54px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .stage-tab span {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stage-tab:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .stage-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .stage-tab.active span {
+      color: #E0E7FF;
+    }
+
+    .stage-detail-box {
+      background: var(--primary-soft);
+      border: 1.5px solid #C7D2FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    /* 211 餐盤與進食順序 */
+    .plate-visual {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .plate-part {
+      border-radius: 10px;
+      padding: 11px 12px;
+      border: 1.5px solid #CBD5E1;
+      font-size: 0.87rem;
+    }
+
+    .plate-veg {
+      background: var(--ok-soft);
+      border-color: #86EFAC;
+    }
+
+    .plate-pro {
+      background: var(--primary-soft);
+      border-color: #C7D2FE;
+    }
+
+    .plate-carb {
+      background: var(--warn-soft);
+      border-color: #FCD34D;
+    }
+
+    /* 試算面板 */
+    .calc-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 15px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .calc-result {
+      background: #FFFFFF;
+      border: 1.5px solid #C7D2FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .calc-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .metric-box {
+      background: var(--primary-soft);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* 個人化勾選處方 */
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 9pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 6pt 10pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8pt;
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 9pt;
+      font-size: 12pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 9pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 6pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 7pt 9pt;
+      background: #FFFFFF;
+      font-size: 12pt;
+      line-height: 1.48;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 3pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 9pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+
+    .ps-list li {
+      margin-bottom: 4pt;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5pt;
+      line-height: 1.42;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 6pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .stage-tabs,
+      .plate-visual,
+      .calc-grid,
+      .calc-metrics,
+      .grid-2,
+      .grid-3,
+      .goal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>糖尿病營養建議</h2>
+          <span>DAROC / ADA 營養指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#principles" data-section="principles">① 核心原則與族群</a>
+          <a class="nav-link" href="#calculator" data-section="calculator">② 熱量與醣類試算</a>
+          <a class="nav-link" href="#carbs" data-section="carbs">③ 含醣代換與地雷</a>
+          <a class="nav-link lifestyle-link" href="#practice" data-section="practice">④ ★ 外食與個人處方</a>
+          <a class="nav-link" href="#myths" data-section="myths">⑤ 迷思與低血糖點心</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="diabetes.html">← 糖尿病衛教總覽</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">營養專篇｜DAROC 糖尿病臨床照護指引暨 ADA 營養共識</span>
+        <h1>糖尿病個人化營養建議與醣類代換實戰</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">餐盤口訣：<strong>211 均衡餐盤</strong></div>
+          <div class="kpi-pill">進食順序：<strong>水 → 菜 → 肉蛋豆 → 飯</strong></div>
+          <div class="kpi-pill">計醣單位：<strong>1 份醣類 = 15 克碳水化合物</strong></div>
+          <div class="kpi-pill">水果上限：<strong>每日 ≤ 2 份（不打果汁）</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 控糖核心原則與族群分層 -->
+      <article id="principles" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 控糖核心原則與族群分層</h2>
+          <span class="tag">吃對順序與比例</span>
+        </div>
+        <p style="margin-top:0;">糖尿病飲食沒有「完全不能吃」的單一食物，重點在於<strong>固定餐次醣類份量、放慢吸收速度</strong>。點選您的臨床情境查看個別原則（預設不預選）：</p>
+
+        <div class="stage-tabs" role="group" aria-label="控糖族群與情境選擇">
+          <button type="button" class="stage-tab" data-group="overweight" onclick="selectGroup('overweight')">
+            體重過重／減重控糖
+            <span>減重 5–10% 助逆轉胰島素阻抗</span>
+          </button>
+          <button type="button" class="stage-tab" data-group="standard" onclick="selectGroup('standard')">
+            標準體重穩定控糖
+            <span>維持體重・三餐定時定量醣類</span>
+          </button>
+          <button type="button" class="stage-tab" data-group="elderly" onclick="selectGroup('elderly')">
+            高齡長者防肌少
+            <span>不可過度節食・足量優質蛋白質</span>
+          </button>
+          <button type="button" class="stage-tab" data-group="insulin" onclick="selectGroup('insulin')">
+            使用胰島素／易低血糖
+            <span>定時進食・外出備 15 克速效糖</span>
+          </button>
+        </div>
+
+        <div class="stage-detail-box" id="groupDetailBox">
+          請點選上方任一臨床情境，或直接參考下方<strong>「211 餐盤 ＋ 進食順序」</strong>黃金法則。
+        </div>
+
+        <div class="plate-visual">
+          <div class="plate-part plate-veg">
+            <strong>🥬 1/2 餐盤：各色蔬菜（先吃）</strong><br />
+            約 1.5–2 拳頭熟菜，提供膳食纖維當「減速帶」，延緩後續澱粉吸收入血。
+          </div>
+          <div class="plate-part plate-pro">
+            <strong>🥚 1/4 餐盤：豆魚蛋肉（第二吃）</strong><br />
+            約 1 手掌心優質<strong>蛋白質</strong>（豆腐、魚肉、雞蛋、去皮白肉），增加飽足與保肌。
+          </div>
+          <div class="plate-part plate-carb">
+            <strong>🍚 1/4 餐盤：全穀雜糧（最後吃）</strong><br />
+            約半碗至 7 分滿碗（建議混入糙米、五穀米或燕麥），搭配 1 杯水或無糖清湯最先喝。
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 每日熱量與醣類份數試算 -->
+      <article id="calculator" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 每日熱量與醣類份數試算（診間互動工具）</h2>
+          <span class="tag">1 份醣類 = 15 克</span>
+        </div>
+        <p style="margin-top:0;">輸入病患的<strong>身高</strong>、<strong>實際體重</strong>並選擇<strong>照護目標</strong>，即時換算每日熱量與三餐醣類分配（以均衡適中醣類約佔總熱量 45–50% 估算，實際可依用藥與血糖反應由營養師微調）：</p>
+
+        <div class="calc-panel">
+          <div class="calc-grid">
+            <div class="field-group">
+              <label for="heightInput">身高（公分 cm）</label>
+              <input id="heightInput" class="field-input" type="number" min="130" max="210" step="0.5" placeholder="例如 165" oninput="updateDmCalc()" />
+            </div>
+            <div class="field-group">
+              <label for="weightInput">目前體重（公斤 kg）</label>
+              <input id="weightInput" class="field-input" type="number" min="30" max="160" step="0.5" placeholder="例如 68" oninput="updateDmCalc()" />
+            </div>
+            <div class="field-group">
+              <label for="goalSelect">照護與體重目標</label>
+              <select id="goalSelect" class="field-select" onchange="updateDmCalc()">
+                <option value="">-- 請選擇照護目標 --</option>
+                <option value="lose">輕度減重控糖（約 22–25 kcal/kg 理想體重）</option>
+                <option value="maintain">標準體重維持（約 25–30 kcal/kg 理想體重）</option>
+                <option value="elder">高齡／偏瘦防肌少（約 30–32 kcal/kg 理想體重）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <strong id="calcHeadline">請輸入身高、體重並選擇照護目標進行試算</strong>
+              <div id="calcNote" style="font-size:0.86rem;color:var(--muted);margin-top:2px;">
+                理想體重參考值以 22 × 身高(公尺)² 計算；若體重過重，熱量與醣類份數建議以理想體重或調整體重推算，避免越算越高。
+              </div>
+            </div>
+            <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+
+            <div class="calc-metrics" id="calcMetrics" style="display:none;">
+              <div class="metric-box">
+                每日熱量建議
+                <strong id="metricCalories">-</strong>
+              </div>
+              <div class="metric-box">
+                每日總醣類份數（1 份 = 15g）
+                <strong id="metricTotalCarbs">-</strong>
+              </div>
+              <div class="metric-box">
+                三餐全穀雜糧＋水果分配參考
+                <strong id="metricMealCarbs">-</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 六大類「含醣食物」代換與紅綠燈 -->
+      <article id="carbs" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 六大類「含醣食物」代換與隱藏澱粉地雷</h2>
+          <span class="tag">認明會升糖的 3 大類</span>
+        </div>
+        <p style="margin-top:0;">六大類食物中，真正會直接讓血糖上升的是<strong>「全穀雜糧類、水果類、乳品類」</strong>三大含醣類（以及精製糖）；蔬菜、豆魚蛋肉（<strong>蛋白質</strong>）與油脂本身幾乎不含醣，反而是幫助穩定血糖的好幫手。</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">食物類別</th>
+                <th style="width:48%;">「1 份醣類（15 克碳水化合物）」常見食物對照</th>
+                <th style="width:34%;">控糖紅綠燈與替換技巧</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🍚 全穀雜糧類</strong><br /><span style="font-size:0.78rem;color:var(--muted);">主力血糖來源</span></td>
+                <td>
+                  <strong>白飯／糙米飯 1/4 碗（約 50 g）</strong> ＝ 熟麵條半碗 ＝ 稀飯半碗 ＝ 薄吐司半片 ＝ 燕麥片 3 湯匙 ＝ 水餃皮 3 張 ＝ 蘇打餅 3 片
+                </td>
+                <td>1 碗飯 ＝ <strong>4 份醣類</strong>！有吃麵、水餃、麵包或蘿蔔糕時，當餐飯量要等比例減少。</td>
+              </tr>
+              <tr>
+                <td><strong>🍠 根莖雜豆類</strong><br /><span style="font-size:0.78rem;color:var(--muted);">最常被誤認成青菜</span></td>
+                <td>
+                  <strong>烤地瓜小條半條（55 g）</strong> ＝ 玉米半根（85 g） ＝ 馬鈴薯半顆（90 g） ＝ 南瓜半碗（85 g） ＝ 熟紅豆／綠豆／蓮子 4 湯匙
+                </td>
+                <td><strong>它們都是飯，不是蔬菜！</strong>便當配菜若有南瓜、芋頭或玉米，白飯要少吃 1/3–1/2 碗。</td>
+              </tr>
+              <tr>
+                <td><strong>🍎 水果類</strong><br /><span style="font-size:0.78rem;color:var(--muted);">含果糖・勿過量</span></td>
+                <td>
+                  <strong>拳頭大 1 顆（或切塊裝標準碗 8 分滿）</strong>：例如蘋果 1 小顆、芭樂半顆、香蕉半根、小番茄約 20 顆、奇異果 1.5 顆
+                </td>
+                <td>每日總量建議 <strong>≤ 2 份</strong>、<strong>分兩次吃</strong>；不喝果汁（去纖維升糖極快），也勿只吃水果不吃正餐。</td>
+              </tr>
+              <tr>
+                <td><strong>🥛 乳品類</strong><br /><span style="font-size:0.78rem;color:var(--muted);">含天然乳糖</span></td>
+                <td>
+                  <strong>無糖鮮奶 240 mL</strong> ＝ 無糖優酪乳 240 mL ＝ 全脂／低脂奶粉 3–4 湯匙（約含 12–15 g 碳水化合物）
+                </td>
+                <td>選擇<strong>原味無糖</strong>乳品（避開調味乳、含糖優酪乳）；若當點心喝 1 杯鮮奶，亦須計入整天醣類。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-warn">
+          <strong>⚠️ 注意「勾芡與隱形糖」地雷：</strong>
+          蚵仔麵線、肉羹、酸辣湯、玉米濃湯、糖醋醬、照燒醬與千島醬都含有大量太白粉或精製糖；建議<strong>改喝清湯、醬料另放沾著吃</strong>，並避開含糖手搖飲與蜂蜜黑糖水。
+        </div>
+      </article>
+
+      <!-- ④ ★ 台灣外食控糖實戰與個人飲食處方 -->
+      <article id="practice" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 台灣外食控糖實戰與個人飲食處方</h2>
+          <span class="tag lifestyle">生活處方重點</span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="info-card">
+            <h3>🍱 便當與自助餐</h3>
+            <ul>
+              <li>請店家<strong>飯減半（或改半碗）</strong>、不要淋滷汁，多夾 2–3 格純青菜。</li>
+              <li>主菜選清蒸魚、滷雞腿（去皮）、板豆腐、滷蛋；避免裹粉炸排骨與糖醋肉。</li>
+              <li>若菜盤有玉米、地瓜、冬粉或馬鈴薯，要記得扣減白飯。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🥐 早餐店怎麼點</h3>
+            <ul>
+              <li>避開「純澱粉地雷」組合（如鐵板麵＋大冰奶、燒餅油條＋米漿）。</li>
+              <li>改選<strong>蔬菜蛋餅（少醬）＋ 無糖豆漿</strong>，或<strong>鮪魚／里肌生菜吐司（去邊少抹醬）＋ 無糖鮮奶／黑咖啡</strong>，先吃蛋肉生菜再吃餅皮或吐司。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🍜 麵攤與超商</h3>
+            <ul>
+              <li>切仔麵／牛肉麵：加點<strong>燙青菜＋滷蛋／豆干海帶</strong>，先吃青菜豆干再吃麵，<strong>少喝湯</strong>。</li>
+              <li>超商組合：<strong>生菜沙拉（和風醬減半）＋ 茶葉蛋／烤雞胸 ＋ 小地瓜或半個御飯糰 ＋ 無糖茶</strong>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="goal-toolbar">
+          <strong style="color:var(--lifestyle);">請勾選本次優先實踐的控糖飲食處方（預設全不勾，將即時同步至 A4 列印單）：</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="goalCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearGoals()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="goal-D1">
+            <input id="goal-D1" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">1. 落實「水 → 菜 → 豆魚蛋肉 → 飯」順序</div>
+              <div class="goal-desc">先吃半盤以上蔬菜與蛋白質再吃澱粉，每餐細嚼慢嚥至少 15–20 分鐘。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-D2">
+            <input id="goal-D2" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">2. 每餐主食定量，揪出隱藏澱粉</div>
+              <div class="goal-desc">白飯固定半碗～8 分滿，吃到地瓜、玉米、南瓜或勾芡時主動少吃飯。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-D3">
+            <input id="goal-D3" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">3. 水果每天 ≤ 2 份，整顆吃不打汁</div>
+              <div class="goal-desc">每次 1 拳頭大（約 8 分滿碗），分散於兩餐間或餐後適量吃。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-D4">
+            <input id="goal-D4" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">4. 戒除含糖飲料、果汁與精緻糕點</div>
+              <div class="goal-desc">改喝白開水、無糖茶或黑咖啡，避開手搖飲、蜂蜜水與麵包蛋糕。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-D5">
+            <input id="goal-D5" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">5. 吃足優質蛋白質與好油，防肌少症</div>
+              <div class="goal-desc">每餐有 1 手掌心豆魚蛋肉類，搭配無調味堅果或橄欖油穩住餐後血糖。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-D6">
+            <input id="goal-D6" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">6. 餐後散步 15 分鐘＋配對測血糖</div>
+              <div class="goal-desc">飯後 30–60 分鐘輕鬆走動幫助降糖，搭配測「餐前與餐後 2 小時」看食物反應。</div>
+            </div>
+          </label>
+        </div>
+      </article>
+
+      <!-- ⑤ 常見控糖迷思、代糖飲酒與低血糖點心 -->
+      <article id="myths" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 常見控糖迷思、飲酒與低血糖處理</h2>
+          <span class="tag">吃得安心不挨餓</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>❌ 迷思一：「不吃白飯，改吃水果或蘇打餅」</h3>
+            <p style="margin:0;font-size:0.88rem;"><strong>✅ 正解：</strong>水果含果糖、蘇打餅乾是精緻麵粉加油脂，一樣會讓血糖飆高；三餐均衡吃適量全穀雜糧配蔬菜肉類，血糖反而更平穩。</p>
+          </div>
+          <div class="info-card">
+            <h3>❌ 迷思二：「寫『無蔗糖／養生』餅乾就能放心吃」</h3>
+            <p style="margin:0;font-size:0.88rem;"><strong>✅ 正解：</strong>無額外加糖不等於「無碳水化合物」！麵粉、麥芽糊精與澱粉一樣會轉成葡萄糖，選購前請看營養標示的<strong>「總碳水化合物」</strong>而非只看「糖」。</p>
+          </div>
+          <div class="info-card">
+            <h3>❌ 迷思三：「稀飯清淡好消化，血糖比較不會高」</h3>
+            <p style="margin:0;font-size:0.88rem;"><strong>✅ 正解：</strong>稀飯糊化程度高、吸收極快，反而容易讓餐後血糖衝高！若長輩牙口不佳須吃粥，建議<strong>加入青菜、蛋花與魚肉同煮（鹹粥）</strong>並先吃菜肉再喝粥。</p>
+          </div>
+          <div class="info-card">
+            <h3>🍷 代糖與飲酒安全提醒</h3>
+            <p style="margin:0;font-size:0.88rem;">偶爾使用合格代糖無糖飲品可減少精製糖攝取，但仍建議逐步習慣天然原味。<strong>切勿空腹喝酒！</strong>酒精會抑制肝臟釋出葡萄糖，若正在施打胰島素或服用促胰島素分泌藥物，恐引發危險的<strong>延遲性低血糖</strong>。</p>
+          </div>
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 低血糖（&lt; 70 mg/dL）急救「15-15 法則」與營養衛教資源：</strong>
+          若出現冒冷汗、發抖、心悸、頭暈，且意識清醒時，立刻吃 <strong>15 克速效糖</strong>（3–4 顆方糖、120–150 mL 含糖果汁，或 1 湯匙蜂蜜；<strong>勿吃巧克力或餅乾</strong>以免油脂拖慢吸收），等 15 分鐘重測。建議合併使用胰島素或腎功能不佳者，於回診時預約<strong>糖尿病衛教師與營養師</strong>個別調整飲食份數！
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：中華民國糖尿病學會 (DAROC) 糖尿病臨床照護指引暨美國糖尿病學會 (ADA) 營養照護建議｜僅供衛教參考，個別飲食與用藥調整請遵照醫師與營養師指示。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="糖尿病個人化營養建議 A4 列印單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">糖尿病個人化營養控糖重點單</h1>
+          <div class="ps-sub">依 DAROC 暨 ADA 營養指引編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          照護情境／目標：<br />
+          <strong id="psGoalVal">尚未指定（依門診評估）</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>個人化建議：</strong><span id="psNutriText">每日熱量 ____ kcal｜總醣類 ____ 份/天（1 份 = 15g）</span></span>
+        <span><strong>三餐分配：</strong><span id="psMealText">主食每餐 ____ 份＋水果每日 ≤ 2 份</span></span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、黃金控糖原則：211 餐盤 ＋ 進食順序</span>
+          <span class="ps-block-sub">水 → 菜 → 肉蛋豆 → 飯</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>進食順序最關鍵：</strong>先喝一杯水或清湯 → <strong>先吃 1/2 盤蔬菜</strong> → <strong>第二吃 1/4 盤豆魚蛋肉（蛋白質）</strong> → <strong>最後吃 1/4 盤全穀雜糧（飯／麵）</strong>，可明顯降低餐後血糖尖峰。</li>
+          <li><strong>水果與乳品算含醣：</strong>水果每天最多 2 份（每次 1 拳頭大，不打果汁）；無糖鮮奶／優酪乳 1 杯 (240 mL) 亦算 1 份含醣食物。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 我的個人化控糖飲食處方</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選欲優先實踐之項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-D1">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 先菜肉再吃飯的進食順序</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>每餐照「水 → 菜 → 豆魚蛋肉 → 飯」順序吃，細嚼慢嚥 15–20 分鐘。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-D2">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 主食定量、揪出隱藏澱粉</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>吃到地瓜、南瓜、玉米、芋頭、紅綠豆或勾芡羹湯時，白飯等比例減量。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-D3">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 水果每天 ≤ 2 份、整顆吃</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>每次 1 拳頭大（8 分滿碗），分散時段吃，不喝果汁也不拿水果當正餐。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-D4">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 戒含糖飲、果汁與精緻糕點</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>改喝白開水、無糖茶或黑咖啡；買包裝點心看「總碳水化合物」而非只看糖。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-D5">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 吃足蛋白質與好油防肌少</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>每餐 1 手掌心魚肉蛋豆腐，高齡者不可挨餓，保住肌肉更能穩定血糖。</div>
+          </div>
+
+          <div class="ps-s-item" id="ps-item-D6">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 餐後散步 15 分＋配對測血糖</span>
+              <span class="ps-badge" style="display:none;">優先目標</span>
+            </div>
+            <div>飯後走動助降糖，測餐前與餐後 2 小時血糖觀察不同食物的影響。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>糖尿病營養重點單｜含醣食物代換速查與飲食血糖紀錄表</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>三、「1 份醣類（15 克碳水化合物）」代換與外食口訣</span>
+          <span class="ps-block-sub">1 碗白飯 ＝ 4 份醣類</span>
+        </div>
+        <table class="ps-table" style="margin-bottom:6pt;">
+          <thead>
+            <tr>
+              <th style="width:20%;">含醣類別</th>
+              <th style="width:52%;">等於「1 份醣類」的食物份量</th>
+              <th style="width:28%;">門診提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>白飯／麵條／麵包</strong></td>
+              <td>白飯 1/4 碗（50g）＝ 熟麵條半碗 ＝ 稀飯半碗 ＝ 薄吐司半片 ＝ 水餃皮 3 張</td>
+              <td>改吃鹹粥加菜蛋，升糖較平緩</td>
+            </tr>
+            <tr>
+              <td><strong>隱藏澱粉根莖類</strong></td>
+              <td>地瓜小條半條 ＝ 玉米半根 ＝ 南瓜半碗 ＝ 馬鈴薯半顆 ＝ 紅綠豆 4 湯匙</td>
+              <td>都是飯不是菜，吃了要減飯</td>
+            </tr>
+            <tr>
+              <td><strong>水果與無糖乳品</strong></td>
+              <td>切塊水果 8 分滿碗（蘋果小顆 1 顆／芭樂半顆）；無糖鮮奶／優酪乳 240 mL</td>
+              <td>水果 ≤ 2 份/天，勿空腹飲酒</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size:11.5pt;">
+          <strong>🚨 低血糖 (&lt; 70 mg/dL) 15-15 急救：</strong>意識清醒立刻吃 <strong>15 克速效糖</strong>（3–4 顆方糖或 120–150 mL 含糖果汁，勿吃巧克力），15 分鐘後重測。
+        </div>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:6pt;">
+        <div class="ps-block-title">
+          <span>四、7 天飲食順序與餐前／餐後 2 小時配對血糖紀錄表</span>
+          <span class="ps-block-sub" style="white-space:nowrap;">餐後 2 小時建議 &lt; 160 mg/dL</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:12%;">日期</th>
+              <th style="width:18%;">餐別／主食份量</th>
+              <th style="width:17%;">餐前血糖</th>
+              <th style="width:17%;">餐後 2 小時</th>
+              <th style="width:16%;">有先菜肉再飯？</th>
+              <th style="width:20%;">備註／餐後散步</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>第 1 天</td><td>早/午/晚 ___ 碗</td><td></td><td></td><td>☐ 是 ☐ 否</td><td></td></tr>
+            <tr><td>第 2 天</td><td>早/午/晚 ___ 碗</td><td></td><td></td><td>☐ 是 ☐ 否</td><td></td></tr>
+            <tr><td>第 3 天</td><td>早/午/晚 ___ 碗</td><td></td><td></td><td>☐ 是 ☐ 否</td><td></td></tr>
+            <tr><td>第 4 天</td><td>早/午/晚 ___ 碗</td><td></td><td></td><td>☐ 是 ☐ 否</td><td></td></tr>
+            <tr><td>第 5 天</td><td>早/午/晚 ___ 碗</td><td></td><td></td><td>☐ 是 ☐ 否</td><td></td></tr>
+            <tr><td>第 6 天</td><td>早/午/晚 ___ 碗</td><td></td><td></td><td>☐ 是 ☐ 否</td><td></td></tr>
+            <tr><td>第 7 天</td><td>早/午/晚 ___ 碗</td><td></td><td></td><td>☐ 是 ☐ 否</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-sub" style="text-align:center;margin-top:6pt;">
+        ※ 如合併慢性腎臟病 (CKD) 須同時調整蛋白質、鉀與磷者，請一併參考《慢性腎臟病分期營養建議》並由營養師個別配餐。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const GROUP_INFO = {
+      overweight: {
+        label: "體重過重／減重控糖",
+        goalKey: "lose",
+        detail: "<strong>體重過重／減重控糖重點：</strong>減輕原始體重 <strong>5–10%</strong> 即可顯著改善胰島素阻抗與糖化血色素。建議三餐落實「先菜肉再吃半碗飯」，完全戒掉含糖飲料與油炸酥皮，切勿用不吃正餐改吃水果的方式減重。"
+      },
+      standard: {
+        label: "標準體重穩定控糖",
+        goalKey: "maintain",
+        detail: "<strong>標準體重穩定控糖重點：</strong>維持目前理想體重，關鍵在於<strong>三餐定時定量含醣食物</strong>，避免一餐吃很少、下一餐吃太飽造成血糖劇烈波動；多以糙米、五穀飯取代精緻白米與麵包。"
+      },
+      elderly: {
+        label: "高齡長者防肌少",
+        goalKey: "elder",
+        detail: "<strong>高齡長者防肌少重點：</strong>切勿為了降血糖而過度節食或只吃燙青菜！肌肉量流失會讓血糖更難穩且增加跌倒風險；每餐務必吃足<strong>魚、蛋、豆腐、去皮肉類等優質蛋白質</strong>，牙口不佳時可煮鹹粥加菜蛋肉。"
+      },
+      insulin: {
+        label: "使用胰島素／易低血糖",
+        goalKey: "maintain",
+        detail: "<strong>使用胰島素／易低血糖者重點：</strong>打針或服藥後務必按時吃進足夠主食，<strong>不可只吃青菜不吃澱粉</strong>；運動前若血糖偏低先補 1 份含醣點心，隨身攜帶 3–4 顆方糖或含糖果汁備用。"
+      }
+    };
+
+    let selectedGroupText = "";
+
+    function selectGroup(key) {
+      document.querySelectorAll(".stage-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.group === key);
+      });
+      const info = GROUP_INFO[key];
+      const box = document.getElementById("groupDetailBox");
+      if (info && box) {
+        box.innerHTML = info.detail;
+        selectedGroupText = info.label;
+        const sel = document.getElementById("goalSelect");
+        if (sel && !sel.value && info.goalKey) {
+          sel.value = info.goalKey;
+        }
+        updateDmCalc();
+      }
+    }
+
+    function updateDmCalc() {
+      const h = parseFloat(document.getElementById("heightInput").value);
+      const w = parseFloat(document.getElementById("weightInput").value);
+      const goal = document.getElementById("goalSelect").value;
+
+      const headline = document.getElementById("calcHeadline");
+      const metrics = document.getElementById("calcMetrics");
+      const psGoalVal = document.getElementById("psGoalVal");
+      const psNutri = document.getElementById("psNutriText");
+      const psMeal = document.getElementById("psMealText");
+
+      const goalLabels = {
+        lose: "輕度減重控糖",
+        maintain: "標準體重維持",
+        elder: "高齡防肌少"
+      };
+
+      const displayLabel = selectedGroupText || goalLabels[goal] || "尚未指定（依門診評估）";
+      psGoalVal.textContent = displayLabel;
+
+      if (!h || h < 130 || h > 210 || !w || w < 30 || w > 160 || !goal) {
+        headline.textContent = "請輸入身高、體重並選擇照護目標進行試算";
+        metrics.style.display = "none";
+        psNutri.textContent = "每日熱量 ____ kcal｜總醣類 ____ 份/天（1 份 = 15g）";
+        psMeal.textContent = "主食每餐 ____ 份＋水果每日 ≤ 2 份";
+        return;
+      }
+
+      const hM = h / 100;
+      const ibw = 22 * hM * hM;
+      // 若實際體重大於理想體重 1.2 倍，採用調整體重估算熱量，避免過高
+      const refWeight = w > ibw * 1.2 ? ibw + 0.25 * (w - ibw) : ibw;
+
+      let kMin = 25;
+      let kMax = 30;
+      if (goal === "lose") {
+        kMin = 22;
+        kMax = 25;
+      } else if (goal === "elder") {
+        kMin = 30;
+        kMax = 32;
+      }
+
+      const calMin = Math.round((refWeight * kMin) / 50) * 50;
+      const calMax = Math.round((refWeight * kMax) / 50) * 50;
+
+      // 均衡控糖飲食：約 45–50% 熱量來自碳水化合物（1g = 4 kcal；1 份 = 15g = 60 kcal）
+      const carbMin = Math.max(6, Math.round((calMin * 0.45) / 60));
+      const carbMax = Math.max(carbMin, Math.round((calMax * 0.50) / 60));
+
+      // 扣除每日約 2 份（水果 1–2 份或乳品 1 份），其餘平均分給三餐主食
+      const mealCarbMin = Math.max(1.5, Math.round(((carbMin - 2) / 3) * 2) / 2);
+      const mealCarbMax = Math.max(mealCarbMin, Math.round(((carbMax - 2) / 3) * 2) / 2);
+
+      const calStr = calMin === calMax ? calMin + " kcal/天" : calMin + "–" + calMax + " kcal/天";
+      const carbStr = carbMin === carbMax ? carbMin + " 份/天" : carbMin + "–" + carbMax + " 份/天";
+      const mealStr = (mealCarbMin === mealCarbMax ? mealCarbMin : mealCarbMin + "–" + mealCarbMax) + " 份/餐";
+
+      const bmi = Math.round((w / (hM * hM)) * 10) / 10;
+      headline.textContent = "試算結果（BMI " + bmi + "｜參考理想體重 " + Math.round(ibw) + " kg）";
+      document.getElementById("metricCalories").textContent = calStr;
+      document.getElementById("metricTotalCarbs").textContent = carbStr + "（約 " + (carbMin * 15) + "–" + (carbMax * 15) + " g）";
+      document.getElementById("metricMealCarbs").textContent = "主食約 " + mealStr + "＋水果/乳品約 2 份";
+      metrics.style.display = "grid";
+
+      psNutri.textContent = "每日熱量 " + calStr + "｜總醣類 " + carbStr + "（1 份 = 15g）";
+      psMeal.textContent = "主食約 " + mealStr + "＋水果每日 ≤ 2 份";
+    }
+
+    function syncGoals() {
+      const checks = document.querySelectorAll(".s-goal-chk");
+      let count = 0;
+      checks.forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("goal-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) count++;
+      });
+      document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "已勾選 " + count + " 項優先實踐目標（黑粗框標示）"
+        : "請勾選欲優先實踐之項目";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".s-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      syncGoals();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    initScrollSpy();
+    updateDmCalc();
+    syncGoals();
+  </script>
+</body>
+</html>
