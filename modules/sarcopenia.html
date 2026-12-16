@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>肌少症診療與增肌衛教建議｜AWGS 2019 亞洲共識</title>
+  <style>
+    :root {
+      --primary: #6B21A8;
+      --primary-dark: #4C1D95;
+      --primary-soft: #F5F3FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(76, 29, 149, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(107, 33, 168, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #7E22CE 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .calc-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 15px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sarcf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .calc-result {
+      background: #FFFFFF;
+      border: 1.5px solid #DDD6FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #DDD6FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 9pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 6pt 10pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8pt;
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 9pt;
+      font-size: 12pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 6pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.5pt;
+      line-height: 1.44;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 9.5pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 11.5pt;
+      line-height: 1.48;
+    }
+
+    .ps-list li {
+      margin-bottom: 3pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 24pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .calc-grid,
+      .sarcf-grid,
+      .grid-2,
+      .grid-3,
+      .goal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>肌少症診療建議</h2>
+          <span>AWGS 2019 亞洲共識</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#screen" data-section="screen">① 篩檢與 SARC-F</a>
+          <a class="nav-link" href="#diagnosis" data-section="diagnosis">② 診斷標準與判讀</a>
+          <a class="nav-link" href="#causes" data-section="causes">③ 成因與骨肌共病</a>
+          <a class="nav-link lifestyle-link" href="#lifestyle" data-section="lifestyle">④ ★ 運動與蛋白質處方</a>
+          <a class="nav-link" href="#medical" data-section="medical">⑤ 醫療評估與防跌</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">實證指引｜亞洲肌少症工作小組 (AWGS 2019) 共識暨高齡肌力照護</span>
+        <h1>肌少症 (Sarcopenia) 診療建議與增肌生活處方</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">小腿圍警訊：<strong>男 &lt; 34 cm／女 &lt; 33 cm</strong></div>
+          <div class="kpi-pill">握力標準：<strong>男 &lt; 28 kg／女 &lt; 18 kg</strong></div>
+          <div class="kpi-pill">治療核心：<strong>無特效藥，靠阻抗運動 ＋ 足量蛋白質</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 自我篩檢與早期警訊 -->
+      <article id="screen" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 自我篩檢與早期警訊（指環測試 ＋ SARC-F）</h2>
+          <span class="tag">早期發現最關鍵</span>
+        </div>
+        <p style="margin-top:0;">體重沒變不代表肌肉沒流失！有些長輩外觀福態但肌肉量不足、脂肪偏多（肌少型肥胖）。門診最快速的兩項初篩工具為<strong>小腿圍量測</strong>與 <strong>SARC-F 問卷</strong>：</p>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="info-card">
+            <h3>📏 小腿圍量測與「指環測試」</h3>
+            <ul>
+              <li><strong>指環測試：</strong>坐姿雙腳平放地面（膝蓋呈 90 度），用雙手大拇指與食指圍住小腿最粗處；若<strong>剛剛好或還有空隙</strong>，代表小腿偏細有肌少風險。</li>
+              <li><strong>皮尺實測：</strong>男性 <strong>&lt; 34 公分</strong>、女性 <strong>&lt; 33 公分</strong>，建議進一步測握力與體能。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>⚠️ 日常生活中的 5 個肌少警訊</h3>
+            <ul>
+              <li>擰毛巾、開罐頭瓶蓋越來越沒力。</li>
+              <li>過馬路綠燈還沒走完就變紅燈（走路變慢）。</li>
+              <li>從矮沙發、馬桶起身需要用手撐扶手才站得起來。</li>
+              <li>一年內無故跌倒 1–2 次以上，或半年內體重非刻意減輕。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="calc-panel">
+          <strong style="display:block;margin-bottom:8px;color:var(--primary);">SARC-F 肌少症 5 題自我篩檢（預設空白，≥ 4 分提示肌少高風險）</strong>
+          <div class="sarcf-grid">
+            <div class="field-group">
+              <label for="sarcf-1">1. 肌力：提起約 4.5 公斤重物（如半桶水）困難嗎？</label>
+              <select id="sarcf-1" class="field-select" onchange="updateSarcfScore()">
+                <option value="">-- 請選擇 (0–2 分) --</option>
+                <option value="0">0 分：沒有困難</option>
+                <option value="1">1 分：有一點困難</option>
+                <option value="2">2 分：很困難或辦不到</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sarcf-2">2. 走路：橫越房間（走平路）困難嗎？</label>
+              <select id="sarcf-2" class="field-select" onchange="updateSarcfScore()">
+                <option value="">-- 請選擇 (0–2 分) --</option>
+                <option value="0">0 分：沒有困難</option>
+                <option value="1">1 分：有一點困難</option>
+                <option value="2">2 分：很困難、需攙扶或辦不到</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sarcf-3">3. 起身：從椅子或床上站起來困難嗎？</label>
+              <select id="sarcf-3" class="field-select" onchange="updateSarcfScore()">
+                <option value="">-- 請選擇 (0–2 分) --</option>
+                <option value="0">0 分：沒有困難</option>
+                <option value="1">1 分：有一點困難</option>
+                <option value="2">2 分：很困難或需幫忙</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sarcf-4">4. 爬樓梯：爬 10 階樓梯困難嗎？</label>
+              <select id="sarcf-4" class="field-select" onchange="updateSarcfScore()">
+                <option value="">-- 請選擇 (0–2 分) --</option>
+                <option value="0">0 分：沒有困難</option>
+                <option value="1">1 分：有一點困難</option>
+                <option value="2">2 分：很困難或辦不到</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sarcf-5">5. 跌倒：過去一年內總共跌倒過幾次？</label>
+              <select id="sarcf-5" class="field-select" onchange="updateSarcfScore()">
+                <option value="">-- 請選擇 (0–2 分) --</option>
+                <option value="0">0 分：完全沒有跌倒</option>
+                <option value="1">1 分：跌倒 1–3 次</option>
+                <option value="2">2 分：跌倒 4 次以上</option>
+              </select>
+            </div>
+            <div class="field-group" style="display:flex;align-items:flex-end;">
+              <div class="calc-result" style="width:100%;padding:9px 12px;">
+                <span id="sarcfResultText" style="font-size:0.88rem;font-weight:700;">尚未填寫（填畢即時計算總分）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 臨床診斷標準與診間判讀（AWGS 2019） -->
+      <article id="diagnosis" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 臨床診斷標準與診間判讀（AWGS 2019）</h2>
+          <span class="tag">肌力＋體能＋肌肉量</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">評估面向</th>
+                <th style="width:36%;">亞洲肌少症工作小組 (AWGS 2019) 異常門檻</th>
+                <th style="width:42%;">診斷階梯與臨床意義</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 肌肉力量（握力）</strong></td>
+                <td>男性 <strong>&lt; 28 kg</strong>；女性 <strong>&lt; 18 kg</strong></td>
+                <td><strong>「疑似肌少症 (Possible)」：</strong>只要握力或 5 次起立坐下異常，基層診間即可先啟動營養與運動介入！</td>
+              </tr>
+              <tr>
+                <td><strong>2. 體能表現（擇一）</strong></td>
+                <td>① <strong>5 次起立坐下 ≥ 12 秒</strong><br />② 6 公尺步速 <strong>&lt; 1.0 m/s</strong><br />③ SPPB ≤ 9 分</td>
+                <td>雙手抱胸從無扶手椅子連續站起坐下 5 次，反映下肢爆發力與跌倒風險。</td>
+              </tr>
+              <tr>
+                <td><strong>3. 骨骼肌質量（DXA / BIA）</strong></td>
+                <td>DXA：男 &lt; 7.0、女 &lt; 5.4 kg/m²<br />BIA：男 &lt; 7.0、女 &lt; 5.7 kg/m²</td>
+                <td>低肌肉量＋低肌力或低體能 ＝ <strong>確診肌少症</strong>；三者皆低 ＝ <strong>嚴重肌少症</strong>（DXA／BIA 身體組成分析多屬自費檢查，視院所設備而定）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="calc-panel">
+          <strong style="display:block;margin-bottom:8px;color:var(--primary);">診間即時數值判讀（皆預設空白，輸入後將同步至 A4 列印單）</strong>
+          <div class="calc-grid">
+            <div class="field-group">
+              <label for="genderSelect">生理性別</label>
+              <select id="genderSelect" class="field-select" onchange="updateSarcopeniaEval()">
+                <option value="">-- 請選擇 --</option>
+                <option value="M">男性</option>
+                <option value="F">女性</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="calfInput">小腿圍（公分 cm）</label>
+              <input id="calfInput" class="field-input" type="number" min="15" max="60" step="0.5" placeholder="例：32" oninput="updateSarcopeniaEval()" />
+            </div>
+            <div class="field-group">
+              <label for="gripInput">慣用手握力（公斤 kg）</label>
+              <input id="gripInput" class="field-input" type="number" min="2" max="80" step="0.5" placeholder="例：24" oninput="updateSarcopeniaEval()" />
+            </div>
+            <div class="field-group">
+              <label for="chairInput">5 次起立坐下（秒）</label>
+              <input id="chairInput" class="field-input" type="number" min="3" max="60" step="0.5" placeholder="例：13.5" oninput="updateSarcopeniaEval()" />
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <strong id="evalHeadline">請輸入性別與檢測數值以判讀結果</strong>
+              <div id="evalDetail" style="font-size:0.86rem;color:var(--muted);margin-top:2px;">
+                基層門診若尚未安排 DXA／BIA 肌肉量儀器檢查，只要發現疑似肌少症即可立即開始阻抗訓練與蛋白質處方。
+              </div>
+            </div>
+            <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 成因與骨肌共病風險 -->
+      <article id="causes" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 成因、共病與「骨肌共病」風險</h2>
+          <span class="tag">找出可逆原因</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>🔍 肌少症常見兩大成因</h3>
+            <ul>
+              <li><strong>原發性（老化）：</strong>30 歲後肌肉量逐年流失，50–60 歲後速度明顯加快；運動神經元減少與合成荷爾蒙下降。</li>
+              <li><strong>次發性（可預防／可治療）：</strong>① <strong>活動不足或臥床住院</strong>（住院臥床 1 週肌肉就可能掉好幾％）；② <strong>牙口咀嚼差、只喝稀飯配醬菜導致蛋白質吃不夠</strong>；③ 慢性發炎、糖尿病、心衰、慢性腎病或維生素 D 缺乏。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🦴 肌少症常與「骨質疏鬆」同時發生</h3>
+            <ul>
+              <li>肌肉量減少會降低對骨骼的拉力刺激，且肌力差容易跌倒，造成髖部或脊椎骨折與失能風險倍增。</li>
+              <li>若您同時檢查出骨質缺乏或骨質疏鬆，建議一併參考《<a href="osteoporosis-sdm.html" style="color:var(--primary-dark);font-weight:700;">骨質疏鬆與骨密度缺乏治療 SDM</a>》共同護骨保肌。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 非藥物治療核心：阻抗運動 ＋ 足量優質蛋白質 -->
+      <article id="lifestyle" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 核心處方：漸進式阻抗運動 ＋ 三餐均分優質蛋白質</h2>
+          <span class="tag lifestyle">最強實證第一線</span>
+        </div>
+
+        <div class="callout-info" style="margin-top:0;margin-bottom:12px;border-color:var(--lifestyle-accent);background:#F2FBF9;">
+          <strong>💡 目前全球尚無核准專門治療肌少症的特效處方藥！</strong><br />
+          最強實證有效的處方就是<strong>「肌力阻力訓練（對肌肉下訂單）」＋「三餐平均吃夠優質蛋白質（送來蓋肌肉的磚頭）」</strong>。光吃高蛋白質食物不運動效果大打折扣；光走路散步（純有氧）對增加大塊肌力也不夠，必須加上微痠的肌力訓練！
+        </div>
+
+        <div class="goal-toolbar">
+          <strong style="color:var(--lifestyle);">請勾選本次優先實踐之增肌處方（預設全不勾，將即時同步至 A4 列印單）：</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="goalCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearGoals()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="goal-M1">
+            <input id="goal-M1" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">1. 每週 ≥ 2–3 天漸進式肌力阻力訓練</div>
+              <div class="goal-desc">扶椅起立坐下、扶牆伏地挺身、墊腳尖或彈力帶，每次 2–3 組做到微痠為原則。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-M2">
+            <input id="goal-M2" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">2. 每日足量優質蛋白質（1.0–1.2 g/kg）</div>
+              <div class="goal-desc">無重度腎病長者每天約需 1.0–1.2 g/kg（60 kg 長者約 60–72 g，約 8–10 份豆魚蛋肉）。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-M3">
+            <input id="goal-M3" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">3. 「三餐均分」蛋白質，特別是早餐！</div>
+              <div class="goal-desc">別把肉都留在晚餐！早餐加上無糖豆漿、雞蛋或鮮奶，每餐目標 20–30 克蛋白質最能刺激合成。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-M4">
+            <input id="goal-M4" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">4. 吃夠總熱量、切勿過度節食減肥</div>
+              <div class="goal-desc">熱量不足時身體會先拆解肌肉！長輩應維持均衡全穀雜糧、好油與牙口適口質地（嫩豆腐、蒸蛋、魚肉）。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-M5">
+            <input id="goal-M5" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">5. 每天溫和日曬與補充維生素 D</div>
+              <div class="goal-desc">日曬 10–15 分鐘或依醫囑檢測／補充維生素 D（約 800–1,000 IU/天），協助肌肉收縮與防跌。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-M6">
+            <input id="goal-M6" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">6. 練習平衡訓練＋減少久坐時間</div>
+              <div class="goal-desc">太極拳、扶桌單腳站練習防跌；看電視每 30–60 分鐘起身活動 3 分鐘。</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="callout-warn">
+          <strong>⚠️ 合併慢性腎臟病 (CKD) 注意：</strong>
+          若您屬於<strong>第 3b–5 期未洗腎腎臟病患者</strong>，不可盲目採用高蛋白質飲食或自行狂喝高蛋白粉！請依循《<a href="ckd-nutrition.html" style="color:var(--warn);font-weight:700;">慢性腎臟病分期營養建議</a>》與醫師／營養師共同平衡「低蛋白質護腎」與「吃夠熱量＋適度運動保肌」。
+        </div>
+      </article>
+
+      <!-- ⑤ 醫療評估、營養品迷思與防跌警訊 -->
+      <article id="medical" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 醫療評估、營養補充品迷思與防跌警訊</h2>
+          <span class="tag">安全照護與就醫時機</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>🩺 醫師在診間會協助排查哪些問題？</h3>
+            <ul>
+              <li><strong>排除可逆疾病：</strong>抽血檢查甲狀腺功能、貧血、糖尿病控制、腎功能與維生素 D 濃度。</li>
+              <li><strong>檢視多重用藥：</strong>評估是否有造成頭暈、嗜睡或食慾下降之藥物（如過強鎮靜安眠藥、過度嚴格降壓或降糖藥）。</li>
+              <li><strong>轉介資源：</strong>安排復健科／物理治療師指導安全阻力運動，或牙科處理假牙咬合以改善進食。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🥛 乳清蛋白／HMB 等自費營養品需要買嗎？</h3>
+            <ul>
+              <li><strong>原型食物優先：</strong>若三餐能吃足魚、蛋、豆腐、肉類與無糖豆漿／鮮奶，<strong>不一定需要額外買昂貴補充品</strong>。</li>
+              <li><strong>補充品定位（自費）：</strong>僅建議用於牙口極差、術後食慾不振或正餐確實吃不到建議量之長者作為輔助，且<strong>必須搭配肌力運動</strong>才有效；購買前請先確認腎功能。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 防跌居家檢核與就醫紅旗警訊：</strong><br />
+          ① <strong>居家防跌：</strong>浴室加裝止滑墊與扶手、走道保持明亮無雜物電線、穿著合腳止滑鞋。<br />
+          ② <strong>何時應儘速回診：</strong>若出現<strong>短期內（數週）雙腿突然無力走不動、頻繁跌倒、半年體重莫名下降 &gt; 5%、吞嚥嗆咳或伴隨胸悶喘氣</strong>，請盡快就醫排查神經、心血管或潛在疾病！
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：亞洲肌少症工作小組 (AWGS 2019) 臨床共識暨台灣高齡整合照護建議｜僅供醫療衛教參考，個別運動與營養處方請遵照醫師指示。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="肌少症診療與增肌衛教 A4 重點單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">肌少症診療與增肌生活處方重點單</h1>
+          <div class="ps-sub">依 AWGS 2019 亞洲肌少症共識編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          目前篩檢／判讀結果：<br />
+          <strong id="psEvalStatus">依小腿圍、握力與體能評估</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>門診量測紀錄：</strong><span id="psEvalText">SARC-F：__ 分｜小腿圍：__ cm｜握力：__ kg｜5次起坐：__ 秒</span></span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、AWGS 2019 肌少症異常警戒標準速查</span>
+          <span class="ps-block-sub">符合「疑似」即應啟動運動與蛋白質處方</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>初篩警訊：</strong>小腿圍 <strong>男 &lt; 34 cm／女 &lt; 33 cm</strong>（指環圍住有空隙），或 <strong>SARC-F 問卷 ≥ 4 分</strong>。</li>
+          <li><strong>肌力與體能：</strong>握力 <strong>男 &lt; 28 kg／女 &lt; 18 kg</strong>；或 <strong>5 次起立坐下 ≥ 12 秒</strong>（6 公尺步速 &lt; 1.0 m/s）。</li>
+          <li><strong>確認肌肉量：</strong>DXA 或 BIA 身體組成檢測低肌肉量（部分屬自費檢查，視各院所設備安排）。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 個人化增肌核心處方（阻抗運動 ＋ 蛋白質）</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選欲優先實踐之項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-M1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 每週 ≥ 2–3 天肌力阻力訓練</span><span class="ps-badge" style="display:none;">優先目標</span></div>
+            <div>椅子起立坐下、扶牆推撐、墊腳尖或彈力帶，做到肌肉微痠最有效。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 吃夠優質蛋白質 (1.0–1.2 g/kg)</span><span class="ps-badge" style="display:none;">優先目標</span></div>
+            <div>無重度腎病長者每日約 8–10 份豆魚蛋肉（合併腎病第 3b–5 期者須依醫囑調整）。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 三餐均分蛋白質（早餐最重要）</span><span class="ps-badge" style="display:none;">優先目標</span></div>
+            <div>每餐目標約 20–30 克蛋白質（早餐加上無糖豆漿、蛋或魚肉）。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 吃夠熱量、勿過度節食減肥</span><span class="ps-badge" style="display:none;">優先目標</span></div>
+            <div>熱量不足會拆解肌肉！牙口不佳可選蒸蛋、嫩豆腐、燉軟魚肉。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 溫和日曬與維生素 D 補充</span><span class="ps-badge" style="display:none;">優先目標</span></div>
+            <div>每天適度日曬 10–15 分鐘或依醫囑補充維生素 D，助肌力與防跌。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 練習平衡防跌＋減少久坐</span><span class="ps-badge" style="display:none;">優先目標</span></div>
+            <div>太極或扶桌練單腳平衡，每坐 30–60 分鐘起身伸展走動 3 分鐘。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>肌少症診療與增肌重點單｜居家肌力動作與 7 天打卡表</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>三、居家安全 4 招肌力訓練與蛋白質份數速查</span>
+          <span class="ps-block-sub">每份蛋白質 ≈ 7 克（約 1 顆蛋／半盒豆腐／3 指魚肉／1 杯豆漿）</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>① 扶椅起立坐下（練大腿臀部）：</strong>雙手輕扶穩固桌面或椅背輔助，慢慢坐下再站起 10–12 下，休息 1 分鐘做 2–3 組。</li>
+          <li><strong>② 扶桌／扶牆推撐（練上肢胸背）：</strong>雙手推穩固牆面慢彎手肘再推回 10–12 下，做 2–3 組。</li>
+          <li><strong>③ 扶椅墊腳尖（練小腿防絆倒）：</strong>扶穩椅背慢慢墊起腳尖停 2 秒放下 12–15 下，做 2–3 組。</li>
+          <li><strong>④ 三餐蛋白質搭配範例：</strong>早餐（1 顆蛋 ＋ 無糖豆漿 1 杯 ＋ 麵包/地瓜）、午／晚餐（各 1 手掌心魚肉或豆腐 ＋ 1–2 拳頭青菜 ＋ 飯）。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block" style="border:2pt solid #B91C1C; background:#FEF2F2;">
+        <div class="ps-block-title" style="color:#B91C1C;"><span>四、防跌提醒與盡速就醫警訊</span></div>
+        <ul class="ps-list">
+          <li>浴室裝止滑墊與扶手、走道保持明亮；合併<strong>慢性腎臟病第 3b–5 期</strong>者，蛋白質份數務必遵照醫師／營養師個別處方。</li>
+          <li>若出現<strong>數週內雙腿突然無力、頻繁跌倒、半年體重莫名降 &gt; 5% 或吞嚥嗆咳</strong>，請盡速回診檢查！</li>
+        </ul>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>五、7 天增肌阻力運動與三餐蛋白質打卡表（回診請攜回）</span>
+          <span class="ps-block-sub" style="white-space:nowrap;">做一天休一天，每週累積 ≥ 2–3 天肌力訓練</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:14%;">日期</th>
+              <th style="width:22%;">早餐有吃到蛋／豆漿／魚肉？</th>
+              <th style="width:22%;">午／晚餐各 1 掌心豆魚蛋肉？</th>
+              <th style="width:22%;">今日肌力訓練（起坐／墊腳／扶牆）</th>
+              <th style="width:20%;">體力與防跌備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>第 1 天</td><td>☐ 有　☐ 少</td><td>☐ 有　☐ 少</td><td>☐ 完成 ___ 組</td><td></td></tr>
+            <tr><td>第 2 天</td><td>☐ 有　☐ 少</td><td>☐ 有　☐ 少</td><td>☐ 完成 ___ 組</td><td></td></tr>
+            <tr><td>第 3 天</td><td>☐ 有　☐ 少</td><td>☐ 有　☐ 少</td><td>☐ 完成 ___ 組</td><td></td></tr>
+            <tr><td>第 4 天</td><td>☐ 有　☐ 少</td><td>☐ 有　☐ 少</td><td>☐ 完成 ___ 組</td><td></td></tr>
+            <tr><td>第 5 天</td><td>☐ 有　☐ 少</td><td>☐ 有　☐ 少</td><td>☐ 完成 ___ 組</td><td></td></tr>
+            <tr><td>第 6 天</td><td>☐ 有　☐ 少</td><td>☐ 有　☐ 少</td><td>☐ 完成 ___ 組</td><td></td></tr>
+            <tr><td>第 7 天</td><td>☐ 有　☐ 少</td><td>☐ 有　☐ 少</td><td>☐ 完成 ___ 組</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let currentSarcfText = "__ 分";
+
+    function updateSarcfScore() {
+      const ids = ["sarcf-1", "sarcf-2", "sarcf-3", "sarcf-4", "sarcf-5"];
+      let filled = 0;
+      let total = 0;
+      ids.forEach((id) => {
+        const val = document.getElementById(id).value;
+        if (val !== "") {
+          filled++;
+          total += parseInt(val, 10);
+        }
+      });
+
+      const el = document.getElementById("sarcfResultText");
+      if (filled === 0) {
+        el.textContent = "尚未填寫（填畢即時計算總分）";
+        el.style.color = "var(--text)";
+        currentSarcfText = "__ 分";
+      } else if (filled < 5) {
+        el.textContent = "已填 " + filled + " / 5 題（目前累計 " + total + " 分，請填完 5 題）";
+        el.style.color = "var(--muted)";
+        currentSarcfText = total + " 分（未填完）";
+      } else if (total >= 4) {
+        el.textContent = "總分 " + total + " 分（≥ 4 分）：屬於肌少症篩檢高風險，建議進行握力與起立坐下評估！";
+        el.style.color = "var(--danger)";
+        currentSarcfText = total + " 分（高風險）";
+      } else {
+        el.textContent = "總分 " + total + " 分（< 4 分）：SARC-F 低風險，仍可搭配小腿圍與規律肌力保養。";
+        el.style.color = "var(--ok)";
+        currentSarcfText = total + " 分（低風險）";
+      }
+      updateSarcopeniaEval();
+    }
+
+    function updateSarcopeniaEval() {
+      const gender = document.getElementById("genderSelect").value;
+      const calf = parseFloat(document.getElementById("calfInput").value);
+      const grip = parseFloat(document.getElementById("gripInput").value);
+      const chair = parseFloat(document.getElementById("chairInput").value);
+
+      const headline = document.getElementById("evalHeadline");
+      const detail = document.getElementById("evalDetail");
+      const psStatus = document.getElementById("psEvalStatus");
+      const psText = document.getElementById("psEvalText");
+
+      const calfStr = calf ? calf + " cm" : "__ cm";
+      const gripStr = grip ? grip + " kg" : "__ kg";
+      const chairStr = chair ? chair + " 秒" : "__ 秒";
+      psText.textContent = "SARC-F：" + currentSarcfText + "｜小腿圍：" + calfStr + "｜握力：" + gripStr + "｜5次起坐：" + chairStr;
+
+      if (!gender) {
+        headline.textContent = "請先選擇生理性別並輸入檢測數值以判讀結果";
+        headline.style.color = "var(--text)";
+        detail.textContent = "基層門診若尚未安排 DXA／BIA 肌肉量儀器檢查，只要發現疑似肌少症即可立即開始阻抗訓練與蛋白質處方。";
+        psStatus.textContent = "依小腿圍、握力與體能評估";
+        return;
+      }
+
+      const calfCut = gender === "M" ? 34 : 33;
+      const gripCut = gender === "M" ? 28 : 18;
+      const issues = [];
+      let hasAnyMetric = false;
+
+      if (calf) {
+        hasAnyMetric = true;
+        if (calf < calfCut) issues.push("小腿圍偏細（< " + calfCut + " cm）");
+      }
+      if (grip) {
+        hasAnyMetric = true;
+        if (grip < gripCut) issues.push("握力偏低（< " + gripCut + " kg）");
+      }
+      if (chair) {
+        hasAnyMetric = true;
+        if (chair >= 12) issues.push("5 次起立坐下偏慢（≥ 12 秒）");
+      }
+
+      if (!hasAnyMetric) {
+        headline.textContent = "已選「" + (gender === "M" ? "男性" : "女性") + "」標準（小腿圍 ≥ " + calfCut + " cm｜握力 ≥ " + gripCut + " kg｜起坐 < 12 秒）";
+        headline.style.color = "var(--primary-dark)";
+        psStatus.textContent = (gender === "M" ? "男性" : "女性") + "｜待輸入實測值";
+        return;
+      }
+
+      if (issues.some((s) => s.includes("握力") || s.includes("起立坐下"))) {
+        headline.textContent = "⚠️ 符合「疑似肌少症 (Possible Sarcopenia)」警戒條件";
+        headline.style.color = "var(--danger)";
+        detail.textContent = "異常項目：" + issues.join("、") + "。建議立即啟動第 ④ 章肌力運動與蛋白質處方，並由醫師評估是否安排 DXA／BIA 身體組成檢查。";
+        psStatus.textContent = "疑似肌少症（建議積極增肌）";
+      } else if (issues.length > 0) {
+        headline.textContent = "⚠️ 初篩小腿圍低於門檻，建議追蹤肌力與體能";
+        headline.style.color = "var(--warn)";
+        detail.textContent = "異常項目：" + issues.join("、") + "。目前所測肌力或體能尚在標準內，建議強化日常阻力運動與均衡蛋白質攝取。";
+        psStatus.textContent = "小腿圍初篩偏細（建議保養追蹤）";
+      } else {
+        headline.textContent = "✅ 目前輸入之量測項目均在亞洲肌少症標準正常範圍";
+        headline.style.color = "var(--ok)";
+        detail.textContent = "建議持續維持每週 2–3 次阻力運動與三餐均衡優質蛋白質，預防隨年齡肌肉流失。";
+        psStatus.textContent = "目前量測正常（持續保養）";
+      }
+    }
+
+    function syncGoals() {
+      const checks = document.querySelectorAll(".s-goal-chk");
+      let count = 0;
+      checks.forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("goal-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) count++;
+      });
+      document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "已勾選 " + count + " 項優先實踐目標（黑粗框標示）"
+        : "請勾選欲優先實踐之項目";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".s-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      syncGoals();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    initScrollSpy();
+    updateSarcopeniaEval();
+    syncGoals();
+
+    function fitPrintSheetToTwoPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+  </script>
+</body>
+</html>
