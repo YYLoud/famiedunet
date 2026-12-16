@@ -394,6 +394,53 @@
       cursor: not-allowed;
     }
 
+    .duplex-mode-box {
+      margin-bottom: 10px;
+      padding: 10px 11px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+    }
+
+    .duplex-mode-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 7px;
+    }
+
+    .mode-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .mode-option:last-child {
+      margin-bottom: 0;
+    }
+
+    .mode-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .mode-option input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
     .duplex-note {
       margin-top: 10px;
       background: var(--lifestyle-soft);
@@ -437,6 +484,29 @@
       text-align: left;
     }
 
+    .batch-print-host.measuring {
+      display: block !important;
+      position: fixed !important;
+      left: -99999px !important;
+      top: 0 !important;
+      width: 180mm !important;
+      font-size: 13pt !important;
+      line-height: 1.55 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    .batch-print-host.measuring .batch-topic .print-sheet {
+      display: block !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .duplex-blank-page {
+      display: none;
+    }
+
     @page {
       size: A4 portrait;
       margin: 15mm;
@@ -474,15 +544,24 @@
         page-break-after: always;
       }
 
-      /* 雙面列印時，每個新主題強制從新的一張紙正面開始，絕不與前一主題印在同張正反面 */
-      .batch-topic + .batch-topic {
-        break-before: right;
-        page-break-before: right;
-      }
-
       .batch-topic:last-child {
         break-after: auto;
         page-break-after: auto;
+      }
+
+      .duplex-blank-page {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        min-height: 240mm;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .duplex-blank-msg {
+        font-size: 10pt;
+        color: #9CA3AF;
+        text-align: center;
       }
 
       #batchPrintHost .batch-topic .print-sheet {
@@ -550,6 +629,18 @@
 
         <div class="queue-list" id="queueList"></div>
 
+        <div class="duplex-mode-box" aria-label="雙面列印分紙模式">
+          <div class="duplex-mode-title">雙面列印防混頁模式</div>
+          <label class="mode-option" for="modeFit2">
+            <input id="modeFit2" name="duplexMode" type="radio" value="fit2" onchange="updateModeCards()" />
+            <span><strong>自動精準縮放為每主題 2 頁（推薦）</strong><br />自動微調高度使每份剛好 1 張雙面 A4，不浪費空白頁</span>
+          </label>
+          <label class="mode-option" for="modeBlank">
+            <input id="modeBlank" name="duplexMode" type="radio" value="blank" onchange="updateModeCards()" />
+            <span><strong>保留 100% 原字級＋單數頁自動補空白背面</strong><br />不縮放字體；若某主題實測為 3 頁，自動插入空白背面分紙</span>
+          </label>
+        </div>
+
         <button id="batchPrintBtn" class="btn-batch-print" type="button" onclick="printSelectedHandouts()" disabled>
           🖨️ 串聯列印已選衛教單
         </button>
@@ -557,8 +648,8 @@
         <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
 
         <div class="duplex-note">
-          <strong>📄 雙面列印分紙說明：</strong><br />
-          ① 每份衛教單預設為 2 頁 A4（1 張正反面），系統已設定每個新主題從「新紙張正面」起印，不同主題不會印在同一張紙的正反面。<br />
+          <strong>📄 雙面列印防混頁保證：</strong><br />
+          ① 系統會在列印前實際量測各衛教單高度，確保不同主題<strong>絕對不會印在同一張紙的正反面</strong>。<br />
           ② 建議列印設定：紙張 <strong>A4 直向</strong>、開啟<strong>雙面列印（沿長邊翻面）</strong>、取消勾選頁首頁尾、勾選背景圖形。
         </div>
       </aside>
@@ -821,6 +912,76 @@
       return data;
     }
 
+    function getSelectedMode() {
+      const checked = document.querySelector('input[name="duplexMode"]:checked');
+      return checked ? checked.value : "fit2";
+    }
+
+    function updateModeCards() {
+      document.querySelectorAll('input[name="duplexMode"]').forEach((r) => {
+        const card = r.closest(".mode-option");
+        if (card) card.classList.toggle("selected", r.checked);
+      });
+    }
+
+    function measurePxPerMm() {
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = ruler.getBoundingClientRect().height / 100;
+      document.body.removeChild(ruler);
+      return pxPerMm > 0 ? pxPerMm : 3.7795;
+    }
+
+    function measureAndPaginateBatch(host, topics, mode) {
+      const pxPerMm = measurePxPerMm();
+      const safePagePx = 258 * pxPerMm;
+      const fullCapacityPx = 264 * pxPerMm;
+
+      host.classList.add("measuring");
+      const wrappers = Array.from(host.querySelectorAll(".batch-topic"));
+      const summaryParts = [];
+      let totalPrintedPages = 0;
+
+      wrappers.forEach((wrap, idx) => {
+        const p1 = wrap.querySelector(".ps-page-1");
+        const p2 = wrap.querySelector(".ps-page-2");
+        let topicPages = 0;
+
+        [p1, p2].forEach((pageEl) => {
+          if (!pageEl) return;
+          pageEl.style.zoom = "";
+          const rawH = pageEl.scrollHeight;
+          let zoom = 1;
+          if (mode === "fit2" && rawH > safePagePx) {
+            zoom = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+            pageEl.style.zoom = String(zoom);
+          }
+          const effectiveH = rawH * zoom;
+          topicPages += Math.max(1, Math.ceil(effectiveH / fullCapacityPx));
+        });
+
+        const hasNext = idx < wrappers.length - 1;
+        let addedBlank = false;
+        if (hasNext && topicPages % 2 === 1) {
+          const blank = document.createElement("div");
+          blank.className = "duplex-blank-page";
+          blank.innerHTML = '<p class="duplex-blank-msg">（此背面頁為雙面列印分紙留白，下一份衛教單將自新紙張正面起印）</p>';
+          wrap.insertAdjacentElement("afterend", blank);
+          topicPages += 1;
+          addedBlank = true;
+        }
+
+        totalPrintedPages += topicPages;
+        summaryParts.push(
+          topics[idx].title.split("（")[0].split(" ")[0] + " (" + (addedBlank ? (topicPages - 1) + "+1空白" : topicPages) + "頁)"
+        );
+      });
+
+      host.classList.remove("measuring");
+      return { totalPrintedPages, summaryParts };
+    }
+
     async function printSelectedHandouts() {
       if (selectedOrder.length === 0) return;
 
@@ -836,7 +997,7 @@
       const prevText = btn.textContent;
       btn.disabled = true;
       btn.textContent = "⏳ 正在彙整 " + selectedOrder.length + " 份衛教單...";
-      setStatus("info", "正在載入並排版所選衛教單，請稍候...");
+      setStatus("info", "正在載入並量測頁面高度以防止雙面混頁，請稍候...");
 
       try {
         const topics = selectedOrder.map((id) => TOPIC_MAP[id]);
@@ -850,7 +1011,13 @@
           '<div class="batch-topic ' + d.scopeClass + '">' + d.sheetHtml + '</div>'
         ).join("");
 
-        setStatus("info", "已彙整 " + loaded.length + " 份衛教單（共約 " + (loaded.length * 2) + " 頁），即將開啟列印視窗。");
+        const mode = getSelectedMode();
+        const { totalPrintedPages, summaryParts } = measureAndPaginateBatch(host, topics, mode);
+
+        setStatus(
+          "info",
+          "已排版完成：" + summaryParts.join(" ＋ ") + "｜共 " + totalPrintedPages + " 頁（" + Math.ceil(totalPrintedPages / 2) + " 張雙面 A4）。"
+        );
 
         requestAnimationFrame(() => {
           setTimeout(() => {
@@ -865,6 +1032,8 @@
       }
     }
 
+    document.getElementById("modeFit2").checked = true;
+    updateModeCards();
     initFromQuery();
     renderGroups();
     renderQueue();
