@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>衛教單批次複選列印中心｜家醫科病患衛教網站</title>
+  <style id="batchDynamicStyles"></style>
+  <style>
+    :root {
+      --primary: #1B4965;
+      --primary-dark: #123347;
+      --primary-soft: #EDF4F8;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(18, 51, 71, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.68;
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    /* 頂部標題與返回按鈕 */
+    .hub-header {
+      background: linear-gradient(135deg, var(--primary) 0%, #236186 68%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hub-header h1 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    .hub-header p {
+      margin: 0;
+      font-size: 0.88rem;
+      opacity: 0.94;
+    }
+
+    .btn-back-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-back-home:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* 常用診間組合包 + 搜尋欄 */
+    .toolbar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .btn-preset {
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #B6D0E2;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-preset:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .search-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-outline {
+      min-height: 44px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-outline:hover {
+      background: #F3F4F6;
+    }
+
+    /* 雙欄主區：左側主題複選 + 右側待印順序佇列 */
+    .hub-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .group-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .group-title {
+      margin: 0 0 10px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid var(--primary-soft);
+      font-size: 1.05rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .topic-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 54px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      border-left: 5px solid var(--item-color, var(--primary));
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .topic-check-item:hover {
+      background: #F8FAFC;
+    }
+
+    .topic-check-item.selected {
+      background: var(--lifestyle-soft);
+      border-color: var(--lifestyle);
+    }
+
+    .topic-check-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .item-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 右側固定待印面板 */
+    .queue-panel {
+      background: #FFFFFF;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+    }
+
+    .queue-header {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .queue-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .queue-stats {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--lifestyle);
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 400px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .queue-empty {
+      background: #F8FAFC;
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 10px;
+      padding: 20px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid var(--item-color, var(--primary));
+      background: #F8FAFC;
+    }
+
+    .queue-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .queue-item-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .queue-item-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .queue-btns {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-mini {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 2px 7px;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-mini:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-mini:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-batch-print {
+      width: 100%;
+      min-height: 50px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.98rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(27, 73, 101, 0.25);
+    }
+
+    .btn-batch-print:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-batch-print:disabled {
+      background: #94A3B8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .duplex-note {
+      margin-top: 10px;
+      background: var(--lifestyle-soft);
+      border: 1px solid #99F6E4;
+      border-left: 4px solid var(--lifestyle);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: var(--danger-soft);
+      border: 1px solid #FCA5A5;
+      color: var(--danger);
+    }
+
+    .status-banner.info {
+      display: block;
+      background: var(--primary-soft);
+      border: 1px solid #93C5FD;
+      color: var(--primary-dark);
+    }
+
+    /* =========================================================
+       批次列印容器與雙面分紙規則 (@media print)
+       ========================================================= */
+    .batch-print-host {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .batch-print-host {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .batch-topic {
+        display: block !important;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      /* 雙面列印時，每個新主題強制從新的一張紙正面開始，絕不與前一主題印在同張正反面 */
+      .batch-topic + .batch-topic {
+        break-before: right;
+        page-break-before: right;
+      }
+
+      .batch-topic:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      #batchPrintHost .batch-topic .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hub-layout {
+        grid-template-columns: 1fr;
+      }
+      .queue-panel {
+        position: static;
+      }
+      .check-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-only container">
+    <header class="hub-header">
+      <div>
+        <h1>🖨️ 衛教單批次複選列印中心</h1>
+        <p>可自由複選多份衛教單與決策輔助單一次串聯列印；不同主題於雙面列印時自動從新的一張紙起印，發給病患不混頁。</p>
+      </div>
+      <a class="btn-back-home" href="index.html">← 返回衛教首頁</a>
+    </header>
+
+    <section class="toolbar-panel" aria-label="診間常用組合與搜尋">
+      <div class="preset-row">
+        <span class="preset-label">診間常用組合：</span>
+        <button type="button" class="btn-preset" onclick="applyPreset(['hypertension','diabetes','dyslipidemia'])">🩺 三高整合包</button>
+        <button type="button" class="btn-preset" onclick="applyPreset(['diabetes','ckd','ckd-nutrition'])">🫘 糖腎共照包</button>
+        <button type="button" class="btn-preset" onclick="applyPreset(['ckd','ckd-nutrition','ckd-meds-sdm'])">💊 護腎進階包</button>
+        <button type="button" class="btn-preset" onclick="applyPreset(['flu-vaccine-sdm','zoster-vaccine'])">💉 長者疫苗包</button>
+        <button type="button" class="btn-preset" onclick="applyPreset(['osteoporosis-sdm','flu-vaccine-sdm','zoster-vaccine'])">🦴 骨鬆＋疫苗包</button>
+      </div>
+
+      <div class="search-actions-row">
+        <input
+          id="hubSearchInput"
+          class="search-input"
+          type="search"
+          placeholder="快速過濾主題或關鍵字（例如：腎臟、營養、SDM、流感、皮蛇）"
+          oninput="renderGroups()"
+        />
+        <button type="button" class="btn-outline" onclick="selectAllVisible()">全選目前顯示</button>
+        <button type="button" class="btn-outline" onclick="clearSelection()">全部清除</button>
+      </div>
+    </section>
+
+    <div class="hub-layout">
+      <div id="groupsContainer" aria-label="可複選之衛教單清單"></div>
+
+      <aside class="queue-panel" aria-label="已選列印佇列">
+        <div class="queue-header">
+          <h2>待列印衛教單順序</h2>
+          <div class="queue-stats" id="queueStats">尚未選擇主題（0 份）</div>
+        </div>
+
+        <div class="queue-list" id="queueList"></div>
+
+        <button id="batchPrintBtn" class="btn-batch-print" type="button" onclick="printSelectedHandouts()" disabled>
+          🖨️ 串聯列印已選衛教單
+        </button>
+
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="duplex-note">
+          <strong>📄 雙面列印分紙說明：</strong><br />
+          ① 每份衛教單預設為 2 頁 A4（1 張正反面），系統已設定每個新主題從「新紙張正面」起印，不同主題不會印在同一張紙的正反面。<br />
+          ② 建議列印設定：紙張 <strong>A4 直向</strong>、開啟<strong>雙面列印（沿長邊翻面）</strong>、取消勾選頁首頁尾、勾選背景圖形。
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 實際列印容器 -->
+  <main id="batchPrintHost" class="batch-print-host" aria-label="批次列印整合輸出"></main>
+
+  <script>
+    const GROUPS = [
+      { id: "metabolic", title: "🩺 三高與心血管代謝" },
+      { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃" },
+      { id: "bone", title: "🦴 骨關節與高齡照護" },
+      { id: "vaccine", title: "💉 成人疫苗與預防保健" }
+    ];
+
+    const TOPICS = [
+      { id: "hypertension", group: "metabolic", title: "高血壓居家照護與生活處方", type: "疾病衛教", color: "#1B4965", href: "modules/hypertension.html", kw: "HTN 722 S-ABCDE 血壓" },
+      { id: "dyslipidemia", group: "metabolic", title: "高血脂與血脂管理衛教", type: "疾病衛教", color: "#881337", href: "modules/dyslipidemia.html", kw: "LDL TG 膽固醇 三酸甘油酯 Statin" },
+      { id: "gout", group: "metabolic", title: "高尿酸與痛風衛教", type: "疾病衛教", color: "#9A3412", href: "modules/gout.html", kw: "尿酸 痛風 普林 果糖 啤酒" },
+      { id: "diabetes", group: "metabolic", title: "糖尿病居家照護衛教", type: "疾病衛教", color: "#3730A3", href: "modules/diabetes.html", kw: "DM 血糖 HbA1c 15-15" },
+      { id: "diabetes-nutrition", group: "metabolic", title: "糖尿病個人化營養建議", type: "營養專篇", color: "#3730A3", href: "modules/diabetes-nutrition.html", kw: "211 醣類代換 隱藏澱粉 外食" },
+      { id: "ckd", group: "renal-gi", title: "慢性腎臟病 (CKD) 護腎總覽", type: "疾病衛教", color: "#155E75", href: "modules/ckd.html", kw: "腎臟 eGFR UACR 楊桃 生病日" },
+      { id: "ckd-nutrition", group: "renal-gi", title: "慢性腎臟病分期營養攝取建議", type: "營養專篇", color: "#155E75", href: "modules/ckd-nutrition.html", kw: "蛋白質 低蛋白 低鈉鹽 鉀 磷 Ketosteril 酮酸" },
+      { id: "ckd-meds-sdm", group: "renal-gi", title: "慢性腎臟病護腎與自費藥物 SDM", type: "醫病共享決策 SDM", color: "#155E75", href: "modules/ckd-meds-sdm.html", kw: "SGLT2i Finerenone AST-120 Semaglutide 自費" },
+      { id: "masld", group: "renal-gi", title: "脂肪肝 (MASLD) 護肝衛教", type: "疾病衛教", color: "#854D0E", href: "modules/masld.html", kw: "脂肪肝 減重 地中海飲食 FIB-4" },
+      { id: "osteoporosis-sdm", group: "bone", title: "骨質疏鬆與骨密度缺乏治療 SDM", type: "醫病共享決策 SDM", color: "#6B21A8", href: "modules/osteoporosis-sdm.html", kw: "骨鬆 骨質缺乏 保骼麗 雙磷酸鹽 益穩挺 鈣穩 DXA" },
+      { id: "flu-vaccine-sdm", group: "vaccine", title: "流感疫苗選擇 SDM 與接種注意事項", type: "醫病共享決策 SDM", color: "#166534", href: "modules/flu-vaccine-sdm.html", kw: "流感 公費 佐劑 細胞培養 高劑量 雞蛋" },
+      { id: "zoster-vaccine", group: "vaccine", title: "帶狀皰疹疫苗接種建議與注意事項", type: "疫苗專區", color: "#166534", href: "modules/zoster-vaccine.html", kw: "皮蛇 RZV Shingrix 欣剋疹 兩劑" }
+    ];
+
+    const TOPIC_MAP = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
+    const moduleCache = new Map();
+    let selectedOrder = [];
+
+    function initFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("select");
+      if (!raw) return;
+      const ids = raw.split(",").map((s) => s.trim()).filter((id) => TOPIC_MAP[id]);
+      selectedOrder = Array.from(new Set(ids));
+    }
+
+    function toggleTopic(id) {
+      const idx = selectedOrder.indexOf(id);
+      if (idx === -1) {
+        selectedOrder.push(id);
+      } else {
+        selectedOrder.splice(idx, 1);
+      }
+      renderGroups();
+      renderQueue();
+    }
+
+    function applyPreset(ids) {
+      selectedOrder = ids.filter((id) => TOPIC_MAP[id]);
+      renderGroups();
+      renderQueue();
+      setStatus("info", "已套用常用組合（" + selectedOrder.length + " 份），可繼續增減或直接點擊下方按鈕列印。");
+    }
+
+    function selectAllVisible() {
+      const visible = getFilteredTopics();
+      visible.forEach((t) => {
+        if (!selectedOrder.includes(t.id)) {
+          selectedOrder.push(t.id);
+        }
+      });
+      renderGroups();
+      renderQueue();
+    }
+
+    function clearSelection() {
+      selectedOrder = [];
+      renderGroups();
+      renderQueue();
+      setStatus("", "");
+    }
+
+    function moveQueueItem(index, delta) {
+      const next = index + delta;
+      if (next < 0 || next >= selectedOrder.length) return;
+      const tmp = selectedOrder[index];
+      selectedOrder[index] = selectedOrder[next];
+      selectedOrder[next] = tmp;
+      renderQueue();
+    }
+
+    function removeQueueItem(id) {
+      selectedOrder = selectedOrder.filter((x) => x !== id);
+      renderGroups();
+      renderQueue();
+    }
+
+    function getFilteredTopics() {
+      const q = (document.getElementById("hubSearchInput").value || "").trim().toLowerCase();
+      if (!q) return TOPICS;
+      return TOPICS.filter((t) =>
+        (t.title + " " + t.type + " " + t.kw).toLowerCase().includes(q)
+      );
+    }
+
+    function renderGroups() {
+      const container = document.getElementById("groupsContainer");
+      const filtered = getFilteredTopics();
+      let html = "";
+
+      GROUPS.forEach((grp) => {
+        const items = filtered.filter((t) => t.group === grp.id);
+        if (items.length === 0) return;
+        html += '<section class="group-card">' +
+          '<h2 class="group-title"><span>' + grp.title + '</span><span style="font-size:0.78rem;color:var(--muted);">' + items.length + ' 份</span></h2>' +
+          '<div class="check-grid">' +
+            items.map((item) => {
+              const checked = selectedOrder.includes(item.id);
+              return (
+                '<label class="topic-check-item ' + (checked ? 'selected' : '') + '" style="--item-color:' + item.color + ';">' +
+                  '<input type="checkbox" ' + (checked ? 'checked ' : '') + 'onchange="toggleTopic(\'' + item.id + '\')" />' +
+                  '<div>' +
+                    '<div class="item-title">' + item.title + '</div>' +
+                    '<div class="item-meta">' + item.type + '｜2 頁 A4（1 張雙面）</div>' +
+                  '</div>' +
+                '</label>'
+              );
+            }).join("") +
+          '</div>' +
+        '</section>';
+      });
+
+      if (!html) {
+        html = '<div class="group-card" style="text-align:center;color:var(--muted);padding:26px;">找不到符合關鍵字的衛教單</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function renderQueue() {
+      const stats = document.getElementById("queueStats");
+      const list = document.getElementById("queueList");
+      const btn = document.getElementById("batchPrintBtn");
+
+      const count = selectedOrder.length;
+      if (count === 0) {
+        stats.textContent = "尚未選擇主題（0 份）";
+        list.innerHTML = '<div class="queue-empty">請從左側勾選需要列印的衛教單，或點選上方「診間常用組合」。</div>';
+        btn.disabled = true;
+        btn.textContent = "🖨️ 串聯列印已選衛教單";
+        return;
+      }
+
+      stats.textContent = "已選 " + count + " 份衛教單｜共約 " + (count * 2) + " 頁（" + count + " 張雙面 A4）";
+      btn.disabled = false;
+      btn.textContent = "🖨️ 一次列印已選 " + count + " 份衛教單（" + (count * 2) + " 頁）";
+
+      list.innerHTML = selectedOrder.map((id, idx) => {
+        const item = TOPIC_MAP[id];
+        return (
+          '<div class="queue-item" style="--item-color:' + item.color + ';">' +
+            '<div class="queue-item-info">' +
+              '<div class="queue-item-title">' + (idx + 1) + '. ' + item.title + '</div>' +
+              '<div class="queue-item-sub">' + item.type + '｜第 ' + (idx * 2 + 1) + '–' + (idx * 2 + 2) + ' 頁</div>' +
+            '</div>' +
+            '<div class="queue-btns">' +
+              '<button type="button" class="btn-mini" title="上移" onclick="moveQueueItem(' + idx + ', -1)" ' + (idx === 0 ? 'disabled' : '') + '>↑</button>' +
+              '<button type="button" class="btn-mini" title="下移" onclick="moveQueueItem(' + idx + ', 1)" ' + (idx === count - 1 ? 'disabled' : '') + '>↓</button>' +
+              '<button type="button" class="btn-mini" title="移除" onclick="removeQueueItem(\'' + id + '\')">✕</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function setStatus(type, msg) {
+      const el = document.getElementById("statusBanner");
+      el.className = "status-banner" + (type ? " " + type : "");
+      el.textContent = msg || "";
+    }
+
+    function parseTopCssBlocks(css) {
+      const cleaned = css.replace(/\/\*[\s\S]*?\*\//g, "");
+      const blocks = [];
+      let i = 0;
+      const n = cleaned.length;
+      while (i < n) {
+        while (i < n && /\s/.test(cleaned[i])) i++;
+        if (i >= n) break;
+        const braceStart = cleaned.indexOf("{", i);
+        if (braceStart === -1) break;
+        const header = cleaned.slice(i, braceStart).trim();
+        let depth = 1;
+        let j = braceStart + 1;
+        while (j < n && depth > 0) {
+          if (cleaned[j] === "{") depth++;
+          else if (cleaned[j] === "}") depth--;
+          j++;
+        }
+        const body = cleaned.slice(braceStart + 1, j - 1).trim();
+        blocks.push({ header, body });
+        i = j;
+      }
+      return blocks;
+    }
+
+    function scopePrintRule(selectorText, body, scopeSelector) {
+      const selectors = selectorText.split(",").map((s) => s.trim()).filter(Boolean);
+      const keep = selectors.filter((s) => s.indexOf(".ps-") !== -1 || s.indexOf(".print-sheet") !== -1);
+      if (keep.length === 0) return "";
+      const scoped = keep.map((s) => scopeSelector + " " + s).join(", ");
+      return scoped + " {\n" + body + "\n}\n";
+    }
+
+    function scopeModuleCss(cssText, scopeClass) {
+      const scopeSelector = ".batch-topic." + scopeClass;
+      const blocks = parseTopCssBlocks(cssText);
+      let out = "";
+
+      blocks.forEach((blk) => {
+        if (blk.header === ":root") {
+          out += scopeSelector + " {\n" + blk.body + "\n}\n";
+        } else if (/^@media\s+print\b/i.test(blk.header)) {
+          const innerBlocks = parseTopCssBlocks(blk.body);
+          let innerOut = "";
+          innerBlocks.forEach((ib) => {
+            innerOut += scopePrintRule(ib.header, ib.body, scopeSelector);
+          });
+          if (innerOut) {
+            out += "@media print {\n" + innerOut + "}\n";
+          }
+        } else if (!blk.header.startsWith("@")) {
+          out += scopePrintRule(blk.header, blk.body, scopeSelector);
+        }
+      });
+      return out;
+    }
+
+    async function loadModuleData(topic) {
+      if (moduleCache.has(topic.id)) {
+        return moduleCache.get(topic.id);
+      }
+      const res = await fetch(topic.href);
+      if (!res.ok) {
+        throw new Error("無法讀取 " + topic.title + " (" + res.status + ")");
+      }
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const sheet = doc.querySelector("section.print-sheet");
+      if (!sheet) {
+        throw new Error(topic.title + " 缺少列印區塊");
+      }
+      const rawCss = Array.from(doc.querySelectorAll("style"))
+        .map((s) => s.textContent)
+        .join("\n");
+
+      const data = {
+        scopeClass: "scope-" + topic.id,
+        scopedCss: scopeModuleCss(rawCss, "scope-" + topic.id),
+        sheetHtml: sheet.outerHTML
+      };
+      moduleCache.set(topic.id, data);
+      return data;
+    }
+
+    async function printSelectedHandouts() {
+      if (selectedOrder.length === 0) return;
+
+      if (window.location.protocol === "file:") {
+        setStatus(
+          "error",
+          "本機直接雙擊檔案 (file://) 時，瀏覽器安全機制不允許跨檔讀取多個 HTML。請直接開啟線上版 GitHub Pages，或透過本機 HTTP 伺服器使用批次列印。"
+        );
+        return;
+      }
+
+      const btn = document.getElementById("batchPrintBtn");
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在彙整 " + selectedOrder.length + " 份衛教單...";
+      setStatus("info", "正在載入並排版所選衛教單，請稍候...");
+
+      try {
+        const topics = selectedOrder.map((id) => TOPIC_MAP[id]);
+        const loaded = await Promise.all(topics.map((t) => loadModuleData(t)));
+
+        document.getElementById("batchDynamicStyles").textContent =
+          loaded.map((d) => d.scopedCss).join("\n");
+
+        const host = document.getElementById("batchPrintHost");
+        host.innerHTML = loaded.map((d) =>
+          '<div class="batch-topic ' + d.scopeClass + '">' + d.sheetHtml + '</div>'
+        ).join("");
+
+        setStatus("info", "已彙整 " + loaded.length + " 份衛教單（共約 " + (loaded.length * 2) + " 頁），即將開啟列印視窗。");
+
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            window.print();
+          }, 120);
+        });
+      } catch (err) {
+        setStatus("error", "彙整列印時發生錯誤：" + err.message);
+      } finally {
+        btn.disabled = selectedOrder.length === 0;
+        btn.textContent = prevText;
+      }
+    }
+
+    initFromQuery();
+    renderGroups();
+    renderQueue();
+  </script>
+</body>
+</html>

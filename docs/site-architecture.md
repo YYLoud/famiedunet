@@ -11,7 +11,8 @@
 ### 檔案與頁面階層
 
 ```text
-index.html                              —— 首頁（科別分類、頁面類型、關鍵字搜尋與狀態篩選）
+index.html                              —— 首頁（家醫科臨床分組快速選單、搜尋與待印加入）
+├── print-hub.html                      —— 衛教單批次複選列印中心（支援雙面列印分紙） [已完成]
 ├── modules/hypertension.html           —— 高血壓 (Hypertension)              [已完成]
 ├── modules/diabetes.html               —— 糖尿病 (Diabetes)                  [已完成]
 ├── modules/dyslipidemia.html           —— 高血脂 (Dyslipidemia)              [已完成]
@@ -26,14 +27,15 @@ index.html                              —— 首頁（科別分類、頁面類
 └── modules/zoster-vaccine.html         —— 帶狀皰疹疫苗接種建議與注意事項     [已完成]
 ```
 
-### 主題分類架構與擴充方式（`index.html`）
+### 首頁臨床分組與批次列印中心架構（`index.html` & `print-hub.html`）
 
-- **現有科別分類**：`三高與心血管`、`內分泌與代謝`、`肝膽腸胃`、`腎臟泌尿`、`骨關節與骨鬆`、`預防保健與疫苗`。
+- **臨床群組分區（`CLINICAL_GROUPS`）**：依家醫科門診高頻情境分為四大區：`🩺 三高與心血管代謝`、`🫘 腎臟泌尿與肝膽腸胃`、`🦴 骨關節與高齡照護`、`💉 成人疫苗與預防保健`。
 - **頁面類型（`CONTENT_TYPES`）**：`疾病衛教`、`營養專篇`、`醫病共享決策 SDM`、`疫苗專區`。
-- **搜尋能力**：同時比對中文主題名稱、英文縮寫（如 `HTN`、`DM`、`LDL`、`MASLD`、`CKD`、`SGLT2i`）、指引名稱與關鍵字（如 `722`、`S-ABCDE`、`痛風`、`finerenone`、`AST-120`）。
+- **搜尋與快速操作**：首頁支援 `/` 鍵快速聚焦搜尋（中英文縮寫、藥名與口訣），卡片提供「開啟衛教 →」與「＋ 加入待印」快速帶入批次列印中心。
+- **批次複選列印（`print-hub.html`）**：支援常用診間組合包、自由複選並排序多份衛教單，自動將各主題專屬 `:root` 色票與 `.print-sheet` 隔離彙整，並於雙面列印時強制每個新主題從奇數正面新紙張起印（`break-before: right`），確保發給病患不混頁。
 - **新增主題步驟**：
   1. 依 `templates/topic-template.html` 與 `SKILL.md` 對應頁面類型規範建立 `modules/<topic>.html`。
-  2. 在 `index.html` 的 `TOPICS` 陣列新增一筆物件（含 `type` 與 `href: "modules/<topic>.html"`），即可自動產生分類／類型計數與搜尋索引。
+  2. 在 `index.html` 的 `TOPICS` 與 `print-hub.html` 的 `TOPICS` 陣列新增一筆物件（含 `group`、`type` 與 `href: "modules/<topic>.html"`）。
   3. 若為既有疾病之延伸專題或 SDM，於對應主疾病頁面加入互連入口。
   4. 同步更新本文件下表並 `git push`。
 
