@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>電腦斷層影像檢查對比劑 SDM｜台灣放射線醫學會與臨床安全共識</title>
+  <style>
+    :root {
+      --primary: #075985;
+      --primary-dark: #0C4A6E;
+      --primary-soft: #E0F2FE;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(7, 89, 133, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(7, 89, 133, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #0369A1 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .pill-badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #BAE6FD;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* eGFR 診間互動判讀盒 */
+    .calc-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .num-input {
+      width: 120px;
+      min-height: 44px;
+      padding: 6px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .num-input:focus {
+      outline: 3px solid rgba(7, 89, 133, 0.2);
+      border-color: var(--primary);
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .inline-check.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .inline-check input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .result-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary);
+      border-left: 5px solid var(--primary);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+    }
+
+    .result-box.warn {
+      border-color: var(--warn);
+      background: #FFFBEB;
+    }
+
+    .result-box.danger {
+      border-color: var(--danger);
+      background: #FEF2F2;
+    }
+
+    /* SDM 檢核與價值觀卡片 */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .cond-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .cond-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .cond-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sdm-suggest-box {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle);
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    /* 第 5 章：決定傾向、提問與警訊 */
+    .lean-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lean-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 54px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .lean-card.selected {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .lean-card input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .q-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .q-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患決策列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 5.5pt 9pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 3pt;
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      margin-bottom: 8pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7.5pt 9.5pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 5.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6.5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.48;
+    }
+
+    .ps-list li {
+      margin-bottom: 3.5pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 6pt;
+      text-align: left;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-danger-box {
+      border: 1.8pt solid #B91C1C;
+      background: #FEF2F2;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      margin-bottom: 6pt;
+    }
+
+    .ps-footer {
+      font-size: 10.5pt;
+      color: #374151;
+      border-top: 1pt solid #CBD5E1;
+      padding-top: 5pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2,
+      .grid-3,
+      .cond-grid,
+      .goal-grid,
+      .lean-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間醫病共享決策介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>電腦斷層對比劑 SDM</h2>
+          <span>含碘顯影劑決策輔助</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#intro" data-section="intro">① 目的與決策核心</a>
+          <a class="nav-link" href="#compare" data-section="compare">② 方案實證與風險比較</a>
+          <a class="nav-link" href="#safety" data-section="safety">③ 腎功能與特殊族群</a>
+          <a class="nav-link lifestyle-link" href="#values" data-section="values">④ ★ 安全檢核與考量</a>
+          <a class="nav-link" href="#care" data-section="care">⑤ 決定傾向與前後照護</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">醫病共享決策 SDM｜台灣放射線醫學會與對比劑安全臨床共識</span>
+        <h1>電腦斷層（CT）影像檢查對比劑選擇輔助單</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">核心關鍵：<strong>先確認是否需要顯影劑</strong></div>
+          <div class="kpi-pill">腎功能門檻：<strong>eGFR ≥ 45 風險極低</strong>；<strong>&lt; 30 須謹慎水化</strong></div>
+          <div class="kpi-pill">過敏釐清：<strong>海鮮過敏 ≠ 含碘對比劑過敏</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 目的與決策核心 -->
+      <article id="intro" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 為什麼要打對比劑？檢查目的與決策核心</h2>
+          <span class="tag">了解檢查第一步</span>
+        </div>
+        <p style="margin-top:0;">
+          做電腦斷層（CT）時，醫師常會評估是否從靜脈注射<strong>「含碘對比劑」（俗稱顯影劑）</strong>。它就像幫血管與器官「打上螢光劑」，能讓血管、發炎處、出血點與微細腫瘤和正常組織明顯區分；但是否要打、以及選哪一種，需要配合您的<strong>腎功能、過敏體質與用藥史</strong>一起決定。
+        </p>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. 診斷清楚度差異 <span class="pill-badge">看清病灶</span></h3>
+            <ul>
+              <li>打對比劑能精準評估<strong>血管栓塞、腫瘤邊界、腹腔膿瘍或器官灌流</strong>。</li>
+              <li>若僅看肺結節、結石、骨折或單純腦出血，通常不打對比劑即可判讀。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. 您將面臨 2 個選擇 <span class="pill-badge ok">SDM 重點</span></h3>
+            <ul>
+              <li><strong>打不打</strong>：施打含碘對比劑 CT vs. 不打對比劑或改採超音波／MRI。</li>
+              <li><strong>選哪種</strong>：健保非離子性低滲透壓 vs. 自費等滲透壓對比劑。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 注射當下常見感受 <span class="pill-badge warn">多屬正常</span></h3>
+            <ul>
+              <li>推藥時常感覺<strong>全身溫熱感</strong>（尤其喉嚨或會陰處）、嘴裡微苦或微金屬味。</li>
+              <li>這是血管擴張的正常反應，約 1–2 分鐘內消退，<strong>不等於過敏</strong>。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 方案實證與風險比較 -->
+      <article id="compare" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 三大方案實證效益、風險與比較</h2>
+          <span class="tag">實證比較與安全釐清</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:21%;">檢查與對比劑方案</th>
+                <th style="width:24%;">診斷清晰度與特點</th>
+                <th style="width:23%;">安全性、體感與風險重點</th>
+                <th style="width:17%;">適合哪些對象</th>
+                <th style="width:15%;">健保／自費</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>方案 A：健保非離子性低滲透壓對比劑</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（LOCM，多數院所標準常規）</span></td>
+                <td><strong>高解析顯影</strong>，可清晰辨識血管、腫瘤血流與發炎病灶。</td>
+                <td>非離子性安全度遠高於舊式離子性；少數有短暫溫熱感或輕微皮疹。</td>
+                <td>多數腎功能正常或輕中度異常、無嚴重過敏禁忌者之<strong>標準首選</strong>。</td>
+                <td><strong>台灣健保已全面給付</strong></td>
+              </tr>
+              <tr>
+                <td><strong>方案 B：自費非離子性等滲透壓對比劑</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（IOCM，例如 Iodixanol 類）</span></td>
+                <td><strong>同樣高解析顯影</strong>，診斷準確度與方案 A 相當。</td>
+                <td>滲透壓與人體血液相同，<strong>注射溫熱與血管疼痛感較低</strong>；對多數腎功能正常者，大型實證並無顯著額外護腎優勢。</td>
+                <td>極在意血管溫熱不適、血管脆弱，或有心腎風險想與醫師討論者。</td>
+                <td><strong>目前多屬自費品項</strong><br /><span style="font-size:0.76rem;color:var(--muted);">（約數千元，依院所公告）</span></td>
+              </tr>
+              <tr>
+                <td><strong>方案 C：不打對比劑或改採替代影像</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（無顯影 CT ／ 超音波 ／ MRI）</span></td>
+                <td><strong>無顯影風險</strong>，但部分微細腫瘤、血管或發炎病灶可能看不清、影響診斷。</td>
+                <td>完全避開含碘對比劑過敏與腎臟風險；MRI 則另有磁場限制與等待時間考量。</td>
+                <td>曾有<strong>嚴重含碘對比劑過敏</strong>、極重度腎損傷且病況允許替代者。</td>
+                <td>依檢查項目健保給付或部分自費</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>腎功能與對比劑相關腎損傷（PC-AKI）</h3>
+            <ul>
+              <li><strong>eGFR ≥ 45 mL/min/1.73m²：</strong>發生對比劑腎損傷的機率<strong>極低</strong>，多數可安心接受檢查。</li>
+              <li><strong>eGFR 30–44：</strong>風險仍偏低，檢查前後充足喝水（非限水者）即可安全完成。</li>
+              <li><strong>eGFR &lt; 30 或急性腎損傷（AKI）：</strong>屬<strong>高風險族群</strong>，需醫師評估必要性，並考慮檢查前後靜脈生理食鹽水輸液水化或改採替代檢查。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>過敏體質與常見迷思釐清</h3>
+            <ul>
+              <li><strong>迷思澄清：「吃海鮮會過敏」≠「含碘對比劑過敏」</strong>！目前實證已確認海鮮過敏不會顯著增加對比劑過敏，無須因此拒做必要檢查。</li>
+              <li><strong>真正高風險：</strong>「<strong>曾對含碘對比劑本身發生中重度過敏</strong>」（如全身蕁麻疹、呼吸困難、喉頭水腫）或氣喘控制不良。</li>
+              <li><strong>對策：</strong>若曾輕微過敏但非做不可，醫師可開立<strong>檢查前預防用藥（類固醇＋抗組織胺）</strong>降低再發機率。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 腎功能與特殊族群 -->
+      <article id="safety" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 腎功能互動判讀、Metformin 原則與特殊族群</h2>
+          <span class="tag">診間安全把關</span>
+        </div>
+
+        <div class="calc-panel">
+          <div style="font-weight:700;color:var(--primary-dark);margin-bottom:8px;">診間即時查詢：輸入近期抽血 eGFR（留白則不判讀）</div>
+          <div class="calc-row">
+            <label class="field-group" for="egfrInput">
+              <span>近期 eGFR：</span>
+              <input id="egfrInput" class="num-input" type="number" min="1" max="200" step="1" placeholder="例如 55" oninput="updateEgfrCheck()" />
+              <span>mL/min/1.73m²</span>
+            </label>
+            <label class="inline-check" for="metforminChk">
+              <input id="metforminChk" type="checkbox" onchange="updateEgfrCheck()" />
+              <span>我有規律服用糖尿病藥 Metformin（如庫魯化／泌樂寬等）</span>
+            </label>
+          </div>
+          <div id="egfrResultBox" class="result-box">
+            <strong>📋 安全分級判讀：</strong>請於上方輸入近期抽血 <strong>eGFR 數值</strong>，系統將依台灣放射線醫學會共識顯示您的腎損傷風險分級與 <strong>Metformin</strong> 用藥建議。
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. Metformin 為何要問？ <span class="pill-badge warn">防乳酸中毒</span></h3>
+            <ul>
+              <li>Metformin 本身<strong>不傷腎</strong>，但完全靠腎臟排出。</li>
+              <li>若檢查引發罕見急性腎損傷，藥物累積恐增<strong>乳酸中毒</strong>風險；通常依 eGFR 決定是否檢查當日起暫停 <strong>48 小時</strong>、確認腎功能穩定再續服。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. 甲狀腺機能亢進 <span class="pill-badge warn">防甲狀腺風暴</span></h3>
+            <ul>
+              <li>對比劑含大量游離碘，<strong>未控制或未治療的甲狀腺亢進</strong>恐誘發急性「甲狀腺風暴」，務必提前告知醫師。</li>
+              <li>若甲狀腺亢進已服藥穩定控制，或屬甲狀腺低下者，通常影響較小。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 懷孕與哺乳安全 <span class="pill-badge ok">哺乳不需停餵</span></h3>
+            <ul>
+              <li><strong>懷孕：</strong>優先考量超音波或 MRI 等無輻射檢查，若緊急必要須與醫師權衡利弊。</li>
+              <li><strong>哺乳：</strong>母乳移行量 &lt; 母親劑量 1%，嬰兒吸收更 &lt; 1%，<strong>國際指引建議打完可直接正常哺乳</strong>；若仍擔心也可自願擠出棄置 12–24 小時。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ 個人安全檢核與考量（翡翠綠強化區） -->
+      <article id="values" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 您的個人安全檢核與考量（價值澄清）</h2>
+          <span class="tag lifestyle">翡翠綠自我檢核</span>
+        </div>
+
+        <p style="margin-top:0;font-weight:700;">步驟 A：請勾選您目前符合的安全條件（可複選，皆無可不勾）：</p>
+        <div class="cond-grid">
+          <label class="cond-card" for="risk-1">
+            <input id="risk-1" class="sdm-risk-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <span>曾經對「含碘對比劑」過敏，或氣喘控制不佳</span>
+          </label>
+          <label class="cond-card" for="risk-2">
+            <input id="risk-2" class="sdm-risk-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <span>已知腎功能偏低（eGFR &lt; 45）或近期急性腎損傷</span>
+          </label>
+          <label class="cond-card" for="risk-3">
+            <input id="risk-3" class="sdm-risk-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <span>有服用含 Metformin 成分之降血糖藥</span>
+          </label>
+          <label class="cond-card" for="risk-4">
+            <input id="risk-4" class="sdm-risk-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <span>有尚未穩定控制的甲狀腺機能亢進</span>
+          </label>
+          <label class="cond-card" for="risk-5">
+            <input id="risk-5" class="sdm-risk-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <span>心臟衰竭需限水、嚴重脫水或多發性骨髓瘤</span>
+          </label>
+          <label class="cond-card" for="risk-6">
+            <input id="risk-6" class="sdm-risk-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <span>目前懷孕中，或正在哺乳期間</span>
+          </label>
+        </div>
+
+        <div class="goal-toolbar">
+          <span style="font-weight:700;">步驟 B：勾選您做這項決定時最在意的考量（同步印於 A4 決策單）：</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="pill-badge" id="valCountBadge">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearContrastAll()">重設全部選項</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="val-C1">
+            <input id="val-C1" class="s-val-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <div>
+              <div class="goal-title">1. 希望影像最清楚，不漏掉重要病灶</div>
+              <div class="goal-desc">只要評估安全許可，希望讓醫師獲得最完整的診斷資訊。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C2">
+            <input id="val-C2" class="s-val-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <div>
+              <div class="goal-title">2. 最擔心傷腎或原本腎功能偏低</div>
+              <div class="goal-desc">希望事前做好抽血評估、補水或水化，把腎臟保護放到最高。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C3">
+            <input id="val-C3" class="s-val-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <div>
+              <div class="goal-title">3. 害怕過敏反應或打藥時溫熱刺痛感</div>
+              <div class="goal-desc">想確認是否需預防用藥，或了解等滲透壓對比劑的體感差異。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C4">
+            <input id="val-C4" class="s-val-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <div>
+              <div class="goal-title">4. 在意費用，優先使用健保給付對比劑</div>
+              <div class="goal-desc">若無明確醫療優勢，希望使用台灣健保給付之非離子性低滲透壓選項。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C5">
+            <input id="val-C5" class="s-val-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <div>
+              <div class="goal-title">5. 想確認血糖藥與慢性病藥怎麼停／恢復</div>
+              <div class="goal-desc">擔心停錯天數或忘記何時恢復服藥，需要明確日期指引。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-C6">
+            <input id="val-C6" class="s-val-chk" type="checkbox" onchange="updateContrastGuidance()" />
+            <div>
+              <div class="goal-title">6. 若風險較高，想討論替代檢查選項</div>
+              <div class="goal-desc">想了解若不打對比劑，改做無顯影 CT、超音波或 MRI 是否夠用。</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="sdm-suggest-box" id="sdmSuggestBox">
+          <strong>💬 建議優先與醫師確認的方向：</strong>勾選上方安全條件與在意考量後，系統會為您整理合適的門診討論重點。
+        </div>
+      </article>
+
+      <!-- ⑤ 決定傾向與檢查前後照護 -->
+      <article id="care" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 決定傾向、檢查前後照護與緊急警訊</h2>
+          <span class="tag">安全完成檢查</span>
+        </div>
+
+        <p style="margin-top:0;"><strong>您目前的決定傾向（單選，尚未決定也可以留白）：</strong></p>
+        <div class="lean-grid">
+          <label class="lean-card" for="lean-1">
+            <input id="lean-1" name="sdmLean" type="radio" value="經評估安全無虞，同意施打健保給付之非離子性低滲透壓對比劑" onchange="syncDecision()" />
+            <span><strong>同意健保非離子性對比劑</strong><br /><span style="font-size:0.82rem;color:var(--muted);">標準明確顯影方案，台灣健保全面給付</span></span>
+          </label>
+          <label class="lean-card" for="lean-2">
+            <input id="lean-2" name="sdmLean" type="radio" value="希望進一步與醫師討論是否自費選用等滲透壓對比劑（IOCM）" onchange="syncDecision()" />
+            <span><strong>想討論自費等滲透壓對比劑</strong><br /><span style="font-size:0.82rem;color:var(--muted);">確認費用及個人血管體感／心腎共病是否適合</span></span>
+          </label>
+          <label class="lean-card" for="lean-3">
+            <input id="lean-3" name="sdmLean" type="radio" value="因腎功能或過敏考量，想討論改做不打對比劑 CT 或替代影像檢查" onchange="syncDecision()" />
+            <span><strong>想討論不打對比劑或替代影像</strong><br /><span style="font-size:0.82rem;color:var(--muted);">了解不顯影 CT、超音波或 MRI 對我病情的適用性</span></span>
+          </label>
+          <label class="lean-card" for="lean-4">
+            <input id="lean-4" name="sdmLean" type="radio" value="尚未決定，請醫師先核對我的抽血 eGFR、過敏史與 Metformin 後再決定" onchange="syncDecision()" />
+            <span><strong>尚未決定，先與醫師核對抽血與用藥</strong><br /><span style="font-size:0.82rem;color:var(--muted);">確認腎功能報告與是否需要預防用藥或輸液水化</span></span>
+          </label>
+        </div>
+
+        <p style="margin-bottom:8px;"><strong>勾選門診或檢查前想問醫師的問題（同步印於 A4 決策單）：</strong></p>
+        <div class="q-list">
+          <label class="q-item" for="q-1">
+            <input id="q-1" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>針對我這次要追蹤的問題，一定要打對比劑嗎？如果不打對比劑，診斷準確率會差多少？</span>
+          </label>
+          <label class="q-item" for="q-2">
+            <input id="q-2" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>以我目前的抽血 eGFR 數值，需要檢查前後打點滴補水嗎？健保與自費等滲透壓對比劑對我差別大嗎？</span>
+          </label>
+          <label class="q-item" for="q-3">
+            <input id="q-3" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>我有吃糖尿病藥（如 Metformin）或其他慢性病藥，檢查前後要停藥嗎？什麼時候可以再吃？</span>
+          </label>
+          <label class="q-item" for="q-4">
+            <input id="q-4" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>我曾有過敏體質／氣喘／甲狀腺問題，檢查前需要提前服用抗過敏預防藥或先看新陳代謝科嗎？</span>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout-info" style="margin-top:0;">
+            <strong>💧 檢查前後自我照護 4 重點：</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li><strong>檢查前：</strong>依預約單禁食固體食物（常為 4–6 小時；慢性病藥與少許開水多可依指示配服）。</li>
+              <li><strong>檢查後留觀：</strong>於檢查室旁休息觀察 <strong>15–30 分鐘</strong>，確認無頭暈呼吸不適再拔針離開。</li>
+              <li><strong>多喝白開水：</strong>非限水者於檢查後 24 小時內<strong>分次補充開水約 1,500–2,000 mL</strong>，幫助對比劑隨尿液排出。</li>
+              <li><strong>留意遲發反應：</strong>極少數人於數小時至 3 天內出現遲發性皮疹搔癢，多可回診治療改善。</li>
+            </ul>
+          </div>
+          <div class="callout-danger" style="margin-top:0;">
+            <strong>🚨 緊急就醫警訊（出現任一項請立刻通知醫護或急診）：</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li><strong>立即性嚴重過敏：</strong>呼吸困難、哮喘、喉嚨緊縮感、聲音沙啞、嘴唇眼皮浮腫、頭暈冒冷汗。</li>
+              <li><strong>對比劑外滲：</strong>打針手臂處出現<strong>劇痛、持續腫脹發紫或起水泡</strong>。</li>
+              <li><strong>腎功能警訊：</strong>檢查後 1–3 天內出現<strong>尿量明顯減少</strong>或雙腳水腫。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="text-align:right;margin-top:14px;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 決策單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：台灣放射線醫學會含碘對比劑臨床使用指引、衛生福利部 SDM 規範與 ACR Contrast Media 共識｜本輔助單旨在促進醫病溝通，實際檢查方案與用藥調整請遵照醫師專業評估。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁醫病共享決策列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="電腦斷層影像檢查對比劑 A4 決策單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">電腦斷層（CT）對比劑選擇 SDM 決策單</h1>
+          <div class="ps-sub">依台灣放射線醫學會與臨床安全共識編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          安全把關核心：<br />
+          <strong>確認 eGFR ＋ 過敏史 ＋ 用藥／甲狀腺</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <div><strong>腎功能與血糖藥判讀：</strong><span id="psEgfrSummary">尚未輸入 eGFR 數值（請由醫師確認近期抽血肌酸酐與 eGFR）。</span></div>
+        <div><strong>已勾選安全條件：</strong><span id="psRiskSummary">尚未勾選（請確認是否有對比劑過敏史、腎病、Metformin、未控制甲亢或懷孕哺乳）</span></div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、三種電腦斷層顯影方案比較表</span>
+          <span class="ps-block-sub">海鮮過敏 ≠ 含碘對比劑過敏；注射微溫熱感屬正常反應</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:23%;">檢查方案</th>
+              <th style="width:24%;">診斷清晰度</th>
+              <th style="width:25%;">體感與安全性重點</th>
+              <th style="width:14%;">適合對象</th>
+              <th style="width:14%;">健保／自費</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>健保非離子性低滲透壓（LOCM）</strong></td>
+              <td>高解析顯影，精準辨識血管、腫瘤與發炎。</td>
+              <td>安全性遠優於舊式離子性；少數有短暫溫熱感。</td>
+              <td>無嚴重禁忌者之標準首選</td>
+              <td><strong>健保全面給付</strong></td>
+            </tr>
+            <tr>
+              <td><strong>自費等滲透壓對比劑（IOCM）</strong></td>
+              <td>與健保款清晰度相當。</td>
+              <td>滲透壓近血液，注射溫熱痛感較低；正常腎者無顯著額外護腎差異。</td>
+              <td>在意血管不適或心腎風險討論</td>
+              <td><strong>自費品項</strong>（依院所公告）</td>
+            </tr>
+            <tr>
+              <td><strong>不打對比劑或替代影像</strong>（無顯影 CT / 超音波 / MRI）</td>
+              <td>無對比劑風險，但微細病灶與血管較難看清。</td>
+              <td>零含碘對比劑風險；MRI 另有磁場限制。</td>
+              <td>曾嚴重過敏或極重度腎損傷者</td>
+              <td>依項目健保或自費</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 我最在意的選擇考量（價值澄清）</span>
+          <span class="ps-block-sub" id="psValSummary">請勾選您在意的考量</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-C1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 影像最清楚、不遺漏診斷</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>安全許可下取得最完整檢查資訊。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 擔心傷腎、重視護腎把關</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>事前確認 eGFR 與補水／水化需求。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 怕過敏或打藥溫熱刺痛</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>評估預防用藥或等滲透壓體感差異。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 在意費用、優先健保給付</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>優先選用健保非離子性低滲透壓。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 確認血糖藥 Metformin 調整</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>釐清是否需停藥 48 小時與復藥時機。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 風險偏高想討論替代影像</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>討論無顯影 CT、超音波或 MRI。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>電腦斷層對比劑 SDM｜決定傾向、前後照護與門診備忘</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、我的決定傾向與診間討論重點</span></div>
+        <div style="font-size:11.5pt;margin-bottom:5pt;">
+          <strong>系統建議確認方向：</strong><span id="psSuggestText">檢查前請主動告知抽血腎功能、過敏史、血糖藥及甲狀腺病史，與醫師共同確認最佳方案。</span>
+        </div>
+        <div style="font-size:11.5pt;margin-bottom:5pt;">
+          <strong>我的決定傾向：</strong><span id="psLeanText">尚未決定（將於診間與醫師核對檢查與報告後決定）</span>
+        </div>
+        <div style="font-size:11.5pt;">
+          <strong>我想問醫師的問題：</strong>
+          <ul class="ps-list" id="psQuestionList">
+            <li>☐ 這次檢查一定要打對比劑嗎？以我的 eGFR 是否需要預防用藥或輸液水化？</li>
+            <li>☐ 健保與自費對比劑對我的差異為何？我的糖尿病藥／慢性病藥需暫停嗎？</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、檢查前後關鍵照護（含 Metformin 與哺乳原則）</span></div>
+        <ul class="ps-list">
+          <li><strong>檢查前準備：</strong>依預約單禁食固體食物（常為 4–6 小時）；<strong>未控制甲狀腺亢進者務必提前告知</strong>。</li>
+          <li><strong>Metformin 原則：</strong>eGFR ≥ 30 且無急性腎損傷者依醫囑決定是否當日暫停；<strong>eGFR &lt; 30 或高風險者應停用並於 48 小時後確認腎功能穩定再復藥</strong>。</li>
+          <li><strong>檢查後多喝水：</strong>留觀 15–30 分鐘無不適再返家；非限水者 24 小時內<strong>分次喝開水約 1,500–2,000 mL</strong> 助代謝。<strong>哺乳者可正常餵奶</strong>，無須停餵。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>五、門診預約、抽血與停藥備忘欄</span></div>
+        <table class="ps-log-table">
+          <tbody>
+            <tr><th style="width:30%;">檢查日期／報到與禁食時間</th><td style="width:70%;"></td></tr>
+            <tr><th>近期 eGFR ／ 最終選擇方案</th><td></td></tr>
+            <tr><th>Metformin 或預防用藥指示</th><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-danger-box">
+        <strong>🚨 緊急就醫警訊：</strong>若出現<strong>呼吸困難、喉嚨緊縮／聲音沙啞、全身大片蕁麻疹、頭暈冒冷汗</strong>、打針處<strong>劇痛腫脹起水泡</strong>，或檢查後<strong>尿量明顯減少</strong>，請立即通知醫護或就醫。
+      </div>
+
+      <div class="ps-footer">
+        說明：本單依台灣放射線醫學會共識編製，實際檢查必要性、水化處置與健保／自費藥品請以診治團隊評估及院所公告為準。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function updateEgfrCheck() {
+      const rawVal = document.getElementById("egfrInput").value.trim();
+      const onMet = document.getElementById("metforminChk").checked;
+      const chkLabel = document.getElementById("metforminChk").closest(".inline-check");
+      if (chkLabel) chkLabel.classList.toggle("selected", onMet);
+
+      const box = document.getElementById("egfrResultBox");
+      const psSummary = document.getElementById("psEgfrSummary");
+
+      if (rawVal === "") {
+        box.className = "result-box";
+        box.innerHTML =
+          "<strong>📋 安全分級判讀：</strong>請於上方輸入近期抽血 <strong>eGFR 數值</strong>，系統將依台灣放射線醫學會共識顯示您的腎損傷風險分級與 <strong>Metformin</strong> 用藥建議。";
+        psSummary.textContent = onMet
+          ? "已勾選服用 Metformin（尚未輸入 eGFR，請由醫師依近期抽血數值確認是否停藥 48 小時）。"
+          : "尚未輸入 eGFR 數值（請由醫師確認近期抽血肌酸酐與 eGFR）。";
+        updateContrastGuidance();
+        return;
+      }
+
+      const egfr = parseFloat(rawVal);
+      if (Number.isNaN(egfr) || egfr <= 0) {
+        box.className = "result-box warn";
+        box.innerHTML = "<strong>⚠️ 請輸入大於 0 的有效 eGFR 數值。</strong>";
+        psSummary.textContent = "請輸入有效 eGFR 數值。";
+        return;
+      }
+
+      let metMsg = "";
+      let psMetMsg = "";
+      if (egfr >= 45) {
+        box.className = "result-box";
+        metMsg = onMet
+          ? "您有服用 <strong>Metformin</strong>：因 eGFR ≥ 45 且若無急性腎損傷，國際共識多不須常規停藥，但部分院所仍可能採保守做法請您檢查當日起暫停，請依預約單或醫師指示為準。"
+          : "多數無須事前靜脈輸液水化，檢查後正常多喝白開水即可。";
+        psMetMsg = onMet ? "；有服 Metformin（無 AKI 者多數不須常規停藥，仍請依院所醫囑為準）" : "";
+        box.innerHTML =
+          "<strong>✅ eGFR " + egfr + "（對比劑腎損傷風險極低）：</strong>通常可安心接受必要的含碘對比劑檢查。" + metMsg;
+        psSummary.textContent = "eGFR " + egfr + "（風險極低" + psMetMsg + "）。";
+      } else if (egfr >= 30) {
+        box.className = "result-box warn";
+        metMsg = onMet
+          ? "您有服用 <strong>Metformin</strong>：請務必於檢查前與醫師確認，許多臨床團隊會建議檢查當日起<strong>暫停 48 小時並追蹤腎功能穩定後再恢復</strong>。"
+          : "建議非限水者於檢查前後充足補充水分。";
+        psMetMsg = onMet ? "；有服 Metformin，請與醫師確認是否當日起停藥 48 小時" : "";
+        box.innerHTML =
+          "<strong>⚠️ eGFR " + egfr + "（輕中度腎功能下降，風險偏低）：</strong>仍可視臨床需要施打對比劑，檢查前後建議足量補水。" + metMsg;
+        psSummary.textContent = "eGFR " + egfr + "（風險偏低，檢查前後足量補水" + psMetMsg + "）。";
+      } else {
+        box.className = "result-box danger";
+        metMsg = onMet
+          ? "您有服用 <strong>Metformin</strong>：<strong>須於施打含碘對比劑當時或之前停用，並於 48 小時後複檢確認腎功能穩定才可恢復服用</strong>。"
+          : "請與醫師討論檢查必要性、檢查前後靜脈生理食鹽水輸液水化或改採替代影像。";
+        psMetMsg = onMet ? "；有服 Metformin 須停用並於 48 小時後確認腎功能再復藥" : "";
+        box.innerHTML =
+          "<strong>🚨 eGFR " + egfr + "（對比劑腎損傷高風險族群）：</strong>須謹慎評估檢查必要性，並考慮檢查前後靜脈水化或改採無顯影 CT／MRI／超音波。" + metMsg;
+        psSummary.textContent = "eGFR " + egfr + "（高風險，須評估水化或替代檢查" + psMetMsg + "）。";
+      }
+
+      updateContrastGuidance();
+    }
+
+    function updateContrastGuidance() {
+      const r1 = document.getElementById("risk-1").checked;
+      const r2 = document.getElementById("risk-2").checked;
+      const r3 = document.getElementById("risk-3").checked;
+      const r4 = document.getElementById("risk-4").checked;
+      const r5 = document.getElementById("risk-5").checked;
+      const r6 = document.getElementById("risk-6").checked;
+
+      document.querySelectorAll(".sdm-risk-chk").forEach((chk) => {
+        const card = chk.closest(".cond-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+      });
+
+      const riskLabels = [];
+      if (r1) riskLabels.push("含碘對比劑過敏史／氣喘");
+      if (r2) riskLabels.push("eGFR < 45 或 AKI");
+      if (r3) riskLabels.push("服用 Metformin");
+      if (r4) riskLabels.push("未控制甲狀腺亢進");
+      if (r5) riskLabels.push("心衰限水／脫水／骨髓瘤");
+      if (r6) riskLabels.push("懷孕或哺乳中");
+      document.getElementById("psRiskSummary").textContent = riskLabels.length > 0
+        ? riskLabels.join("、")
+        : "尚未勾選（請確認是否有對比劑過敏史、腎病、Metformin、未控制甲亢或懷孕哺乳）";
+
+      let valCount = 0;
+      document.querySelectorAll(".s-val-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("val-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) valCount++;
+      });
+      document.getElementById("valCountBadge").textContent = "已選 " + valCount + " 項";
+      document.getElementById("psValSummary").textContent = valCount > 0
+        ? "已勾選 " + valCount + " 項在意考量（黑粗框標示）"
+        : "請勾選您在意的考量";
+
+      const c1 = document.getElementById("val-C1").checked;
+      const c2 = document.getElementById("val-C2").checked;
+      const c3 = document.getElementById("val-C3").checked;
+      const c4 = document.getElementById("val-C4").checked;
+      const c5 = document.getElementById("val-C5").checked;
+      const c6 = document.getElementById("val-C6").checked;
+      const onMet = document.getElementById("metforminChk").checked;
+
+      const hints = [];
+      if (r1) {
+        hints.push("曾對含碘對比劑過敏或氣喘不穩者：務必告知先前反應程度，由醫師評估是否改採<strong>無顯影替代檢查</strong>，或事前開立<strong>類固醇＋抗組織胺預防用藥</strong>（註：單純海鮮過敏通常不需擔心）。");
+      }
+      if (r2 || c2) {
+        hints.push("重視腎臟安全或 eGFR 偏低者：開單前請確認近期抽血 <strong>eGFR</strong>；若 &lt; 30 請討論靜脈水化或替代影像，多數 eGFR ≥ 45 者可安心配合充足飲水完成檢查。");
+      }
+      if (r3 || onMet || c5) {
+        hints.push("血糖藥提醒：有服用 <strong>Metformin</strong> 者，務必與醫師確認停藥標準（eGFR &lt; 30 或高風險者應停用並於 <strong>48 小時後</strong>確認腎功能穩定再恢復）。");
+      }
+      if (r4) {
+        hints.push("未控制甲狀腺亢進者：施打含碘對比劑有誘發甲狀腺風暴風險，檢查前請務必告知，由醫師評估先穩定甲狀腺控制或改用替代方案。");
+      }
+      if (r5) {
+        hints.push("心衰限水、脫水或骨髓瘤患者：不適合大量猛灌水，請由醫師評估合適的補水速率或檢查前後處置。");
+      }
+      if (r6) {
+        hints.push("懷孕或哺乳提醒：懷孕者優先討論無輻射替代檢查；<strong>單純哺乳者打完對比劑可正常餵奶</strong>，母乳移行與嬰兒吸收量皆極低。");
+      }
+      if (c3 && !c4) {
+        hints.push("若極在意打針溫熱不適感或想了解更低滲透壓特性，可詢問院所<strong>自費等滲透壓對比劑（IOCM）</strong>之費用與實際體感差異。");
+      }
+      if (c4) {
+        hints.push("在意費用時，台灣健保已全面給付<strong>非離子性低滲透壓對比劑（LOCM）</strong>，對多數人安全性與診斷清晰度皆已足夠。");
+      }
+      if (c1 && !r1 && !r2) {
+        hints.push("重視清晰診斷時，依標準流程使用健保非離子性對比劑並配合檢查後補水，可兼具高準確率與安全性。");
+      }
+      if (c6) {
+        hints.push("想討論替代檢查時，可請醫師比較無顯影 CT、腹部超音波或 MRI 是否足以回答您本次的臨床問題。");
+      }
+
+      const suggestBox = document.getElementById("sdmSuggestBox");
+      const psSuggest = document.getElementById("psSuggestText");
+      if (hints.length === 0) {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師確認的方向：</strong>勾選上方安全條件與在意考量後，系統會為您整理合適的門診討論重點。";
+        psSuggest.textContent = "檢查前請主動告知抽血腎功能、過敏史、血糖藥及甲狀腺病史，與醫師共同確認最佳方案。";
+      } else {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師確認的方向：</strong><ul style='margin:6px 0 0;padding-left:20px;'>" +
+          hints.map((h) => "<li>" + h + "</li>").join("") + "</ul>";
+        psSuggest.innerHTML = hints.join(" ");
+      }
+    }
+
+    function syncDecision() {
+      let leanVal = "";
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        const card = r.closest(".lean-card");
+        if (card) card.classList.toggle("selected", r.checked);
+        if (r.checked) leanVal = r.value;
+      });
+      document.getElementById("psLeanText").textContent =
+        leanVal || "尚未決定（將於診間與醫師核對檢查與報告後決定）";
+
+      const selectedQs = [];
+      document.querySelectorAll(".sdm-q-chk").forEach((chk) => {
+        const item = chk.closest(".q-item");
+        if (item) item.classList.toggle("selected", chk.checked);
+        if (chk.checked && item) {
+          const span = item.querySelector("span");
+          if (span) selectedQs.push(span.textContent);
+        }
+      });
+
+      const qList = document.getElementById("psQuestionList");
+      if (selectedQs.length === 0) {
+        qList.innerHTML =
+          "<li>☐ 這次檢查一定要打對比劑嗎？以我的 eGFR 是否需要預防用藥或輸液水化？</li>" +
+          "<li>☐ 健保與自費對比劑對我的差異為何？我的糖尿病藥／慢性病藥需暫停嗎？</li>";
+      } else {
+        qList.innerHTML = selectedQs.map((q) => "<li>☑ " + q + "</li>").join("");
+      }
+    }
+
+    function clearContrastAll() {
+      document.getElementById("egfrInput").value = "";
+      document.getElementById("metforminChk").checked = false;
+      document.querySelectorAll(".sdm-risk-chk, .s-val-chk, .sdm-q-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        r.checked = false;
+      });
+      updateEgfrCheck();
+      syncDecision();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetToTwoPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    updateEgfrCheck();
+    syncDecision();
+  </script>
+</body>
+</html>
