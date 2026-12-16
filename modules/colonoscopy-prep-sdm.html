@@ -1046,7 +1046,7 @@
                 <th style="width:19%;">藥水量與泡製</th>
                 <th style="width:17%;">口感與接受度</th>
                 <th style="width:26%;">重要安全性與禁忌族群（關鍵）</th>
-                <th style="width:20%;">健保／自費方向</th>
+                <th style="width:20%;">自費負擔方向</th>
               </tr>
             </thead>
             <tbody>
@@ -1055,21 +1055,21 @@
                 <td>藥水少：每瓶加 250 mL 冷水／甜飲稀釋；<strong>服後須大量喝水 1,500–2,000 mL</strong></td>
                 <td>鹹苦味較重，建議配冰冬瓜茶或運動飲料用吸管喝</td>
                 <td><strong>⚠️ 禁忌最嚴格：</strong>高滲透壓且含高鈉高磷。<strong>腎臟病、心衰竭、肝硬化腹水、嚴重高血壓限鈉及 ≥ 65 歲高齡者應避用</strong>（防急性磷酸鹽腎病變與休克）。</td>
-                <td>多為院所配合之健保或低價選項（依院所規範）</td>
+                <td>目前為自費品項（價位相對親民，依各院所公告）</td>
               </tr>
               <tr>
                 <td><strong>Bowklean 保可淨</strong><br /><span style="font-size:0.78rem;color:var(--muted);">Picosulfate ＋ 檸檬酸鎂 (2 包)</span></td>
                 <td>藥水最少：每包溶於 <strong>150 mL 常溫水</strong>；<strong>服後再分次補水 1,500–2,000 mL</strong></td>
                 <td>淡柑橘水果味、最好喝、接受度最高</td>
                 <td><strong>⚠️ 含鎂離子：</strong><strong>嚴重腎臟病（eGFR / Ccr &lt; 30 或洗腎）禁用</strong>（防高血鎂症）；中度腎病或心衰須由醫師審慎評估；粉劑溶水會微發熱，待冷卻再喝。</td>
-                <td>多屬<strong>全自費</strong>品項（約數百元，依各院所藥價）</td>
+                <td>目前為<strong>自費</strong>品項（價位略高於基本清腸藥，依各院所公告）</td>
               </tr>
               <tr>
                 <td><strong>GI Klean 腸見淨</strong><br /><span style="font-size:0.78rem;color:var(--muted);">PEG-3350 ＋ 電解質 (2 包)</span></td>
                 <td>藥水量大：每包溶於 <strong>1,000 mL 冷水</strong>（共 2,000 mL 藥水）</td>
                 <td>微鹹塑膠味，較難喝完；可先冷藏冰鎮或少許無渣運動飲料調味</td>
                 <td><strong>✅ 安全性最高：</strong>大分子等滲透壓物質<strong>不被腸道吸收</strong>，不引起電解質失衡；<strong>腎臟病、洗腎、心衰竭、肝硬化與高齡長者首選</strong>（限水者依醫囑調整喝法）。</td>
-                <td>部分醫院健保給付或低自費（依院所規定）</td>
+                <td>目前為自費品項（價位相對親民，依各院所公告）</td>
               </tr>
             </tbody>
           </table>
@@ -1084,7 +1084,7 @@
             </ul>
           </div>
           <div class="info-card">
-            <h3>2. Bowklean 保可淨 <span class="pill-badge">口感佳・多自費</span></h3>
+            <h3>2. Bowklean 保可淨 <span class="pill-badge">口感佳・藥水少</span></h3>
             <ul>
               <li>一次只要喝 150 mL 藥水再配清流質水或運動飲料，噁心嘔吐感最低。</li>
               <li><strong>安全紅線：</strong>不可直接乾吞粉劑；嚴重腎功能不全禁用；若心衰限水也須醫師評估。</li>
@@ -1202,15 +1202,15 @@
             <input id="val-C2" class="s-val-chk" type="checkbox" onchange="updatePrepGuidance()" />
             <div>
               <div class="goal-title">2. 害怕喝 2,000 mL 藥水、怕反胃吐出來</div>
-              <div class="goal-desc">希望藥水本體越少越好、口感較順口（如無腎心肝禁忌再考慮自費選項）。</div>
+              <div class="goal-desc">希望藥水本體越少越好、口感較順口（須先確認無腎心肝禁忌）。</div>
             </div>
           </label>
 
           <label class="goal-card" for="val-C3">
             <input id="val-C3" class="s-val-chk" type="checkbox" onchange="updatePrepGuidance()" />
             <div>
-              <div class="goal-title">3. 在意費用，希望優先使用健保或低負擔藥品</div>
-              <div class="goal-desc">希望盡量以健保品項為主，不額外自費升級。</div>
+              <div class="goal-title">3. 在意自費費用，希望選擇負擔較低的品項</div>
+              <div class="goal-desc">三者目前皆為自費，希望在安全前提下選擇藥費較親民的選項。</div>
             </div>
           </label>
 
@@ -1254,8 +1254,8 @@
         <p style="margin-top:0;"><strong>您目前的決定傾向（單選，尚未決定也可以留白）：</strong></p>
         <div class="lean-grid">
           <label class="lean-card" for="lean-1">
-            <input id="lean-1" name="sdmLean" type="radio" value="經安全評估無腎心肝禁忌，傾向自費選擇 Bowklean 保可淨（水量少、口感佳）" onchange="syncDecision()" />
-            <span><strong>自費選用 Bowklean 保可淨</strong><br /><span style="font-size:0.82rem;color:var(--muted);">藥水量少口感佳，確認腎功能許可後使用</span></span>
+            <input id="lean-1" name="sdmLean" type="radio" value="經安全評估無腎心肝禁忌，傾向選擇 Bowklean 保可淨（藥水量少、口感佳）" onchange="syncDecision()" />
+            <span><strong>選用 Bowklean 保可淨</strong><br /><span style="font-size:0.82rem;color:var(--muted);">藥水量少口感佳，確認腎功能許可後使用</span></span>
           </label>
           <label class="lean-card" for="lean-2">
             <input id="lean-2" name="sdmLean" type="radio" value="安全優先（或具腎心肝高齡考量），傾向選用 GI Klean 腸見淨" onchange="syncDecision()" />
@@ -1354,7 +1354,7 @@
               <th style="width:23%;">泡製與補水量</th>
               <th style="width:17%;">口感特色</th>
               <th style="width:27%;">重要禁忌與安全性</th>
-              <th style="width:14%;">給付方向</th>
+              <th style="width:14%;">自費方向</th>
             </tr>
           </thead>
           <tbody>
@@ -1363,21 +1363,21 @@
               <td>每瓶加 250 mL 水／甜飲；服後再喝 1,500–2,000 mL 水</td>
               <td>鹹苦味較重</td>
               <td><strong>腎病、心衰、肝硬化腹水、限鈉及 ≥ 65 歲避用</strong>（防急性腎病變）</td>
-              <td>多為健保／低價選項</td>
+              <td>目前為自費（較親民）</td>
             </tr>
             <tr>
               <td><strong>Bowklean 保可淨</strong><br />Picosulfate+鎂鹽</td>
               <td>每包溶於 <strong>150 mL 常溫水</strong>；服後再分次補水 1.5–2 L</td>
               <td>淡柑橘味、最好喝、水量最少</td>
               <td><strong>嚴重腎病 (Ccr &lt; 30/洗腎) 禁用</strong>（防高血鎂）；溶水微熱待冷再喝</td>
-              <td>多屬全自費（數百元）</td>
+              <td>目前為自費（依院所藥價）</td>
             </tr>
             <tr>
               <td><strong>GI Klean 腸見淨</strong><br />PEG 等滲透壓</td>
               <td>每包溶於 1,000 mL 冷水（共 2,000 mL 藥水）</td>
               <td>微鹹量大（冰鎮較好喝）</td>
               <td><strong>不被吸收，腎病、洗腎、心衰、高齡最安全首選</strong></td>
-              <td>健保／或低自費</td>
+              <td>目前為自費（較親民）</td>
             </tr>
           </tbody>
         </table>
@@ -1398,8 +1398,8 @@
             <div>無禁忌時偏好藥水少、口感較順口者。</div>
           </div>
           <div class="ps-s-item" id="ps-item-C3">
-            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 在意費用、優先健保低負擔</span><span class="ps-badge" style="display:none;">我在意</span></div>
-            <div>優先選用健保給付品項。</div>
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 在意自費預算、優先低負擔品項</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>三者皆為自費，安全前提下選較親民者。</div>
           </div>
           <div class="ps-s-item" id="ps-item-C4">
             <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 曾清不乾淨，希望一次清徹底</span><span class="ps-badge" style="display:none;">我在意</span></div>
@@ -1611,13 +1611,13 @@
       if (hasCkd || hasCv || is65) {
         hints.push("<strong>安全把關首選 GI Klean 腸見淨：</strong>因具腎臟、心血管、肝硬化或高齡考量，<strong>應避用 Fulisay 富利瀉</strong>；若腎功能嚴重不全（Ccr &lt; 30/洗腎）亦<strong>禁用 Bowklean 保可淨</strong>，GI Klean 最安全（若需限水請依醫囑調整喝法）。");
       } else if (c2) {
-        hints.push("若經醫師確認<strong>無腎臟、心衰竭、肝硬化及高齡禁忌</strong>，且最在意喝太多藥水反胃，可討論自費選用 <strong>Bowklean 保可淨</strong>（150 mL 藥水、口感較佳）。");
+        hints.push("若經醫師確認<strong>無腎臟、心衰竭、肝硬化及高齡禁忌</strong>，且最在意喝太多藥水反胃，可討論選用 <strong>Bowklean 保可淨</strong>（150 mL 藥水、口感較佳；三者皆為自費，依院所藥價不同）。");
       }
       if (c1 && !hasCkd && !hasCv && !is65) {
         hints.push("重視對身體電解質負擔最低時，<strong>GI Klean 腸見淨</strong>因不被腸道吸收，安全性最高。");
       }
       if (c3) {
-        hints.push("以健保低負擔為優先時，請詢問醫師您較適合 <strong>GI Klean 腸見淨</strong> 或 <strong>Fulisay 富利瀉</strong>（依個人安全條件決定）。");
+        hints.push("三者目前皆為自費品項；若以較低自費負擔為優先，請詢問醫師在您的安全條件下較適合 <strong>GI Klean 腸見淨</strong> 或 <strong>Fulisay 富利瀉</strong>，並比較院所實際藥價。");
       }
       if (hasMeds) {
         hints.push("因有使用抗凝血藥、血糖藥或安排無痛麻醉，開藥時請務必確認<strong>抗凝血藥停藥日、檢查當日停降血糖藥及最晚禁水時間</strong>。");
