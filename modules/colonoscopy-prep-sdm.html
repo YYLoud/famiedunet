@@ -645,6 +645,54 @@
       cursor: pointer;
     }
 
+    .md-ref-details {
+      margin-top: 12px;
+      border: 1.5px dashed var(--primary);
+      border-radius: 10px;
+      background: #F8FAFC;
+      overflow: hidden;
+    }
+
+    .md-ref-details summary {
+      min-height: 46px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .md-ref-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .md-ref-details summary::after {
+      content: "展開查閱 ▾";
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .md-ref-details[open] summary::after {
+      content: "收合指引 ▴";
+    }
+
+    .md-ref-body {
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      border-top: 1px solid #CBD5E1;
+    }
+
     .site-footer {
       text-align: center;
       color: var(--muted);
@@ -1139,7 +1187,7 @@
           <div class="info-card">
             <h3>💊 檢查前慢性病藥物調整原則</h3>
             <ul>
-              <li><strong>抗凝血／抗血小板藥</strong>（如 Aspirin、Clopidogrel、Warfarin、NOAC）：若有息肉切除需求，請<strong>提前 5–7 天</strong>詢問開藥醫師是否須暫停或橋接，切勿自行停藥！</li>
+              <li><strong>抗凝血／抗血小板藥：</strong>是否需續用（如多數 Aspirin 次級預防個案）或術前暫停 2–7 天（如 Clopidogrel、Warfarin、DOACs），取決於是否可能切除息肉與個人血栓風險，<strong>切勿自行停藥，務必由醫師確認停復藥日期</strong>。</li>
               <li><strong>鐵劑與維他命／中藥：</strong>檢查前 <strong>5–7 天停用鐵劑</strong>（會讓糞便變黑且殘渣黏附腸壁）。</li>
               <li><strong>糖尿病藥與降血壓藥：</strong>檢查當天早上一旦禁食，<strong>降血糖藥／胰島素暫停</strong>防低血糖；<strong>高血壓藥可於清晨配一小口白開水服用</strong>。</li>
             </ul>
@@ -1153,6 +1201,75 @@
             </ul>
           </div>
         </div>
+
+        <details class="md-ref-details">
+          <summary>🩺 門診醫師快速參考：大腸鏡抗凝血／抗血小板藥停藥指引（BSG/ESGE 2021 ＆ ACG/CAG 2022）</summary>
+          <div class="md-ref-body">
+            <p style="margin-top:0;">
+              <strong>雙軸風險分層原則：</strong>先區分<strong>低出血風險</strong>（單純診斷性大腸鏡 ± 黏膜切片）與<strong>高出血風險</strong>（息肉切除術 Polypectomy、EMR、ESD）；同時檢核<strong>高血栓風險</strong>（近 6–12 個月 DES 支架、機械瓣膜、近期中風／VTE 者切勿貿然停藥，必要時延後切除或不停藥先行診斷切片）。
+            </p>
+            <div class="table-wrap" style="margin-bottom:8px;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:18%;">藥物類別</th>
+                    <th style="width:18%;">常見藥名</th>
+                    <th style="width:17%;">單純診斷／切片</th>
+                    <th style="width:27%;">預計息肉切除（高出血風險）</th>
+                    <th style="width:20%;">術後復藥原則</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Aspirin</strong></td>
+                    <td>Bokey 伯基、Aspirin Protect</td>
+                    <td><strong>續用</strong></td>
+                    <td><strong>一般建議續用（不停藥）</strong>；僅 &gt; 2 cm 大範圍 EMR／ESD 個別評估</td>
+                    <td>持續服用</td>
+                  </tr>
+                  <tr>
+                    <td><strong>P2Y12 抑制劑</strong><br /><span style="font-size:0.75rem;color:var(--muted);">（單用或 DAPT）</span></td>
+                    <td>Clopidogrel（保栓通）、Prasugrel（抑凝安）</td>
+                    <td><strong>續用</strong></td>
+                    <td>低血栓風險：術前停 <strong>5–7 天</strong>（BSG/ESGE 7 天）；<strong>DAPT 雙抗保留 Aspirin</strong>，近期支架先會診心臟科</td>
+                    <td>術後 <strong>24–48 小時</strong>內恢復（高血栓者儘早）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>P2Y12（可逆型）</strong></td>
+                    <td>Ticagrelor（百無凝）</td>
+                    <td><strong>續用</strong></td>
+                    <td>術前停 <strong>3–5 天</strong>（BSG/ESGE 建議 4–5 天）；DAPT 原則同上</td>
+                    <td>術後 <strong>24–48 小時</strong>內恢復</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Warfarin</strong></td>
+                    <td>可邁丁／可化凝</td>
+                    <td><strong>續用</strong>（確認 INR 未超標）</td>
+                    <td>術前停 <strong>5 天</strong>，術前確認 <strong>INR &lt; 1.5</strong>；一般 AF／VTE <strong>不建議常規肝素橋接</strong></td>
+                    <td>檢查當晚恢復原劑量（依止血調整）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>DOAC（Xa 抑制劑）</strong></td>
+                    <td>Apixaban、Rivaroxaban、Edoxaban</td>
+                    <td>當日跳過早劑量（BSG/ESGE）</td>
+                    <td>術前停 <strong>≥ 48 小時</strong>（停滿 2 個完整日，<strong>不需肝素橋接</strong>）</td>
+                    <td>確認止血無虞後 <strong>24–48 小時</strong>恢復</td>
+                  </tr>
+                  <tr>
+                    <td><strong>DOAC（IIa 抑制劑）</strong></td>
+                    <td>Dabigatran（普栓達）</td>
+                    <td>同上</td>
+                    <td>依腎功能調整（不需橋接）：CrCl &gt; 50 停 <strong>≥ 48 小時</strong>；<strong>CrCl 30–50 停 72 小時</strong></td>
+                    <td>同上，<strong>24–48 小時</strong>依止血恢復</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:0;color:var(--muted);">
+              <strong>門診實務補充：</strong>Cilostazol 一般息肉切除前常停 2–3 天；高劑量魚油／銀杏等保健品常建議停 3–7 天；若發現大息肉或有切除，務必提醒病患術後 <strong>1–2 週內留意延遲性出血警訊</strong>。
+            </p>
+          </div>
+        </details>
       </article>
 
       <!-- ④ ★ 您的安全條件檢核與選擇考量 -->
@@ -1467,7 +1584,7 @@
         <table class="ps-log-table">
           <tbody>
             <tr><th style="width:28%;">大腸鏡檢查日期與報到時間</th><td style="width:72%;">202__ 年 __ 月 __ 日　☐ 上午　☐ 下午　報到：____:____</td></tr>
-            <tr><th>醫師指定抗凝血藥停藥日／禁水時間</th><td>停藥起始日：____/____　檢查當日 ____:____ 起禁食禁水</td></tr>
+            <tr><th>抗凝血／抗血小板藥與禁水指示</th><td>☐ 續用不停藥　☐ 暫停（藥名：________，停藥：____/____，復藥：____/____）<br />檢查當日 ____:____ 起禁食禁水</td></tr>
           </tbody>
         </table>
       </div>
