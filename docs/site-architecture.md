@@ -16,6 +16,7 @@ index.html                              —— 首頁（家醫科臨床分組快
 ├── modules/hypertension.html           —— 高血壓 (Hypertension)              [已完成]
 ├── modules/diabetes.html               —— 糖尿病 (Diabetes)                  [已完成]
 ├── modules/dyslipidemia.html           —— 高血脂 (Dyslipidemia)              [已完成]
+├── modules/dyslipidemia-meds-sdm.html  —— 進階／自費高血脂藥物 SDM            [已完成]
 ├── modules/gout.html                   —— 高尿酸與痛風 (Gout)                [已完成]
 ├── modules/masld.html                  —— 脂肪肝 (MASLD)                     [已完成]
 ├── modules/colonoscopy-prep-sdm.html   —— 大腸鏡清腸藥物 SDM 與使用指導     [已完成]
@@ -51,6 +52,7 @@ index.html                              —— 首頁（家醫科臨床分組快
 | **Phase 1** | 三高與心血管 | 疾病衛教 | **高血壓** | 2022 TSOC / THS 高血壓治療指引 | **S-ABCDE** 六大面向、外食減鈉、DASH 得舒飲食、規律運動 |
 | Phase 2 | 內分泌與代謝 | 疾病衛教 | 糖尿病 | DAROC 糖尿病臨床照護指引 | 211 餐盤、醣類份量控制、餐後運動與體重管理 |
 | Phase 2 | 三高與心血管 | 疾病衛教 | 高血脂 | 台灣血脂管理臨床路徑共識 | 減少飽和／反式脂肪、水溶性膳食纖維、減重、戒菸與有氧運動 |
+| **Phase 3** | 三高與心血管 | 醫病共享決策 SDM | **進階／自費高血脂藥物 SDM** | 台灣血脂管理臨床路徑共識／健保署規範 | 比較 PCSK9i（瑞百安／保脂通）、Inclisiran（半年針）與 Nilemdo（免肌肉痛口服），含 LDL-C > 100 健保門檻、痛風留意與價值澄清 |
 | Phase 2 | 內分泌與代謝 | 疾病衛教 | 高尿酸與痛風 | 台灣痛風與高尿酸血症診治指引 | 足量飲水、戒果糖含糖飲與啤酒、高普林紅綠燈飲食、漸進減重 |
 | Phase 2 | 肝膽腸胃 | 疾病衛教 | 脂肪肝 (MASLD) | TASL / 國際 MASLD 指引 | 減重 5–10%、地中海飲食、戒手搖含糖飲、有氧＋肌力訓練 |
 | **Phase 3** | 肝膽腸胃 | 醫病共享決策 SDM | **大腸鏡清腸藥物 SDM 與使用指導** | 消化系內視鏡清腸指引／藥品仿單 | 比較 Fulisay、Bowklean 與 GI Klean 安全性及自費差異，含低渣飲食、上午／下午專屬時間表與慢性病藥提醒 |

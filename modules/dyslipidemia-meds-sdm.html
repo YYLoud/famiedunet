@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>進階／自費降血脂藥物 SDM｜Inclisiran・Nilemdo・PCSK9i 實證比較</title>
+  <style>
+    :root {
+      --primary: #881337;
+      --primary-dark: #5B0B24;
+      --primary-soft: #FFF1F2;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(136, 19, 55, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(136, 19, 55, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #9F1239 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .pill-badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #FECDD3;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* SDM 檢核與價值觀卡片 */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .cond-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .cond-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .cond-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sdm-suggest-box {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle);
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    /* 第 5 章：決定傾向與提問 */
+    .lean-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lean-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 54px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .lean-card.selected {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .lean-card input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .q-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .q-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患決策列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 5.5pt 9pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      margin-bottom: 8pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7.5pt 9.5pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 5.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6.5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.48;
+    }
+
+    .ps-list li {
+      margin-bottom: 3.5pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 6pt;
+      text-align: left;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-footer {
+      font-size: 10.5pt;
+      color: #374151;
+      border-top: 1pt solid #CBD5E1;
+      padding-top: 5pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2,
+      .grid-3,
+      .cond-grid,
+      .goal-grid,
+      .lean-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間醫病共享決策介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>進階降血脂 SDM</h2>
+          <span>Inclisiran・Nilemdo・PCSK9i</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#intro" data-section="intro">① 問題與適用對象</a>
+          <a class="nav-link" href="#compare" data-section="compare">② 三大藥物實證比較</a>
+          <a class="nav-link" href="#cost" data-section="cost">③ 台灣健保與自費差異</a>
+          <a class="nav-link lifestyle-link" href="#values" data-section="values">④ ★ 您的考量與澄清</a>
+          <a class="nav-link" href="#decision" data-section="decision">⑤ 決定與討論清單</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
+          <a class="btn btn-home" href="dyslipidemia.html">← 高血脂總覽</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">醫病共享決策 SDM｜台灣血脂管理臨床路徑共識（TSOC）／ESC／AHA</span>
+        <h1>進階與自費高血脂藥物選擇輔助單（PCSK9i・Inclisiran・Nilemdo）</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">共同目標：<strong>再大幅降低壞膽固醇 (LDL-C) 護心防中風</strong></div>
+          <div class="kpi-pill">針劑強效（降 50–60%）：<strong>PCSK9i（2 週）／ Inclisiran（半年 1 針）</strong></div>
+          <div class="kpi-pill">口服免挨針（降 17–38%）：<strong>Nilemdo（± Ezetimibe）避開肌肉痛</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 問題與適用對象 -->
+      <article id="intro" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 為什麼需要討論進階／自費降血脂藥物？</h2>
+          <span class="tag">了解用藥定位</span>
+        </div>
+        <p style="margin-top:0;">
+          傳統口服降膽固醇藥（<strong>Statin 類＋Ezetimibe</strong>）是保護血管的基石。但若出現以下三種情況，醫師就會與您討論是否加上或改用新一代<strong>針劑或口服進階降血脂藥物</strong>，進一步把壞膽固醇（LDL-C）壓到安全標準：
+        </p>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. 傳統口服仍未達標 <span class="pill-badge">極高風險護心</span></h3>
+            <ul>
+              <li>曾心肌梗塞、腦中風、放支架或周邊動脈疾病者，壞膽固醇目標極嚴格（常要求 <strong>&lt; 70 甚至 &lt; 55 mg/dL</strong>），僅靠 Statin 仍超標時。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. Statin 副作用不耐受 <span class="pill-badge warn">肌肉痠痛困擾</span></h3>
+            <ul>
+              <li>即使調整劑量仍反覆出現明顯<strong>肌肉痠痛、無力或肝指數異常</strong>，無法使用足量 Statin 時。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 家族高血脂或順從性 <span class="pill-badge ok">多元給藥方式</span></h3>
+            <ul>
+              <li>如<strong>家族性高膽固醇血症 (FH)</strong>，或每天容易忘記吃藥、希望減少服藥顆數的病患。</li>
+              <li>此三類藥物可單獨使用（不耐受時）或<strong>疊加於原本 Statin／Ezetimibe</strong> 之上。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 三大藥物實證比較 -->
+      <article id="compare" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 三大藥物實證效益、用法與副作用比較</h2>
+          <span class="tag">實證數據一次對照</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:20%;">藥物名稱／機轉</th>
+                <th style="width:18%;">給藥方式與頻率</th>
+                <th style="width:20%;">壞膽固醇降幅與護心實證</th>
+                <th style="width:24%;">主要注意事項與常見副作用</th>
+                <th style="width:18%;">最適合誰討論？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PCSK9 單株抗體 (PCSK9i)</strong><br /><span style="font-size:0.78rem;color:var(--muted);">Repatha 瑞百安／Praluent 保脂通</span></td>
+                <td>居家自行皮下注射（筆針）：<strong>每 2 週 1 針</strong>（或每 4 週 1 次）</td>
+                <td>降 LDL-C <strong>約 50–60%</strong>。<br /><strong>FOURIER／ODYSSEY</strong> 證實顯著降低心肌梗塞、中風與心血管死亡。</td>
+                <td>極少引起肌肉痠痛；少數人有注射處輕微紅腫、癢痛或短暫類感冒症狀；需冰箱冷藏保存。</td>
+                <td>極高風險須強效降 LDL-C、且經評估有機會申請<strong>健保給付</strong>者。</td>
+              </tr>
+              <tr>
+                <td><strong>Inclisiran（siRNA 長效針）</strong><br /><span style="font-size:0.78rem;color:var(--muted);">Leqvio 樂脂益／樂脂妥</span></td>
+                <td>回診由醫護皮下注射：<strong>第 0、3 個月，之後每 6 個月（半年）1 針</strong></td>
+                <td>降 LDL-C <strong>約 50%</strong>（ORION 系列試驗）。<br />大型心血管事件試驗（ORION-4）進行中，統合分析呈正向保護趨勢。</td>
+                <td>安全性佳、極少肌肉痛；少數注射部位輕微紅痛；<strong>免在家自打與冰存</strong>，年度只打 2 針。</td>
+                <td>需降幅達 50%、不想每 2 週自打針或常忘記吃藥，追求<strong>半年 1 針</strong>便利性者。</td>
+              </tr>
+              <tr>
+                <td><strong>Nilemdo（ACL 抑制劑口服）</strong><br /><span style="font-size:0.78rem;color:var(--muted);">Bempedoic acid 寧脂穩 180 mg</span></td>
+                <td><strong>每日口服 1 顆</strong>（可搭原本藥或與 Ezetimibe 複方併用）</td>
+                <td>單用降 LDL-C <strong>約 17–28%</strong>（併用 Ezetimibe <strong>可降約 38%</strong>）。<br /><strong>CLEAR Outcomes</strong> 證實於 Statin 不耐受者降低重大心血管事件約 13%。</td>
+                <td>只在肝臟活化、<strong>不在肌肉活化（大幅避開肌肉痛）</strong>；須留意<strong>升高尿酸／誘發痛風</strong>、輕微膽結石與極罕見肌腱風險；避免併用高劑量 Simvastatin／Pravastatin。</td>
+                <td><strong>怕打針、因吃 Statin 肌肉痠痛</strong>，且 LDL-C 距目標差約 20–40%、無嚴重痛風者。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. PCSK9i：臨床實證最久 <span class="pill-badge ok">健保已放寬</span></h3>
+            <ul>
+              <li>心血管保護終點證據最完整，LDL-C 降幅最高（可壓至極低安全範圍）。</li>
+              <li>每 2 週自行注射像打筆針，出門須注意針劑冷藏。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. Inclisiran：半年 1 針省心 <span class="pill-badge">siRNA 基因靜默</span></h3>
+            <ul>
+              <li>第 1 年共 3 針（0、3、9 月），第 2 年起<strong>每 6 個月回診順便打 1 針</strong>。</li>
+              <li>服藥順從度最高，不用每天吃藥或在家冰箱囤針。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. Nilemdo：專攻不耐受口服 <span class="pill-badge warn">留意尿酸痛風</span></h3>
+            <ul>
+              <li>完全不用打針，針對怕打針又對 Statin 肌肉痠痛者特別實用。</li>
+              <li>若有<strong>痛風病史或高尿酸</strong>，務必事前告知醫師評估監測。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 台灣健保給付與自費費用差異 -->
+      <article id="cost" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 台灣健保給付與自費費用差異</h2>
+          <span class="tag">荷包與資格一次看清</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout-info" style="margin-top:0;">
+            <strong>🏥 PCSK9 單株抗體（瑞百安／保脂通）健保給付重點：</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li><strong>近年健保放寬：</strong>針對重大動脈硬化心血管事件後高風險族群，經最高耐受 Statin ＋ Ezetimibe 治療 3 個月以上（或確診 Statin 不耐受／禁忌症），<strong>事前審查 LDL-C 起始門檻已由 135 下修至 &gt; 100 mg/dL</strong>，核准效期延長至 12 個月（另有家族性高膽固醇血症 FH 給付門檻）。</li>
+              <li><strong>若未達健保審查條件：</strong>需自費使用，每月費用約落在數千至一萬多元不等（依劑型與院所公告）。</li>
+            </ul>
+          </div>
+          <div class="callout-warn" style="margin-top:0;">
+            <strong>💳 Inclisiran（樂脂益）與 Nilemdo（寧脂穩）現況：</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li><strong>目前多屬自費品項：</strong>若用於未符嚴格健保審查條件之高血脂或初級／次級預防加強控脂，多需<strong>全額自費</strong>。</li>
+              <li><strong>費用節奏差異：</strong>Inclisiran 單針藥費較高但換算一年僅 2 針（第一年 3 針）；Nilemdo 為每日口服，每月自費藥費通常低於注射針劑。</li>
+              <li>實際是否新增納入健保暫予支付及各院所藥價，<strong>以健保署最新公告與各醫療院所為準</strong>。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 您的病況檢核與價值觀澄清（翡翠綠強化區） -->
+      <article id="values" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 您的病況檢核與考量（價值觀澄清）</h2>
+          <span class="tag lifestyle">量身對焦不盲選</span>
+        </div>
+
+        <p style="margin-top:0;font-weight:700;">步驟 A：請勾選您目前的健康與用藥條件（可複選，皆無可不勾）：</p>
+        <div class="cond-grid">
+          <label class="cond-card" for="cond-1">
+            <input id="cond-1" class="sdm-cond-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <span>曾心肌梗塞、缺血性中風、放支架或周邊動脈疾病</span>
+          </label>
+          <label class="cond-card" for="cond-2">
+            <input id="cond-2" class="sdm-cond-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <span>曾吃 Statin 出現明顯肌肉痠痛／無力（Statin 不耐受）</span>
+          </label>
+          <label class="cond-card" for="cond-3">
+            <input id="cond-3" class="sdm-cond-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <span>目前壞膽固醇 (LDL-C) 仍 &gt; 100 mg/dL，或需再降 ≥ 40%</span>
+          </label>
+          <label class="cond-card" for="cond-4">
+            <input id="cond-4" class="sdm-cond-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <span>曾有痛風發作病史、高尿酸血症或正服用降尿酸藥</span>
+          </label>
+          <label class="cond-card" for="cond-5">
+            <input id="cond-5" class="sdm-cond-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <span>很怕自己在家打針，或覺得針劑需冰箱保存太麻煩</span>
+          </label>
+          <label class="cond-card" for="cond-6">
+            <input id="cond-6" class="sdm-cond-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <span>常常忘記每天吃藥，希望給藥頻率越少越好</span>
+          </label>
+        </div>
+
+        <div class="goal-toolbar">
+          <span style="font-weight:700;color:var(--lifestyle);">步驟 B：勾選您選擇治療時最在意的考量（同步印於 A4 決策單）：</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="valCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearLipidAll()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="val-L1">
+            <input id="val-L1" class="s-val-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <div>
+              <div class="goal-title">1. 最重視降 LDL-C 效力與心血管硬終點實證</div>
+              <div class="goal-desc">希望把壞膽固醇降到 55–70 以下，選擇長期大型試驗保護力最明確者。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-L2">
+            <input id="val-L2" class="s-val-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <div>
+              <div class="goal-title">2. 希望用「口服藥」免挨針，且不再肌肉痠痛</div>
+              <div class="goal-desc">害怕打針，希望維持每日口服但避開 Statin 引起的肌肉不適。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-L3">
+            <input id="val-L3" class="s-val-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <div>
+              <div class="goal-title">3. 偏好半年打 1 針，免去天天吃藥與居家注射</div>
+              <div class="goal-desc">願意每半年回診由醫護注射，把每天用藥記憶負擔降到最低。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-L4">
+            <input id="val-L4" class="s-val-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <div>
+              <div class="goal-title">4. 在意費用，優先確認是否符合健保事前審查</div>
+              <div class="goal-desc">若符合健保給付優先申請 PCSK9i；若須自費則評估月預算可接受的方案。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-L5">
+            <input id="val-L5" class="s-val-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <div>
+              <div class="goal-title">5. 擔心痛風發作、尿酸升高或肌腱副作用</div>
+              <div class="goal-desc">希望藥物不影響既有高尿酸控制，安全耐受度越高越好。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="val-L6">
+            <input id="val-L6" class="s-val-chk" type="checkbox" onchange="updateLipidGuidance()" />
+            <div>
+              <div class="goal-title">6. 想先搭配生活處方／Ezetimibe 觀察再決定</div>
+              <div class="goal-desc">想先確認現有健保口服藥調整極限、減少飽和脂肪並 6–8 週複驗後再看是否加自費藥。</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="sdm-suggest-box" id="sdmSuggestBox">
+          <strong>💬 建議優先與醫師確認的方向：</strong>勾選上方病況條件與在意考量後，系統會為您整理適合討論的藥物方向與安全提醒。
+        </div>
+      </article>
+
+      <!-- ⑤ 決定傾向、追蹤安全與門診討論清單 -->
+      <article id="decision" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 決定傾向、追蹤安全與門診討論清單</h2>
+          <span class="tag">帶進診間問醫師</span>
+        </div>
+
+        <p style="margin-top:0;"><strong>您目前的決定傾向（單選，尚未決定也可以留白）：</strong></p>
+        <div class="lean-grid">
+          <label class="lean-card" for="lean-1">
+            <input id="lean-1" name="sdmLean" type="radio" value="傾向申請健保事前審查或自費使用 PCSK9 單株抗體 (瑞百安／保脂通，每 2 週 1 針)" onchange="syncDecision()" />
+            <span><strong>傾向評估 PCSK9i（瑞百安／保脂通）</strong><br /><span style="font-size:0.82rem;color:var(--muted);">最強降幅 50–60% 與護心實證，先檢核健保給付資格</span></span>
+          </label>
+          <label class="lean-card" for="lean-2">
+            <input id="lean-2" name="sdmLean" type="radio" value="傾向自費選用長效半年針 Inclisiran（樂脂益，0、3 個月後每 6 個月 1 針）" onchange="syncDecision()" />
+            <span><strong>傾向自費半年針 Inclisiran（樂脂益）</strong><br /><span style="font-size:0.82rem;color:var(--muted);">門診半年打 1 針免自打冰存，降 LDL-C 約 50%</span></span>
+          </label>
+          <label class="lean-card" for="lean-3">
+            <input id="lean-3" name="sdmLean" type="radio" value="傾向自費選用口服新藥 Nilemdo（寧脂穩 180 mg，可搭配 Ezetimibe）避開肌肉痠痛" onchange="syncDecision()" />
+            <span><strong>傾向自費口服 Nilemdo（寧脂穩）</strong><br /><span style="font-size:0.82rem;color:var(--muted);">免打針、避開 Statin 肌肉痛（須先確認尿酸與痛風史）</span></span>
+          </label>
+          <label class="lean-card" for="lean-4">
+            <input id="lean-4" name="sdmLean" type="radio" value="先請醫師確認健保申請資格、實際自費藥價或先優化生活與現有口服藥 6–8 週複驗再決定" onchange="syncDecision()" />
+            <span><strong>先確認健保資格／藥價或複驗後再決定</strong><br /><span style="font-size:0.82rem;color:var(--muted);">帶回年度總費用估算與家人討論，並同時執行低飽和脂肪飲食</span></span>
+          </label>
+        </div>
+
+        <p style="margin-bottom:8px;"><strong>勾選門診想問醫師的問題（同步印於 A4 決策單）：</strong></p>
+        <div class="q-list">
+          <label class="q-item" for="q-1">
+            <input id="q-1" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>以我的心血管風險等級，我個人理想的壞膽固醇 (LDL-C) 目標是多少？還需要再降幾成？</span>
+          </label>
+          <label class="q-item" for="q-2">
+            <input id="q-2" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>我目前符合 PCSK9i（瑞百安／保脂通）健保事前審查（如 LDL-C &gt; 100）嗎？若自費，三種方案一年總費用各是多少？</span>
+          </label>
+          <label class="q-item" for="q-3">
+            <input id="q-3" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>若選用 Nilemdo 口服藥或搭配 Ezetimibe，需要特別追蹤尿酸、痛風發作或與現有藥物交互作用嗎？</span>
+          </label>
+          <label class="q-item" for="q-4">
+            <input id="q-4" class="sdm-q-chk" type="checkbox" onchange="syncDecision()" />
+            <span>用上新藥後，原本吃的 Statin 或 Ezetimibe 需要繼續留著併用嗎？多久後要抽血複驗血脂？</span>
+          </label>
+        </div>
+
+        <div class="callout-info" style="margin-top:0;">
+          <strong>🔎 用藥後追蹤與生活基石提醒：</strong>
+          不論選擇健保或自費進階藥物，皆應配合減少飽和與反式脂肪、增加水溶性膳食纖維、規律有氧運動與戒菸，並於<strong>調藥後 6–8 週抽血複驗 LDL-C</strong> 確認是否達標（若使用 Nilemdo 期間出現大腳趾關節紅腫劇痛或阿基里斯腱處疼痛，請及早回診評估）。
+        </div>
+
+        <div style="text-align:right;margin-top:14px;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 決策討論單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：台灣血脂管理臨床路徑共識 (TSOC)、健保署 PCSK9i 事前審查給付規定暨 ESC／AHA 血脂治療指引｜本輔助單旨在促進醫病溝通，實際健保申請與自費藥價依診治評估及院所公告為準。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁醫病共享決策列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="進階與自費高血脂藥物 SDM A4 決策單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">進階／自費降血脂藥物 SDM 決策單</h1>
+          <div class="ps-sub">比較 PCSK9i・Inclisiran・Nilemdo｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          共同核心目標：<br />
+          <strong>依心血管風險壓低 LDL-C</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <strong>已勾選個人病況條件：</strong><span id="psCondText">尚未勾選（由醫師評估心血管病史、Statin 耐受度與目標 LDL-C 落差）</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、三大進階／自費降血脂藥物實證比較表</span>
+          <span class="ps-block-sub">實際健保審查與自費藥價依健保署及各院所公告為準</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">藥品名稱／機轉</th>
+              <th style="width:18%;">用法與頻率</th>
+              <th style="width:22%;">LDL-C 降幅與護心實證</th>
+              <th style="width:23%;">注意事項與副作用</th>
+              <th style="width:17%;">台灣健保／自費</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PCSK9i 單株抗體</strong><br />瑞百安／保脂通</td>
+              <td>筆針自行皮下注射<br />每 <strong>2 週</strong>（或 4 週）1 針</td>
+              <td>降 <strong>50–60%</strong>；大型試驗證實顯著降心梗中風</td>
+              <td>少數注射紅腫類感冒；須冰箱保存；極低肌肉痛</td>
+              <td>符合重大心血管事件且 LDL-C &gt; 100 等規範有<strong>健保</strong>；餘自費</td>
+            </tr>
+            <tr>
+              <td><strong>Inclisiran</strong><br />樂脂益 (siRNA)</td>
+              <td>門診醫護注射：0、3 月後<strong>每 6 個月 1 針</strong></td>
+              <td>降約 <strong>50%</strong>；心血管事件統合正向（大試驗進行中）</td>
+              <td>極少肌肉痛；免居家冷藏自打，年度 2 針順從性最高</td>
+              <td>目前台灣臨床<strong>多屬自費品項</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Nilemdo 寧脂穩</strong><br />口服 180 mg</td>
+              <td><strong>每日口服 1 顆</strong>（可搭 Ezetimibe）</td>
+              <td>單用降 <strong>17–28%</strong>（搭 Ezetimibe 約 38%）；證實降不耐受者事件</td>
+              <td><strong>大幅避開肌肉痛</strong>；恐升尿酸／痛風及極罕見肌腱風險</td>
+              <td>目前台灣臨床<strong>多屬自費品項</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 我最在意的選擇考量（價值觀澄清）</span>
+          <span class="ps-block-sub" id="psValSummary">請勾選您在意的考量</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-L1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 最重最強降幅與護心實證</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>盼把 LDL-C 壓到最低並具明確降低事件證據。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-L2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 想要口服免打針、避肌肉痛</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>怕打針且曾因吃 Statin 肌肉痠痛困擾。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-L3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 偏好半年 1 針省心便利</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>希望減少每天吃藥或頻繁冷藏自打負擔。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-L4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 在意費用、優先查健保資格</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>先查 PCSK9i 健保門檻，再比較自費預算。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-L5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 擔心尿酸升高與痛風發作</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>有痛風或高尿酸史，盼避開誘發風險。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-L6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 先調整生活／現有藥再決定</span><span class="ps-badge" style="display:none;">我在意</span></div>
+            <div>加強減飽和脂肪與口服藥 6–8 週複驗再評估。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>進階／自費降血脂藥物 SDM｜決定傾向與門診追蹤</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、我的決定傾向與診間討論重點</span></div>
+        <div style="font-size:11.5pt;margin-bottom:5pt;">
+          <strong>系統建議確認方向：</strong><span id="psSuggestText">可依個人目標 LDL-C 落差、是否對 Statin 肌肉痛不耐受、痛風史、打針接受度及健保／自費預算與醫師討論。</span>
+        </div>
+        <div style="font-size:11.5pt;margin-bottom:5pt;">
+          <strong>我的決定傾向：</strong><span id="psLeanText">尚未決定（將於診間確認目標血脂、健保資格與自費報價後決定）</span>
+        </div>
+        <div style="font-size:11.5pt;">
+          <strong>我想問醫師的問題：</strong>
+          <ul class="ps-list" id="psQuestionList">
+            <li>☐ 我個人的 LDL-C 目標是多少？符合 PCSK9i 健保事前審查（如 LDL-C &gt; 100）嗎？</li>
+            <li>☐ 若需自費，PCSK9i、Inclisiran 或 Nilemdo 每年總花費約多少？原藥要併用嗎？</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、台灣健保放寬要點與用藥追蹤安全提醒</span></div>
+        <ul class="ps-list">
+          <li><strong>PCSK9i 健保最新門檻：</strong>重大心血管事件後高風險族群，經最高耐受 Statin ＋ Ezetimibe（或不耐受）後，<strong>LDL-C &gt; 100 mg/dL 即可依規定提出事前審查</strong>，核准效期最長 12 個月。</li>
+          <li><strong>Nilemdo 用藥留意：</strong>不引起肌肉痛，但可能微升血中尿酸；若出現關節劇痛腫脹或肌腱疼痛應及早回診；不可併用高劑量 Simvastatin（&gt; 20 mg）。</li>
+          <li><strong>調藥後複驗與生活處方：</strong>調藥或打針後 <strong>6–8 週複驗血脂（LDL-C）</strong>，並持續少油炸肥肉、足量膳食纖維與規律運動。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>五、門診血脂目標、費用評估與複驗備忘欄</span></div>
+        <table class="ps-log-table">
+          <tbody>
+            <tr><th style="width:30%;">目前 LDL-C ／ 我的個人化目標</th><td style="width:70%;"></td></tr>
+            <tr><th>醫師建議方案（健保／自費評估）</th><td></td></tr>
+            <tr><th>預估月／年藥費與下次抽血複驗日</th><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        說明：本單依台灣血脂管理臨床路徑共識暨健保署最新給付規定編製；藥物選擇、事前審查條件與自費價格請以診治團隊評估及各醫療院所公告為準。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function updateLipidGuidance() {
+      const c1 = document.getElementById("cond-1").checked;
+      const c2 = document.getElementById("cond-2").checked;
+      const c3 = document.getElementById("cond-3").checked;
+      const c4 = document.getElementById("cond-4").checked;
+      const c5 = document.getElementById("cond-5").checked;
+      const c6 = document.getElementById("cond-6").checked;
+
+      document.querySelectorAll(".sdm-cond-chk").forEach((chk) => {
+        const card = chk.closest(".cond-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+      });
+
+      const condLabels = [];
+      if (c1) condLabels.push("重大心血管事件史");
+      if (c2) condLabels.push("Statin 肌肉不耐受");
+      if (c3) condLabels.push("LDL-C > 100 或需降 ≥ 40%");
+      if (c4) condLabels.push("痛風／高尿酸史");
+      if (c5) condLabels.push("排斥居家自行打針");
+      if (c6) condLabels.push("希望給藥頻率越少越好");
+      document.getElementById("psCondText").textContent = condLabels.length > 0
+        ? condLabels.join("、")
+        : "尚未勾選（由醫師評估心血管病史、Statin 耐受度與目標 LDL-C 落差）";
+
+      let valCount = 0;
+      document.querySelectorAll(".s-val-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("val-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) valCount++;
+      });
+      document.getElementById("valCountBadge").textContent = "已選 " + valCount + " 項";
+      document.getElementById("psValSummary").textContent = valCount > 0
+        ? "已勾選 " + valCount + " 項在意考量（黑粗框標示）"
+        : "請勾選您在意的考量";
+
+      const l1 = document.getElementById("val-L1").checked;
+      const l2 = document.getElementById("val-L2").checked;
+      const l3 = document.getElementById("val-L3").checked;
+      const l4 = document.getElementById("val-L4").checked;
+      const l5 = document.getElementById("val-L5").checked;
+      const l6 = document.getElementById("val-L6").checked;
+
+      const hints = [];
+      if (c1 && c3) {
+        hints.push("您兼具重大心血管病史且 LDL-C &gt; 100 mg/dL：請優先請醫師檢核是否已達 <strong>PCSK9i（瑞百安／保脂通）健保事前審查放寬門檻（LDL-C &gt; 100）</strong>，可省下高額自費。");
+      } else if (l4) {
+        hints.push("在意費用時，建議先核對 <strong>PCSK9i 健保給付條件</strong>；若須自費且降幅需求中等，可比較每日口服 <strong>Nilemdo</strong>（± Ezetimibe）與半年針 <strong>Inclisiran</strong> 之年度藥費預算。");
+      }
+      if (c2 && l2 && !c4) {
+        hints.push("因 Statin 肌肉痠痛且希望免打針口服：<strong>Nilemdo（寧脂穩）</strong>不在骨骼肌活化，搭 Ezetimibe 可降 LDL-C 約 38% 且具心血管護心實證。");
+      }
+      if (c4 || l5) {
+        hints.push("提醒：因有痛風／高尿酸考量或擔心尿酸升高，選用 <strong>Nilemdo</strong> 須特別謹慎並追蹤尿酸；<strong>PCSK9i</strong> 或 <strong>Inclisiran</strong> 不升高尿酸亦不致肌肉痛。");
+      }
+      if (c3 || l1) {
+        hints.push("若 LDL-C 仍需再降 40–60% 或重視最強護心實證：單靠口服藥較難補足落差，建議評估注射型的 <strong>PCSK9i（降 50–60%）</strong>或 <strong>Inclisiran（降約 50%）</strong>。");
+      }
+      if (c5 || c6 || l3) {
+        hints.push("不喜歡每 2 週在家冷藏自打針或想擺脫每天忘吃藥者：<strong>Inclisiran（樂脂益）</strong>每半年回診由醫護打 1 針（第 0、3 月後每 6 個月），便利性與順從度最高。");
+      }
+      if (l6) {
+        hints.push("想先觀察調整空間者，可確認目前 Statin 是否已搭上健保 <strong>Ezetimibe</strong>（共降幅度可再增約 18–25%），配合飲食運動 6–8 週複驗再決定。");
+      }
+
+      const suggestBox = document.getElementById("sdmSuggestBox");
+      const psSuggest = document.getElementById("psSuggestText");
+      if (hints.length === 0) {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師確認的方向：</strong>勾選上方病況條件與在意考量後，系統會為您整理適合討論的藥物方向與安全提醒。";
+        psSuggest.textContent = "可依個人目標 LDL-C 落差、是否對 Statin 肌肉痛不耐受、痛風史、打針接受度及健保／自費預算與醫師討論。";
+      } else {
+        suggestBox.innerHTML = "<strong>💬 建議優先與醫師確認的方向：</strong><ul style='margin:6px 0 0;padding-left:20px;'>" +
+          hints.map((h) => "<li>" + h + "</li>").join("") + "</ul>";
+        psSuggest.innerHTML = hints.join(" ");
+      }
+    }
+
+    function syncDecision() {
+      let leanVal = "";
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        const card = r.closest(".lean-card");
+        if (card) card.classList.toggle("selected", r.checked);
+        if (r.checked) leanVal = r.value;
+      });
+      document.getElementById("psLeanText").textContent =
+        leanVal || "尚未決定（將於診間確認目標血脂、健保資格與自費報價後決定）";
+
+      const selectedQs = [];
+      document.querySelectorAll(".sdm-q-chk").forEach((chk) => {
+        const item = chk.closest(".q-item");
+        if (item) item.classList.toggle("selected", chk.checked);
+        if (chk.checked && item) {
+          const span = item.querySelector("span");
+          if (span) selectedQs.push(span.textContent);
+        }
+      });
+
+      const qList = document.getElementById("psQuestionList");
+      if (selectedQs.length === 0) {
+        qList.innerHTML =
+          "<li>☐ 我個人的 LDL-C 目標是多少？符合 PCSK9i 健保事前審查（如 LDL-C &gt; 100）嗎？</li>" +
+          "<li>☐ 若需自費，PCSK9i、Inclisiran 或 Nilemdo 每年總花費約多少？原藥要併用嗎？</li>";
+      } else {
+        qList.innerHTML = selectedQs.map((q) => "<li>☑ " + q + "</li>").join("");
+      }
+    }
+
+    function clearLipidAll() {
+      document.querySelectorAll(".sdm-cond-chk, .s-val-chk, .sdm-q-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        r.checked = false;
+      });
+      updateLipidGuidance();
+      syncDecision();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetToTwoPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    updateLipidGuidance();
+    syncDecision();
+  </script>
+</body>
+</html>

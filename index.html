@@ -532,7 +532,7 @@
   <script>
     const CLINICAL_GROUPS = [
       { id: "全部", title: "全部臨床群組", sub: "" },
-      { id: "metabolic", title: "🩺 三高與心血管代謝", sub: "高血壓、高血脂、痛風、糖尿病、控糖營養與 CGM 判讀" },
+      { id: "metabolic", title: "🩺 三高與心血管代謝", sub: "高血壓、高血脂與降血脂 SDM、痛風、糖尿病、控糖營養與 CGM 判讀" },
       { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃", sub: "慢性腎臟病總覽、分期營養、護腎藥物 SDM、脂肪肝、大腸鏡清腸與無痛內視鏡 SDM" },
       { id: "bone", title: "🦴 骨關節與高齡照護", sub: "骨質疏鬆與骨密度缺乏 SDM、肌少症診療與增肌處方" },
       { id: "vaccine", title: "💉 成人疫苗與預防保健", sub: "流感疫苗選擇 SDM、帶狀皰疹疫苗與電腦斷層對比劑 SDM" }
@@ -580,6 +580,23 @@
         themeDark: "#5B0B24",
         themeSoft: "#FFF1F2",
         href: "modules/dyslipidemia.html"
+      },
+      {
+        id: "dyslipidemia-meds-sdm",
+        group: "metabolic",
+        title: "進階／自費高血脂藥物 SDM",
+        shortAbbr: "PCSK9i / Inclisiran / Nilemdo",
+        abbr: "Dyslipidemia SDM PCSK9i Inclisiran Leqvio Nilemdo Bempedoic",
+        category: "三高與心血管",
+        type: "醫病共享決策 SDM",
+        guideline: "台灣血脂路徑共識",
+        lifestyle: "比較 PCSK9i（瑞百安／保脂通）、Inclisiran（半年針）與 Nilemdo（免肌肉痛口服），含健保與自費差異。",
+        keywords: ["高血脂", "自費", "Inclisiran", "樂脂益", "樂脂妥", "Leqvio", "Nilemdo", "寧脂穩", "Bempedoic", "PCSK9", "PCSK9i", "瑞百安", "保脂通", "Repatha", "Praluent", "Statin不耐受", "肌肉痠痛", "SDM"],
+        status: "live",
+        themeColor: "#881337",
+        themeDark: "#5B0B24",
+        themeSoft: "#FFF1F2",
+        href: "modules/dyslipidemia-meds-sdm.html"
       },
       {
         id: "gout",
