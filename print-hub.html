@@ -604,6 +604,7 @@
         <button type="button" class="btn-preset" onclick="applyPreset(['flu-vaccine-sdm','zoster-vaccine'])">💉 長者疫苗包</button>
         <button type="button" class="btn-preset" onclick="applyPreset(['osteoporosis-sdm','sarcopenia'])">🦴 骨鬆＋肌少防跌包</button>
         <button type="button" class="btn-preset" onclick="applyPreset(['osteoporosis-sdm','flu-vaccine-sdm','zoster-vaccine'])">🛡️ 骨鬆＋疫苗包</button>
+        <button type="button" class="btn-preset" onclick="applyPreset(['obesity-lifestyle','obesity-sdm','glp1-guide'])">⚖️ 體重管理整合包</button>
       </div>
 
       <div class="search-actions-row">
@@ -663,6 +664,7 @@
   <script>
     const GROUPS = [
       { id: "metabolic", title: "🩺 三高與心血管代謝" },
+      { id: "obesity", title: "⚖️ 體重管理與肥胖照護" },
       { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃" },
       { id: "bone", title: "🦴 骨關節與高齡照護" },
       { id: "vaccine", title: "💉 成人疫苗與預防保健" }
@@ -688,7 +690,12 @@
       { id: "adult-vaccines", group: "vaccine", title: "台灣成人與慢性病疫苗接種指引", type: "疫苗專區", color: "#166534", href: "modules/adult-vaccines.html", kw: "成人疫苗 慢性病 糖尿病 PCV20 PCV21 肺炎鏈球菌 RSV Tdap B肝 A肝 ACIP" },
       { id: "flu-vaccine-sdm", group: "vaccine", title: "流感疫苗選擇 SDM 與接種注意事項", type: "醫病共享決策 SDM", color: "#166534", href: "modules/flu-vaccine-sdm.html", kw: "流感 公費 佐劑 細胞培養 高劑量 雞蛋" },
       { id: "zoster-vaccine", group: "vaccine", title: "帶狀皰疹疫苗接種建議與注意事項", type: "疫苗專區", color: "#166534", href: "modules/zoster-vaccine.html", kw: "皮蛇 RZV Shingrix 欣剋疹 兩劑" },
-      { id: "ct-contrast-sdm", group: "vaccine", title: "電腦斷層影像檢查對比劑 SDM", type: "醫病共享決策 SDM", color: "#075985", href: "modules/ct-contrast-sdm.html", kw: "CT 電腦斷層 對比劑 顯影劑 含碘 等滲透壓 低滲透壓 eGFR Metformin 過敏 甲狀腺 哺乳 SDM" }
+      { id: "ct-contrast-sdm", group: "vaccine", title: "電腦斷層影像檢查對比劑 SDM", type: "醫病共享決策 SDM", color: "#075985", href: "modules/ct-contrast-sdm.html", kw: "CT 電腦斷層 對比劑 顯影劑 含碘 等滲透壓 低滲透壓 eGFR Metformin 過敏 甲狀腺 哺乳 SDM" },
+      { id: "obesity-lifestyle", group: "obesity", title: "肥胖與過重：非藥物治療", type: "疾病衛教", color: "#166534", href: "modules/obesity-lifestyle.html", kw: "肥胖 減重 過重 BMI 腰圍 WHtR 211 蛋白質 肌少 復胖" },
+      { id: "obesity-sdm", group: "obesity", title: "肥胖藥物治療共享決策 (SDM)", type: "醫病共享決策 SDM", color: "#075985", href: "modules/obesity-sdm.html", kw: "減重藥 SDM 猛健樂 週纖達 善纖達 康纖芙 羅氏鮮 ORCD 口服避孕藥" },
+      { id: "obesity-clinic-intake", group: "obesity", title: "體重管理門診初診評估單", type: "疾病衛教", color: "#334155", href: "modules/obesity-clinic-intake.html", kw: "初診單 問診單 理學檢查 檢驗 FIB-4 STOP-Bang 致胖藥物 UACR" },
+      { id: "glp1-guide", group: "obesity", title: "GLP-1 腸泌素藥物衛教指南", type: "疾病衛教", color: "#6B21A8", href: "modules/glp1-guide.html", kw: "GLP-1 腸泌素 猛健樂 週纖達 胰妥讚 瑞倍適 善纖達 忘記施打 NAION 排氣" },
+      { id: "glp1-efficacy", group: "obesity", title: "GLP-1 減重效果與劑量階梯", type: "疾病衛教", color: "#1E40AF", href: "modules/glp1-efficacy.html", kw: "GLP-1 減重效果 劑量階梯 猛健樂 週纖達 瑞倍適 SURMOUNT STEP 停藥復胖" }
     ];
 
     const TOPIC_MAP = Object.fromEntries(TOPICS.map((t) => [t.id, t]));

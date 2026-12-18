@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>體重管理門診初診問診單、理學檢查與檢驗評估｜2026 台灣成人肥胖臨床照護指引</title>
+  <style>
+    :root {
+      --primary: #334155;
+      --primary-dark: #1E293B;
+      --primary-soft: #F1F5F9;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(30, 41, 59, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(51, 65, 85, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 110px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .sub-head {
+      margin: 14px 0 6px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .sub-head {
+      color: var(--lifestyle);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .input-group input,
+    .input-group select {
+      min-height: 44px;
+      width: 100%;
+      padding: 7px 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1.5px solid #94A3B8;
+      border-radius: 8px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .check-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .lifestyle-focus .check-item input {
+      accent-color: var(--lifestyle);
+    }
+
+    .lifestyle-focus .check-item.checked {
+      background: var(--lifestyle-soft);
+      border-color: var(--lifestyle);
+      color: #134E4A;
+    }
+
+    .calc-box {
+      background: var(--primary-soft);
+      border: 1px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .lifestyle-focus .calc-box {
+      background: var(--lifestyle-soft);
+      border-color: #99F6E4;
+    }
+
+    .calc-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .calc-inputs .input-group input,
+    .calc-inputs .input-group select {
+      width: 136px;
+    }
+
+    .calc-result {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 10px 13px;
+      border-left: 5px solid var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .lifestyle-focus .calc-result {
+      border-left-color: var(--lifestyle);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .box h4 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 5px;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .freq-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    .freq-table th,
+    .freq-table td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .freq-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁門診初診單 (@media print)
+       支援「空白列印手寫」與「診間數位填寫帶入」雙用途
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 4pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 7pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 2pt;
+      font-size: 19pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 5pt;
+      padding: 4pt 8pt;
+      font-size: 10.5pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #475569;
+      border-radius: 5pt;
+      padding: 7pt 9pt;
+      margin-bottom: 7pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5pt 10pt;
+      font-size: 11.2pt;
+      line-height: 1.45;
+    }
+
+    .ps-chk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3pt 8pt;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+
+    .ps-chk-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3pt 8pt;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+
+    .ps-chk-on {
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.8pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 3.5pt 5pt;
+      text-align: left;
+      height: 27pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+      height: 23pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 10pt;
+      color: #1F2937;
+      margin-top: 5pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 12.5pt !important;
+        line-height: 1.5 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .btn-print {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .btn-home {
+        width: auto;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .form-grid, .check-grid, .check-grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：門診雙用途評估介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>體重管理初診評估</h2>
+          <span>2026 台灣成人肥胖指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec-1" data-section="sec-1">① 初診問診與共病</a>
+          <a class="nav-link" href="#sec-2" data-section="sec-2">② 致胖藥物與睡眠</a>
+          <a class="nav-link" href="#sec-3" data-section="sec-3">③ 理學與分期紅旗</a>
+          <a class="nav-link lifestyle-link" href="#sec-4" data-section="sec-4">④ ★ 檢驗與跨科轉介</a>
+          <a class="nav-link" href="#sec-5" data-section="sec-5">⑤ 追蹤與監測頻率</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 初診單</button>
+          <a class="btn btn-home" href="obesity-lifestyle.html">→ 非藥物減重處方</a>
+          <a class="btn btn-home" href="obesity-sdm.html">→ 肥胖藥物 SDM</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">2026 台灣成人肥胖臨床照護指引｜雙用途門診評估表</span>
+        <h1>體重管理門診：初診問診、理學檢查與建議檢驗檢查</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">可不填直接列印空白 A4 初診問診單</div>
+          <div class="kpi-pill">亦可診間即時填寫並計算 BMI / WHtR / STOP-Bang / FIB-4</div>
+          <div class="kpi-pill">分層區分常規必驗 vs 針對性進階檢查</div>
+        </div>
+      </section>
+
+      <!-- ① 初診問診：體重歷程、ORCD 與 ROS -->
+      <article id="sec-1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 病患初診問診：體重歷程、共病 (ORCD) 與系統回顧</h2>
+          <span class="tag">問診單第一部分</span>
+        </div>
+        <div class="callout-info" style="margin-top:0;">
+          <strong>雙用途說明：</strong>所有欄位預設空白。若要印出紙本給候診病患手寫，直接點擊左側「🖨️ 列印 A4 重點單」即可；若於診間數位點選，列印時會自動將數值與 <code>☑</code> 帶入 A4 單。溝通採 <strong>5A 架構（詢問、評估、建議、達成共識、協助）</strong>與去污名化語言。
+        </div>
+
+        <div class="sub-head">1. 體重變化歷程與家族史（選填）</div>
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="in-motive">本次就診最想改善的問題／目標體重</label>
+            <input id="in-motive" type="text" placeholder="例如：改善脂肪肝／減重 5 公斤" oninput="syncIntake()" />
+          </div>
+          <div class="input-group">
+            <label for="in-onset">肥胖起病時期與近一年體重變化</label>
+            <input id="in-onset" type="text" placeholder="例如：近 3 年胖 10 公斤／&lt;5 歲早發" oninput="syncIntake()" />
+          </div>
+          <div class="input-group">
+            <label for="in-past">過往減重經驗與是否曾停藥／復胖</label>
+            <input id="in-past" type="text" placeholder="例如：節食瘦 6 kg 後復胖／曾用代餐" oninput="syncIntake()" />
+          </div>
+          <div class="input-group">
+            <label for="in-fhx">家族史（肥胖、T2DM、妊娠糖尿病、早發 CVD）</label>
+            <input id="in-fhx" type="text" placeholder="例如：父親糖尿病、母親高血壓" oninput="syncIntake()" />
+          </div>
+        </div>
+
+        <div class="sub-head">2. 16 項肥胖相關併發症與疾病 (ORCD) 既病史勾選</div>
+        <div class="check-grid-3">
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-htn" onchange="syncChecks(this)" /><span>高血壓</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-dm" onchange="syncChecks(this)" /><span>糖尿病／糖尿病前期</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-lipid" onchange="syncChecks(this)" /><span>高血脂</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-ua" onchange="syncChecks(this)" /><span>高尿酸／痛風</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-masld" onchange="syncChecks(this)" /><span>脂肪肝 (MASLD)</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-gb" onchange="syncChecks(this)" /><span>膽結石／膽囊疾病</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-cvd" onchange="syncChecks(this)" /><span>冠心病／中風／周邊動脈</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-hf" onchange="syncChecks(this)" /><span>心衰竭 (HFpEF)</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-af" onchange="syncChecks(this)" /><span>心房顫動／靜脈血栓</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-ckd" onchange="syncChecks(this)" /><span>慢性腎臟病 (CKD)</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-osa" onchange="syncChecks(this)" /><span>睡眠呼吸中止症 (OSA)</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-oa" onchange="syncChecks(this)" /><span>退化性關節炎／下背痛</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-gerd" onchange="syncChecks(this)" /><span>胃食道逆流 (GERD)</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-sui" onchange="syncChecks(this)" /><span>壓力性尿失禁（漏尿）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-pmos" onchange="syncChecks(this)" /><span>多囊性卵巢 (PMOS)／不孕</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-orcd-psy" onchange="syncChecks(this)" /><span>憂鬱／焦慮／暴食疾患</span></label>
+        </div>
+
+        <div class="sub-head">3. 系統回顧 (ROS) 症狀篩檢（含內分泌／生殖線索）</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" data-print-id="p-ros-sob" onchange="syncChecks(this)" /><span>走路易喘、端坐呼吸、胸痛、心悸或昏厥</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-ros-snore" onchange="syncChecks(this)" /><span>打鼾、睡不飽、日間嗜睡或早晨頭痛</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-ros-joint" onchange="syncChecks(this)" /><span>膝髖關節疼痛、行動受限、腹部疼痛或胃灼熱</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-ros-endo" onchange="syncChecks(this)" /><span>月經不規則(&lt;21或&gt;35天)／男性性慾勃起減退</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-ros-poly" onchange="syncChecks(this)" /><span>多尿多渴／頭部曾外傷、腦瘤或顱內放療史</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-ros-bleed" onchange="syncChecks(this)" /><span>易瘀青、紫紋或有異常出血傾向</span></label>
+        </div>
+      </article>
+
+      <!-- ② 致胖藥物核對、STOP-Bang 與心理飲食篩檢 -->
+      <article id="sec-2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 致胖藥物核對、睡眠 (STOP-Bang) 與心理生活初篩</h2>
+          <span class="tag">問診單第二部分</span>
+        </div>
+
+        <div class="sub-head" style="margin-top:0;">1. 目前是否正在使用可能導致體重增加的藥物？（檢視替換機會）</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" data-print-id="p-drug-antidep" onchange="syncChecks(this)" /><span>抗憂鬱藥（mirtazapine、paroxetine、SSRIs/SNRIs、TCAs）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-drug-ap" onchange="syncChecks(this)" /><span>非典型抗精神病藥（olanzapine、clozapine、quetiapine、risperidone、lithium）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-drug-aed" onchange="syncChecks(this)" /><span>抗癲癇／神經痛藥（valproate、carbamazepine、gabapentin）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-drug-steroid" onchange="syncChecks(this)" /><span>全身性類固醇（oral/injection corticosteroids）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-drug-dm" onchange="syncChecks(this)" /><span>易增重降血糖藥（TZD、磺醯脲類 SU、胰島素）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-drug-bb" onchange="syncChecks(this)" /><span>β-阻斷劑（部分傳統降壓藥）或荷爾蒙製劑</span></label>
+        </div>
+
+        <div class="sub-head">2. 睡眠呼吸中止篩檢：STOP-Bang 計算機（預設全未勾選）</div>
+        <div class="calc-box">
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>S</strong>｜打鼾很大聲（比說話大聲或關門仍聽見）</span></label>
+            <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>T</strong>｜白天常覺得疲倦、想睡或精神不濟</span></label>
+            <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>O</strong>｜曾被旁人觀察到睡覺時呼吸暫停／嗆醒</span></label>
+            <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>P</strong>｜正在接受高血壓治療（或血壓偏高）</span></label>
+            <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>B</strong>｜BMI &gt; 35 kg/m²</span></label>
+            <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>A</strong>｜年齡 &gt; 50 歲</span></label>
+            <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>N</strong>｜頸圍粗（男性 &gt; 40 cm／女性 &gt; 38 cm）</span></label>
+            <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>G</strong>｜生理性別為男性</span></label>
+          </div>
+          <div class="calc-result" id="stopBangResult" style="margin-top:10px;">
+            STOP-Bang 目前尚未計分（勾選題項即即時計算：0–2 低風險｜3–4 中風險｜≥5 高風險建議安排睡眠檢查）。
+          </div>
+        </div>
+
+        <div class="sub-head">3. 心理情緒、進食型態與生活習慣</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" data-print-id="p-psy-mood" onchange="syncChecks(this)" /><span>近兩週常感到情緒低落、焦慮或壓力大（考慮 PHQ-9）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-psy-binge" onchange="syncChecks(this)" /><span>常因壓力／情緒而進食，或有失控暴食（考慮 BES）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-psy-stigma" onchange="syncChecks(this)" /><span>曾因體重承受歧視眼光或對減重感到挫折無助</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-hab-diet" onchange="syncChecks(this)" /><span>經常外食、宵夜、手搖含糖飲或每週運動 &lt; 150 分鐘</span></label>
+        </div>
+      </article>
+
+      <!-- ③ 醫師理學檢查、體位與繼發性肥胖紅旗 -->
+      <article id="sec-3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 醫師理學檢查、體位分期與繼發性肥胖紅旗</h2>
+          <span class="tag">醫師評估區</span>
+        </div>
+
+        <div class="calc-box" style="margin-top:0;">
+          <div class="calc-inputs">
+            <div class="input-group">
+              <label for="peSex">性別</label>
+              <select id="peSex" onchange="calcPe()">
+                <option value="">請選擇</option>
+                <option value="M">男</option>
+                <option value="F">女</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="peHeight">身高 (cm)</label>
+              <input id="peHeight" type="number" inputmode="decimal" step="0.1" placeholder="cm" oninput="calcPe()" />
+            </div>
+            <div class="input-group">
+              <label for="peWeight">體重 (kg)</label>
+              <input id="peWeight" type="number" inputmode="decimal" step="0.1" placeholder="kg" oninput="calcPe()" />
+            </div>
+            <div class="input-group">
+              <label for="peWaist">腰圍 WC-mid (cm)</label>
+              <input id="peWaist" type="number" inputmode="decimal" step="0.5" placeholder="肋骨與髂骨中點" oninput="calcPe()" />
+            </div>
+            <div class="input-group">
+              <label for="peBp">血壓 (mmHg)</label>
+              <input id="peBp" type="text" placeholder="例如 132/84" oninput="calcPe()" />
+            </div>
+            <div class="input-group">
+              <label for="peHr">心跳 (次/分)</label>
+              <input id="peHr" type="number" inputmode="numeric" placeholder="bpm" oninput="calcPe()" />
+            </div>
+            <div class="input-group">
+              <label for="peCalf">小腿圍 (cm，選填)</label>
+              <input id="peCalf" type="number" inputmode="decimal" step="0.5" placeholder="疑肌少時量測" oninput="calcPe()" />
+            </div>
+            <div class="input-group">
+              <label for="peStage">臨床肥胖分期</label>
+              <select id="peStage" onchange="calcPe()">
+                <option value="">待評估</option>
+                <option value="第一期（無 ORCD）">第一期（無 ORCD）</option>
+                <option value="第二期（輕中度 ORCD）">第二期（輕中度 ORCD）</option>
+                <option value="第三期（重度 ORCD）">第三期（重度 ORCD）</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result" id="peResult">
+            輸入身高、體重與腰圍即計算 BMI 與 WHtR；填寫小腿圍時將自動依 GLIM 標準做 BMI 校正（BMI 25–30 減 3 cm、30–40 減 7 cm、≥40 減 12 cm，校正後男 &lt;33／女 &lt;32 cm 提示肌少風險，可加測握力或五次坐站）。
+          </div>
+        </div>
+
+        <div class="sub-head">繼發性肥胖與共病理學線索勾選（醫師理學檢查）</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" data-print-id="p-pe-acanthosis" onchange="syncChecks(this)" /><span>頸部／腋下黑棘皮症（提示嚴重胰島素阻抗）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-pe-cushing" onchange="syncChecks(this)" /><span>滿月臉、水牛肩、寬 &gt;1 cm 紫紅妊娠紋、近端肌無力（庫欣）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-pe-thyroid" onchange="syncChecks(this)" /><span>甲狀腺腫大、面部浮腫或黏液水腫（甲狀腺低下線索）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-pe-pmos" onchange="syncChecks(this)" /><span>明顯痤瘡、多毛症或雄性禿（疑 PMOS 高雄激素）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-pe-airway" onchange="syncChecks(this)" /><span>頸圍粗、Mallampati ≥ 3、扁桃腺肥大或下顎後縮（OSA）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-pe-edema" onchange="syncChecks(this)" /><span>下肢水腫／S3S4 心音（心衰）或對稱脂肪水腫 lipedema</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-pe-liver" onchange="syncChecks(this)" /><span>肝腫大、黃疸或腹水徵象／膝髖關節骨性肥厚受限</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-pe-genetic" onchange="syncChecks(this)" /><span>特殊面容、短指／多指畸形（疑遺傳性症候群肥胖）</span></label>
+        </div>
+      </article>
+
+      <!-- ④ ★ 建議檢驗檢查與 FIB-4 計算機 (翡翠綠) -->
+      <article id="sec-4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 建議檢驗檢查、FIB-4 計算與跨專業轉介</h2>
+          <span class="tag lifestyle">分層檢驗與團隊照護</span>
+        </div>
+
+        <div class="sub-head" style="margin-top:0;">1. 初診常規建議檢驗項目（代謝與併發症核心套組）</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" data-print-id="p-lab-glu" onchange="syncChecks(this)" /><span>空腹血糖 (FPG) ＋ 糖化血色素 (HbA1c)</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-lab-lipid" onchange="syncChecks(this)" /><span>完整血脂（TC、TG、HDL-C、LDL-C、non-HDL-C）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-lab-renal" onchange="syncChecks(this)" /><span>腎功能（肌酸酐、eGFR）＋ <strong>尿液白蛋白／肌酸酐比值 (UACR)</strong></span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-lab-liver" onchange="syncChecks(this)" /><span>肝功能（AST、ALT）＋ 血小板 PLT → 計算 <strong>FIB-4</strong></span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-lab-ua" onchange="syncChecks(this)" /><span>尿酸（Uric acid）評估痛風與代謝共病風險</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-lab-ekg" onchange="syncChecks(this)" /><span>視需要：CBC、電解質、尿液分析、心電圖（合併高血壓偵測 LVH）</span></label>
+        </div>
+
+        <div class="sub-head">2. 內建 FIB-4 肝纖維化風險計算機（2026 指引建議高風險或 MASLD 者篩檢）</div>
+        <div class="calc-box">
+          <div class="calc-inputs">
+            <div class="input-group">
+              <label for="fAge">年齡 (歲)</label>
+              <input id="fAge" type="number" inputmode="numeric" placeholder="歲" oninput="calcFib4()" />
+            </div>
+            <div class="input-group">
+              <label for="fAst">AST / GOT (U/L)</label>
+              <input id="fAst" type="number" inputmode="decimal" placeholder="U/L" oninput="calcFib4()" />
+            </div>
+            <div class="input-group">
+              <label for="fAlt">ALT / GPT (U/L)</label>
+              <input id="fAlt" type="number" inputmode="decimal" placeholder="U/L" oninput="calcFib4()" />
+            </div>
+            <div class="input-group">
+              <label for="fPlt">血小板 PLT (10³/μL)</label>
+              <input id="fPlt" type="number" inputmode="decimal" placeholder="例如 240" oninput="calcFib4()" />
+            </div>
+          </div>
+          <div class="calc-result" id="fib4Result">
+            輸入年齡、AST、ALT 與血小板數值（單位為常見報告之 10³/μL，如 240），即時計算 FIB-4（&lt;1.3 低風險｜1.3–2.67 建議安排肝臟彈性檢查 FibroScan｜&gt;2.67 轉介肝膽科）。
+          </div>
+        </div>
+
+        <div class="sub-head">3. 依臨床懷疑安排之針對性檢查與跨專業轉介（非例行全套）</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" data-print-id="p-adv-ogtt" onchange="syncChecks(this)" /><span>75g 口服葡萄糖耐受試驗 OGTT（糖尿病前期或 PMOS）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-adv-tsh" onchange="syncChecks(this)" /><span>TSH／Free T4（僅具典型甲低徵象；單純肥胖輕度 TSH 升高勿誤診）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-adv-cushing" onchange="syncChecks(this)" /><span>庫欣篩檢：排除外源類固醇後擇一（1mg DST／晚間唾液皮質醇／24h UFC）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-adv-sex" onchange="syncChecks(this)" /><span>PMOS 測 AMH／骨盆超音波；男性性腺低下測晨間總睪固酮＋SHBG</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-adv-sleep" onchange="syncChecks(this)" /><span>PSG 多導睡眠檢查或居家睡眠檢測 HSAT（STOP-Bang 中高風險）</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-adv-img" onchange="syncChecks(this)" /><span>腹部超音波／肝臟彈性檢查 FibroScan（LSM）／心臟超音波／24h ABPM</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-adv-scope" onchange="syncChecks(this)" /><span>上消化道內視鏡（有警示症狀或術前）／IGF-1 或腦部 MRI／早發基因檢測</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-adv-team" onchange="syncChecks(this)" /><span>★ 轉介營養師飲食設計／心理師（PHQ-9・暴食）／物理治療運動處方</span></label>
+        </div>
+      </article>
+
+      <!-- ⑤ 追蹤頻率與回診監測 -->
+      <article id="sec-5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 長期追蹤頻率與回診監測時程（Ch. 10.2）</h2>
+          <span class="tag">監測計畫</span>
+        </div>
+        <table class="freq-table">
+          <thead>
+            <tr>
+              <th style="width:26%;">監測項目</th>
+              <th style="width:34%;">建議追蹤頻率</th>
+              <th style="width:40%;">臨床重點提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>體重與腰圍 (WC-mid)</strong></td>
+              <td>積極期每週自我量測；穩定期每 3–6 月至每年</td>
+              <td>維持期每日或每週量體重最能及早發現復胖訊號。</td>
+            </tr>
+            <tr>
+              <td><strong>血糖 (FPG / HbA1c)</strong></td>
+              <td>糖尿病前期每年 1 次；T2DM 每 3 個月</td>
+              <td>達糖尿病緩解後仍建議每 3–12 個月追蹤防復發。</td>
+            </tr>
+            <tr>
+              <td><strong>血脂與居家血壓 722</strong></td>
+              <td>血脂每 6–12 月；血壓正常每年／高血壓每 3–6 月</td>
+              <td>體重明顯下降時須密切監測血壓以適時調降降壓藥。</td>
+            </tr>
+            <tr>
+              <td><strong>腎功能 eGFR &amp; UACR</strong></td>
+              <td>至少每年 1 次</td>
+              <td>快速減重或肌少肥胖者估算肌酸酐可搭配 Cystatin C。</td>
+            </tr>
+            <tr>
+              <td><strong>肝纖維化 FIB-4</strong></td>
+              <td>每 1–2 年 1 次</td>
+              <td>1.3–2.67 建議安排 LSM；&gt;2.67 轉介肝膽腸胃科。</td>
+            </tr>
+            <tr>
+              <td><strong>營養、肌力與生活品質</strong></td>
+              <td>定期評估；快速減重（≥4 kg/月或 ≥20%）即刻篩檢</td>
+              <td>留意維生素 D、鐵、B12、葉酸、蛋白質不足與肌少風險。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout-info" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <span><strong>直接列印即可使用：</strong>即使未填寫任何格子，也能列印出乾淨的雙面 A4 初診問診與檢驗計畫表。</span>
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據《2026 台灣成人肥胖及肥胖相關併發症與疾病臨床照護指引》編製｜供體重管理門診初診評估與臨床團隊溝通使用。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁門診初診與評估列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="A4 體重管理門診初診與檢驗評估單">
+    <!-- 第 1 頁：病患初診問診單 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">體重管理門診初診評估單（問診與共病篩檢）</h1>
+          <div class="ps-sub">依據 2026 台灣成人肥胖臨床照護指引｜通用雙用途門診單（第 1 頁／共 2 頁）</div>
+        </div>
+        <div class="ps-target-box">
+          就診日期：____ / ____ / ____<br />
+          <strong>5A 去污名化整合評估</strong>
+        </div>
+      </header>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、基本量測、分期與體重歷程</span>
+          <span class="ps-block-sub">腰圍測法：最下肋骨與髂骨嵴中點呼氣末量測</span>
+        </div>
+        <div class="ps-meta-grid">
+          <div>性別：<span id="p-pe-sex">______</span></div>
+          <div>身高：<span id="p-pe-h">______</span> cm</div>
+          <div>體重：<span id="p-pe-w">______</span> kg</div>
+          <div>腰圍 (WC-mid)：<span id="p-pe-wc">______</span> cm</div>
+          <div>BMI / WHtR：<span id="p-pe-bmi">______ / ______</span></div>
+          <div>血壓 / 心跳：<span id="p-pe-bp">______</span> / <span id="p-pe-hr">____</span></div>
+          <div style="grid-column: span 3;">臨床分期：<span id="p-pe-stage">☐ 第一期（無 ORCD）　☐ 第二期（輕中度 ORCD）　☐ 第三期（重度 ORCD）</span> ｜ 小腿圍：<span id="p-pe-calf">______</span></div>
+        </div>
+        <div style="font-size:10.5pt; line-height:1.5; margin-top:4pt; border-top:1pt dashed #CBD5E1; padding-top:4pt;">
+          <div><strong>就診動機／目標：</strong><span id="p-in-motive">___________________________________________</span>　<strong>起病與變化：</strong><span id="p-in-onset">___________________________</span></div>
+          <div><strong>過往減重與復胖史：</strong><span id="p-in-past">_____________________________________</span>　<strong>家族史：</strong><span id="p-in-fhx">_______________________________</span></div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>二、肥胖相關併發症 (16 項 ORCD) 與系統回顧 (ROS)</span>
+          <span class="ps-block-sub">請勾選既病史或近期症狀</span>
+        </div>
+        <div class="ps-chk-grid">
+          <div id="p-orcd-htn">☐ 高血壓</div>
+          <div id="p-orcd-dm">☐ 糖尿病／前期</div>
+          <div id="p-orcd-lipid">☐ 高血脂</div>
+          <div id="p-orcd-ua">☐ 高尿酸／痛風</div>
+          <div id="p-orcd-masld">☐ 脂肪肝 (MASLD)</div>
+          <div id="p-orcd-gb">☐ 膽結石／膽囊病</div>
+          <div id="p-orcd-cvd">☐ 冠心病／中風／PAD</div>
+          <div id="p-orcd-hf">☐ 心衰竭 (HFpEF)</div>
+          <div id="p-orcd-af">☐ 心房顫動／VTE</div>
+          <div id="p-orcd-ckd">☐ 慢性腎臟病 (CKD)</div>
+          <div id="p-orcd-osa">☐ 睡眠呼吸中止 OSA</div>
+          <div id="p-orcd-oa">☐ 關節炎／下背痛</div>
+          <div id="p-orcd-gerd">☐ 胃食道逆流 GERD</div>
+          <div id="p-orcd-sui">☐ 壓力性尿失禁</div>
+          <div id="p-orcd-pmos">☐ 多囊性卵巢 PMOS</div>
+          <div id="p-orcd-psy">☐ 憂鬱／焦慮／暴食</div>
+        </div>
+        <div style="border-top:1pt dashed #CBD5E1; margin-top:4pt; padding-top:4pt;" class="ps-chk-grid-2">
+          <div id="p-ros-sob">☐ 喘、端坐呼吸、胸痛、心悸或昏厥</div>
+          <div id="p-ros-snore">☐ 打鼾、睡不飽或日間嗜睡</div>
+          <div id="p-ros-joint">☐ 關節痛、行動受限或胃灼熱</div>
+          <div id="p-ros-endo">☐ 月經異常(&lt;21或&gt;35天)／男性性腺症狀</div>
+          <div id="p-ros-poly">☐ 多尿多渴／頭部外傷、腦瘤或放療史</div>
+          <div id="p-ros-bleed">☐ 易瘀青、紫紋或異常出血</div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>三、致胖藥物核對、STOP-Bang 與心理飲食覺察</span>
+          <span class="ps-block-sub" id="p-sb-score">STOP-Bang：____ / 8 分</span>
+        </div>
+        <div class="ps-chk-grid-2">
+          <div id="p-drug-antidep">☐ 抗憂鬱藥 (mirtazapine/paroxetine/TCA 等)</div>
+          <div id="p-drug-ap">☐ 非典型抗精神病藥 / lithium</div>
+          <div id="p-drug-aed">☐ 抗癲癇藥 (valproate/gabapentin 等)</div>
+          <div id="p-drug-steroid">☐ 全身性類固醇</div>
+          <div id="p-drug-dm">☐ 血糖藥 (TZD / SU / 胰島素)</div>
+          <div id="p-drug-bb">☐ β-阻斷劑 / 荷爾蒙製劑</div>
+        </div>
+        <div style="border-top:1pt dashed #CBD5E1; margin-top:4pt; padding-top:4pt;" class="ps-chk-grid-2">
+          <div id="p-psy-mood">☐ 近兩週情緒低落／壓力大 (PHQ-9)</div>
+          <div id="p-psy-binge">☐ 情緒性進食或暴食傾向 (BES)</div>
+          <div id="p-psy-stigma">☐ 曾感體重污名或就醫壓力</div>
+          <div id="p-hab-diet">☐ 常外食、宵夜、含糖飲或少運動</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁：醫師理學檢查與建議檢驗計畫單 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>體重管理門診：理學檢查紅旗與建議檢驗計畫單</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>四、醫師理學檢查：繼發性肥胖與共病徵象</span>
+          <span class="ps-block-sub">異常發現請勾選並安排對應檢查</span>
+        </div>
+        <div class="ps-chk-grid-2">
+          <div id="p-pe-acanthosis">☐ 黑棘皮症（胰島素阻抗）</div>
+          <div id="p-pe-cushing">☐ 滿月臉／水牛肩／寬紫紋／近端無力（庫欣）</div>
+          <div id="p-pe-thyroid">☐ 甲狀腺腫／面部浮腫（甲狀腺低下）</div>
+          <div id="p-pe-pmos">☐ 痤瘡／多毛／雄性禿（PMOS）</div>
+          <div id="p-pe-airway">☐ 頸圍粗／Mallampati ≥3／下顎後縮（OSA）</div>
+          <div id="p-pe-edema">☐ 下肢水腫／S3S4／脂肪水腫 lipedema</div>
+          <div id="p-pe-liver">☐ 肝腫大／黃疸／關節骨性肥厚</div>
+          <div id="p-pe-genetic">☐ 特殊面容／短指多指（遺傳性肥胖）</div>
+        </div>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>五、★ 建議檢驗檢查與跨專業團隊轉介計畫</span>
+          <span class="ps-block-sub">FIB-4 計算：<span id="p-fib4-val">______（&lt;1.3 低｜1.3–2.67 LSM｜&gt;2.67 轉肝科）</span></span>
+        </div>
+        <div style="font-weight:800; font-size:11pt; margin-bottom:2pt;">【初診常規代謝檢驗】</div>
+        <div class="ps-chk-grid-2">
+          <div id="p-lab-glu">☐ 空腹血糖 FPG ＋ 糖化血色素 HbA1c</div>
+          <div id="p-lab-lipid">☐ 完整血脂 (TC, TG, HDL, LDL, non-HDL)</div>
+          <div id="p-lab-renal">☐ 肌酸酐、eGFR ＋ 尿液白蛋白/肌酸酐 UACR</div>
+          <div id="p-lab-liver">☐ AST、ALT ＋ 血小板 PLT（算 FIB-4）</div>
+          <div id="p-lab-ua">☐ 尿酸 (Uric acid)</div>
+          <div id="p-lab-ekg">☐ CBC、電解質、尿液、心電圖 (高血壓者)</div>
+        </div>
+        <div style="font-weight:800; font-size:11pt; margin:5pt 0 2pt; border-top:1pt dashed #99F6E4; padding-top:4pt;">【依臨床懷疑之針對性檢查（非例行全套）與專業轉介】</div>
+        <div class="ps-chk-grid-2">
+          <div id="p-adv-ogtt">☐ 75g OGTT（糖尿病前期／PMOS）</div>
+          <div id="p-adv-tsh">☐ TSH／Free T4（僅具典型甲低徵象）</div>
+          <div id="p-adv-cushing">☐ 庫欣篩檢（1mg DST / 唾液 / 24h UFC）</div>
+          <div id="p-adv-sex">☐ AMH＋骨盆超音(PMOS) / 總睪固酮＋SHBG</div>
+          <div id="p-adv-sleep">☐ PSG / 居家睡眠檢測 HSAT（OSA 高風險）</div>
+          <div id="p-adv-img">☐ 腹部超音 / FibroScan(LSM) / 心超 / ABPM</div>
+          <div id="p-adv-scope">☐ 上消化道內視鏡 / IGF-1・腦 MRI / 基因檢測</div>
+          <div id="p-adv-team">☐ ★ 轉介營養師／心理師／物理治療運動處方</div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>六、後續追蹤頻率與下次門診規劃</span>
+          <span class="ps-block-sub">快速減重 ≥4 kg/月或 ≥20% 須評估營養與肌少</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:28%;">追蹤項目</th>
+              <th style="width:36%;">指引建議週期</th>
+              <th style="width:36%;">本次醫囑與預約備忘</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>體重／腰圍／722 血壓</td><td>體重每週～每 3–6 月；血壓 3–12 月</td><td></td></tr>
+            <tr><td>血糖 HbA1c / 血脂</td><td>DM 每 3 月(前期每年)；血脂每 6–12 月</td><td></td></tr>
+            <tr><td>eGFR &amp; UACR / FIB-4</td><td>腎每年 1 次；FIB-4 每 1–2 年 1 次</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        出處：2026 台灣成人肥胖及肥胖相關併發症與疾病臨床照護指引（中華民國糖尿病學會暨 13 專科學會編著）。註：本單張支援空白列印手寫或診間即時帶入。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function syncIntake() {
+      const fields = [
+        ["in-motive", "p-in-motive", "___________________________________________"],
+        ["in-onset", "p-in-onset", "___________________________"],
+        ["in-past", "p-in-past", "_____________________________________"],
+        ["in-fhx", "p-in-fhx", "_______________________________"]
+      ];
+      fields.forEach(([inId, outId, fallback]) => {
+        const val = document.getElementById(inId).value.trim();
+        document.getElementById(outId).textContent = val || fallback;
+      });
+    }
+
+    function syncChecks(inputEl) {
+      if (inputEl.parentElement) {
+        inputEl.parentElement.classList.toggle("checked", inputEl.checked);
+      }
+      const targetId = inputEl.dataset.printId;
+      if (!targetId) return;
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const text = target.textContent.replace(/^[☐☑]\s*/, "");
+      target.textContent = (inputEl.checked ? "☑ " : "☐ ") + text;
+      target.classList.toggle("ps-chk-on", inputEl.checked);
+    }
+
+    function calcStopBang() {
+      const chks = document.querySelectorAll(".sb-chk");
+      let score = 0;
+      chks.forEach((c) => {
+        if (c.parentElement) c.parentElement.classList.toggle("checked", c.checked);
+        if (c.checked) score += 1;
+      });
+      const resEl = document.getElementById("stopBangResult");
+      const psEl = document.getElementById("p-sb-score");
+      if (score === 0) {
+        resEl.innerHTML = "STOP-Bang 目前尚未計分或為 0 分（0–2 低風險｜3–4 中風險｜≥5 高風險建議安排睡眠檢查）。";
+        psEl.textContent = "STOP-Bang：____ / 8 分";
+        return;
+      }
+      let risk = "低風險";
+      if (score >= 5) risk = "高風險（建議安排 PSG 或居家睡眠檢測 HSAT）";
+      else if (score >= 3) risk = "中風險（結合臨床評估 OSA 可能）";
+      resEl.innerHTML = "<strong>STOP-Bang 總分：" + score + " / 8 分</strong> → <strong>" + risk + "</strong>";
+      psEl.textContent = "STOP-Bang：" + score + " / 8 分（" + (score >= 5 ? "高風險" : score >= 3 ? "中風險" : "低風險") + "）";
+    }
+
+    function calcPe() {
+      const sex = document.getElementById("peSex").value;
+      const h = parseFloat(document.getElementById("peHeight").value);
+      const w = parseFloat(document.getElementById("peWeight").value);
+      const wc = parseFloat(document.getElementById("peWaist").value);
+      const bp = document.getElementById("peBp").value.trim();
+      const hr = document.getElementById("peHr").value.trim();
+      const calf = parseFloat(document.getElementById("peCalf").value);
+      const stage = document.getElementById("peStage").value;
+
+      document.getElementById("p-pe-sex").textContent = sex === "M" ? "男" : sex === "F" ? "女" : "______";
+      document.getElementById("p-pe-h").textContent = !isNaN(h) && h > 0 ? h : "______";
+      document.getElementById("p-pe-w").textContent = !isNaN(w) && w > 0 ? w : "______";
+      document.getElementById("p-pe-wc").textContent = !isNaN(wc) && wc > 0 ? wc : "______";
+      document.getElementById("p-pe-bp").textContent = bp || "______";
+      document.getElementById("p-pe-hr").textContent = hr || "____";
+
+      if (stage) {
+        document.getElementById("p-pe-stage").textContent = "☑ " + stage;
+      } else {
+        document.getElementById("p-pe-stage").textContent = "☐ 第一期（無 ORCD）　☐ 第二期（輕中度 ORCD）　☐ 第三期（重度 ORCD）";
+      }
+
+      const resEl = document.getElementById("peResult");
+      if (isNaN(h) || h < 100 || isNaN(w) || w < 30) {
+        document.getElementById("p-pe-bmi").textContent = "______ / ______";
+        document.getElementById("p-pe-calf").textContent = !isNaN(calf) && calf > 0 ? calf + " cm" : "______";
+        resEl.textContent = "輸入身高、體重與腰圍即計算 BMI 與 WHtR；填寫小腿圍時將自動依 GLIM 標準做 BMI 校正（BMI 25–30 減 3 cm、30–40 減 7 cm、≥40 減 12 cm，校正後男 <33／女 <32 cm 提示肌少風險，可加測握力或五次坐站）。";
+        return;
+      }
+
+      const bmi = w / ((h / 100) * (h / 100));
+      const bmiStr = bmi.toFixed(1);
+      const whtrStr = !isNaN(wc) && wc > 0 ? (wc / h).toFixed(2) : "未填";
+      document.getElementById("p-pe-bmi").textContent = bmiStr + " / " + whtrStr;
+
+      let bmiGrade = "健康";
+      if (bmi >= 35) bmiGrade = "重度肥胖";
+      else if (bmi >= 30) bmiGrade = "中度肥胖";
+      else if (bmi >= 27) bmiGrade = "輕度肥胖";
+      else if (bmi >= 24) bmiGrade = "過重";
+      else if (bmi < 18.5) bmiGrade = "過輕";
+
+      let calfMsg = "";
+      if (!isNaN(calf) && calf > 0) {
+        let adj = 0;
+        if (bmi >= 40) adj = 12;
+        else if (bmi >= 30) adj = 7;
+        else if (bmi >= 25) adj = 3;
+        const adjCalf = calf - adj;
+        const lowCut = sex === "M" ? 33 : 32;
+        const isLow = adjCalf < lowCut;
+        calfMsg = "<br /><strong>GLIM 肌少小腿圍校正：</strong>實測 " + calf + " cm − 校正 " + adj + " cm ＝ <strong>" + adjCalf.toFixed(1) + " cm</strong>" +
+          (isLow ? "（偏低 &lt;" + lowCut + " cm，建議加測握力與五次坐站）" : "（未低於切點）");
+        document.getElementById("p-pe-calf").textContent = calf + " cm (校正 " + adjCalf.toFixed(1) + ")";
+      } else {
+        document.getElementById("p-pe-calf").textContent = "______";
+      }
+
+      resEl.innerHTML =
+        "<strong>BMI：" + bmiStr + " kg/m²</strong>（" + bmiGrade + "）｜<strong>WHtR：" + whtrStr + "</strong>" +
+        (stage ? "｜<strong>已註記分期：" + stage + "</strong>" : "") + calfMsg;
+    }
+
+    function calcFib4() {
+      const age = parseFloat(document.getElementById("fAge").value);
+      const ast = parseFloat(document.getElementById("fAst").value);
+      const alt = parseFloat(document.getElementById("fAlt").value);
+      const plt = parseFloat(document.getElementById("fPlt").value);
+
+      const resEl = document.getElementById("fib4Result");
+      const psEl = document.getElementById("p-fib4-val");
+
+      if ([age, ast, alt, plt].some((v) => isNaN(v) || v <= 0)) {
+        resEl.textContent = "輸入年齡、AST、ALT 與血小板數值（單位為常見報告之 10³/μL，如 240），即時計算 FIB-4（<1.3 低風險｜1.3–2.67 建議安排肝臟彈性檢查 FibroScan｜>2.67 轉介肝膽科）。";
+        psEl.textContent = "______（<1.3 低｜1.3–2.67 LSM｜>2.67 轉肝科）";
+        return;
+      }
+
+      const fib4 = (age * ast) / (plt * Math.sqrt(alt));
+      const fib4Str = fib4.toFixed(2);
+      let risk = "低風險（< 1.3，建議每 1–2 年追蹤 FIB-4）";
+      if (fib4 > 2.67) risk = "高風險（> 2.67，建議轉介肝膽腸胃科進一步評估）";
+      else if (fib4 >= 1.3) risk = "中度風險（1.3–2.67，建議安排肝臟彈性檢查 LSM / FibroScan）";
+
+      resEl.innerHTML = "<strong>FIB-4 指數：" + fib4Str + "</strong> → " + risk;
+      psEl.textContent = fib4Str + "（" + (fib4 > 2.67 ? "高風險：轉肝膽科" : fib4 >= 1.3 ? "中風險：安排 LSM" : "低風險") + "）";
+    }
+
+
+    initScrollSpy();
+  </script>
+</body>
+</html>

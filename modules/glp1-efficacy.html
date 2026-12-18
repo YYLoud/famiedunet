@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLP-1 腸泌素減重效果與劑量階梯指南｜2026 台灣成人肥胖臨床照護指引</title>
+  <style>
+    :root {
+      --primary: #1E40AF;
+      --primary-dark: #1E3A8A;
+      --primary-soft: #EFF6FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(30, 64, 175, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.04rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(30, 64, 175, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 110px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mon-card {
+      background: var(--primary-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 11px;
+      padding: 13px;
+    }
+
+    .mon-card h3 {
+      margin: 0 0 5px;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    .mon-card p {
+      margin: 0;
+      font-size: 0.87rem;
+    }
+
+    .box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .box h4 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 5px;
+    }
+
+    /* 劑量遞增階梯條 */
+    .ladder-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .step-chip {
+      background: #FFFFFF;
+      border: 1.5px solid #93C5FD;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      min-width: 102px;
+    }
+
+    .step-chip.maint {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .step-chip strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+    }
+
+    /* 互動試算與族群選擇 */
+    .calc-box {
+      background: var(--primary-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+
+    .calc-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .input-group input {
+      min-height: 44px;
+      width: 148px;
+      padding: 7px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1.5px solid #94A3B8;
+      border-radius: 8px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .pop-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1.5px solid #94A3B8;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .pop-pill input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pop-pill.checked {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .calc-result {
+      background: #FFFFFF;
+      border-radius: 9px;
+      padding: 11px 14px;
+      border-left: 5px solid var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    /* 純 CSS 長條圖 */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-item {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+
+    .bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+
+    .bar-head strong {
+      color: var(--primary-dark);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 16px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, #3B82F6 100%);
+      border-radius: 999px;
+    }
+
+    .bar-fill.tzp {
+      background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 100%);
+    }
+
+    .bar-fill.oral {
+      background: linear-gradient(90deg, #475569 0%, #64748B 100%);
+    }
+
+    .bar-sub {
+      margin-top: 5px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 8px;
+    }
+
+    .data-table th,
+    .data-table td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    /* 生活護肌處方卡片 (翡翠綠) */
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      background: #FAFFFE;
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.12);
+    }
+
+    .s-card-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+
+    .s-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s-title {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--lifestyle);
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      user-select: none;
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: #FFFFFF;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 9pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 6pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 2pt;
+      font-size: 19pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 4pt 9pt;
+      font-size: 10.5pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 12.5pt;
+      color: var(--primary);
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #F9FAFB;
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 6pt 10pt;
+      margin-bottom: 8pt;
+      font-size: 11.5pt;
+      gap: 6pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 14pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.8pt;
+      line-height: 1.4;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.2pt;
+      line-height: 1.45;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-list {
+      margin: 3pt 0 0;
+      padding-left: 17pt;
+      font-size: 11.3pt;
+      line-height: 1.48;
+    }
+
+    .ps-list li {
+      margin-bottom: 3pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 24pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 10pt;
+      color: #1F2937;
+      margin-top: 5pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 12.5pt !important;
+        line-height: 1.5 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .btn-print {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .btn-home {
+        width: auto;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2, .grid-3, .life-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>GLP-1 效果與劑量</h2>
+          <span>實證療效與階梯調藥</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec-1" data-section="sec-1">① 三大觀念與階梯</a>
+          <a class="nav-link" href="#sec-2" data-section="sec-2">② 互動效果試算器</a>
+          <a class="nav-link" href="#sec-3" data-section="sec-3">③ 實證與東亞數據</a>
+          <a class="nav-link lifestyle-link" href="#sec-4" data-section="sec-4">④ ★ 馬拉松護肌處方</a>
+          <a class="nav-link" href="#sec-5" data-section="sec-5">⑤ 門診 Q&amp;A 與調藥</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="glp1-guide.html">← GLP-1 腸泌素衛教</a>
+          <a class="btn btn-home" href="obesity-sdm.html">→ 肥胖藥物 SDM</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">實證臨床試驗 (SURMOUNT / STEP / PIONEER) × 2026 台灣成人肥胖指引</span>
+        <h1>GLP-1 腸泌素減重效果與劑量階梯指南</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">4 週見微效｜60–72 週達最佳減重</div>
+          <div class="kpi-pill">無糖尿病族群比糖友平均多瘦 5% 以上</div>
+          <div class="kpi-pill">循序調量不跳級｜溫和的馬拉松療程</div>
+        </div>
+      </section>
+
+      <!-- ① 三大核心觀念與每 4 週劑量階梯 -->
+      <article id="sec-1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 減重效果三大核心觀念與劑量遞增階梯</h2>
+          <span class="tag">調藥觀念</span>
+        </div>
+        <div class="grid-3">
+          <div class="mon-card">
+            <h3>1. 循序漸進、劑量與效果正相關</h3>
+            <p>兩類針劑皆須每 4 週逐步調升，讓腸胃逐步適應。劑量越高減重幅度通常越大，但<strong>依個人耐受性調整，不必強求最高劑量</strong>。</p>
+          </div>
+          <div class="mon-card">
+            <h3>2. 非糖尿病 vs. 糖尿病有差異</h3>
+            <p>相同藥物下，<strong>無糖尿病者平均減重幅度比第 2 型糖尿病病友多出約 5% 以上</strong>；但糖友不僅能減重，更能大幅改善控糖（近半數使用猛健樂者糖化血色素可正常化）。</p>
+          </div>
+          <div class="mon-card">
+            <h3>3. 溫和的馬拉松（可長達 2–3 年以上）</h3>
+            <p>約 <strong>4 週</strong>開始見微效，<strong>60–72 週</strong>達最佳效果；大型研究證實持續治療可穩定維持至 104 週（週纖達）乃至 <strong>176 週／約 3.4 年</strong>（猛健樂）。</p>
+          </div>
+        </div>
+
+        <div class="box" style="margin-top:12px;">
+          <h4>週纖達 Wegovy（Semaglutide）每 4 週階梯遞增（嚴禁自行跳級）</h4>
+          <div class="ladder-row">
+            <div class="step-chip"><strong>0.25 mg</strong>第 1–4 週（起步適應）</div>
+            <div class="step-chip"><strong>0.5 mg</strong>第 5–8 週（適應階）</div>
+            <div class="step-chip"><strong>1.0 mg</strong>第 9–12 週（漸進階）</div>
+            <div class="step-chip"><strong>1.7 mg</strong>第 13–16 週（高階）</div>
+            <div class="step-chip maint"><strong>2.4 mg</strong>第 17 週起（主要維持）</div>
+          </div>
+        </div>
+
+        <div class="box" style="margin-top:10px;">
+          <h4>猛健樂 Mounjaro（Tirzepatide）每 4 週階梯遞增（5 / 10 / 15 mg 為主要研究維持劑量）</h4>
+          <div class="ladder-row">
+            <div class="step-chip"><strong>2.5 mg</strong>第 1–4 週（起步）</div>
+            <div class="step-chip maint"><strong>5 mg</strong>第 5–8 週（維持）</div>
+            <div class="step-chip"><strong>7.5 mg</strong>第 9–12 週（過渡）</div>
+            <div class="step-chip maint"><strong>10 mg</strong>第 13–16 週（維持）</div>
+            <div class="step-chip"><strong>12.5 mg</strong>第 17–20 週（過渡）</div>
+            <div class="step-chip maint"><strong>15 mg</strong>第 21 週起（最高維持）</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 互動減重效果與目標體重試算器 -->
+      <article id="sec-2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 互動減重效果與目標體重試算器</h2>
+          <span class="tag">預期減重視覺化</span>
+        </div>
+
+        <div class="calc-box">
+          <div style="margin-bottom:10px;">
+            <div style="font-size:0.86rem; font-weight:800; color:var(--primary-dark); margin-bottom:5px;">1. 請先選擇您的健康族群（預設未選，點選後切換專屬臨床試驗數據與長條圖）：</div>
+            <div class="pop-options">
+              <label class="pop-pill"><input type="radio" name="groupPop" value="non-dm" onchange="updateEfficacy()" /><span>無糖尿病族群（單純減重與心血管／共病控制）</span></label>
+              <label class="pop-pill"><input type="radio" name="groupPop" value="t2dm" onchange="updateEfficacy()" /><span>第 2 型糖尿病族群（糖友兼顧控糖與減重）</span></label>
+            </div>
+          </div>
+
+          <div class="calc-inputs">
+            <div class="input-group">
+              <label for="curWeight">目前體重 (kg，選填)</label>
+              <input id="curWeight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="例如 80" oninput="updateEfficacy()" />
+            </div>
+            <div class="input-group">
+              <label for="curHeight">身高 (cm，選填參考理想體重)</label>
+              <input id="curHeight" type="number" inputmode="decimal" min="100" max="230" step="0.1" placeholder="例如 165" oninput="updateEfficacy()" />
+            </div>
+          </div>
+
+          <div class="calc-result" id="effSummaryBox">
+            尚未選擇族群或輸入體重。下方目前先顯示兩個族群的核心臨床代表數據；點選上方族群與輸入體重後，會同步估算各劑量預計可減輕的公斤數與目標體重（理想體重參考公式：<code>身高(m)² × 22</code>）。
+          </div>
+
+          <div class="bar-chart" id="barChartArea"></div>
+        </div>
+      </article>
+
+      <!-- ③ 實證數據總覽與東亞／未上市新劑量備註 -->
+      <article id="sec-3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 各劑型臨床實證總覽與東亞族群數據</h2>
+          <span class="tag">實證整理</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">藥物與劑量</th>
+              <th style="width:18%;">適用族群／期間</th>
+              <th style="width:18%;">平均體重變化</th>
+              <th style="width:40%;">關鍵達標率與東亞／長期重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>猛健樂 Tirzepatide</strong><br />5 / 10 / 15 mg 週針</td>
+              <td>無糖尿病<br />(SURMOUNT-1, 72 週)</td>
+              <td><strong>-15.0% / -19.5% / -20.9%</strong></td>
+              <td>15 mg 組 ≥5% 達 <strong>90.9%</strong>、≥15% 達 <strong>70.6%</strong>、≥20% 達 <strong>56.7%</strong>、≥25% 達 36.2%；176 週長期追蹤仍維持 -12.3% / -18.7% / -19.7%。</td>
+            </tr>
+            <tr>
+              <td><strong>猛健樂 Tirzepatide</strong><br />5 / 10 / 15 mg 週針</td>
+              <td>第 2 型糖尿病<br />(SURMOUNT-2 / SURPASS)</td>
+              <td>5 mg -6.2~7.8 kg<br />10 mg <strong>-12.8%</strong>｜15 mg <strong>-14.7%</strong></td>
+              <td>約 79–83% 減重 ≥5%，26–32% 減重 ≥20%；近半數糖化血色素 HbA1c &lt; 5.7% 且無嚴重低血糖。</td>
+            </tr>
+            <tr>
+              <td><strong>週纖達 Semaglutide</strong><br />1.0 / 1.7 / 2.4 mg 週針</td>
+              <td>無糖尿病／東亞<br />(STEP 1/3/5/6, 68–104 週)</td>
+              <td>東亞 1.0 mg <strong>-6.9%</strong>｜1.7 mg <strong>-9.6%</strong><br />2.4 mg <strong>-14.9%</strong>（搭強化行為 -16.0~16.9%）</td>
+              <td>2.4 mg 組 ≥5% 達 <strong>86–89%</strong>、≥15% 達 <strong>51%</strong>、≥20% 達 <strong>32%</strong>；STEP 5 追蹤 104 週仍維持 <strong>-15.2%</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>胰妥讚／週纖達針劑</strong><br />0.5 / 1.0 / 2.4 mg 週針</td>
+              <td>第 2 型糖尿病<br />(STEP 2 / STEP 6, 68 週)</td>
+              <td>0.5 mg -3.5%｜1.0 mg <strong>-7.0%</strong><br />2.4 mg <strong>-9.6%</strong>（東亞 -9.0%）</td>
+              <td>2.4 mg 較 1.0 mg 在糖友額外多減約 37%；達 ≥5% 約 69–79%、≥10% 約 44–46%。</td>
+            </tr>
+            <tr>
+              <td><strong>瑞倍適 Semaglutide</strong><br />3 / 7 / 14 mg 口服</td>
+              <td>第 2 型糖尿病<br />(PIONEER, 26–52 週)</td>
+              <td>3 mg -2.0 kg｜7 mg -2.6 kg<br />14 mg <strong>約 -4.0 kg</strong></td>
+              <td>較安慰劑多減 3.28 kg，優於 DPP-4 抑制劑且中度腎不全仍安全；<strong>注意：台灣目前未核准口服劑型用於非糖尿病減重</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout-warn">
+          <strong>研究新劑量補充（台灣尚未核准上市）：</strong>OASIS-2 東亞臨床試驗中，高劑量試驗性口服 Semaglutide <strong>50 mg</strong>（68 週）於無糖尿病族群達 <strong>-14.0%</strong>（≥10% 達 64.2%）、糖友達 <strong>-10.7%</strong>，療效已接近注射 2.4 mg；但該高劑量口服製劑目前台灣尚未上市。
+        </div>
+      </article>
+
+      <!-- ④ ★ 馬拉松護肌生活處方 (翡翠綠) -->
+      <article id="sec-4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 讓療效最大化且不復胖：馬拉松護肌生活處方</h2>
+          <span class="tag lifestyle">保肌肉・防停滯</span>
+        </div>
+        <p style="margin-top:0;">藥物協助減低食慾後，飲食與運動決定減下來的是「脂肪」還是「寶貴肌肉」。請勾選本療程要落實的生活護肌處方（將同步至 2 頁 A4 列印單）：</p>
+
+        <div class="life-grid">
+          <div class="s-card" id="card-E">
+            <div>
+              <div class="s-card-head">
+                <span class="s-letter">E</span>
+                <h3 class="s-title">均衡減卡、七至八分飽與睡前 3 小時禁食</h3>
+              </div>
+              <p style="margin:0; font-size:0.89rem;">女性約 1200–1500、男性約 1500–1800 大卡/日（或少 500–750 大卡）；有飽足感即停筷，避高油糖與加工零食。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="chk-E" onchange="toggleLife('E')" /><span>列為我的優先處方</span></label>
+          </div>
+
+          <div class="s-card" id="card-P">
+            <div>
+              <div class="s-card-head">
+                <span class="s-letter">P</span>
+                <h3 class="s-title">足量優質蛋白質護肌（1.2–1.6 g/kg）</h3>
+              </div>
+              <p style="margin:0; font-size:0.89rem;">每天至少 ≥ 60 g（每餐先吃豆魚蛋肉；慢性腎臟病 CKD 例外須依醫囑約 0.8 g/kg），防止肌肉流失導致代謝下降。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="chk-P" onchange="toggleLife('P')" /><span>列為我的優先處方</span></label>
+          </div>
+
+          <div class="s-card" id="card-W">
+            <div>
+              <div class="s-card-head">
+                <span class="s-letter">W</span>
+                <h3 class="s-title">每日足量喝水 30 mL/kg＋高纖蔬菜</h3>
+              </div>
+              <p style="margin:0; font-size:0.89rem;">每日約 1,500–2,000 mL 分次小口喝，搭配全穀與高纖蔬菜，能有效預防腸泌素常見的便秘與脫水。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="chk-W" onchange="toggleLife('W')" /><span>列為我的優先處方</span></label>
+          </div>
+
+          <div class="s-card" id="card-X">
+            <div>
+              <div class="s-card-head">
+                <span class="s-letter">X</span>
+                <h3 class="s-title">每週 250–300 分有氧＋2–3 次阻力</h3>
+              </div>
+              <p style="margin:0; font-size:0.89rem;">中等強度有氧標準為「<strong>心跳加快微喘，能順暢說話但無法唱歌</strong>」；並搭配每週 2–3 次大肌群阻力訓練防復胖。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="chk-X" onchange="toggleLife('X')" /><span>列為我的優先處方</span></label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ⑤ 門診 Q&A 與調藥原則 -->
+      <article id="sec-5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 門診常見疑問 (Q&amp;A) 與調藥原則</h2>
+          <span class="tag">長期管理</span>
+        </div>
+        <div class="grid-3">
+          <div class="box">
+            <h4>Q1：為何糖友減重比例通常比沒糖尿病者少？</h4>
+            <p style="margin:0; font-size:0.87rem;">因為基礎胰島素阻抗、長期代謝適應，以及部分病友併用會增加體重的血糖藥（如胰島素、磺醯脲類），因此相對降幅略低，但仍能同時穩定血糖與護心護腎。</p>
+          </div>
+          <div class="box">
+            <h4>Q2：一定要加到最高劑量嗎？</h4>
+            <p style="margin:0; font-size:0.87rem;">不一定！猛健樂以 5 / 10 / 15 mg 為主要維持階梯（7.5 / 12.5 mg 多為過渡），若低中劑量效果已達標且無不適即可維持；若噁心明顯應回診放慢調升。</p>
+          </div>
+          <div class="box">
+            <h4>Q3：停藥後會不會復胖？</h4>
+            <p style="margin:0; font-size:0.87rem;">SURMOUNT-4 與 STEP-4 試驗顯示，一旦突然停藥食慾荷爾蒙反彈，多數人會出現明顯體重回升。建議視為慢性病與醫師規劃長期維持與生活銜接。</p>
+          </div>
+        </div>
+
+        <div class="callout-info" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <span><strong>帶回門診追蹤：</strong>點擊列印即可產出您的體重目標試算表、劑量階梯與 6 次回診劑量紀錄單。</span>
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據《2026 台灣成人肥胖臨床照護指引》及 SURMOUNT、STEP、PIONEER 臨床實證編製｜數據為臨床試驗族群平均值，個別減重幅度與調藥節奏請依主治醫師評估。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="A4 GLP-1 減重效果與劑量階梯單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">GLP-1 腸泌素減重效果與劑量階梯指南</h1>
+          <div class="ps-sub">依據 2026 台灣成人肥胖指引與大型臨床實證｜通用衛教單（第 1 頁／共 2 頁）</div>
+        </div>
+        <div class="ps-target-box">
+          溫和馬拉松節奏<br />
+          <strong>60–72 週達最佳成效</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>我的試算設定：</strong>族群：<span id="psGroupLabel">☐ 無糖尿病 ／ ☐ 第 2 型糖尿病</span></span>
+        <span>體重：<span id="psWeightLabel">______</span> kg ｜ 理想參考體重 (身高m²×22)：<span id="psIdealWeight">______</span> kg</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、各劑量平均減重幅度與我的推估減輕公斤數</span>
+          <span class="ps-block-sub">非糖尿病者平均比糖友多減 5% 以上</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:26%;">藥物與代表維持劑量</th>
+              <th style="width:24%;">無糖尿病族群 (68–72 週)</th>
+              <th style="width:24%;">第 2 型糖尿病族群</th>
+              <th style="width:26%;">依目前體重推估目標</th>
+            </tr>
+          </thead>
+          <tbody id="psEfficacyBody">
+            <tr>
+              <td><strong>猛健樂 Tirzepatide 5 mg</strong></td>
+              <td>-15.0%（≥10% 達 68.5%）</td>
+              <td>約 -6.2 至 -7.8 kg</td>
+              <td id="psEst-tzp5">減約 ______ kg</td>
+            </tr>
+            <tr>
+              <td><strong>猛健樂 Tirzepatide 10 mg</strong></td>
+              <td>-19.5%（≥15% 達 66.6%）</td>
+              <td>-12.8%（≥5% 約 80%）</td>
+              <td id="psEst-tzp10">減約 ______ kg</td>
+            </tr>
+            <tr>
+              <td><strong>猛健樂 Tirzepatide 15 mg</strong></td>
+              <td>-20.9%（≥20% 達 56.7%）</td>
+              <td>-14.7%（≥20% 達 28–32%）</td>
+              <td id="psEst-tzp15">減約 ______ kg</td>
+            </tr>
+            <tr>
+              <td><strong>週纖達 Semaglutide 2.4 mg</strong></td>
+              <td>-14.9%（搭行為 -16.0%↑）</td>
+              <td>-9.6%（東亞 -9.0%）</td>
+              <td id="psEst-smg24">減約 ______ kg</td>
+            </tr>
+            <tr>
+              <td><strong>胰妥讚 / 週纖達 1.0 mg（東亞）</strong></td>
+              <td>東亞 -6.9%（1.7 mg -9.6%）</td>
+              <td>-7.0%（0.5 mg -3.5%）</td>
+              <td id="psEst-smg10">減約 ______ kg</td>
+            </tr>
+            <tr>
+              <td><strong>瑞倍適口服 14 mg（僅 T2DM）</strong></td>
+              <td>台灣未核准非糖尿病減重</td>
+              <td>約 -4.0 kg（3/7 mg -2~2.6 kg）</td>
+              <td id="psEst-oral">約減 2–4 kg（僅糖友）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>二、每 4 週劑量遞增階梯速查（依耐受調整・嚴禁跳級）</span>
+          <span class="ps-block-sub">第 4 週起逐步見效，切勿自行加量</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>週纖達 Wegovy</strong>：<code>0.25 mg</code>（第1–4週）→ <code>0.5 mg</code>（第5–8週）→ <code>1.0 mg</code>（第9–12週）→ <code>1.7 mg</code>（第13–16週）→ <code>2.4 mg</code>（第17週起維持）。</li>
+          <li><strong>猛健樂 Mounjaro</strong>：<code>2.5 mg</code>（起步）→ <code>5 mg</code>（維持）→ <code>7.5 mg</code>（過渡）→ <code>10 mg</code>（維持）→ <code>12.5 mg</code>（過渡）→ <code>15 mg</code>（最高維持）；不一定須衝到最高劑量。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>GLP-1 減重效果：馬拉松護肌處方與 6 次回診劑量紀錄</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>三、★ 搭配藥物的馬拉松護肌生活處方（粗框☑為優先執行）</span>
+          <span class="ps-block-sub">減脂不掉肌肉・停滯與防復胖關鍵</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-card-E"><strong><span id="ps-badge-E">☐</span> E｜均衡減卡與進食節奏：</strong>七至八分飽即停筷，睡前 3 小時禁食，少油炸含糖飲。</div>
+          <div class="ps-s-item" id="ps-card-P"><strong><span id="ps-badge-P">☐</span> P｜足量蛋白質護肌：</strong>每日 1.2–1.6 g/kg（≥60 g；CKD 依醫囑約 0.8 g/kg），每餐先吃。</div>
+          <div class="ps-s-item" id="ps-card-W"><strong><span id="ps-badge-W">☐</span> W｜充足飲水＋高纖：</strong>每日約 30 mL/kg（1,500–2,000 mL）小口飲用，配蔬菜防便秘。</div>
+          <div class="ps-s-item" id="ps-card-X"><strong><span id="ps-badge-X">☐</span> X｜有氧＋阻力訓練：</strong>每週 250–300 分中強度有氧（能講話不能唱歌）＋ 2–3 次阻力。</div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>四、調藥與長期維持 3 大提醒</span>
+          <span class="ps-block-sub">與主治醫師共同決定最適劑量</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>穩定劑量 3–6 月檢核</strong>：體重若達 ≥ 5% 降幅且耐受良好則持續維持；若噁心明顯可回診停留目前劑量久一點再調整。</li>
+          <li><strong>不可自行突然停藥</strong>：研究顯示停藥後食慾荷爾蒙反彈易復胖，請與醫師規劃維持劑量或生活銜接。</li>
+          <li><strong>未上市備註</strong>：試驗性高劑量口服 Semaglutide 50 mg 目前台灣尚未核准上市，切勿網購水貨。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>五、我的劑量階梯與門診回診體重追蹤表</span>
+          <span class="ps-block-sub">每次回診請帶回核對體重與耐受度</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">門診日期</th>
+              <th style="width:20%;">目前藥名與劑量</th>
+              <th style="width:15%;">體重 (kg)</th>
+              <th style="width:15%;">腰圍 (cm)</th>
+              <th style="width:34%;">腸胃反應／肌力／下次調藥計畫</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>第 1 次 (起始)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 2 次 (約第 4 週)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 3 次 (約第 8 週)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 4 次 (約第 12 週)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 5 次 (約第 16 週)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 6 次 (約第 24 週)</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        出處：2026 台灣成人肥胖及肥胖相關併發症與疾病臨床照護指引；臨床試驗包含 SURMOUNT-1/2/4、SURPASS、STEP-1/2/3/5/6、PIONEER 與 OASIS-2。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const EFF_DATA = {
+      "non-dm": [
+        { name: "猛健樂 Tirzepatide 15 mg (72 週 SURMOUNT-1)", pct: 20.9, cls: "tzp", note: "≥5% 達 90.9%｜≥15% 達 70.6%｜≥20% 達 56.7%｜176 週維持 -19.7%" },
+        { name: "猛健樂 Tirzepatide 10 mg (72 週 SURMOUNT-1)", pct: 19.5, cls: "tzp", note: "≥5% 達 88.9%｜≥15% 達 66.6%｜≥20% 達 50.1%｜176 週維持 -18.7%" },
+        { name: "猛健樂 Tirzepatide 5 mg (72 週 SURMOUNT-1)", pct: 15.0, cls: "tzp", note: "≥5% 達 85.1%｜≥10% 達 68.5%｜≥15% 達 48.0%｜176 週維持 -12.3%" },
+        { name: "週纖達 Semaglutide 2.4 mg (68 週 STEP 1 / STEP 3)", pct: 14.9, cls: "", note: "平均 -14.9%（搭強化生活介入 STEP 3 達 -16.0%~16.9%）；104 週維持 -15.2%；≥15% 達 51%" },
+        { name: "週纖達 Semaglutide 1.7 mg (68 週東亞 STEP 6)", pct: 9.6, cls: "", note: "東亞混合族群平均 -9.6%（1.0 mg 組平均 -6.9%）" },
+        { name: "口服瑞倍適 Semaglutide（目前台灣未核准非糖尿病減重）", pct: 0, cls: "oral", note: "非糖尿病減重目前建議優先考慮每週針劑（試驗性口服 50 mg 台灣尚未核准上市）" }
+      ],
+      "t2dm": [
+        { name: "猛健樂 Tirzepatide 15 mg (72 週 SURMOUNT-2)", pct: 14.7, cls: "tzp", note: "約 83% 減重 ≥5%｜28–32% 減重 ≥20%｜近半數糖化血色素 HbA1c < 5.7%" },
+        { name: "猛健樂 Tirzepatide 10 mg (72 週 SURMOUNT-2)", pct: 12.8, cls: "tzp", note: "約 79% 減重 ≥5%｜兼具強效控糖與顯著減脂" },
+        { name: "週纖達 / 胰妥讚 Semaglutide 2.4 mg (68 週 STEP 2)", pct: 9.6, cls: "", note: "東亞 STEP 6 平均 -9.0%；較 1.0 mg 在糖友額外多減約 37%（≥5% 約 69–79%）" },
+        { name: "胰妥讚 / 週纖達 Semaglutide 1.0 mg (68 週 STEP 2)", pct: 7.0, cls: "", note: "≥5% 約 57%｜≥10% 約 28.7%（0.5 mg 約 -3.5%）" },
+        { name: "猛健樂 Tirzepatide 5 mg (40–52 週 SURPASS)", pct: 0, kgNote: "約減 6.2 至 7.8 kg", cls: "tzp", note: "起始維持劑量即具備明顯降糖與穩健減重表現" },
+        { name: "口服瑞倍適 Semaglutide 14 mg (26 週 PIONEER)", pct: 0, kgNote: "約減 4.0 kg", cls: "oral", note: "3 mg 約減 2.0 kg｜7 mg 約減 2.6 kg｜14 mg 約減 4.0 kg（較安慰劑多減 3.28 kg）" }
+      ]
+    };
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function updateEfficacy() {
+      const radios = document.querySelectorAll('input[name="groupPop"]');
+      let pop = "";
+      radios.forEach((r) => {
+        if (r.parentElement) r.parentElement.classList.toggle("checked", r.checked);
+        if (r.checked) pop = r.value;
+      });
+
+      const w = parseFloat(document.getElementById("curWeight").value);
+      const h = parseFloat(document.getElementById("curHeight").value);
+      const hasW = !isNaN(w) && w >= 30;
+      const hasH = !isNaN(h) && h >= 100;
+
+      const summaryEl = document.getElementById("effSummaryBox");
+      const chartEl = document.getElementById("barChartArea");
+
+      // 更新列印單基本欄
+      document.getElementById("psGroupLabel").textContent =
+        pop === "non-dm" ? "☑ 無糖尿病族群" : pop === "t2dm" ? "☑ 第 2 型糖尿病族群" : "☐ 無糖尿病 ／ ☐ 第 2 型糖尿病";
+      document.getElementById("psWeightLabel").textContent = hasW ? w : "______";
+      const idealW = hasH ? ((h / 100) * (h / 100) * 22).toFixed(1) : "______";
+      document.getElementById("psIdealWeight").textContent = idealW;
+
+      // 更新列印單估算目標欄
+      const pctEst = (pct) => hasW ? "減約 " + (w * pct / 100).toFixed(1) + " kg（目標 " + (w * (1 - pct / 100)).toFixed(1) + " kg）" : "減約 ______ kg";
+      if (pop === "t2dm") {
+        document.getElementById("psEst-tzp5").textContent = "約減 6.2–7.8 kg";
+        document.getElementById("psEst-tzp10").textContent = pctEst(12.8);
+        document.getElementById("psEst-tzp15").textContent = pctEst(14.7);
+        document.getElementById("psEst-smg24").textContent = pctEst(9.6);
+        document.getElementById("psEst-smg10").textContent = pctEst(7.0);
+        document.getElementById("psEst-oral").textContent = "約減 2.0–4.0 kg（3/7/14 mg）";
+      } else {
+        document.getElementById("psEst-tzp5").textContent = pctEst(15.0);
+        document.getElementById("psEst-tzp10").textContent = pctEst(19.5);
+        document.getElementById("psEst-tzp15").textContent = pctEst(20.9);
+        document.getElementById("psEst-smg24").textContent = pctEst(14.9);
+        document.getElementById("psEst-smg10").textContent = pctEst(6.9);
+        document.getElementById("psEst-oral").textContent = pop === "non-dm" ? "非糖友不適用口服減重" : "約減 2–4 kg（僅糖友）";
+      }
+
+      const activeKey = pop || "non-dm";
+      const rows = EFF_DATA[activeKey];
+      const maxScale = 22;
+
+      const headerIntro = pop === "non-dm"
+        ? "<strong>目前顯示：無糖尿病族群臨床試驗平均結果</strong>"
+        : pop === "t2dm"
+          ? "<strong>目前顯示：第 2 型糖尿病族群臨床試驗平均結果</strong>"
+          : "<strong>尚未選擇族群：下方暫以無糖尿病族群代表數據預覽</strong>（點選上方「無糖尿病」或「第 2 型糖尿病」即可切換對應實證）";
+
+      let calcHtml = headerIntro;
+      if (hasW || hasH) {
+        const bmiPart = hasW && hasH ? "｜目前 BMI <strong>" + (w / ((h / 100) * (h / 100))).toFixed(1) + " kg/m²</strong>" : "";
+        const idealPart = hasH ? "｜理想體重參考 (身高m²×22)：<strong>" + idealW + " kg</strong>" : "";
+        const wPart = hasW ? "<br />以目前體重 <strong>" + w + " kg</strong> 推估，下方長條圖已即時換算各劑量之預期減輕公斤數。" : "";
+        calcHtml += bmiPart + idealPart + wPart;
+      } else {
+        calcHtml += "<br />輸入目前體重（與選填身高），即可自動算出各劑量預期減輕公斤數與理想參考體重。";
+      }
+      summaryEl.innerHTML = calcHtml;
+
+      chartEl.innerHTML = rows.map((item) => {
+        const pctWidth = item.pct > 0 ? Math.min(100, Math.round((item.pct / maxScale) * 100)) : 28;
+        let rightStat = "";
+        if (item.pct > 0) {
+          const lossKg = hasW ? "（約減 " + (w * item.pct / 100).toFixed(1) + " kg → " + (w * (1 - item.pct / 100)).toFixed(1) + " kg）" : "";
+          rightStat = "平均 <strong>-" + item.pct + "%</strong>" + lossKg;
+        } else if (item.kgNote) {
+          rightStat = "<strong>" + item.kgNote + "</strong>";
+        } else {
+          rightStat = "<strong>尚未核准此適應症</strong>";
+        }
+        return (
+          "<div class='bar-item'>" +
+            "<div class='bar-head'>" +
+              "<strong>" + item.name + "</strong>" +
+              "<span>" + rightStat + "</span>" +
+            "</div>" +
+            "<div class='bar-track'><div class='bar-fill " + item.cls + "' style='width:" + (item.pct > 0 || item.kgNote ? pctWidth : 0) + "%;'></div></div>" +
+            "<div class='bar-sub'>" + item.note + "</div>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    function toggleLife(code) {
+      const chk = document.getElementById("chk-" + code);
+      const isChk = chk && chk.checked;
+      document.getElementById("card-" + code).classList.toggle("selected", isChk);
+      document.getElementById("ps-card-" + code).classList.toggle("ps-priority", isChk);
+      document.getElementById("ps-badge-" + code).textContent = isChk ? "☑" : "☐";
+    }
+
+
+    initScrollSpy();
+    updateEfficacy();
+  </script>
+</body>
+</html>

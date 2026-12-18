@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLP-1 RA 與雙重腸泌素藥物衛教指南｜2026 台灣成人肥胖臨床照護指引</title>
+  <style>
+    :root {
+      --primary: #6B21A8;
+      --primary-dark: #581C87;
+      --primary-soft: #FAF5FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(107, 33, 168, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(107, 33, 168, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 110px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .box h4 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 5px;
+    }
+
+    .mon-card {
+      background: var(--primary-soft);
+      border: 1px solid #E9D5FF;
+      border-radius: 11px;
+      padding: 13px;
+    }
+
+    .mon-card h3 {
+      margin: 0 0 5px;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    .mon-card p {
+      margin: 0;
+      font-size: 0.87rem;
+    }
+
+    /* 台灣核准藥物一覽表 */
+    .drug-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 10px;
+    }
+
+    .drug-table th,
+    .drug-table td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .drug-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    /* 互動處方藥物選擇器 */
+    .rx-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .rx-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.89rem;
+      font-weight: 700;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rx-option input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .rx-option.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .rx-detail-panel {
+      margin-top: 12px;
+      background: var(--primary-soft);
+      border: 1.5px solid #D8B4FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.91rem;
+    }
+
+    .rx-detail-panel h3 {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+      color: var(--primary-dark);
+    }
+
+    /* 護肌生活處方 (翡翠綠) */
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      background: #FAFFFE;
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.12);
+    }
+
+    .s-card-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+
+    .s-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s-title {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--lifestyle);
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      user-select: none;
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: #FFFFFF;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    /* 安全守則卡片 */
+    .safety-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E5E7EB;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .safety-card h4 {
+      margin: 0 0 4px;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+    }
+
+    .safety-card p {
+      margin: 0;
+      font-size: 0.89rem;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border-left: 5px solid var(--danger);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.91rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 9pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 6pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 2pt;
+      font-size: 19pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 4pt 9pt;
+      font-size: 10.5pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 12.5pt;
+      color: var(--primary);
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block.ps-danger {
+      border: 2pt solid #B91C1C;
+      background: #FFF5F5;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 14pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block.ps-danger .ps-block-title {
+      color: #991B1B;
+    }
+
+    .ps-block-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.2pt;
+      line-height: 1.45;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-list {
+      margin: 3pt 0 0;
+      padding-left: 17pt;
+      font-size: 11.3pt;
+      line-height: 1.48;
+    }
+
+    .ps-list li {
+      margin-bottom: 3pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 24pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 10pt;
+      color: #1F2937;
+      margin-top: 5pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 12.5pt !important;
+        line-height: 1.5 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .btn-print {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .btn-home {
+        width: auto;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2, .grid-3, .rx-grid, .life-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>GLP-1 腸泌素衛教</h2>
+          <span>2026 指引暨台灣仿單</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec-1" data-section="sec-1">① 機轉與台灣核准</a>
+          <a class="nav-link" href="#sec-2" data-section="sec-2">② 用法保存與補打</a>
+          <a class="nav-link" href="#sec-3" data-section="sec-3">③ 副作用緩解實戰</a>
+          <a class="nav-link lifestyle-link" href="#sec-4" data-section="sec-4">④ ★ 護肌防肌少處方</a>
+          <a class="nav-link" href="#sec-5" data-section="sec-5">⑤ 安全守則與紅旗</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="glp1-efficacy.html">→ 減重效果與劑量</a>
+          <a class="btn btn-home" href="obesity-sdm.html">→ 肥胖藥物 SDM</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">2026 台灣成人肥胖臨床照護指引 × 台灣衛福部 (TFDA) 仿單規範</span>
+        <h1>GLP-1 RA 與雙重腸泌素藥物：正確使用、護肌與安全指南</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">漸進調高劑量｜可耐受且達標即最適劑量</div>
+          <div class="kpi-pill">用藥必配：足量蛋白質＋每週 ≥ 2 天阻力訓練</div>
+          <div class="kpi-pill">備孕停藥：Semaglutide ≥2月／Tirzepatide ≥1月</div>
+        </div>
+      </section>
+
+      <!-- ① 機轉與台灣核准適應症 -->
+      <article id="sec-1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 什麼是腸泌素藥物？機轉與 2026 台灣核准適應症</h2>
+          <span class="tag">認識藥物</span>
+        </div>
+        <div class="grid-3">
+          <div class="mon-card">
+            <h3>1. 腦部與胃腸飽足訊號</h3>
+            <p>模擬人體腸道天然荷爾蒙（GLP-1／GIP），抑制大腦飢餓中樞與「食物念頭」，並延緩胃排空讓飽足感更持久。</p>
+          </div>
+          <div class="mon-card">
+            <h3>2. 聰明控糖不易低血糖</h3>
+            <p>僅在進食血糖升高時才促進胰島素分泌，因此<strong>單獨使用不易引起低血糖</strong>（合併胰島素或磺醯脲類才須留意減量）。</p>
+          </div>
+          <div class="mon-card">
+            <h3>3. 多重器官實證保護</h3>
+            <p>除了減重外，特定藥品在台灣已有降低心血管事件 (MACE)、心衰竭 HFpEF、脂肪肝纖維化 MASH、睡眠呼吸中止 OSA 或腎臟保護適應症。</p>
+          </div>
+        </div>
+
+        <table class="drug-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">商品名（學名／機轉）</th>
+              <th style="width:16%;">頻率／給藥</th>
+              <th style="width:60%;">2026 年台灣衛福部 (TFDA) 最新核准適應症整理</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>猛健樂 Mounjaro</strong><br />(Tirzepatide｜GIP+GLP-1)</td>
+              <td>每週 1 次<br />皮下注射筆</td>
+              <td>① 第 2 型糖尿病控糖 ② 成人體重控制 ③ <strong>中重度阻塞性睡眠呼吸中止症 OSA（BMI ≥ 30）</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>週纖達 Wegovy</strong><br />(Semaglutide｜GLP-1)</td>
+              <td>每週 1 次<br />皮下注射筆</td>
+              <td>① 成人及 ≥ 12 歲體重控制 ② <strong>具心血管疾病且 BMI ≥ 27 降 MACE</strong> ③ <strong>HFpEF 心衰竭（BMI ≥ 30）</strong> ④ <strong>中重度肝纖維化 (F2–F3) 非肝硬化 MASH</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>胰妥讚 Ozempic</strong><br />(Semaglutide｜GLP-1)</td>
+              <td>每週 1 次<br />皮下注射筆</td>
+              <td>① 第 2 型糖尿病控糖 ② 降心血管事件 MACE ③ T2DM 併慢性腎臟病之腎保護 ④ T2DM 併周邊動脈疾病 (PAD) 改善跛行。</td>
+            </tr>
+            <tr>
+              <td><strong>瑞倍適 Rybelsus</strong><br />(Semaglutide｜GLP-1)</td>
+              <td>每日 1 次<br />空腹口服錠</td>
+              <td>① 第 2 型糖尿病控糖 ② 高風險或既有心血管疾病之 T2DM 降 MACE。<em>（註：台灣目前尚未核准單純減重適應症）</em></td>
+            </tr>
+            <tr>
+              <td><strong>善纖達 Saxenda</strong><br />(Liraglutide｜GLP-1)</td>
+              <td>每日 1 次<br />皮下注射筆</td>
+              <td>① 成人及特定青少年體重控制（另有延緩糖尿病前期進展與 T2DM 心血管保護實證）。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout-info">
+          <strong>關於媒體常討論的新藥（台灣尚未核准上市）：</strong>高劑量 Semaglutide 7.2 mg、高劑量減重用口服 Semaglutide 25/50 mg、小分子口服 Orforglipron、三重促效劑 Retatrutide、CagriSema 等仍屬國外或研究階段進展，切勿購買未經核准之代購或分裝藥品。
+        </div>
+      </article>
+
+      <!-- ② 用法、保存與忘記施打處理 -->
+      <article id="sec-2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 正確使用方式、保存規定與忘記施打處理</h2>
+          <span class="tag">台灣仿單規範</span>
+        </div>
+
+        <p style="margin:0 0 6px; font-weight:700; color:var(--primary);">請點選您目前使用的處方藥品（預設未選，點選後顯示專屬規範並帶入 A4 列印單）：</p>
+        <div class="rx-grid">
+          <label class="rx-option"><input type="radio" name="rxDrug" value="mounjaro" onchange="selectRx()" /><span>猛健樂 Mounjaro KwikPen（每週 1 次針劑）</span></label>
+          <label class="rx-option"><input type="radio" name="rxDrug" value="wegovy" onchange="selectRx()" /><span>週纖達 Wegovy／胰妥讚 Ozempic（每週 1 次針劑）</span></label>
+          <label class="rx-option"><input type="radio" name="rxDrug" value="saxenda" onchange="selectRx()" /><span>善纖達 Saxenda（每日 1 次針劑）</span></label>
+          <label class="rx-option"><input type="radio" name="rxDrug" value="rybelsus" onchange="selectRx()" /><span>瑞倍適 Rybelsus（每日 1 次空腹口服）</span></label>
+        </div>
+
+        <div class="rx-detail-panel" id="rxDetailPanel">
+          尚未指定單一藥品。點選上方任一藥名，即可顯示該藥品依台灣仿單的<strong>保存期限、忘記施打補救時間與改期原則</strong>。
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="box">
+            <h4>針劑注射操作關鍵差異（猛健樂 5 秒 vs 週纖達 6 秒）</h4>
+            <ul class="compact-list">
+              <li><strong>檢查藥液與部位輪替</strong>：藥液須清澈無色（猛健樂可為無色至淡黃）；每次換全新針頭，腹部（距肚臍 ≥5 cm）、大腿前外側或上臂後側輪替施打。</li>
+              <li><strong>猛健樂 KwikPen 排氣與殘藥</strong>：每支含 4 劑、<strong>筆身不含針頭需另領</strong>；擦拭<strong>紅色內膜</strong>；<strong>每次注射前必排氣</strong>「<strong>調撥（2 聲喀喀）→ 輕敲 → 排氣（默數 5 秒）</strong>」；調至「<strong>1</strong>」注射到底<strong>默數 5 秒</strong>看歸「<strong>0</strong>」；打完 4 劑<strong>整支丟棄，切勿施打殘餘藥量</strong>。</li>
+              <li><strong>週纖達 FlexTouch 收針</strong>：每支<strong>附 4 支針頭</strong>；<strong>僅限新筆第一次</strong>轉至排氣符號（<code>··—</code>）確認出液；依指示窗對齊劑量（勿單憑喀嚓聲計數）；壓到底歸「<strong>0</strong>」後<strong>默數 6 秒</strong>再拔出，<strong>立即取下針頭丟棄（嚴禁留針於筆上）</strong>。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>每 4 週劑量遞增階梯與保存漏打速查</h4>
+            <ul class="compact-list">
+              <li><strong>週纖達階梯（嚴禁跳級）</strong>：<code>0.25 → 0.5 → 1.0 → 1.7 → 2.4 mg</code>（每 4 週調升）；青少年 ≥12 歲（&gt;60 kg）達維持劑量 12 週 BMI 未降 ≥5% 應停藥重估。</li>
+              <li><strong>猛健樂階梯</strong>：<code>2.5（起步）→ 5（維持）→ 7.5（過渡）→ 10（維持）→ 12.5（過渡）→ 15 mg</code>（每 4 週評估；7.5／12.5 mg 屬過渡劑量，依耐受選擇最適維持劑量即可）。</li>
+              <li><strong>保存與漏打</strong>：猛健樂開封 ≤30°C 最長 <strong>30 天</strong>（漏打 <strong>4 天內</strong>補）；週纖達／胰妥讚開封 &lt;30°C 啟動 <strong>4 週療程計時</strong>（仿單最長 6 週/42 天，夏季建議冷藏；漏打 <strong>5 天內</strong>補）；善纖達 <strong>12 小時內</strong>補（&gt;3 天未打從 0.6 mg 重調）；瑞倍適晨起空腹配 <strong>≤120 mL 白開水</strong>等 ≥30 分鐘（漏吃跳過）。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 腸胃道副作用與緩解實戰 -->
+      <article id="sec-3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 常見腸胃道副作用與飲食舒緩 6 招</h2>
+          <span class="tag">副作用應對</span>
+        </div>
+        <p>減重是一場「<strong>溫和的馬拉松</strong>」。初期或剛調高劑量後的 1–2 週常見<strong>噁心、易飽脹、打嗝、胃食道逆流（胃灼熱）、腹瀉或便秘</strong>（因藥物延緩胃排空），多數會隨身體適應而減輕。另外單獨使用低血糖風險低，但併用胰島素或磺醯脲類時須留意；請運用以下 6 招舒緩：</p>
+        <div class="grid-3">
+          <div class="box">
+            <h4>1. 少量多餐、七至八分飽即停</h4>
+            <p style="margin:0; font-size:0.87rem;">一感覺到飽足感就放下筷子，千萬別硬吃完原本份量，硬塞最容易引發噁心嘔吐或脹氣。</p>
+          </div>
+          <div class="box">
+            <h4>2. 避開高油、高糖與刺激飲食</h4>
+            <p style="margin:0; font-size:0.87rem;">油炸、肥肉、麻辣、濃咖啡、碳酸飲料、加工零食與酒精停留胃部更久，易誘發反胃與胃酸逆流。</p>
+          </div>
+          <div class="box">
+            <h4>3. 睡前 3 小時禁食</h4>
+            <p style="margin:0; font-size:0.87rem;">胃排空變慢時，吃完馬上躺下更容易胃食道逆流，晚餐宜清淡且於睡前 3 小時完成。</p>
+          </div>
+          <div class="box">
+            <h4>4. 每日水分 30 mL/kg＋膳食纖維</h4>
+            <p style="margin:0; font-size:0.87rem;">每日建議喝水約 <strong>30 mL/kg（約 1,500–2,000 mL）</strong>小口分次飲用，搭配足量蔬菜預防便秘與脫水。</p>
+          </div>
+          <div class="box">
+            <h4>5. 不適時回診放慢調藥</h4>
+            <p style="margin:0; font-size:0.87rem;">嚴禁自行跳級加量；若副作用明顯影響進食或睡眠，請回診討論停留目前劑量久一點。</p>
+          </div>
+          <div class="box">
+            <h4>6. 區分低血糖與急症紅旗</h4>
+            <p style="margin:0; font-size:0.87rem;">併用胰島素若冒冷汗、發抖、心悸（低血糖），立即補充果汁、糖果或蜂蜜；若劇烈腹痛或突發視力模糊須立即就醫。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 護肌防肌少處方 (翡翠綠) -->
+      <article id="sec-4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 用藥期間必做：護肌防肌少生活處方</h2>
+          <span class="tag lifestyle">保住肌肉防復胖</span>
+        </div>
+        <p style="margin-top:0;">體重顯著下降（15–25%）時若只靠少吃不動，容易同時流失寶貴肌肉，使基礎代謝下降與停藥後反彈加快。請勾選本療程優先執行的護肌行動（將同步至列印單）：</p>
+
+        <div class="life-grid">
+          <div class="s-card" id="card-P">
+            <div>
+              <div class="s-card-head">
+                <span class="s-letter">P</span>
+                <h3 class="s-title">足量優質蛋白質（每餐先吃）</h3>
+              </div>
+              <p style="margin:0; font-size:0.89rem;">每日建議 <strong>1.2–1.6 g/kg</strong>（至少 ≥ 60 g/日；慢性腎臟病 CKD 例外，須依醫囑約 0.8 g/kg）。胃口小先吃豆魚蛋肉再吃蔬菜與澱粉。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="chk-P" onchange="toggleLife('P')" /><span>列為我的護肌重點</span></label>
+          </div>
+
+          <div class="s-card" id="card-R">
+            <div>
+              <div class="s-card-head">
+                <span class="s-letter">R</span>
+                <h3 class="s-title">每週 ≥ 2 天阻力肌力訓練</h3>
+              </div>
+              <p style="margin:0; font-size:0.89rem;">2026 指引強調使用 GLP-1 RA／雙重促效劑者<strong>強烈建議同步阻力訓練</strong>（深蹲、彈力帶、划船），給肌肉保留訊號。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="chk-R" onchange="toggleLife('R')" /><span>列為我的護肌重點</span></label>
+          </div>
+
+          <div class="s-card" id="card-W">
+            <div>
+              <div class="s-card-head">
+                <span class="s-letter">W</span>
+                <h3 class="s-title">足夠飲水與均衡微量營養</h3>
+              </div>
+              <p style="margin:0; font-size:0.89rem;">避免因食慾下降造成水分、維生素 D、鐵、B12 或葉酸不足；搭配每週 150–300 分鐘中強度有氧運動。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="chk-W" onchange="toggleLife('W')" /><span>列為我的護肌重點</span></label>
+          </div>
+
+          <div class="s-card" id="card-M">
+            <div>
+              <div class="s-card-head">
+                <span class="s-letter">M</span>
+                <h3 class="s-title">監測減重速度與肌力變化</h3>
+              </div>
+              <p style="margin:0; font-size:0.89rem;">若出現<strong>每月減重 ≥ 4 kg 或總減重 ≥ 20%</strong>、極度吃不下、掉髮或握力／爬樓梯變弱，主動回診評估營養與劑量。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="chk-M" onchange="toggleLife('M')" /><span>列為我的護肌重點</span></label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ⑤ 五大安全守則與紅旗警訊 -->
+      <article id="sec-5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 五大安全守則與緊急就醫紅旗警訊</h2>
+          <span class="tag">用藥安全必讀</span>
+        </div>
+
+        <div class="safety-card">
+          <h4>1. 絕對禁忌症：甲狀腺髓質癌 (MTC) ／ MEN 2 與懷孕期禁用</h4>
+          <p>個人或家族曾患甲狀腺髓質癌或第二型多發性內分泌腫瘤症候群 (MEN 2) 者禁用；懷孕期間絕對不可作為減重用途。</p>
+        </div>
+
+        <div class="safety-card">
+          <h4>2. 口服避孕藥差異與備孕停藥期（Semaglutide ≥ 2 月｜Tirzepatide ≥ 1 月）</h4>
+          <p><strong>口服避孕藥交互作用不同：</strong><strong>Tirzepatide（猛健樂）可能降低口服避孕藥效果</strong>（起始或每次加量後 4 週內建議改用非口服或加用阻隔避孕）；<strong>Semaglutide（週纖達／胰妥讚／瑞倍適）預計無影響</strong>。計畫懷孕前 <strong>Semaglutide 至少停藥 2 個月</strong>、<strong>Tirzepatide 至少停藥 1 個月</strong>；若意外懷孕立即停藥並回產科追蹤。</p>
+        </div>
+
+        <div class="safety-card">
+          <h4>3. 手術、全身麻醉或無痛內視鏡檢查前</h4>
+          <p>因藥物會延緩胃排空，麻醉時可能增加胃內容物逆流吸入風險。進行全身麻醉手術或無痛腸胃鏡前，<strong>每週注射製劑可考慮於術前約 1 週暫停使用</strong>，務必提前主動告知主治醫師與麻醉科評估。</p>
+        </div>
+
+        <div class="safety-card">
+          <h4>4. 糖尿病患者與眼部安全特別專區（視網膜病變與極罕見 NAION 視神經中風）</h4>
+          <p>併用胰島素或磺醯脲類 (SU) 須留意低血糖並請醫師減量；原有糖尿病視網膜病變者血糖快速改善初期須加強眼科追蹤。依據 <strong>TFDA 2025.06 安全資訊</strong>與 <strong>NANOS／AAO 2026 共識</strong>，極罕見之「非動脈炎性前部缺血性視神經病變 (<strong>NAION，俗稱眼中風</strong>)」在 Semaglutide 觀察性研究絕對風險 <strong>&lt; 0.014%</strong>（約每 7,000 人治療 1 年增 1 例），大型隨機對照試驗未見風險增加（Tirzepatide 初步風險可能更低），且目前<strong>無因果定論，切勿恐慌自行停藥</strong>。</p>
+          <p style="margin-top:4px;"><strong>高風險族群（用藥前建議先做完整眼科檢查）：</strong>曾任一眼發生 NAION、高血壓、糖尿病視網膜病變、重度睡眠呼吸中止症、年齡 &gt; 60 歲、眼底生理凹陷過小者。<strong>提醒：因自費或他院取藥常未載於正式病歷，就診各科（尤其眼科）務必主動告知正在使用腸泌素。</strong>（TFDA 全國藥物不良反應通報專線：(02) 2396-0100）</p>
+        </div>
+
+        <div class="safety-card">
+          <h4>5. 勿自行突然停藥或購買來源不明針劑</h4>
+          <p>停藥後荷爾蒙反彈容易造成食慾回升與復胖，如需調整或停藥應由醫師規劃飲食運動銜接與長期維持方案。</p>
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 緊急就醫紅旗警訊（出現下列任一狀況請立即就醫並暫停用藥）：</strong>
+          <ul class="compact-list" style="margin-top:4px;">
+            <li><strong>持續且劇烈的上腹痛</strong>（常放射至背部、合併噁心嘔吐）→ 須排除急性胰臟炎。</li>
+            <li><strong>右上腹劇痛、發燒、畏寒、皮膚或眼白發黃、灰白便</strong> → 須排除急性膽囊炎或膽結石阻塞。</li>
+            <li><strong>持續嚴重嘔吐或腹瀉</strong>導致完全無法進食喝水、頭暈或尿量明顯減少 → 防脫水與急性腎損傷。</li>
+            <li><strong>眼部三大急診警訊（疑 NAION 眼中風）</strong>：<strong>單眼突發無痛視力模糊下降、視野缺損或局部黑影、色彩辨識力驟降</strong> → 請立即至眼科急診並告知 GLP-1 用藥，確診 NAION 須立即停藥。</li>
+            <li><strong>頸部前方摸到腫塊、持續聲音沙啞或吞嚥／呼吸困難</strong>，或臉唇腫脹、呼吸困難等嚴重過敏反應。</li>
+          </ul>
+        </div>
+
+        <div class="callout-info" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <span><strong>門診帶回清單：</strong>列印後第 2 頁附有「每週施打／服藥與副作用 6 週追蹤表」，方便下次回診核對。</span>
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據《2026 台灣成人肥胖及肥胖相關併發症與疾病臨床照護指引》與 2026 年台灣衛福部 (TFDA) 核准藥品仿單編製｜實際劑量調整與術前停藥時間請依處方醫師與麻醉科醫囑為準。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="A4 GLP-1 腸泌素用藥安全單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">GLP-1 / 雙重腸泌素用藥安全與護肌指南</h1>
+          <div class="ps-sub">依據 2026 台灣成人肥胖指引與台灣 TFDA 仿單｜通用衛教單（第 1 頁／共 2 頁）</div>
+        </div>
+        <div class="ps-target-box">
+          劑量調整原則<br />
+          <strong>逐步加量・最適即可</strong>
+        </div>
+      </header>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、我的處方腸泌素用法、保存與忘記施打處理</span>
+          <span class="ps-block-sub">目前處方：<span id="psRxName">____________________________</span></span>
+        </div>
+        <div id="psRxContent" style="font-size:11.1pt; line-height:1.45;">
+          <ul class="ps-list" style="margin-top:0;">
+            <li><strong>猛健樂 Mounjaro (每週 1 次針，不含針頭需另領)</strong>：每針前必排氣「調 2 聲喀喀→輕敲→排氣 5 秒」，調至「1」注射到底<strong>默數 5 秒</strong>歸「0」；打完 4 劑整支丟棄勿打殘藥；開封 ≤30°C 最多 <strong>30 天</strong>；漏打 <strong>4 天內</strong>補，改期隔 ≥3 天。</li>
+            <li><strong>週纖達 Wegovy / 胰妥讚 Ozempic (每週 1 次針，附針頭)</strong>：僅新筆第 1 次排氣（<code>··—</code>），依視窗對齊劑量，壓到底歸「0」<strong>默數 6 秒</strong>，拔出立即拆針丟棄；開封 &lt;30°C 啟動 4 週計時（最長 6 週）；漏打 <strong>5 天內</strong>補，改期隔 ≥3 天。</li>
+            <li><strong>善纖達 Saxenda (每日 1 次針)</strong>：開封 ≤30°C 或冷藏最多 <strong>30 天</strong>；漏打 <strong>12 小時內</strong>補打；超過 3 天沒打須從 0.6 mg 重新加量。</li>
+            <li><strong>瑞倍適 Rybelsus (每日空腹口服)</strong>：原鋁箔常溫保存；晨起空腹配 <strong>≤120 mL 白開水</strong>整顆吞，等 <strong>≥30 分鐘</strong>才飲食服藥；漏吃跳過不補吃兩倍。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>二、腸胃道副作用舒緩（溫和的馬拉松・勿自行跳級）</span>
+          <span class="ps-block-sub">每 4 週漸進調量可減少不適</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>七至八分飽即停</strong>：感覺飽即停筷；細嚼慢嚥、避開油炸、肥肉、辛辣、碳酸飲與酒精。</li>
+          <li><strong>睡前 3 小時禁食</strong>減逆流；<strong>每日水分 30 mL/kg（約 1,500–2,000 mL）</strong>小口喝＋蔬菜防便秘。</li>
+          <li><strong>併用胰島素／SU 防低血糖</strong>：冒冷汗、發抖立即補果汁、糖果或蜂蜜；不適強烈可回診放慢加量。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>三、★ 用藥期間護肌防肌少承諾（粗框☑為優先實行）</span>
+          <span class="ps-block-sub">減脂同時保住肌肉與代謝</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-card-P"><strong><span id="ps-badge-P">☐</span> P｜足量蛋白質：</strong>每日 1.2–1.6 g/kg（≥60 g；CKD 依醫囑約 0.8 g/kg），每餐先吃豆魚蛋肉。</div>
+          <div class="ps-s-item" id="ps-card-R"><strong><span id="ps-badge-R">☐</span> R｜阻力訓練 ≥ 2 天/週：</strong>深蹲、彈力帶或器械重訓，防止減重期肌肉流失。</div>
+          <div class="ps-s-item" id="ps-card-W"><strong><span id="ps-badge-W">☐</span> W｜飲水與有氧活動：</strong>補水防便秘與營養缺乏，搭配每週 150–300 分鐘中強度有氧。</div>
+          <div class="ps-s-item" id="ps-card-M"><strong><span id="ps-badge-M">☐</span> M｜速度與肌力監測：</strong>若每月掉重 ≥ 4 kg、總減重 ≥ 20% 或握力變差，主動回診評估。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>GLP-1 / 雙重腸泌素：五大安全守則與 6 週用藥紀錄表</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>四、五大用藥安全守則</span>
+          <span class="ps-block-sub">手術、備孕與糖尿病者務必詳閱</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>絕對禁忌</strong>：個人／家族有甲狀腺髓質癌 (MTC) 或 MEN 2 病史禁用；懷孕期禁用。</li>
+          <li><strong>口服避孕藥與備孕</strong>：<strong>猛健樂可能降口服避孕藥效</strong>（起始或加量後 4 週配阻隔避孕；週纖達預計無影響）。備孕前 <strong>Semaglutide 停 ≥2 月</strong>、<strong>Tirzepatide 停 ≥1 月</strong>。</li>
+          <li><strong>手術／全麻／無痛內視鏡前</strong>：每週針劑可考慮<strong>術前約 1 週暫停</strong>，務必提前告知麻醉科與手術醫師。</li>
+          <li><strong>就診各科（尤其眼科）主動告知用藥</strong>：自費或他院取藥常未載於病歷，務必主動提醒醫師（高眼壓/高血壓/糖尿病/重度 OSA 建議先檢查眼底）。</li>
+          <li><strong>糖尿病與停藥提醒</strong>：併用胰島素／SU 須調量；勿自行突停藥或買水貨（TFDA 不良反應通報：(02) 2396-0100）。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block ps-danger">
+        <div class="ps-block-title">
+          <span>五、🚨 緊急就醫紅旗警訊（出現請停藥並立即就醫）</span>
+          <span class="ps-block-sub">NAION 眼中風極罕見 (&lt;0.014%) 勿恐慌自停，但有警訊即刻急診</span>
+        </div>
+        <div style="font-size:11.1pt; line-height:1.45;">
+          <strong>1. 持續劇烈上腹痛</strong>（放射至背部伴嘔吐，疑急性胰臟炎）｜
+          <strong>2. 右上腹痛／發燒／黃疸</strong>（疑膽結石）｜
+          <strong>3. 嚴重嘔吐脫水</strong>尿量驟減｜
+          <strong>4. 眼科三大警訊（疑 NAION）</strong>：單眼突發無痛視力下降、視野黑影缺損、色彩辨識驟降｜
+          <strong>5. 頸部腫塊、聲音沙啞或嚴重過敏</strong>。
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>六、每週施打／服藥、劑量與副作用 6 週追蹤表</span>
+          <span class="ps-block-sub">固定每週 ________ 施打（瑞倍適每日空腹）</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:14%;">週次／日期</th>
+              <th style="width:16%;">藥名與劑量</th>
+              <th style="width:15%;">體重 (kg)</th>
+              <th style="width:18%;">施打部位 / 空腹</th>
+              <th style="width:37%;">腸胃反應、蛋白質與肌力備忘</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>第 1 週</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 2 週</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 3 週</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 4 週</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 5 週</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>第 6 週</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        出處：2026 台灣成人肥胖及肥胖相關併發症與疾病臨床照護指引與 2026 台灣衛福部 (TFDA) 核准仿單。實際治療方案與術前停藥請遵從處方醫師指示。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const RX_DATA = {
+      mounjaro: {
+        title: "猛健樂 Mounjaro KwikPen（Tirzepatide｜每週 1 次皮下注射）",
+        screenHtml:
+          "<h3>猛健樂 Mounjaro KwikPen（每週 1 次・6 步驟操作）專屬規範</h3>" +
+          "<ul class='compact-list'>" +
+            "<li><strong>筆身與針頭：</strong>每支含 4 個固定劑量（供 4 週），<strong>筆身不含注射針頭須另領</strong>。每次換全新針頭，取下筆蓋以酒精棉片擦拭<strong>紅色內膜</strong>後直推旋緊。</li>" +
+            "<li><strong>每次必排氣與注射（默數 5 秒）：</strong>排氣口訣「<strong>調撥（轉到 2 聲喀喀）→ 針朝上輕敲 → 按下排氣（默數 5 秒見藥滴）</strong>」。之後將旋鈕轉到底顯示「<strong>1</strong>」，於腹部（距肚臍 ≥5 cm）／大腿／上臂刺入並按壓到底<strong>默數 5 秒</strong>，確認視窗回「<strong>0</strong>」才拔針；<strong>4 劑用畢後整支丟棄，切勿施打殘餘藥量</strong>。</li>" +
+            "<li><strong>保存與漏打：</strong>未開封 2–8°C 冷藏勿冷凍；開封後 <strong>≤30°C 室溫或冷藏最多 30 天</strong>，蓋回筆蓋避光。漏打 <strong>4 天（96 小時）內</strong>補打；超過 4 天跳過等原定日（勿打雙倍）；更改注射日須間隔 <strong>≥3 天（72 小時）</strong>。</li>" +
+            "<li><strong>女性避孕提醒：</strong>猛健樂<strong>可能降低口服避孕藥效果</strong>，起始或每次加量後 <strong>4 週內</strong>建議改用非口服或加用阻隔避孕；備孕前至少停藥 <strong>1 個月</strong>。</li>" +
+          "</ul>",
+        printName: "猛健樂 Mounjaro（每週 1 次皮下注射）",
+        printHtml:
+          "<ul class='ps-list' style='margin-top:0;'>" +
+            "<li><strong>KwikPen 操作（5 秒・不含針頭）：</strong>擦拭紅色內膜裝新針；每次打前必排氣「轉 2 聲喀喀→輕敲→按壓默數 5 秒」；調至「1」注射到底<strong>默數 5 秒</strong>歸「0」；打完 4 劑整支丟棄勿打殘藥。</li>" +
+            "<li><strong>保存與漏打：</strong>未開封 2–8°C 勿冷凍；開封 ≤30°C 最多 <strong>30 天</strong>。漏打 <strong>4 天內</strong>補打，超過 4 天跳過；改期須隔 <strong>≥3 天</strong>。</li>" +
+            "<li><strong>避孕提醒：</strong><strong>可能降低口服避孕藥效果</strong>，起始／加量後 4 週建議加用阻隔避孕，備孕前停藥 <strong>≥1 個月</strong>。</li>" +
+          "</ul>"
+      },
+      wegovy: {
+        title: "週纖達 Wegovy ／ 胰妥讚 Ozempic（Semaglutide｜每週 1 次皮下注射）",
+        screenHtml:
+          "<h3>週纖達 Wegovy FlexTouch ／ 胰妥讚 Ozempic（每週 1 次・3 部曲）專屬規範</h3>" +
+          "<ul class='compact-list'>" +
+            "<li><strong>裝針與流路確認：</strong>每支含 4 劑並<strong>附 4 支針頭</strong>。確認藥液澄清無色、裝新針頭；<strong>【僅限新筆第一次使用】</strong>轉至排氣符號（<code>··—</code>），針頭朝上按住按鈕至針尖出現一滴藥液。</li>" +
+            "<li><strong>對齊劑量與收針（默數 6 秒）：</strong>旋轉設定至處方劑量並<strong>依視窗對齊指示線（勿單憑喀嚓聲計數）</strong>；注射並按住按鈕至歸「<strong>0</strong>」後<strong>默數 6 秒</strong>再拔出。拔出後<strong>立即取下針頭丟棄（嚴禁將針頭留在筆上以免漏藥進氣）</strong>。</li>" +
+            "<li><strong>保存與漏打：</strong>未開封 2–8°C 冷藏勿冷凍；開封或離冰箱置於 <strong>&lt;30°C 即啟動 4 週療程計時</strong>（仿單最長保存 6 週/42 天，台灣夏季建議放回冷藏避光）。漏打 <strong>5 天（120 小時）內</strong>補打；超過 5 天跳過（勿打雙倍）；更改注射日須隔 <strong>≥3 天</strong>。</li>" +
+            "<li><strong>避孕與備孕：</strong>對口服避孕藥<strong>預計無影響</strong>；計畫懷孕前至少停藥 <strong>2 個月</strong>。</li>" +
+          "</ul>",
+        printName: "週纖達 Wegovy ／ 胰妥讚 Ozempic（每週 1 次）",
+        printHtml:
+          "<ul class='ps-list' style='margin-top:0;'>" +
+            "<li><strong>FlexTouch 操作（6 秒・附 4 支針頭）：</strong>僅新筆第 1 次轉 <code>··—</code> 排氣；依視窗對齊劑量（勿算喀嚓聲），壓到底歸「0」<strong>默數 6 秒</strong>拔出，<strong>立即拆針丟棄勿留針於筆上</strong>。</li>" +
+            "<li><strong>保存與漏打：</strong>未開封 2–8°C 勿冷凍；開封 &lt;30°C 啟動 4 週計時（最長 6 週/42 天，夏季建議放回冷藏）。漏打 <strong>5 天內</strong>補打，超過 5 天跳過；改期隔 <strong>≥3 天</strong>。</li>" +
+            "<li><strong>備孕提醒：</strong>對口服避孕藥預計無影響；計畫懷孕前至少停藥 <strong>2 個月</strong>。</li>" +
+          "</ul>"
+      },
+      saxenda: {
+        title: "善纖達 Saxenda（Liraglutide｜每日 1 次皮下注射）",
+        screenHtml:
+          "<h3>善纖達 Saxenda（每日 1 次）專屬用藥規範</h3>" +
+          "<ul class='compact-list'>" +
+            "<li><strong>保存方式：</strong>未開封須冷藏於 <strong>2–8°C</strong>（絕對不可冷凍）。開封使用後可放於 <strong>≤30°C 室溫或冷藏最多 1 個月（30 天）</strong>，每次用完蓋回筆蓋避光。</li>" +
+            "<li><strong>忘記施打處理：</strong>距離原定時間 <strong>12 小時內</strong>儘快補打；若距下次注射<strong>已不到 12 小時</strong>則跳過該劑，隔天照原時間注射正常劑量。</li>" +
+            "<li><strong>停打超過 3 天須重新加量：</strong>若超過 3 天未注射，血中濃度已降低，請<strong>從最低起始劑量 0.6 mg 重新開始</strong>並按每週 0.6 mg 逐步上調，切勿直接打高劑量以免劇烈噁心嘔吐。</li>" +
+          "</ul>",
+        printName: "善纖達 Saxenda（每日 1 次皮下注射）",
+        printHtml:
+          "<ul class='ps-list' style='margin-top:0;'>" +
+            "<li><strong>保存期限：</strong>未開封 2–8°C 冷藏勿冷凍；開封後於 <strong>≤30°C 室溫或冷藏最多 1 個月（30 天）</strong>。</li>" +
+            "<li><strong>忘記施打：</strong><strong>12 小時內</strong>儘快補打；超過 12 小時跳過等下次（勿打雙倍）。<strong>若連續超過 3 天未打</strong>，須重新從 0.6 mg 逐週調高。</li>" +
+            "<li><strong>注射檢查：</strong>每日約固定時間施打，確認藥液清澈無色、每次更換新針頭並輪替部位。</li>" +
+          "</ul>"
+      },
+      rybelsus: {
+        title: "瑞倍適 Rybelsus（Semaglutide｜每日 1 次空腹口服錠）",
+        screenHtml:
+          "<h3>瑞倍適 Rybelsus（每日 1 次口服）專屬用藥規範</h3>" +
+          "<ul class='compact-list'>" +
+            "<li><strong>唯一正確服法（影響吸收關鍵）：</strong>晨起<strong>完全空腹</strong>時配 <strong>≤120 mL（約半杯）少量白開水</strong>整顆吞服（不可切半、壓碎或嚼碎），服後<strong>至少等待 30 分鐘</strong>才可進食、喝咖啡/茶或服用其他慢性病藥物。</li>" +
+            "<li><strong>保存方式：</strong>常溫 <strong>≤30°C 保存在原鋁箔封膜</strong>中防潮避光，<strong>切勿提前剝出放入分藥盒</strong>。</li>" +
+            "<li><strong>忘記服用處理：</strong>若當天忘記吃，<strong>直接跳過該劑</strong>，等隔天早上空腹再服正常劑量（切勿同一天吃兩倍）。</li>" +
+            "<li><strong>提醒：</strong>目前台灣衛福部核准適應症為第 2 型糖尿病控糖與降心血管風險，尚未核准單純減重；備孕前仍須至少停藥 <strong>2 個月</strong>。</li>" +
+          "</ul>",
+        printName: "瑞倍適 Rybelsus（每日 1 次空腹口服）",
+        printHtml:
+          "<ul class='ps-list' style='margin-top:0;'>" +
+            "<li><strong>空腹吞服鐵則：</strong>晨起空腹配 <strong>≤120 mL（半杯）白開水</strong>整顆吞服，等 <strong>≥30 分鐘</strong>才吃早餐、喝飲料或服其他藥。</li>" +
+            "<li><strong>保存防潮：</strong>常溫 ≤30°C 保存在<strong>原鋁箔封膜</strong>內，切勿提前剝出放分藥盒。</li>" +
+            "<li><strong>忘記服藥：</strong>當天直接跳過，隔天空腹照常服用（切勿吃雙倍）；備孕前須至少停藥 <strong>2 個月</strong>。</li>" +
+          "</ul>"
+      }
+    };
+
+    const DEFAULT_RX_PRINT_HTML =
+      "<ul class='ps-list' style='margin-top:0;'>" +
+        "<li><strong>猛健樂 Mounjaro (每週 1 次針，不含針頭需另領)</strong>：每針前必排氣「調 2 聲喀喀→輕敲→排氣 5 秒」，調至「1」注射到底<strong>默數 5 秒</strong>歸「0」；打完 4 劑整支丟棄勿打殘藥；開封 ≤30°C 最多 <strong>30 天</strong>；漏打 <strong>4 天內</strong>補，改期隔 ≥3 天。</li>" +
+        "<li><strong>週纖達 Wegovy / 胰妥讚 Ozempic (每週 1 次針，附針頭)</strong>：僅新筆第 1 次排氣（<code>··—</code>），依視窗對齊劑量，壓到底歸「0」<strong>默數 6 秒</strong>，拔出立即拆針丟棄；開封 &lt;30°C 啟動 4 週計時（最長 6 週）；漏打 <strong>5 天內</strong>補，改期隔 ≥3 天。</li>" +
+        "<li><strong>善纖達 Saxenda (每日 1 次針)</strong>：開封 ≤30°C 或冷藏最多 <strong>30 天</strong>；漏打 <strong>12 小時內</strong>補打；超過 3 天沒打須從 0.6 mg 重新加量。</li>" +
+        "<li><strong>瑞倍適 Rybelsus (每日空腹口服)</strong>：原鋁箔常溫保存；晨起空腹配 <strong>≤120 mL 白開水</strong>整顆吞，等 <strong>≥30 分鐘</strong>才飲食服藥；漏吃跳過不補吃兩倍。</li>" +
+      "</ul>";
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function selectRx() {
+      const radios = document.querySelectorAll('input[name="rxDrug"]');
+      let selected = "";
+      radios.forEach((r) => {
+        if (r.parentElement) r.parentElement.classList.toggle("checked", r.checked);
+        if (r.checked) selected = r.value;
+      });
+
+      const panel = document.getElementById("rxDetailPanel");
+      const psName = document.getElementById("psRxName");
+      const psContent = document.getElementById("psRxContent");
+
+      if (selected && RX_DATA[selected]) {
+        panel.innerHTML = RX_DATA[selected].screenHtml;
+        psName.textContent = RX_DATA[selected].printName;
+        psContent.innerHTML = RX_DATA[selected].printHtml;
+      } else {
+        panel.innerHTML = "尚未指定單一藥品。點選上方任一藥名，即可顯示該藥品依台灣仿單的<strong>保存期限、忘記施打補救時間與改期原則</strong>。";
+        psName.textContent = "____________________________";
+        psContent.innerHTML = DEFAULT_RX_PRINT_HTML;
+      }
+    }
+
+    function toggleLife(code) {
+      const chk = document.getElementById("chk-" + code);
+      const isChk = chk && chk.checked;
+      document.getElementById("card-" + code).classList.toggle("selected", isChk);
+      document.getElementById("ps-card-" + code).classList.toggle("ps-priority", isChk);
+      document.getElementById("ps-badge-" + code).textContent = isChk ? "☑" : "☐";
+    }
+
+
+    initScrollSpy();
+  </script>
+</body>
+</html>

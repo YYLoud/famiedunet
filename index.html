@@ -501,11 +501,11 @@
             id="searchInput"
             class="search-input"
             type="search"
-            placeholder="快速搜尋（按 / 鍵聚焦）：疾病、縮寫或藥名（如 HTN、CKD、Ketosteril、211、保骼麗、流感）"
+            placeholder="快速搜尋（按 / 鍵聚焦）：疾病、縮寫或藥名（如 HTN、CKD、肥胖、GLP-1、猛健樂、保骼麗）"
             oninput="applyFilters()"
           />
         </div>
-        <div class="result-meta" id="resultCount">顯示 14 / 14 個主題</div>
+        <div class="result-meta" id="resultCount">顯示 25 / 25 個主題</div>
       </div>
 
       <div class="filter-rows">
@@ -533,6 +533,7 @@
     const CLINICAL_GROUPS = [
       { id: "全部", title: "全部臨床群組", sub: "" },
       { id: "metabolic", title: "🩺 三高與心血管代謝", sub: "高血壓、高血脂與降血脂 SDM、痛風、糖尿病、控糖營養、運動與 CGM" },
+      { id: "obesity", title: "⚖️ 體重管理與肥胖照護", sub: "2026 台灣成人肥胖指引：非藥物減重、藥物 SDM、門診初診評估與 GLP-1 腸泌素實證指南" },
       { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃", sub: "慢性腎臟病總覽、分期營養、護腎藥物 SDM、脂肪肝、大腸鏡清腸與無痛內視鏡 SDM" },
       { id: "bone", title: "🦴 骨關節與高齡照護", sub: "骨質疏鬆與骨密度缺乏 SDM、肌少症診療與增肌處方" },
       { id: "vaccine", title: "💉 成人疫苗與預防保健", sub: "成人疫苗總覽（含慢性病）、流感 SDM、帶狀皰疹與電腦斷層對比劑 SDM" }
@@ -886,6 +887,91 @@
         themeDark: "#0C4A6E",
         themeSoft: "#E0F2FE",
         href: "modules/ct-contrast-sdm.html"
+      },
+      {
+        id: "obesity-lifestyle",
+        group: "obesity",
+        title: "肥胖與過重：非藥物治療",
+        shortAbbr: "肥胖非藥物",
+        abbr: "Obesity Lifestyle Diet Exercise",
+        category: "體重管理與肥胖",
+        type: "疾病衛教",
+        guideline: "2026 台灣成人肥胖指引",
+        lifestyle: "BMI/WHtR 新分期、211 餐盤、蛋白質 1.2–1.6 g/kg 護肌、有氧 150–300 分＋阻力 ≥2 天。",
+        keywords: ["肥胖", "減重", "過重", "BMI", "腰圍", "WHtR", "211", "蛋白質", "肌少", "復胖"],
+        status: "live",
+        themeColor: "#166534",
+        themeDark: "#14532D",
+        themeSoft: "#F0FDF4",
+        href: "modules/obesity-lifestyle.html"
+      },
+      {
+        id: "obesity-sdm",
+        group: "obesity",
+        title: "肥胖藥物治療共享決策 (SDM)",
+        shortAbbr: "減重藥 SDM",
+        abbr: "Obesity Pharmacotherapy SDM",
+        category: "體重管理與肥胖",
+        type: "醫病共享決策 SDM",
+        guideline: "2026 台灣成人肥胖指引",
+        lifestyle: "依共病配對藥物、週纖達 vs 猛健樂對決（含避孕藥影響）、3–6 月檢核 ≥5% 與護肌基礎。",
+        keywords: ["減重藥", "SDM", "猛健樂", "週纖達", "善纖達", "康纖芙", "羅氏鮮", "ORCD", "口服避孕藥"],
+        status: "live",
+        themeColor: "#075985",
+        themeDark: "#0C4A6E",
+        themeSoft: "#F0F9FF",
+        href: "modules/obesity-sdm.html"
+      },
+      {
+        id: "obesity-clinic-intake",
+        group: "obesity",
+        title: "體重管理門診初診評估單",
+        shortAbbr: "初診評估單",
+        abbr: "Weight Management Clinic Intake PE Labs",
+        category: "體重管理與肥胖",
+        type: "疾病衛教",
+        guideline: "2026 台灣成人肥胖指引",
+        lifestyle: "5A 去污名問診、16 項 ORCD、致胖藥物核對、STOP-Bang / FIB-4 計算與檢驗建議。",
+        keywords: ["初診單", "問診單", "理學檢查", "檢驗", "FIB-4", "STOP-Bang", "致胖藥物", "UACR"],
+        status: "live",
+        themeColor: "#334155",
+        themeDark: "#1E293B",
+        themeSoft: "#F1F5F9",
+        href: "modules/obesity-clinic-intake.html"
+      },
+      {
+        id: "glp1-guide",
+        group: "obesity",
+        title: "GLP-1 腸泌素藥物衛教指南",
+        shortAbbr: "GLP-1 衛教",
+        abbr: "GLP-1 RA GIP Tirzepatide Semaglutide",
+        category: "體重管理與肥胖",
+        type: "疾病衛教",
+        guideline: "2026 指引暨 TFDA 仿單",
+        lifestyle: "注射筆排氣與 5/6 秒收針、保存漏打規則、GI 緩解、護肌防肌少、NAION 護眼與避孕術前警訊。",
+        keywords: ["GLP-1", "腸泌素", "猛健樂", "週纖達", "胰妥讚", "瑞倍適", "善纖達", "忘記施打", "NAION", "排氣"],
+        status: "live",
+        themeColor: "#6B21A8",
+        themeDark: "#581C87",
+        themeSoft: "#FAF5FF",
+        href: "modules/glp1-guide.html"
+      },
+      {
+        id: "glp1-efficacy",
+        group: "obesity",
+        title: "GLP-1 減重效果與劑量階梯",
+        shortAbbr: "GLP-1 效果",
+        abbr: "GLP-1 Efficacy Titration SURMOUNT STEP",
+        category: "體重管理與肥胖",
+        type: "疾病衛教",
+        guideline: "2026 指引暨臨床實證",
+        lifestyle: "無糖尿病 vs 糖友實證試算、每 4 週階梯調藥、七至八分飽與 30 mL/kg 補水護肌處方。",
+        keywords: ["GLP-1", "減重效果", "劑量階梯", "猛健樂", "週纖達", "瑞倍適", "SURMOUNT", "STEP", "停藥復胖"],
+        status: "live",
+        themeColor: "#1E40AF",
+        themeDark: "#1E3A8A",
+        themeSoft: "#EFF6FF",
+        href: "modules/glp1-efficacy.html"
       }
     ];
 

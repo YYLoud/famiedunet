@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>肥胖與過重非藥物治療衛教｜2026 台灣成人肥胖臨床照護指引</title>
+  <style>
+    :root {
+      --primary: #166534;
+      --primary-dark: #14532D;
+      --primary-soft: #F0FDF4;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(20, 83, 45, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(22, 101, 52, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #15803D 58%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 110px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .box h3, .box h4 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.92rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 6px;
+    }
+
+    .mon-card {
+      background: var(--primary-soft);
+      border: 1px solid #BBF7D0;
+      border-radius: 11px;
+      padding: 13px;
+    }
+
+    .mon-card h3 {
+      margin: 0 0 5px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .mon-card p {
+      margin: 0;
+      font-size: 0.88rem;
+    }
+
+    /* 計算機與互動輸入 */
+    .calc-box {
+      background: var(--primary-soft);
+      border: 1px solid #BBF7D0;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .calc-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .input-group input,
+    .input-group select {
+      min-height: 44px;
+      width: 140px;
+      padding: 7px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1.5px solid #94A3B8;
+      border-radius: 8px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 7px 12px;
+      background: #FFFFFF;
+      border: 1.5px solid #94A3B8;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-pill input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-pill.checked {
+      border-color: var(--primary);
+      background: #DCFCE7;
+      color: var(--primary-dark);
+    }
+
+    .calc-result {
+      background: #FFFFFF;
+      border-radius: 9px;
+      padding: 12px 14px;
+      border-left: 5px solid var(--primary);
+      font-size: 0.92rem;
+    }
+
+    /* 減重幅度效益階梯 */
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ladder-step {
+      background: var(--lifestyle-soft);
+      border: 1.5px solid var(--lifestyle-accent);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .ladder-step strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .ladder-step span {
+      font-size: 0.84rem;
+      display: block;
+      line-height: 1.5;
+    }
+
+    /* 分期卡片 */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .stage-card {
+      border-radius: 10px;
+      padding: 12px 13px;
+      border: 2px solid transparent;
+    }
+
+    .stage-card.is-active {
+      border-color: #111827;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .stage-low { background: var(--ok-soft); color: #14532D; }
+    .stage-mid { background: var(--warn-soft); color: #78350F; }
+    .stage-high { background: var(--danger-soft); color: #7F1D1D; }
+
+    .stage-card h4 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+    }
+
+    .stage-card p {
+      margin: 0;
+      font-size: 0.84rem;
+    }
+
+    /* 飲食模式卡片 */
+    .diet-card {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .diet-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+
+    .diet-badge.mid {
+      background: #475569;
+    }
+
+    .diet-card h4 {
+      margin: 0 0 4px;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .diet-card p {
+      margin: 0 0 4px;
+      font-size: 0.86rem;
+    }
+
+    /* 非藥物生活處方卡片 (翡翠綠) */
+    .lifestyle-summary {
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle-accent);
+      border-radius: 11px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-chip {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.12);
+      background: #FAFFFE;
+    }
+
+    .s-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .s-letter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .s-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s-title {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--lifestyle);
+    }
+
+    .s-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      user-select: none;
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: #FFFFFF;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 10pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 9pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 5pt 9pt;
+      font-size: 11pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 13pt;
+      color: var(--primary);
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #F9FAFB;
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 9pt;
+      font-size: 12pt;
+      gap: 6pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 9pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 6pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7pt;
+      font-size: 11.5pt;
+      line-height: 1.45;
+    }
+
+    .ps-3-item {
+      border: 1pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 6pt 8pt;
+      background: #F8FAFC;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 7pt 9pt;
+      background: #FFFFFF;
+      font-size: 11.8pt;
+      line-height: 1.45;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 3pt;
+      font-size: 12.5pt;
+      gap: 5pt;
+    }
+
+    .ps-badge {
+      font-size: 9.5pt;
+      padding: 1.5pt 6pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-list {
+      margin: 4pt 0 0;
+      padding-left: 18pt;
+      font-size: 12.5pt;
+      line-height: 1.55;
+    }
+
+    .ps-list li {
+      margin-bottom: 4pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 10.5pt;
+      color: #1F2937;
+      margin-top: 6pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .btn-print {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .btn-home {
+        width: auto;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2, .grid-3, .ladder-grid, .stage-grid, .life-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>肥胖非藥物治療</h2>
+          <span>2026 台灣成人肥胖指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec-1" data-section="sec-1">① 新診斷與量測</a>
+          <a class="nav-link" href="#sec-2" data-section="sec-2">② 體位試算與目標</a>
+          <a class="nav-link" href="#sec-3" data-section="sec-3">③ 復胖機轉與飲食</a>
+          <a class="nav-link lifestyle-link" href="#sec-4" data-section="sec-4">④ ★ 非藥物生活處方</a>
+          <a class="nav-link" href="#sec-5" data-section="sec-5">⑤ 防復胖與警訊</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="obesity-sdm.html">→ 肥胖藥物 SDM</a>
+          <a class="btn btn-home" href="obesity-clinic-intake.html">→ 體重門診初診單</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">2026 台灣成人肥胖及肥胖相關併發症與疾病臨床照護指引</span>
+        <h1>肥胖與過重：非藥物治療與護肌減脂處方</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">BMI ≥ 24 過重／≥ 27 肥胖（須搭配腰圍或 WHtR）</div>
+          <div class="kpi-pill">安全減重：每週 0.5–1 公斤</div>
+          <div class="kpi-pill">護肌蛋白質：1.2–1.6 g/kg（CKD 例外）</div>
+          <div class="kpi-pill">阻力訓練：每週 ≥ 2 天</div>
+        </div>
+      </section>
+
+      <!-- ① 新診斷與量測 -->
+      <article id="sec-1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 認識肥胖新診斷與正確量測</h2>
+          <span class="tag">併發症導向</span>
+        </div>
+        <p>2026 年台灣成人肥胖指引明確指出，肥胖是一種<strong>慢性、異質性、易復發的神經內分泌疾病</strong>，與基因、荷爾蒙調節及環境有關，<strong>不是意志力不足</strong>。</p>
+        <div class="grid-3">
+          <div class="mon-card">
+            <h3>步驟 1：看 BMI 初篩</h3>
+            <p>健康 <strong>18.5–23.9</strong>；過重 <strong>24–26.9</strong>；輕度肥胖 <strong>27–29.9</strong>；中度 <strong>30–34.9</strong>；重度 <strong>≥ 35</strong>。<strong>BMI ≥ 30</strong> 可直接確診肥胖（肌肉量極高者除外）。</p>
+          </div>
+          <div class="mon-card">
+            <h3>步驟 2：BMI 24–30 加看腰圍</h3>
+            <p>須確認「過量脂肪」：男性腰圍 <strong>≥ 90 cm</strong>、女性 <strong>≥ 80 cm</strong>，或<strong>腰圍身高比 (WHtR) ≥ 0.5</strong>。若皆未超標，不診斷為肥胖。</p>
+          </div>
+          <div class="mon-card">
+            <h3>腰圍標準測法 (WC-mid)</h3>
+            <p>雙腳併攏自然站立、平靜<strong>吐氣末</strong>，於<strong>最下肋骨下緣與骨盆上緣（髂骨嵴）正中點</strong>水平繞腰測量一圈（非肚臍或褲頭處）。</p>
+          </div>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-card stage-low" id="stageCard1">
+            <h4>第一期（臨床前期肥胖）</h4>
+            <p>具過量脂肪，但<strong>尚無</strong>肥胖相關併發症（ORCD）。治療核心為預防併發症發生。</p>
+          </div>
+          <div class="stage-card stage-mid" id="stageCard2">
+            <h4>第二期（臨床期：輕中度）</h4>
+            <p>合併 <strong>≥ 1 項輕中度</strong>肥胖相關併發症（如三高、脂肪肝、輕度膝關節炎、GERD）。</p>
+          </div>
+          <div class="stage-card stage-high" id="stageCard3">
+            <h4>第三期（臨床期：重度）</h4>
+            <p>合併 <strong>≥ 1 項重度</strong>器官或功能障礙（如心衰竭、重度睡眠呼吸中止、嚴重行動受限），須積極整合治療。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 體位分期試算與減重效益目標 -->
+      <article id="sec-2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 體位分期試算與減重效益目標</h2>
+          <span class="tag">個人化目標</span>
+        </div>
+        <div class="calc-box">
+          <div class="calc-inputs">
+            <div class="input-group">
+              <label for="sexInput">生理性別</label>
+              <select id="sexInput" onchange="updateAssessment()">
+                <option value="">請選擇</option>
+                <option value="M">男性</option>
+                <option value="F">女性</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="heightInput">身高 (cm)</label>
+              <input id="heightInput" type="number" inputmode="decimal" min="100" max="230" step="0.1" placeholder="例如 165" oninput="updateAssessment()" />
+            </div>
+            <div class="input-group">
+              <label for="weightInput">體重 (kg)</label>
+              <input id="weightInput" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="例如 78" oninput="updateAssessment()" />
+            </div>
+            <div class="input-group">
+              <label for="waistInput">腰圍 WC-mid (cm)</label>
+              <input id="waistInput" type="number" inputmode="decimal" min="40" max="200" step="0.5" placeholder="例如 92" oninput="updateAssessment()" />
+            </div>
+            <label class="check-pill" id="pillOrcd">
+              <input type="checkbox" id="hasOrcdChk" onchange="updateAssessment()" />
+              <span>已有三高／脂肪肝／關節痛等共病</span>
+            </label>
+            <label class="check-pill" id="pillCkd">
+              <input type="checkbox" id="hasCkdChk" onchange="updateAssessment()" />
+              <span>合併慢性腎臟病 (CKD)</span>
+            </label>
+          </div>
+          <div class="calc-result" id="assessmentResult">
+            請輸入身高、體重與腰圍（選填性別），系統將依 2026 指引即時判讀 BMI、WHtR、減重 5%／10% 目標體重與每日護肌蛋白質需求。
+          </div>
+        </div>
+
+        <div class="ladder-grid">
+          <div class="ladder-step">
+            <strong>減重 3–5%</strong>
+            <span>初步改善血糖、胰島素阻抗、三酸甘油酯與血壓（每減 1 kg 血壓約降 1 mmHg）。</span>
+          </div>
+          <div class="ladder-step">
+            <strong>減重 5–10%</strong>
+            <span>顯著改善三高、糖尿病前期風險降近 60%、肝脂肪減少、PMOS 恢復排卵、膝關節減痛、痛風降 18%。</span>
+          </div>
+          <div class="ladder-step">
+            <strong>減重 ≥ 10%</strong>
+            <span>大幅提高第 2 型糖尿病緩解機會、降心血管事件與心房顫動負荷、改善肝纖維化、胃食道逆流與蛋白尿。</span>
+          </div>
+          <div class="ladder-step">
+            <strong>減重 10–20%</strong>
+            <span>顯著改善心衰竭 (HFpEF ≥ 10–15%) 與中重度睡眠呼吸中止症 (OSA 呼吸中止指數大幅下降)。</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 復胖機轉與實證飲食型態 -->
+      <article id="sec-3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 為什麼會復胖？認識代謝防禦與飲食選擇</h2>
+          <span class="tag">營養策略</span>
+        </div>
+        <div class="callout-info">
+          <strong>身體的防禦機制：</strong>減重後大腦會調降基礎代謝率（適應性產熱下降）、升高飢餓素（ghrelin）、降低飽足荷爾蒙（leptin、GLP-1、PYY），脂肪組織還帶有「肥胖記憶」。反覆快速節食與復胖（溜溜球效應）會流失更多肌肉、堆積內臟脂肪，因此<strong>不靠極端餓肚子，「長期做得到」的均衡負平衡才是關鍵</strong>。
+        </div>
+
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="diet-card">
+            <span class="diet-badge">強烈建議</span>
+            <h4>高蛋白質飲食（護肌核心）</h4>
+            <p>熱量限制期間每日蛋白質 <strong>1.2–1.6 g/kg</strong>（至少 ≥ 60 g/日），能保護肌肉不流失並增加飽足感。</p>
+            <p><strong>腎病例外：</strong>慢性腎臟病（CKD）患者不宜超過 1.3 g/kg，建議約 <strong>0.8 g/kg/日</strong>並優先選用植物性蛋白質。</p>
+          </div>
+          <div class="diet-card">
+            <span class="diet-badge">強烈建議</span>
+            <h4>地中海飲食與 211 餐盤</h4>
+            <p>以大量蔬菜、全穀、豆類、魚類與橄欖油為主，少紅肉與超加工食品，護心又改善脂肪肝。</p>
+            <p><strong>台灣 211 餐盤：</strong>2 份蔬菜＋1 份優質蛋白質＋1 份全穀澱粉；搭配營養師回饋 8 週平均減重 4.78%。</p>
+          </div>
+          <div class="diet-card">
+            <span class="diet-badge mid">中等建議／監督使用</span>
+            <h4>低醣、16:8 斷食與短期代餐</h4>
+            <p><strong>中度低醣</strong>（如每日 90 g 醣）或 <strong>16:8 限時進食</strong>（進食窗 8–10 小時）皆可為選項；使用胰島素或磺醯脲類藥物者斷食前須調整藥量防低血糖。</p>
+            <p><strong>低熱量代餐 (LCD/VLCD)：</strong>限短期（≤ 12 週）在醫師與營養師監督下使用並系統性復食。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 非藥物生活處方 (翡翠綠) -->
+      <article id="sec-4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 非藥物生活處方（6 大行動勾選）</h2>
+          <span class="tag lifestyle">核心治療基礎</span>
+        </div>
+
+        <div class="lifestyle-summary">
+          <div>
+            <strong>請與醫師共同勾選本週優先執行的 2–3 項行動</strong>（勾選內容將同步粗框標記於 A4 列印單）：
+          </div>
+          <div class="stat-chip" id="selectedCountChip">已選 0 / 6 項生活處方</div>
+        </div>
+
+        <div class="life-grid">
+          <div class="s-card" id="card-D">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">D</span>
+                  <div>
+                    <h3 class="s-title">飲食負平衡與 211 餐盤</h3>
+                    <span class="s-sub">Diet｜每日減少 500–750 大卡</span>
+                  </div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.9rem;">女性約 1200–1500、男性約 1500–1800 大卡/日。每餐落實 <strong>2 份蔬菜＋1 份蛋白質＋1 份全穀</strong>，戒含糖手搖飲與超加工零食。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="chk-D" onchange="toggleGoal('D')" />
+              <span>設為本週優先目標</span>
+            </label>
+          </div>
+
+          <div class="s-card" id="card-P">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">P</span>
+                  <div>
+                    <h3 class="s-title">足量優質蛋白質護肌</h3>
+                    <span class="s-sub">Protein｜減脂不減肌肉</span>
+                  </div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.9rem;">減重期每日攝取 <strong>1.2–1.6 g/kg</strong>（高齡 ≥ 65 歲至少 1.0–1.2 g/kg），優先豆漿、豆腐、魚肉、雞蛋、雞胸。慢性腎臟病依醫囑調整至約 0.8 g/kg。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="chk-P" onchange="toggleGoal('P')" />
+              <span>設為本週優先目標</span>
+            </label>
+          </div>
+
+          <div class="s-card" id="card-A">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">A</span>
+                  <div>
+                    <h3 class="s-title">每週 150–300 分鐘有氧</h3>
+                    <span class="s-sub">Aerobic｜快走、游泳、騎車</span>
+                  </div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.9rem;">達「可講話但無法唱歌」的中等強度，可每次 10–30 分鐘分段累積；重度肥胖或膝痛改水中步行或固定腳踏車。維持防復胖建議朝 <strong>200–300 分鐘/週</strong>邁進。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="chk-A" onchange="toggleGoal('A')" />
+              <span>設為本週優先目標</span>
+            </label>
+          </div>
+
+          <div class="s-card" id="card-R">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">R</span>
+                  <div>
+                    <h3 class="s-title">每週 ≥ 2 天阻力肌力訓練</h3>
+                    <span class="s-sub">Resistance｜防肌少與停滯復胖</span>
+                  </div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.9rem;">鍛鍊大肌群（深蹲、坐姿划船、推牆、彈力帶），每動作 8–12 下做 2–3 組，同肌群間隔 48 小時。高齡者可加練太極或八段錦提升平衡與柔軟度。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="chk-R" onchange="toggleGoal('R')" />
+              <span>設為本週優先目標</span>
+            </label>
+          </div>
+
+          <div class="s-card" id="card-S">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">S</span>
+                  <div>
+                    <h3 class="s-title">打斷久坐與規律睡眠</h3>
+                    <span class="s-sub">Sedentary & Sleep｜每 30–60 分起身</span>
+                  </div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.9rem;">每坐 <strong>30–60 分鐘起身活動 2–3 分鐘</strong>有助降低餐後血糖；維持 7 小時左右規律睡眠並檢視有無打鼾嗜睡，避免熬夜觸發飢餓荷爾蒙。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="chk-S" onchange="toggleGoal('S')" />
+              <span>設為本週優先目標</span>
+            </label>
+          </div>
+
+          <div class="s-card" id="card-B">
+            <div>
+              <div class="s-card-head">
+                <div class="s-letter-wrap">
+                  <span class="s-letter">B</span>
+                  <div>
+                    <h3 class="s-title">行為監測與數位真人回饋</h3>
+                    <span class="s-sub">Behavior｜每週量體重＋情緒對策</span>
+                  </div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.9rem;">設定具體 SMART 目標，每週固定晨起量體重（維持期每日量測更防復胖），事先規劃聚餐與壓力時替代舒壓法；純數位 App 12 週減重未達 3% 建議升級真人支持。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="chk-B" onchange="toggleGoal('B')" />
+              <span>設為本週優先目標</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ⑤ 防復胖與警訊 -->
+      <article id="sec-5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 長期維持防復胖與何時升級醫療評估</h2>
+          <span class="tag">長期追蹤</span>
+        </div>
+        <div class="grid-2">
+          <div class="box">
+            <h4>體重維持防復胖四大支柱</h4>
+            <ul class="compact-list">
+              <li><strong>高頻率自我監測</strong>：維持期建議每週至每日量體重，及早發現 1–2 公斤小幅回升並微調。</li>
+              <li><strong>高蛋白質＋高纖低 GI 飲食</strong>：維持飽足感，避免精製糖與超加工食品回流。</li>
+              <li><strong>高量運動維持</strong>：有氧提升至每週 200–300 分鐘，阻力訓練每週 2–3 天。</li>
+              <li><strong>長期醫療與同儕支持</strong>：面對面或定期回診追蹤優於單打獨鬥。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>何時應主動回診或調整計畫</h4>
+            <ul class="compact-list">
+              <li><strong>營養不良或肌少警訊</strong>：快速減重（<strong>每月 ≥ 4 kg 或總減重 ≥ 20%</strong>）容易缺乏維生素 D、鐵、B12、葉酸與蛋白質；若出現頭暈、掉髮、握力變弱或起身吃力應即刻評估。</li>
+              <li><strong>停滯期或未達標</strong>：減重第 6 個月常見代謝適應停滯；若規律執行生活介入 3–6 個月仍未達 5% 目標，或已屬第二／三期肥胖，可與醫師透過醫病共享決策（SDM）討論藥物或進一步治療。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-warn" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <span><strong>門診提醒：</strong>減重速度以每週 <strong>0.5–1 公斤</strong>最穩健，切勿自行服用來路不明的減肥產品或極端斷食。</span>
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據《2026 台灣成人肥胖及肥胖相關併發症與疾病臨床照護指引》編製｜本衛教資訊僅供健康教育參考，實際熱量、蛋白質與運動處方請依主治醫師與營養師個人化評估為準。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="A4 病患衛教重點列印單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">肥胖與過重：非藥物健康減重處方單</h1>
+          <div class="ps-sub">依據 2026 台灣成人肥胖臨床照護指引｜通用衛教單（第 1 頁／共 2 頁）</div>
+        </div>
+        <div class="ps-target-box">
+          安全減重速度<br />
+          <strong>每週 0.5–1 公斤</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>門診量測：</strong>身高 <span id="psHeight">______</span> cm ｜ 體重 <span id="psWeight">______</span> kg ｜ 腰圍 <span id="psWaist">______</span> cm</span>
+        <span><strong>BMI／WHtR：</strong><span id="psBmi">______（尚未計算）</span></span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>我的減重目標與每日營養參考</span>
+          <span class="ps-block-sub">建議優先目標：先減 5%～10%</span>
+        </div>
+        <div class="ps-3-grid">
+          <div class="ps-3-item">
+            <strong>減重 5% 目標體重</strong><br />
+            <span id="psTarget5">__________ kg（初步改善三高）</span>
+          </div>
+          <div class="ps-3-item">
+            <strong>減重 10% 進階目標</strong><br />
+            <span id="psTarget10">__________ kg（護心護肝緩解）</span>
+          </div>
+          <div class="ps-3-item">
+            <strong>每日護肌蛋白質建議</strong><br />
+            <span id="psProtein">1.2–1.6 g/kg（≥60 g；CKD 約 0.8 g/kg）</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>★ 我的非藥物生活處方（粗框☑為優先執行項目）</span>
+          <span class="ps-block-sub">每日減少 500–750 大卡＋規律護肌</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-card-D">
+            <div class="ps-s-head">
+              <span>D｜飲食 211 餐盤與減卡</span>
+              <span class="ps-badge" id="ps-badge-D">☐ 可搭配</span>
+            </div>
+            每餐 2 份蔬菜＋1 份蛋白質＋1 份全穀；戒含糖飲與超加工零食（女 1200–1500 / 男 1500–1800 大卡）。
+          </div>
+          <div class="ps-s-item" id="ps-card-P">
+            <div class="ps-s-head">
+              <span>P｜足量優質蛋白質護肌</span>
+              <span class="ps-badge" id="ps-badge-P">☐ 可搭配</span>
+            </div>
+            每餐先吃豆魚蛋肉（1.2–1.6 g/kg，CKD 依醫囑約 0.8 g/kg），減脂同時保住肌肉量。
+          </div>
+          <div class="ps-s-item" id="ps-card-A">
+            <div class="ps-s-head">
+              <span>A｜每週 150–300 分鐘有氧</span>
+              <span class="ps-badge" id="ps-badge-A">☐ 可搭配</span>
+            </div>
+            快走、游泳、固定腳踏車（能講話不能唱歌的強度），分段累積；防復胖朝每週 200–300 分鐘邁進。
+          </div>
+          <div class="ps-s-item" id="ps-card-R">
+            <div class="ps-s-head">
+              <span>R｜每週 ≥ 2 天阻力肌力</span>
+              <span class="ps-badge" id="ps-badge-R">☐ 可搭配</span>
+            </div>
+            深蹲、彈力帶、划船等大肌群 8–12 下 × 2–3 組；高齡可加太極或八段錦。
+          </div>
+          <div class="ps-s-item" id="ps-card-S">
+            <div class="ps-s-head">
+              <span>S｜打斷久坐與充足睡眠</span>
+              <span class="ps-badge" id="ps-badge-S">☐ 可搭配</span>
+            </div>
+            每坐 30–60 分鐘起身活動 2–3 分鐘降餐後血糖；固定就寢保持 7 小時左右睡眠。
+          </div>
+          <div class="ps-s-item" id="ps-card-B">
+            <div class="ps-s-head">
+              <span>B｜自我監測與聚餐對策</span>
+              <span class="ps-badge" id="ps-badge-B">☐ 可搭配</span>
+            </div>
+            每週至每日晨起量體重；設 SMART 目標與壓力替代方案；純數位減重 12 週 &lt;3% 須回診調整。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>肥胖與過重：防復胖重點與 7 天居家紀錄表</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>長期維持防復胖與主動回診警訊</span>
+          <span class="ps-block-sub">肥胖是慢性病，重在長期穩健維持</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>正確量腰圍 (WC-mid)</strong>：吐氣末測量最下肋骨下緣與骨盆上緣正中點；男 &lt; 90 cm、女 &lt; 80 cm、腰圍身高比 &lt; 0.5 為佳。</li>
+          <li><strong>減重停滯與用藥調整</strong>：第 6 個月常見代謝停滯；使用胰島素或磺醯脲類血糖藥若施行間歇性斷食，須先與醫師討論調藥防低血糖。</li>
+          <li><strong>營養不良／肌少警訊</strong>：若每月減重 ≥ 4 公斤或出現明顯頭暈、掉髮、握力變差、站立無力，請立即回診檢查營養與肌肉量。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>7 天居家體重、餐盤與運動紀錄表</span>
+          <span class="ps-block-sub">晨起空腹如廁後量測，下次回診請帶回討論</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:14%;">日期</th>
+              <th style="width:16%;">晨起體重 (kg)</th>
+              <th style="width:14%;">腰圍 (cm)</th>
+              <th style="width:18%;">211 餐盤／蛋白質</th>
+              <th style="width:20%;">今日運動 (有氧/阻力)</th>
+              <th style="width:18%;">自我覺察備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>第 1 天</td><td></td><td></td><td>☐ 早餐 ☐ 午 ☐ 晚</td><td>☐ 有氧___分 ☐ 阻力</td><td></td></tr>
+            <tr><td>第 2 天</td><td></td><td></td><td>☐ 早餐 ☐ 午 ☐ 晚</td><td>☐ 有氧___分 ☐ 阻力</td><td></td></tr>
+            <tr><td>第 3 天</td><td></td><td></td><td>☐ 早餐 ☐ 午 ☐ 晚</td><td>☐ 有氧___分 ☐ 阻力</td><td></td></tr>
+            <tr><td>第 4 天</td><td></td><td></td><td>☐ 早餐 ☐ 午 ☐ 晚</td><td>☐ 有氧___分 ☐ 阻力</td><td></td></tr>
+            <tr><td>第 5 天</td><td></td><td></td><td>☐ 早餐 ☐ 午 ☐ 晚</td><td>☐ 有氧___分 ☐ 阻力</td><td></td></tr>
+            <tr><td>第 6 天</td><td></td><td></td><td>☐ 早餐 ☐ 午 ☐ 晚</td><td>☐ 有氧___分 ☐ 阻力</td><td></td></tr>
+            <tr><td>第 7 天</td><td></td><td></td><td>☐ 早餐 ☐ 午 ☐ 晚</td><td>☐ 有氧___分 ☐ 阻力</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        出處：2026 台灣成人肥胖及肥胖相關併發症與疾病臨床照護指引（中華民國糖尿病學會暨 13 專科學會編著）。本單張僅供臨床衛教參考，請配合主治醫師與營養師評估執行。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function updateAssessment() {
+      const sex = document.getElementById("sexInput").value;
+      const h = parseFloat(document.getElementById("heightInput").value);
+      const w = parseFloat(document.getElementById("weightInput").value);
+      const wc = parseFloat(document.getElementById("waistInput").value);
+      const hasOrcd = document.getElementById("hasOrcdChk").checked;
+      const hasCkd = document.getElementById("hasCkdChk").checked;
+
+      document.getElementById("pillOrcd").classList.toggle("checked", hasOrcd);
+      document.getElementById("pillCkd").classList.toggle("checked", hasCkd);
+
+      document.getElementById("psHeight").textContent = !isNaN(h) && h > 0 ? h : "______";
+      document.getElementById("psWeight").textContent = !isNaN(w) && w > 0 ? w : "______";
+      document.getElementById("psWaist").textContent = !isNaN(wc) && wc > 0 ? wc : "______";
+
+      const resultEl = document.getElementById("assessmentResult");
+      const sc1 = document.getElementById("stageCard1");
+      const sc2 = document.getElementById("stageCard2");
+      const sc3 = document.getElementById("stageCard3");
+      sc1.classList.remove("is-active");
+      sc2.classList.remove("is-active");
+      sc3.classList.remove("is-active");
+
+      if (isNaN(h) || h < 100 || isNaN(w) || w < 30) {
+        resultEl.innerHTML = "請輸入身高與體重（可再補填腰圍與性別），系統將依 2026 指引即時計算 BMI、腰圍身高比 (WHtR)、減重目標與護肌蛋白質需求。";
+        document.getElementById("psBmi").textContent = "______（尚未計算）";
+        document.getElementById("psTarget5").textContent = "__________ kg（初步改善三高）";
+        document.getElementById("psTarget10").textContent = "__________ kg（護心護肝緩解）";
+        document.getElementById("psProtein").textContent = hasCkd
+          ? "約 0.8 g/kg/日（CKD 請依醫囑與營養師調整）"
+          : "1.2–1.6 g/kg（≥60 g；CKD 約 0.8 g/kg）";
+        return;
+      }
+
+      const hM = h / 100;
+      const bmi = w / (hM * hM);
+      const bmiStr = bmi.toFixed(1);
+
+      let bmiClass = "健康體位";
+      if (bmi < 18.5) bmiClass = "體重過輕";
+      else if (bmi < 24) bmiClass = "健康體位";
+      else if (bmi < 27) bmiClass = "過重 (24–26.9)";
+      else if (bmi < 30) bmiClass = "輕度肥胖 (27–29.9)";
+      else if (bmi < 35) bmiClass = "中度肥胖 (30–34.9)";
+      else bmiClass = "重度肥胖 (≥35)";
+
+      const whtr = !isNaN(wc) && wc > 0 ? wc / h : NaN;
+      const whtrStr = !isNaN(whtr) ? whtr.toFixed(2) : "未填";
+      let excessFatText = "請補填腰圍以確認脂肪是否過量";
+      let hasExcessFat = bmi >= 30;
+
+      if (!isNaN(wc) && wc > 0) {
+        const wcHigh = sex === "M" ? wc >= 90 : sex === "F" ? wc >= 80 : wc >= 80;
+        const whtrHigh = whtr >= 0.5;
+        if (bmi >= 30) {
+          excessFatText = "BMI ≥ 30 可直接確立肥胖診斷（WHtR " + whtrStr + "）";
+          hasExcessFat = true;
+        } else if (bmi >= 24) {
+          if (whtrHigh || (sex && wcHigh)) {
+            excessFatText = "腰圍或 WHtR (" + whtrStr + ") 達標 → 確認「過量脂肪堆積」";
+            hasExcessFat = true;
+          } else if (!sex && wc >= 80) {
+            excessFatText = "WHtR " + whtrStr + "（男性腰圍 ≥90 / 女性 ≥80 cm 為超標，請選生理性別確認）";
+            hasExcessFat = whtrHigh;
+          } else {
+            excessFatText = "腰圍與 WHtR (" + whtrStr + ") 皆未超標 → 依 2026 指引不診斷為肥胖（維持健康體位即可）";
+            hasExcessFat = false;
+          }
+        } else {
+          excessFatText = whtrHigh ? "BMI 未達過重但 WHtR ≥ 0.5，建議維持肌力與腰圍管理" : "腰圍身高比正常 (" + whtrStr + ")";
+        }
+      } else if (bmi >= 24 && bmi < 30) {
+        excessFatText = "BMI 落於 24–30 區間，請補填腰圍確認是否有過量脂肪";
+      }
+
+      let stageText = "非肥胖或維持期";
+      if (hasExcessFat) {
+        if (hasOrcd || hasCkd) {
+          stageText = "臨床期肥胖（第二／三期：已有併發症，建議積極減重 ≥ 5–10% 以上）";
+          sc2.classList.add("is-active");
+        } else {
+          stageText = "第一期肥胖（臨床前期：建議減重 5% 以上預防併發症）";
+          sc1.classList.add("is-active");
+        }
+      }
+
+      const t5Loss = (w * 0.05).toFixed(1);
+      const t5Weight = (w * 0.95).toFixed(1);
+      const t10Loss = (w * 0.1).toFixed(1);
+      const t10Weight = (w * 0.9).toFixed(1);
+
+      let proteinNote = "";
+      if (hasCkd) {
+        const ckdG = Math.round(w * 0.8);
+        proteinNote = "慢性腎臟病 (CKD) 建議約 <strong>" + ckdG + " g/日</strong>（約 0.8 g/kg，避免 &gt;1.3 g/kg，優先植物性蛋白質）";
+        document.getElementById("psProtein").textContent = "約 " + ckdG + " g/日（CKD 依醫囑約 0.8 g/kg）";
+      } else {
+        const pMin = Math.max(60, Math.round(w * 1.2));
+        const pMax = Math.max(60, Math.round(w * 1.6));
+        proteinNote = "每日建議 <strong>" + pMin + "–" + pMax + " g</strong>（1.2–1.6 g/kg，高齡至少 1.0–1.2 g/kg）";
+        document.getElementById("psProtein").textContent = pMin + "–" + pMax + " g/日（1.2–1.6 g/kg）";
+      }
+
+      resultEl.innerHTML =
+        "<div><strong>BMI：" + bmiStr + " kg/m²</strong>（" + bmiClass + "）｜<strong>WHtR：" + whtrStr + "</strong></div>" +
+        "<div style='margin-top:4px;'><strong>過量脂肪與分期判讀：</strong>" + excessFatText + "；" + stageText + "</div>" +
+        "<div style='margin-top:4px;'><strong>階段減重目標：</strong>先減 5% → <strong>" + t5Weight + " kg</strong>（減 " + t5Loss + " kg）；進階 10% → <strong>" + t10Weight + " kg</strong>（減 " + t10Loss + " kg），建議每週穩健減 0.5–1 kg。</div>" +
+        "<div style='margin-top:4px;'><strong>飲食熱量與蛋白質：</strong>每日比維持熱量少 500–750 大卡；" + proteinNote + "。</div>";
+
+      document.getElementById("psBmi").textContent = bmiStr + "（" + bmiClass + "）／ WHtR " + whtrStr;
+      document.getElementById("psTarget5").textContent = t5Weight + " kg（減少 " + t5Loss + " kg）";
+      document.getElementById("psTarget10").textContent = t10Weight + " kg（減少 " + t10Loss + " kg）";
+    }
+
+    function toggleGoal(letter) {
+      const chk = document.getElementById("chk-" + letter);
+      const screenCard = document.getElementById("card-" + letter);
+      const printCard = document.getElementById("ps-card-" + letter);
+      const printBadge = document.getElementById("ps-badge-" + letter);
+
+      const isSelected = chk.checked;
+      screenCard.classList.toggle("selected", isSelected);
+      printCard.classList.toggle("ps-priority", isSelected);
+      printBadge.textContent = isSelected ? "☑ 優先執行" : "☐ 可搭配";
+
+      const totalSelected = ["D", "P", "A", "R", "S", "B"].filter(
+        (k) => document.getElementById("chk-" + k).checked
+      ).length;
+      document.getElementById("selectedCountChip").textContent = "已選 " + totalSelected + " / 6 項生活處方";
+    }
+
+
+    initScrollSpy();
+  </script>
+</body>
+</html>

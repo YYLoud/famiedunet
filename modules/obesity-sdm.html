@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>肥胖與過重藥物治療醫病共享決策 (SDM)｜2026 台灣成人肥胖臨床照護指引</title>
+  <style>
+    :root {
+      --primary: #075985;
+      --primary-dark: #0C4A6E;
+      --primary-soft: #F0F9FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(7, 89, 133, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(7, 89, 133, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #0369A1 60%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 110px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .box h4 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.91rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 5px;
+    }
+
+    .dim-pill {
+      background: var(--primary-soft);
+      border: 1px solid #BAE6FD;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.87rem;
+    }
+
+    .dim-pill strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 3px;
+      font-size: 0.94rem;
+    }
+
+    /* 核取方塊膠囊群組 */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.89rem;
+      font-weight: 600;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .check-item.warn-item.checked {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #7F1D1D;
+    }
+
+    .match-banner {
+      margin-top: 12px;
+      background: var(--primary-soft);
+      border: 1.5px solid #7DD3FC;
+      border-left: 5px solid var(--primary);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.91rem;
+    }
+
+    /* 藥物比較卡片 */
+    .med-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .med-card {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .med-card.matched {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(7, 89, 133, 0.14);
+      background: #F8FCFF;
+    }
+
+    .med-card.picked {
+      border-color: var(--lifestyle);
+      border-width: 2px;
+    }
+
+    .med-card.contra {
+      border-color: var(--danger);
+      background: #FFF9F9;
+    }
+
+    .med-top-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .med-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .med-cost-badge {
+      display: inline-block;
+      background: #F1F5F9;
+      color: #0F172A;
+      border: 1px solid #94A3B8;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .med-match-badge {
+      display: none;
+      background: var(--ok-soft);
+      color: #14532D;
+      border: 1px solid #15803D;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .med-card.matched .med-match-badge {
+      display: inline-block;
+    }
+
+    .med-contra-badge {
+      display: none;
+      background: var(--danger-soft);
+      color: #7F1D1D;
+      border: 1px solid var(--danger);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .med-card.contra .med-contra-badge {
+      display: inline-block;
+    }
+
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 10px;
+      background: #FFFFFF;
+    }
+
+    .cmp-table th,
+    .cmp-table td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cmp-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .med-card h3 {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .med-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .med-card p {
+      margin: 0 0 5px;
+      font-size: 0.87rem;
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.87rem;
+      user-select: none;
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .med-card.picked .goal-toggle {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* 生活護肌卡片 */
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 11px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      background: #FAFFFE;
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.12);
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .s-card h4 {
+      margin: 0 0 4px;
+      color: var(--lifestyle);
+      font-size: 0.98rem;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 9pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 6pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 2pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 4pt 9pt;
+      font-size: 11pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 13pt;
+      color: var(--primary);
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 14.5pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.8pt;
+      line-height: 1.4;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .ps-table tr.ps-row-priority {
+      background: #EFF6FF;
+      outline: 2pt solid #000000;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.5pt;
+      line-height: 1.45;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: center;
+      height: 31pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 25pt;
+    }
+
+    .ps-list {
+      margin: 4pt 0 0;
+      padding-left: 18pt;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+
+    .ps-list li {
+      margin-bottom: 3pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 10.5pt;
+      color: #1F2937;
+      margin-top: 6pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .btn-print {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .btn-home {
+        width: auto;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2, .grid-3, .grid-4, .check-grid, .med-grid, .life-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>肥胖藥物 SDM</h2>
+          <span>2026 台灣成人肥胖指引</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec-1" data-section="sec-1">① 時機與共病配對</a>
+          <a class="nav-link" href="#sec-2" data-section="sec-2">② 台灣藥物全比較</a>
+          <a class="nav-link" href="#sec-3" data-section="sec-3">③ 偏好與禁忌初檢</a>
+          <a class="nav-link lifestyle-link" href="#sec-4" data-section="sec-4">④ ★ 必搭護肌生活</a>
+          <a class="nav-link" href="#sec-5" data-section="sec-5">⑤ 3–6 月檢核與維持</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
+          <a class="btn btn-home" href="glp1-guide.html">→ GLP-1 腸泌素衛教</a>
+          <a class="btn btn-home" href="glp1-efficacy.html">→ 減重效果與劑量</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">2026 台灣成人肥胖臨床照護指引｜醫病共享決策 (SDM)</span>
+        <h1>肥胖與過重：藥物治療選項與共同決策輔助工具</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">以「併發症實證＋個人偏好」共同選藥</div>
+          <div class="kpi-pill">所有藥物須搭配生活型態與護肌訓練</div>
+          <div class="kpi-pill">穩定劑量 3–6 月檢核：減重 ≥ 5%</div>
+        </div>
+      </section>
+
+      <!-- ① 治療原則與 Step 1 共病配對 -->
+      <article id="sec-1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 藥物治療前提與啟動時機（SDM 步驟一）</h2>
+          <span class="tag">共病配對</span>
+        </div>
+        <p>肥胖藥物是協助調節大腦食慾訊號與代謝的醫療工具，<strong>必須以飲食、運動與行為介入為基礎</strong>，並應同時檢視現有用藥能否停用或替換會造成增重的藥物。選擇藥物前，醫病會一起評估四大維度：</p>
+        <div class="grid-4">
+          <div class="dim-pill"><strong>1. 合併症實證</strong>是否具備心、腎、肝、睡眠呼吸中止等保護適應症</div>
+          <div class="dim-pill"><strong>2. 預期減重幅度</strong>依個人目標需要 5–10% 或 15–25% 降幅</div>
+          <div class="dim-pill"><strong>3. 費用與可近性</strong>相對費用等級（$ 至 $$$）與長期負擔能力</div>
+          <div class="dim-pill"><strong>4. 偏好與安全性</strong>口服或注射接受度、副作用耐受與禁忌症</div>
+        </div>
+
+        <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">步驟一：請勾選您目前合併的健康狀況（預設皆未勾選，系統會自動標示實證契合藥物）：</p>
+        <div class="check-grid" id="orcdGrid">
+          <label class="check-item"><input type="checkbox" id="orcd-t2dm" onchange="updateSdm()" /><span>第 2 型糖尿病 (T2DM)</span></label>
+          <label class="check-item"><input type="checkbox" id="orcd-predm" onchange="updateSdm()" /><span>糖尿病前期（空腹血糖／HbA1c 偏高）</span></label>
+          <label class="check-item"><input type="checkbox" id="orcd-cvd" onchange="updateSdm()" /><span>已確診心血管疾病（冠心病、中風、周邊動脈）</span></label>
+          <label class="check-item"><input type="checkbox" id="orcd-hfpef" onchange="updateSdm()" /><span>心衰竭（特別是保留射出分率 HFpEF）</span></label>
+          <label class="check-item"><input type="checkbox" id="orcd-mash" onchange="updateSdm()" /><span>脂肪肝併中重度肝纖維化 (MASH F2–F3)</span></label>
+          <label class="check-item"><input type="checkbox" id="orcd-osa" onchange="updateSdm()" /><span>中重度阻塞性睡眠呼吸中止症 (OSA)</span></label>
+          <label class="check-item"><input type="checkbox" id="orcd-ckd" onchange="updateSdm()" /><span>慢性腎臟病 (CKD) 或蛋白尿</span></label>
+          <label class="check-item"><input type="checkbox" id="orcd-oa" onchange="updateSdm()" /><span>膝部退化性關節炎 (OA)</span></label>
+          <label class="check-item"><input type="checkbox" id="orcd-emotional" onchange="updateSdm()" /><span>情緒性進食、暴食傾向或伴隨憂鬱</span></label>
+          <label class="check-item"><input type="checkbox" id="orcd-budget" onchange="updateSdm()" /><span>希望純口服（不敢打針）或優先考量預算</span></label>
+          <label class="check-item warn-item"><input type="checkbox" id="orcd-ocp" onchange="updateSdm()" /><span>⚠ 正在服用口服避孕藥（育齡女性特別評估）</span></label>
+        </div>
+
+        <div class="match-banner" id="matchBanner">
+          尚未勾選共病條件。勾選上方項目後，這裡會依 2026 台灣指引與台灣衛福部 (TFDA) 核准適應症提示優先考慮的選項。
+        </div>
+      </article>
+
+      <!-- ② 台灣現有藥物比較 (SDM 步驟二) -->
+      <article id="sec-2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 台灣現有減重藥物完整比較（SDM 步驟二）</h2>
+          <span class="tag">選項比較</span>
+        </div>
+        <div class="callout-info" style="margin-top:0;">
+          <strong>相對費用圖例（依 2026 指引通用標準，實際金額依各醫療院所與劑量而異）：</strong>
+          <code>$</code> 較低自費負擔 ｜ <code>$$</code> 中等自費負擔 ｜ <code>$$$</code> 較高自費負擔。減重藥物目前多屬自費處方。
+        </div>
+
+        <div class="med-grid">
+          <!-- Tirzepatide -->
+          <div class="med-card" id="med-tirz">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">每週 1 次注射</span>
+                <span class="med-cost-badge">費用：$$–$$$</span>
+                <span class="med-match-badge">★ 符合您的共病實證</span>
+                <span class="med-contra-badge">⚠ 須留意禁忌條件</span>
+              </div>
+              <h3>Tirzepatide（猛健樂 Mounjaro）</h3>
+              <div class="med-meta">雙重 GIP + GLP-1 促效劑｜試驗平均減重 15–21%（可達 15–25%）</div>
+              <p><strong>2026 TFDA 核准與實證：</strong>T2DM 控糖、體重控制、<strong>中重度 OSA（BMI ≥ 30）</strong>；具備強效降糖、改善心衰竭 HFpEF、MASLD/MASH 與 CKD 蛋白尿實證。</p>
+              <p><strong>常見注意：</strong>初期噁心、腹瀉或便秘（逐步調高劑量可緩解）；禁用於 MEN2／甲狀腺髓質癌及孕期（備孕前至少停藥 1 個月）。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-tirz" onchange="updateSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+
+          <!-- Semaglutide 針劑 -->
+          <div class="med-card" id="med-sema-inj">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">每週 1 次注射</span>
+                <span class="med-cost-badge">費用：$$</span>
+                <span class="med-match-badge">★ 符合您的共病實證</span>
+                <span class="med-contra-badge">⚠ 須留意禁忌條件</span>
+              </div>
+              <h3>Semaglutide 針劑（週纖達 Wegovy／胰妥讚 Ozempic）</h3>
+              <div class="med-meta">GLP-1 受體促效劑｜試驗平均減重 12–15%（可達 15–25%）</div>
+              <p><strong>2026 TFDA 核准與實證：</strong><strong>週纖達</strong>具成人及 ≥ 12 歲體重控制、<strong>CVD 降心血管事件（BMI ≥ 27）</strong>、<strong>HFpEF（BMI ≥ 30）</strong>、<strong>F2–F3 MASH 肝纖維化</strong>；<strong>胰妥讚</strong>具 T2DM、降 MACE、T2DM 併 CKD 腎保護與周邊動脈 PAD 實證；另有膝關節炎減痛證據。</p>
+              <p><strong>常見注意：</strong>腸胃不適、膽結石警訊；禁用於 MEN2／甲狀腺髓質癌及孕期（備孕前至少停藥 2 個月）；T2DM 者初期須追蹤視網膜。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-sema-inj" onchange="updateSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+
+          <!-- Semaglutide 口服 -->
+          <div class="med-card" id="med-sema-oral">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">每日 1 次空腹口服</span>
+                <span class="med-cost-badge">費用：依適應症</span>
+                <span class="med-match-badge">★ 符合您的共病實證</span>
+                <span class="med-contra-badge">⚠ 須留意禁忌條件</span>
+              </div>
+              <h3>Semaglutide 口服錠（瑞倍適 Rybelsus）</h3>
+              <div class="med-meta">口服 GLP-1 受體促效劑｜14 mg 約減重 3–5%</div>
+              <p><strong>2026 TFDA 核准與實證：</strong>核准於 <strong>T2DM 控糖</strong>與高心血管風險 T2DM 降心血管事件。<strong>（注意：目前台灣尚未核准單純減重適應症）</strong>。</p>
+              <p><strong>常見注意：</strong>須晨起空腹配 ≤ 120 mL 少量白開水整顆吞服，並等至少 30 分鐘才可進食或服他藥；其餘安全禁忌同 GLP-1 RA。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-sema-oral" onchange="updateSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+
+          <!-- Liraglutide -->
+          <div class="med-card" id="med-lira">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">每日 1 次注射</span>
+                <span class="med-cost-badge">費用：中等</span>
+                <span class="med-match-badge">★ 符合您的共病實證</span>
+                <span class="med-contra-badge">⚠ 須留意禁忌條件</span>
+              </div>
+              <h3>Liraglutide（善纖達 Saxenda）</h3>
+              <div class="med-meta">GLP-1 受體促效劑（3.0 mg）｜試驗平均減重 6–8%</div>
+              <p><strong>2026 TFDA 核准與實證：</strong>體重控制；臨床研究具延緩糖尿病前期進展及第 2 型糖尿病心血管保護實證，屬替代選項之一。</p>
+              <p><strong>常見注意：</strong>需每日皮下注射；腸胃副作用、禁用於 MEN2／甲狀腺髓質癌與懷孕期。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-lira" onchange="updateSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+
+          <!-- Naltrexone / Bupropion -->
+          <div class="med-card" id="med-nb">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">每日口服</span>
+                <span class="med-cost-badge">費用：$</span>
+                <span class="med-match-badge">★ 符合您的共病實證</span>
+                <span class="med-contra-badge">⚠ 須留意禁忌條件</span>
+              </div>
+              <h3>Naltrexone / Bupropion（康纖芙 Contrave）</h3>
+              <div class="med-meta">中樞食慾與獎賞路徑調控｜試驗平均減重 5–6%（可達 5–10%）</div>
+              <p><strong>適合族群：</strong>伴隨<strong>情緒性進食、暴食、衝動想吃或憂鬱傾向</strong>，以及希望純口服、重視預算者；T2DM 患者可額外略降糖化血色素（無明顯 MACE 保護實證）。</p>
+              <p><strong>重要禁忌：</strong><strong>未控制高血壓、癲癇病史、併用鴉片類止痛藥、不穩定心血管疾病或洗腎族群禁用</strong>；常見副作用為噁心、便秘、失眠、心率或血壓上升。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-nb" onchange="updateSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+
+          <!-- Orlistat -->
+          <div class="med-card" id="med-orli">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">隨餐每日 3 次口服</span>
+                <span class="med-cost-badge">費用：$</span>
+                <span class="med-match-badge">★ 符合您的共病實證</span>
+                <span class="med-contra-badge">⚠ 須留意禁忌條件</span>
+              </div>
+              <h3>Orlistat（羅氏鮮 Xenical 等）</h3>
+              <div class="med-meta">胃腸道脂肪酶抑制劑（減少約 30% 脂肪吸收）｜平均減重 3–5%（可達 5–10%）</div>
+              <p><strong>適合族群：</strong>需避開中樞神經作用、高齡、多重用藥、重視長期安全性或低預算者；可降低糖尿病前期進展風險 37%（無大型心血管預後試驗）。</p>
+              <p><strong>重要注意：</strong>油便、急便（配合低脂飲食可減少）；可能缺乏脂溶性維生素 A/D/E/K（須與服藥間隔補充）；影響甲狀腺素與部分免疫藥吸收；<strong>高草酸尿／腎結石風險（CKD 或洗腎慎用）</strong>；孕期禁用。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-orli" onchange="updateSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="callout-info" style="margin-top:12px;">
+          <strong>週纖達 (Semaglutide) vs. 猛健樂 (Tirzepatide) 快速對決表：</strong>
+          「在醫學上沒有絕對最好，只有最適合您生活型態與健康狀況的選擇。」（註：兩類腸泌素通常在 <strong>60–72 週</strong>達最佳減重效果，且非糖尿病族群平均減重幅度通常比糖友高出約 5% 以上）
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th style="width:24%;">比較項目</th>
+                <th style="width:38%;">週纖達 Wegovy（Semaglutide）</th>
+                <th style="width:38%;">猛健樂 Mounjaro（Tirzepatide）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>適用年齡與機轉</strong></td>
+                <td><strong>≥ 12 歲</strong>；GLP-1 單一促效劑（與人體腸泌素相似度 <strong>94%</strong>）</td>
+                <td><strong>≥ 18 歲</strong>；GIP + GLP-1 雙重促效劑（相似度 <strong>52%</strong>）</td>
+              </tr>
+              <tr>
+                <td><strong>劑型、半衰期與針頭</strong></td>
+                <td>每週針劑（半衰期 7 天，<strong>附 4 支針頭</strong>）；另有同成分口服藥（僅核准 T2DM）</td>
+                <td>僅每週針劑（半衰期 5 天，<strong>無附針頭須另領</strong>）</td>
+              </tr>
+              <tr>
+                <td><strong>注射部位反應率</strong></td>
+                <td>較低（<strong>約 0.3%</strong>），皮膚較敏感者較友善</td>
+                <td>較常見（<strong>約 8.6%</strong>），多為輕微短暫局部紅腫</td>
+              </tr>
+              <tr>
+                <td><strong>口服避孕藥影響</strong></td>
+                <td><strong>預計無影響</strong>（適合使用口服避孕藥之育齡女性）</td>
+                <td><strong>可能降低避孕效果</strong>（起始／加量後 4 週須額外阻隔避孕）</td>
+              </tr>
+              <tr>
+                <td><strong>獨有器官保護亮點</strong></td>
+                <td>降心血管 MACE（BMI ≥27）、心衰竭 HFpEF、F2–F3 MASH 肝纖維化、CKD、膝 OA、PAD</td>
+                <td>核准<strong>中重度 OSA（BMI ≥30）</strong>，雙重機制具較強減重與糖化血色素降幅</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-warn">
+          <strong>其他藥物與侵入性治療參考（供完整比較）：</strong>
+          <ul class="compact-list" style="margin-top:4px;">
+            <li><strong>Phentermine / Topiramate</strong>（減重 8–10%）：<strong>台灣尚未核准上市</strong>，請勿私下購買水貨或代購。</li>
+            <li><strong>胃內水球 (IGB)</strong>：6–12 個月減重 10–15%（費用 <code>$$</code>），不建議用於嚴重胃食道逆流；<strong>內視鏡胃袖狀整型術 (ESG)</strong>：減重 15–20%（費用 <code>$$$</code>）。</li>
+            <li><strong>代謝減重手術（縮胃／胃繞道）</strong>：減重 25–40%；台灣健保給付門檻為 <strong>BMI ≥ 37.5</strong> 或 <strong>BMI ≥ 32.5 併高危險併發症</strong>，且須經減重門診與飲食運動治療滿半年、年齡 20–65 歲並完成身心科評估（符合健保 <code>$$</code>／自費 <code>$$$</code>）。</li>
+            <li><strong>胃內肉毒桿菌素注射</strong>：2026 台灣指引明確<strong>建議不使用</strong>（缺乏實證且未獲核准）。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ③ 偏好權衡與禁忌初檢 (SDM 步驟三) -->
+      <article id="sec-3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 安全禁忌初檢與個人價值偏好（SDM 步驟三）</h2>
+          <span class="tag">釐清在意的事</span>
+        </div>
+
+        <p style="margin:0 0 4px; font-weight:700; color:var(--danger);">1. 藥物安全禁忌先確認（若有以下情況請勾選，系統會自動標紅提醒）：</p>
+        <div class="check-grid">
+          <label class="check-item warn-item"><input type="checkbox" id="safe-preg" onchange="updateSdm()" /><span>目前懷孕中，或近期 1–2 個月計畫備孕</span></label>
+          <label class="check-item warn-item"><input type="checkbox" id="safe-mtc" onchange="updateSdm()" /><span>個人或家族有甲狀腺髓質癌 (MTC) 或 MEN 2 病史</span></label>
+          <label class="check-item warn-item"><input type="checkbox" id="safe-htn-seizure" onchange="updateSdm()" /><span>未控制之高血壓、曾有癲癇或併用鴉片類止痛藥</span></label>
+          <label class="check-item warn-item"><input type="checkbox" id="safe-stone" onchange="updateSdm()" /><span>曾反覆腎結石、嚴重慢性腎臟病或正使用洗腎治療</span></label>
+        </div>
+        <div class="callout-danger" id="safetyBanner" style="display:none;"></div>
+
+        <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">2. 您在選擇治療時最在意哪些考量？（可複選）：</p>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" id="pref-efficacy" onchange="updateSdm()" /><span>希望能達到較明顯減重（≥ 10–15% 以上）</span></label>
+          <label class="check-item"><input type="checkbox" id="pref-organ" onchange="updateSdm()" /><span>優先考量心臟、腎臟、脂肪肝或呼吸中止保護</span></label>
+          <label class="check-item"><input type="checkbox" id="pref-oral" onchange="updateSdm()" /><span>害怕打針，希望先了解口服藥物選項</span></label>
+          <label class="check-item"><input type="checkbox" id="pref-weekly" onchange="updateSdm()" /><span>可以接受每週 1 次微針注射，追求便利性</span></label>
+          <label class="check-item"><input type="checkbox" id="pref-cost" onchange="updateSdm()" /><span>非常在意自費負擔，想從較低費用 ($) 評估</span></label>
+          <label class="check-item"><input type="checkbox" id="pref-craving" onchange="updateSdm()" /><span>容易因壓力嘴饞、情緒性進食或停不下食慾</span></label>
+        </div>
+
+        <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">3. 了解各選項後，您目前的初步意向是？（單選）：</p>
+        <div class="check-grid">
+          <label class="check-item"><input type="radio" name="decisionRadio" value="考慮啟動或討論減重藥物" onchange="updateSdm()" /><span>傾向進一步與醫師討論並評估合適的減重藥物</span></label>
+          <label class="check-item"><input type="radio" name="decisionRadio" value="先強化飲食與運動 3–6 個月再評估" onchange="updateSdm()" /><span>想先強化非藥物飲食與運動 3–6 個月後再評估</span></label>
+          <label class="check-item"><input type="radio" name="decisionRadio" value="想同時了解內視鏡或減重手術條件" onchange="updateSdm()" /><span>想同時了解內視鏡治療或代謝減重手術條件</span></label>
+          <label class="check-item"><input type="radio" name="decisionRadio" value="帶回資料與家人充分討論後再決定" onchange="updateSdm()" /><span>需要帶回衛教單與家人討論，下次門診再決定</span></label>
+        </div>
+      </article>
+
+      <!-- ④ ★ 非藥物護肌基礎 (翡翠綠) -->
+      <article id="sec-4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 用藥期間必搭的非藥物護肌基礎</h2>
+          <span class="tag lifestyle">不掉肌肉防復胖</span>
+        </div>
+        <p style="margin-top:0;">無論選擇哪一種藥物，研究顯示若未搭配足夠蛋白質與肌力訓練，減重過程中約有 20–30% 可能來自寶貴的肌肉流失。請勾選您願意同步執行的護肌基礎：</p>
+
+        <div class="life-grid">
+          <div class="s-card" id="lifeCard-P">
+            <div>
+              <h4>P｜每日足量蛋白質（1.2–1.6 g/kg）</h4>
+              <p style="margin:0; font-size:0.89rem;">胃口變小時每餐「先吃豆魚蛋肉」，至少 ≥ 60 g/日（慢性腎臟病 CKD 例外，須依醫囑約 0.8 g/kg）。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-P" onchange="toggleLife('P')" /><span>我願意優先落實</span></label>
+          </div>
+          <div class="s-card" id="lifeCard-R">
+            <div>
+              <h4>R｜每週 ≥ 2 天阻力肌力訓練</h4>
+              <p style="margin:0; font-size:0.89rem;">深蹲、彈力帶、啞鈴或重訓機鍛鍊大肌群，給身體「保留肌肉、專注減脂」的生理訊號。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-R" onchange="toggleLife('R')" /><span>我願意優先落實</span></label>
+          </div>
+          <div class="s-card" id="lifeCard-A">
+            <div>
+              <h4>A｜每週 150–300 分鐘規律有氧</h4>
+              <p style="margin:0; font-size:0.89rem;">快走、游泳、固定腳踏車等中強度運動，提升心肺功能並協助維持期不復胖。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-A" onchange="toggleLife('A')" /><span>我願意優先落實</span></label>
+          </div>
+          <div class="s-card" id="lifeCard-M">
+            <div>
+              <h4>M｜每週量體重與副作用回報</h4>
+              <p style="margin:0; font-size:0.89rem;">記錄體重、飲食份量與腸胃反應；若每月掉重 ≥ 4 kg 或吃不下須提前回診微調劑量。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-M" onchange="toggleLife('M')" /><span>我願意優先落實</span></label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ⑤ 療效檢核與長期管理 (SDM 步驟四) -->
+      <article id="sec-5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 3–6 個月療效檢核與長期維持觀念（SDM 步驟四）</h2>
+          <span class="tag">共同追蹤計畫</span>
+        </div>
+        <div class="grid-3">
+          <div class="box">
+            <h4>3–6 個月關鍵檢核點</h4>
+            <p style="margin:0; font-size:0.88rem;">達到穩定治療劑量後 <strong>3–6 個月</strong>：若體重減輕 <strong>≥ 5%</strong> 且耐受良好，可繼續並定期追蹤共病；若 <strong>&lt; 5%</strong>，須檢視生活執行度並與醫師調整劑量、換藥或討論合併方案。</p>
+          </div>
+          <div class="box">
+            <h4>「最適劑量」優於最高劑量</h4>
+            <p style="margin:0; font-size:0.88rem;">減重治療不一定非得用到仿單最高劑量，應以「<strong>身體可耐受、無過度噁心且能穩定達標</strong>」的劑量作為長期目標。</p>
+          </div>
+          <div class="box">
+            <h4>長期管理與停藥復胖風險</h4>
+            <p style="margin:0; font-size:0.88rem;">大型臨床試驗（STEP-4、SURMOUNT-4）顯示，突然停藥後食慾荷爾蒙反彈常導致顯著體重回升。有效且安全時建議長期管理，勿自行貿然停藥。</p>
+          </div>
+        </div>
+
+        <div class="callout-info" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <span><strong>準備好進診間討論了嗎？</strong>點擊列印可帶出您勾選的共病、偏好與想討論的藥物清單。</span>
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據《2026 台灣成人肥胖及肥胖相關併發症與疾病臨床照護指引》與 2026 年台灣衛福部 (TFDA) 核准適應症編製｜本工具僅供醫病溝通輔助，實際處方與劑量須由醫師臨床評估後開立。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="A4 肥胖藥物 SDM 決策紀錄單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">肥胖藥物治療醫病共享決策 (SDM) 紀錄單</h1>
+          <div class="ps-sub">依據 2026 台灣成人肥胖臨床照護指引｜通用衛教與決策單（第 1 頁／共 2 頁）</div>
+        </div>
+        <div class="ps-target-box">
+          穩定劑量 3–6 月檢核<br />
+          <strong>目標減重 ≥ 5%</strong>
+        </div>
+      </header>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、我的共病狀況、安全初檢與偏好摘要</span>
+          <span class="ps-block-sub">診間與醫師核對用</span>
+        </div>
+        <div style="font-size:11.5pt; line-height:1.5;">
+          <div><strong>已勾選共病 (ORCD)：</strong><span id="psOrcdSummary">尚未勾選（可手寫補充：___________________________）</span></div>
+          <div><strong>安全禁忌初檢：</strong><span id="psSafeSummary">未勾選禁忌警訊（仍須由醫師確認甲狀腺病史、孕期、血壓與腎結石史）</span></div>
+          <div><strong>最在意的治療考量：</strong><span id="psPrefSummary">尚未勾選（減重幅度／器官保護／口服或注射／費用負擔）</span></div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>二、台灣核准減重藥物精要比較（☑ 為本次優先討論選項）</span>
+          <span class="ps-block-sub">費用：$ 較低 ｜ $$ 中等 ｜ $$$ 較高</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:8%;">討論</th>
+              <th style="width:23%;">藥名（商品名）</th>
+              <th style="width:13%;">用法／費用</th>
+              <th style="width:12%;">平均減重</th>
+              <th style="width:44%;">2026 TFDA 核心實證與重點注意</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="ps-row-tirz">
+              <td id="ps-chk-tirz">☐</td>
+              <td><strong>Tirzepatide</strong><br />猛健樂 Mounjaro</td>
+              <td>每週 1 次針<br />$$–$$$</td>
+              <td>15–21%</td>
+              <td>T2DM、體重控制、<strong>中重度 OSA</strong>；HFpEF/MASH/蛋白尿實證。禁 MEN2/MTC；<strong>可能降口服避孕藥效</strong>；孕前停 ≥1 月。</td>
+            </tr>
+            <tr id="ps-row-sema-inj">
+              <td id="ps-chk-sema-inj">☐</td>
+              <td><strong>Semaglutide 針劑</strong><br />週纖達／胰妥讚</td>
+              <td>每週 1 次針<br />$$</td>
+              <td>12–15%</td>
+              <td>週纖達：體重控制、<strong>降 MACE、HFpEF、F2–F3 MASH</strong>；胰妥讚：T2DM 降 MACE、CKD、PAD。孕前停 ≥2 月。</td>
+            </tr>
+            <tr id="ps-row-sema-oral">
+              <td id="ps-chk-sema-oral">☐</td>
+              <td><strong>Semaglutide 口服</strong><br />瑞倍適 Rybelsus</td>
+              <td>每日空腹口服<br />依適應症</td>
+              <td>3–5%</td>
+              <td>TFDA 核准 T2DM 控糖與高風險降 MACE（<strong>台灣目前未核准單純減重</strong>）。需空腹等 30 分鐘。</td>
+            </tr>
+            <tr id="ps-row-lira">
+              <td id="ps-chk-lira">☐</td>
+              <td><strong>Liraglutide</strong><br />善纖達 Saxenda</td>
+              <td>每日 1 次針<br />中等</td>
+              <td>6–8%</td>
+              <td>體重控制，具延緩糖尿病前期及 T2DM 心血管保護實證。需每日注射；禁 MEN2/MTC 與孕期。</td>
+            </tr>
+            <tr id="ps-row-nb">
+              <td id="ps-chk-nb">☐</td>
+              <td><strong>Naltrexone / Bupropion</strong><br />康纖芙 Contrave</td>
+              <td>每日口服<br />$</td>
+              <td>5–6%</td>
+              <td>適合情緒性進食、暴食、預算考量。<strong>禁未控制高血壓、癲癇、鴉片止痛藥、不穩定 CVD 或洗腎</strong>。</td>
+            </tr>
+            <tr id="ps-row-orli">
+              <td id="ps-chk-orli">☐</td>
+              <td><strong>Orlistat</strong><br />羅氏鮮 Xenical 等</td>
+              <td>隨餐每日 3 次<br />$</td>
+              <td>3–5%</td>
+              <td>適合避開中樞作用／高預算敏感者。注意油便、補充脂溶性維生素、<strong>腎結石／CKD 慎用</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>肥胖藥物治療 SDM：決定紀錄、護肌基礎與回診追蹤</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>三、我的初步決定與想問醫師的問題</span>
+          <span class="ps-block-sub">初步意向：<span id="psDecisionText">____________________</span></span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>SDM 核心共識：</strong>醫學上沒有絕對最好，只有最適合您生活型態的選擇；腸泌素通常在 <strong>60–72 週</strong>達最佳減重效果。</li>
+          <li><strong>確認劑量與療效目標：</strong>我們討論的治療方式／起始劑量為：______________________（預計 3–6 月檢核減重 ≥ 5%）。</li>
+          <li><strong>我最想確認的問題（如與目前慢箋交互作用、預算、副作用應對）：</strong><br />
+            _________________________________________________________________________________________
+          </li>
+        </ul>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>四、★ 用藥期間必搭的護肌生活承諾（粗框☑為優先實行）</span>
+          <span class="ps-block-sub">保住肌肉、預防停藥後復胖</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-life-P"><strong><span id="ps-life-badge-P">☐</span> P｜足量蛋白質：</strong>每日 1.2–1.6 g/kg（≥60 g；CKD 依醫囑約 0.8 g/kg），每餐先吃蛋白質。</div>
+          <div class="ps-s-item" id="ps-life-R"><strong><span id="ps-life-badge-R">☐</span> R｜每週 ≥ 2 天阻力：</strong>深蹲、彈力帶或器械重訓，防止減重期肌肉流失。</div>
+          <div class="ps-s-item" id="ps-life-A"><strong><span id="ps-life-badge-A">☐</span> A｜每週 150–300 分有氧：</strong>快走、游泳、腳踏車，維持期朝 200–300 分鐘邁進。</div>
+          <div class="ps-s-item" id="ps-life-M"><strong><span id="ps-life-badge-M">☐</span> M｜自我監測與警訊：</strong>每月減重 ≥ 4 kg、持續劇烈腹痛／嘔吐或備孕計畫，請主動回診。</div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>五、用藥與體重門診追蹤紀錄表</span>
+          <span class="ps-block-sub">建議不可自行突然停藥，定期檢核調整最適劑量</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:15%;">回診日期</th>
+              <th style="width:15%;">體重 / 腰圍</th>
+              <th style="width:24%;">目前治療方案與劑量</th>
+              <th style="width:26%;">副作用／肌力／飲食狀況</th>
+              <th style="width:20%;">下次檢核重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>初診討論</td><td>____ kg / ____ cm</td><td></td><td></td><td></td></tr>
+            <tr><td>第 1 個月</td><td>____ kg / ____ cm</td><td></td><td></td><td></td></tr>
+            <tr><td>第 3 個月</td><td>____ kg / ____ cm</td><td></td><td></td><td>☐ 檢核 ≥5% 達標</td></tr>
+            <tr><td>第 6 個月</td><td>____ kg / ____ cm</td><td></td><td></td><td>☐ 維持／調整方案</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        出處：2026 台灣成人肥胖及肥胖相關併發症與疾病臨床照護指引（中華民國糖尿病學會暨 13 專科學會編著）。註：Phentermine/Topiramate 及胃內肉毒注射於台灣尚未核准或指引不建議使用。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const ORCD_LABELS = {
+      t2dm: "第 2 型糖尿病",
+      predm: "糖尿病前期",
+      cvd: "心血管疾病",
+      hfpef: "心衰竭 (HFpEF)",
+      mash: "脂肪肝 MASH F2–F3",
+      osa: "中重度睡眠呼吸中止 (OSA)",
+      ckd: "慢性腎臟病 (CKD)",
+      oa: "膝退化性關節炎",
+      emotional: "情緒性進食／暴食／憂鬱",
+      budget: "偏好口服／預算優先",
+      ocp: "正在服用口服避孕藥"
+    };
+
+    const ORCD_TO_MEDS = {
+      t2dm: ["tirz", "sema-inj", "sema-oral", "lira"],
+      predm: ["tirz", "sema-inj", "lira", "orli"],
+      cvd: ["sema-inj", "sema-oral", "lira"],
+      hfpef: ["tirz", "sema-inj"],
+      mash: ["tirz", "sema-inj"],
+      osa: ["tirz", "sema-inj"],
+      ckd: ["tirz", "sema-inj"],
+      oa: ["sema-inj", "tirz"],
+      emotional: ["nb"],
+      budget: ["nb", "orli", "sema-oral"],
+      ocp: ["sema-inj"]
+    };
+
+    const MED_NAMES = {
+      "tirz": "Tirzepatide (猛健樂)",
+      "sema-inj": "Semaglutide 針劑 (週纖達／胰妥讚)",
+      "sema-oral": "Semaglutide 口服 (瑞倍適，僅 T2DM)",
+      "lira": "Liraglutide (善纖達)",
+      "nb": "Naltrexone / Bupropion (康纖芙)",
+      "orli": "Orlistat (羅氏鮮)"
+    };
+
+    const PREF_LABELS = {
+      efficacy: "追求較大減重 (≥10–15%)",
+      organ: "心腎肝／OSA 器官保護",
+      oral: "偏好口服不打針",
+      weekly: "可接受每週 1 次注射",
+      cost: "重視預算 ($)",
+      craving: "改善情緒性進食／嘴饞"
+    };
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function updateSdm() {
+      const allMeds = ["tirz", "sema-inj", "sema-oral", "lira", "nb", "orli"];
+      const matchedSet = new Set();
+      const chosenOrcds = [];
+
+      Object.keys(ORCD_LABELS).forEach((key) => {
+        const el = document.getElementById("orcd-" + key);
+        const isChk = el && el.checked;
+        if (el && el.parentElement) el.parentElement.classList.toggle("checked", isChk);
+        if (isChk) {
+          chosenOrcds.push(ORCD_LABELS[key]);
+          (ORCD_TO_MEDS[key] || []).forEach((m) => matchedSet.add(m));
+        }
+      });
+
+      const matchBanner = document.getElementById("matchBanner");
+      if (chosenOrcds.length === 0) {
+        matchBanner.innerHTML = "尚未勾選共病條件。勾選上方項目後，這裡會依 2026 台灣指引與台灣衛福部 (TFDA) 核准適應症提示優先考慮的選項。";
+        document.getElementById("psOrcdSummary").textContent = "尚未勾選（可手寫補充：___________________________）";
+      } else {
+        const suggestedNames = Array.from(matchedSet).map((m) => MED_NAMES[m]).join("、");
+        const ocpChecked = document.getElementById("orcd-ocp").checked;
+        const ocpNote = ocpChecked
+          ? "<br /><span style='color:var(--danger); font-weight:700;'>口服避孕藥提醒：因 Tirzepatide（猛健樂）可能降低口服避孕藥效果，優先考慮 Semaglutide（週纖達）或須加用額外避孕措施。</span>"
+          : "";
+        matchBanner.innerHTML =
+          "<strong>已選條件（" + chosenOrcds.join("、") + "）：</strong><br />" +
+          "依 2026 指引與台灣核准實證，下方已標註「★ 符合您的共病實證」之藥物為：<strong>" + suggestedNames + "</strong>（實際選藥仍須結合安全禁忌與個人偏好）。" + ocpNote;
+        document.getElementById("psOrcdSummary").textContent = chosenOrcds.join("、");
+      }
+
+      // 安全禁忌初檢
+      const safePreg = document.getElementById("safe-preg").checked;
+      const safeMtc = document.getElementById("safe-mtc").checked;
+      const safeHtn = document.getElementById("safe-htn-seizure").checked;
+      const safeStone = document.getElementById("safe-stone").checked;
+
+      ["safe-preg", "safe-mtc", "safe-htn-seizure", "safe-stone"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.parentElement) el.parentElement.classList.toggle("checked", el.checked);
+      });
+
+      const contraSet = new Set();
+      const safeMsgs = [];
+      if (safePreg) {
+        allMeds.forEach((m) => contraSet.add(m));
+        safeMsgs.push("懷孕或近期 1–2 月備孕期間禁用所有減重藥物（Semaglutide 備孕前須停 ≥2 個月、Tirzepatide ≥1 個月）。");
+      }
+      if (safeMtc) {
+        ["tirz", "sema-inj", "sema-oral", "lira"].forEach((m) => contraSet.add(m));
+        safeMsgs.push("個人／家族 MTC 或 MEN 2 病史禁用所有 GLP-1 RA 與 Tirzepatide。");
+      }
+      if (safeHtn) {
+        contraSet.add("nb");
+        safeMsgs.push("未控制高血壓、癲癇史或併用鴉片類止痛藥禁用康纖芙 (Naltrexone/Bupropion)。");
+      }
+      if (safeStone) {
+        contraSet.add("orli");
+        contraSet.add("nb");
+        safeMsgs.push("腎結石史／重度 CKD 應慎用羅氏鮮 (Orlistat)；洗腎族群禁用康纖芙。");
+      }
+
+      const safetyBanner = document.getElementById("safetyBanner");
+      if (safeMsgs.length > 0) {
+        safetyBanner.style.display = "block";
+        safetyBanner.innerHTML = "<strong>安全禁忌提醒：</strong>" + safeMsgs.join(" ");
+        document.getElementById("psSafeSummary").textContent = safeMsgs.join(" ");
+      } else {
+        safetyBanner.style.display = "none";
+        document.getElementById("psSafeSummary").textContent = "未勾選禁忌警訊（仍須由醫師確認甲狀腺病史、孕期、血壓與腎結石史）";
+      }
+
+      // 偏好
+      const prefs = [];
+      Object.keys(PREF_LABELS).forEach((k) => {
+        const el = document.getElementById("pref-" + k);
+        const isChk = el && el.checked;
+        if (el && el.parentElement) el.parentElement.classList.toggle("checked", isChk);
+        if (isChk) prefs.push(PREF_LABELS[k]);
+      });
+      document.getElementById("psPrefSummary").textContent = prefs.length > 0
+        ? prefs.join("、")
+        : "尚未勾選（減重幅度／器官保護／口服或注射／費用負擔）";
+
+      // 意向單選
+      const radios = document.querySelectorAll('input[name="decisionRadio"]');
+      let chosenDecision = "____________________";
+      radios.forEach((r) => {
+        if (r.parentElement) r.parentElement.classList.toggle("checked", r.checked);
+        if (r.checked) chosenDecision = r.value;
+      });
+      document.getElementById("psDecisionText").textContent = chosenDecision;
+
+      // 同步藥物卡片與列印表格
+      allMeds.forEach((m) => {
+        const card = document.getElementById("med-" + m);
+        const pickChk = document.getElementById("pick-" + m);
+        const isPicked = pickChk && pickChk.checked;
+        const isMatched = matchedSet.has(m);
+        const isContra = contraSet.has(m);
+
+        card.classList.toggle("matched", isMatched);
+        card.classList.toggle("picked", isPicked);
+        card.classList.toggle("contra", isContra);
+
+        const row = document.getElementById("ps-row-" + m);
+        const cell = document.getElementById("ps-chk-" + m);
+        row.classList.toggle("ps-row-priority", isPicked);
+        if (isPicked) {
+          cell.textContent = "☑ 討論";
+        } else if (isMatched) {
+          cell.textContent = "★ 契合";
+        } else {
+          cell.textContent = "☐";
+        }
+      });
+    }
+
+    function toggleLife(code) {
+      const chk = document.getElementById("life-" + code);
+      const isChk = chk && chk.checked;
+      document.getElementById("lifeCard-" + code).classList.toggle("selected", isChk);
+      document.getElementById("ps-life-" + code).classList.toggle("ps-priority", isChk);
+      document.getElementById("ps-life-badge-" + code).textContent = isChk ? "☑" : "☐";
+    }
+
+
+    initScrollSpy();
+  </script>
+</body>
+</html>
