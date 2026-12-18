@@ -703,6 +703,62 @@
       font-size: 0.89rem;
     }
 
+    .nhi-details {
+      margin-top: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .nhi-details summary {
+      cursor: pointer;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .nhi-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .nhi-details summary:hover {
+      background: #DBEAFE;
+    }
+
+    .nhi-toggle-hint {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .nhi-toggle-hint::before {
+      content: "點擊展開條文總表 ▾";
+    }
+
+    .nhi-details[open] .nhi-toggle-hint::before {
+      content: "點擊收合 ▴";
+    }
+
+    .nhi-details-body {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .nhi-details-body .cmp-table {
+      margin-top: 0;
+    }
+
     .ref-list {
       margin: 6px 0 0;
       padding-left: 22px;
@@ -1475,6 +1531,58 @@
             尚未勾選健保給付條件。勾選上方項目後，系統將綜合上方 CG CrCl 與健保條文（2.1.4.2–2.1.4.4 / 2.1.5）即時判讀是否符合健保給付。
           </div>
         </div>
+
+        <details class="nhi-details">
+          <summary>
+            <span>📋 台灣健保 AF 藥品（DOAC 2.1.4.2–2.1.4.4 / 2.1.5）與介入特材給付規範總表</span>
+            <span class="nhi-toggle-hint" aria-hidden="true"></span>
+          </summary>
+          <div class="nhi-details-body">
+            <table class="cmp-table" aria-label="台灣健保 AF 藥品與特材給付規範總表">
+              <thead>
+                <tr>
+                  <th style="width:18%;">項目／健保條文</th>
+                  <th style="width:28%;">給付適應症與門檻</th>
+                  <th style="width:26%;">腎功能 CrCl 與劑量／給付限制</th>
+                  <th style="width:28%;">共通排除條件與申報注意</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Rivaroxaban（拜瑞妥）</strong><br />條文 2.1.4.2</td>
+                  <td>非瓣膜性心房纖維顫動 (NVAF)，須符合至少 1 項：曾中風／全身性栓塞、LVEF &lt;40%、有症狀心衰 (NYHA ≥II)、年齡 ≥75 歲，或 65–74 歲併糖尿病／高血壓／冠心病。</td>
+                  <td>CrCl ≥50 用 20 mg QD；CrCl 15–49 用 15 mg QD；<strong>CrCl &lt;15 mL/min 不給付</strong>（須隨晚餐服用）。</td>
+                  <td>排除機械瓣膜、中重度二尖瓣狹窄、14 天內中風或 6 個月內嚴重中風、活動性出血／高出血風險、Child-Pugh B/C 肝病、懷孕；限每日最多 1 粒。</td>
+                </tr>
+                <tr>
+                  <td><strong>Apixaban（艾必克凝）</strong><br />條文 2.1.4.3</td>
+                  <td>同左 NVAF 風險門檻（符合至少 1 項）。</td>
+                  <td>標準 5 mg BID；符合 ≥2/3 項（年齡 ≥80 歲、體重 ≤60 kg、Scr ≥1.5 mg/dL）或 CrCl 15–29 用 2.5 mg BID；<strong>CrCl &lt;15 mL/min 不給付</strong>。</td>
+                  <td>同上共通排除條件（機械瓣膜、中重度二尖瓣狹窄、近期中風、高出血風險、活動性肝病、懷孕）；限每日最多 2 粒。</td>
+                </tr>
+                <tr>
+                  <td><strong>Edoxaban（里先安）</strong><br />條文 2.1.4.4</td>
+                  <td>同左 NVAF 風險門檻（符合至少 1 項）。</td>
+                  <td>標準 60 mg QD；CrCl 15–50、體重 ≤60 kg 或併用強效 P-gp 抑制劑減為 30 mg QD；<strong>CrCl &gt;95 或 &lt;15 mL/min 健保不給付</strong>。</td>
+                  <td>同上共通排除條件；15 mg QD（ELDERCARE-AF）已獲台灣 TFDA 核准，健保申報須依健保署最新公告核對；限每日最多 1 粒。</td>
+                </tr>
+                <tr>
+                  <td><strong>Dabigatran（普栓達）</strong><br />條文 2.1.5</td>
+                  <td>同左 NVAF 風險門檻（符合至少 1 項；部分條文涵蓋 65–74 歲或高風險族群）。</td>
+                  <td>CrCl ≥50 用 150 mg BID（年齡 ≥80 歲、併用 Verapamil 或高出血風險用 110 mg BID）；CrCl 30–49 用 110 mg BID；<strong>CrCl &lt;30 mL/min 禁用且不給付</strong>。</td>
+                  <td>同上共通排除條件；不可剝開膠囊或管灌；禁併 Dronedarone、Cyclosporine 或系統性 Ketoconazole；限每日最多 2 粒。</td>
+                </tr>
+                <tr>
+                  <td><strong>AF 非藥物介入特材</strong><br />導管消融 / LAAO 特材規定</td>
+                  <td>藥物難治有症狀 AF 或符合一線消融條件；LAAO 限高血栓風險併長期抗凝禁忌／不耐受，或規則服藥仍發生缺血性中風。</td>
+                  <td>傳統 3D RFA 給付基本手術與傳統導管（壓力感應／高密度標測為自付差額）；Cryo 與 PFA 屬<strong>健保自付差額特材</strong>。</td>
+                  <td>LAAO 須<strong>事前審查</strong>；Cryo 限陣發性 AF（重度二尖瓣病變或 LA &gt;55 mm 不適用）；申報須檢附完整心電圖與影像佐證。</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="margin:8px 0 0; font-size:0.82rem; color:var(--muted);">註：實際健保處方與特殊材料申報規範，仍以衛生福利部中央健康保險署最新公告條文為準。</p>
+          </div>
+        </details>
       </article>
 
       <!-- ④ ★ 上游共病與非藥物介入 (AF-CARE [C]，固定翡翠綠) -->
