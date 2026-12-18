@@ -703,6 +703,18 @@
       font-size: 0.89rem;
     }
 
+    .ref-list {
+      margin: 6px 0 0;
+      padding-left: 22px;
+      font-size: 0.82rem;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .ref-list li {
+      margin-bottom: 6px;
+    }
+
     .site-footer {
       text-align: center;
       color: var(--muted);
@@ -1057,7 +1069,7 @@
         </div>
 
         <div class="callout-danger" style="margin-top:0; margin-bottom:12px;">
-          <strong>Step 0｜急性血行動力學評估（優先排除急症）：</strong>若出現低血壓／休克、急性肺水腫、進行性心肌缺血胸痛或意識改變，<strong>立即安排同步直流電擊整流 (DCCV)</strong>，並同步啟動抗凝血評估（發作 ≥48 小時或時間不明者，轉復前須 TEE 排除血栓或完整抗凝 ≥3 週，且轉復後至少維持抗凝 4 週）。
+          <strong>Step 0｜急性血行動力學評估（優先排除急症）：</strong>若出現低血壓／休克、急性肺水腫、進行性心肌缺血胸痛或意識改變，<strong>立即安排同步直流電擊整流 (DCCV)</strong>，並同步啟動抗凝血評估（<strong>發作 &gt;24 小時〔2024 ESC 縮短自舊版 48 小時；2023 ACC/AHA 仍為 ≥48 小時〕或時間不明者</strong>，轉復前須 TEE 排除血栓或完整抗凝 ≥3 週，且轉復後至少維持抗凝 4 週）。
         </div>
 
         <div class="grid-4">
@@ -1199,7 +1211,7 @@
         </table>
 
         <div class="callout-danger">
-          <strong>消融術後抗凝鐵則（避免停藥中風）：</strong>無論採用 RFA、冷凍球囊或 PFA，<strong>術後至少須持續服用抗凝血劑 2 個月</strong>；2 個月後是否繼續長期抗凝，<strong>完全取決於原本的 CHA₂DS₂-VA 分數</strong>，切勿以「無症狀或轉回竇律」作為停用 OAC 之依據。
+          <strong>消融術後抗凝鐵則（避免停藥中風）：</strong>無論採用 RFA、冷凍球囊或 PFA，<strong>術後至少須持續服用抗凝血劑 2 個月（2024 ESC Class I）／3 個月（2023 ACC/AHA Class I）</strong>；之後是否繼續長期抗凝，<strong>完全取決於原本的 CHA₂DS₂-VA 分數</strong>，切勿以「無症狀或轉回竇律」作為停用 OAC 之依據。
         </div>
       </article>
 
@@ -1223,7 +1235,7 @@
           <div class="box">
             <h4>B. 抗心律不整藥 AAD（依結構性心臟病 SHD 分流）</h4>
             <ul class="compact-list">
-              <li><strong>無結構性心臟病：</strong><strong>Flecainide、Propafenone</strong>（必併用 AV 結阻斷劑防 1:1 心房撲動；可作 Pill-in-the-Pocket）、Dronedarone、Sotalol（密切監測 QTc 與低血鉀）。</li>
+              <li><strong>無結構性心臟病：</strong><strong>Flecainide、Propafenone</strong>（Class I；必併用 AV 結阻斷劑防 1:1 心房撲動；可作 Pill-in-the-Pocket）、<strong>Dronedarone</strong>（Class I）；Sotalol（<strong>2024 ESC 降為 Class IIb 替代選項</strong>，須嚴密監測 QTc、血鉀與腎功能）。</li>
               <li><strong>CAD／顯著瓣膜病／HFmrEF (41–49%)：</strong><strong>Dronedarone 或 Amiodarone</strong>（<strong>嚴禁 Class Ic</strong>）。</li>
               <li><strong>HFrEF (LVEF ≤ 40%)：</strong><strong>僅 Amiodarone (Class I)</strong>（Dofetilide 台灣未上市；<strong>嚴禁 Class Ic 與 Dronedarone</strong>）。</li>
             </ul>
@@ -1285,7 +1297,7 @@
                 <span class="dose-badge" id="dose-badge-edox">待試算</span>
               </div>
               <div class="dose-main" id="dose-txt-edox">標準：60 mg QD ｜ 減量：30 mg QD</div>
-              <div class="dose-note" id="dose-note-edox">腎臟排泄 ~50%；CrCl 15–49、Wt ≤60 kg 或強效 P-gp 抑制劑減半；<strong>CrCl &gt;95 健保/仿單禁用</strong>。</div>
+              <div class="dose-note" id="dose-note-edox">腎臟排泄 ~50%；CrCl 15–50、Wt ≤60 kg 或強效 P-gp 抑制劑減半；<strong>CrCl &gt;95 健保/仿單禁用</strong>。</div>
             </div>
 
             <div class="dose-card" id="dose-riva">
@@ -1331,7 +1343,7 @@
             <tr>
               <td><strong>Edoxaban</strong><br />（里先安 Lixiana）<br />Factor Xa｜腎排 ~50%</td>
               <td><strong>60 mg QD</strong><br />（每日 1 次）</td>
-              <td><strong>30 mg QD：</strong>符合以下 <strong>≥ 1 項</strong>（CrCl 15–49 mL/min、Wt ≤60 kg、併用強效 P-gp 抑制劑［Cyclo/Drone/Erythro/Keto］）。<br /><strong>極低劑量 15 mg QD：</strong>≥80 歲高出血風險不適標準量（見 ELDERCARE-AF 專區）。</td>
+              <td><strong>30 mg QD：</strong>符合以下 <strong>≥ 1 項</strong>（CrCl 15–50 mL/min、Wt ≤60 kg、併用強效 P-gp 抑制劑［Cyclo/Drone/Erythro/Keto］）。<br /><strong>極低劑量 15 mg QD：</strong>≥80 歲高出血風險不適標準量（見 ELDERCARE-AF 專區）。</td>
               <td><strong style="color:var(--danger);">CrCl &gt;95</strong> 或 &lt;15 mL/min（健保／仿單排除）；機械瓣膜、中重度二尖瓣狹窄。</td>
               <td>每日 1 次不受飲食影響；台灣核准納入 15 mg 仿單（禁止用於可耐受標準量者）。</td>
             </tr>
@@ -1380,10 +1392,10 @@
               <td>150 mg BID（Age ≥80、併 Verapamil 或高出血風險用 110 mg BID）</td>
             </tr>
             <tr>
-              <td><strong>30 – 49</strong></td>
+              <td><strong>30 – 49</strong>（或 50）</td>
               <td>5 mg BID（符 ≥2/3 準則或 CrCl 15–29 用 2.5 mg BID）</td>
-              <td><strong>30 mg QD</strong></td>
-              <td><strong>15 mg QD</strong>（隨晚餐）</td>
+              <td><strong>30 mg QD</strong>（CrCl 15–50）</td>
+              <td><strong>15 mg QD</strong>（CrCl 15–49，隨晚餐）</td>
               <td><strong>110 mg BID</strong>（視出血風險評估；避免併用強效 P-gp）</td>
             </tr>
             <tr>
@@ -1477,7 +1489,7 @@
           <div class="s-card" id="lifeCard-H">
             <div>
               <h4>H｜高血壓嚴格控壓（&lt; 130/80 mmHg）</h4>
-              <p style="margin:0; font-size:0.88rem;">降低心房壓力與纖維化，同時大幅減少抗凝治療期間顱內出血 (ICH) 與 GI 出血風險。</p>
+              <p style="margin:0; font-size:0.88rem;">降低心房壓力與纖維化，同時大幅減少抗凝治療期間顱內出血 (ICH) 與 GI 出血風險（2024 ESC 若耐受建議收縮壓目標 120–129 mmHg）。</p>
             </div>
             <label class="goal-toggle"><input type="checkbox" id="life-H" onchange="toggleLife('H')" /><span>納入本次醫囑處置目標</span></label>
           </div>
@@ -1598,6 +1610,26 @@
         </div>
       </article>
 
+      <section class="section-card" aria-label="參考文獻">
+        <div class="section-header">
+          <h2 class="section-title">📚 實證文獻與指引出處（References）</h2>
+          <span class="tag">PubMed 查證引用</span>
+        </div>
+        <ol class="ref-list">
+          <li>Van Gelder IC, Rienstra M, Bunting KV, et al. 2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS). <em>Eur Heart J</em>. 2024;45(36):3314-3414. doi:10.1093/eurheartj/ehae176. PMID: 39210723.</li>
+          <li>Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. <em>Circulation</em>. 2024;149(1):e1-e156. doi:10.1161/CIR.0000000000001193. PMID: 38033089.</li>
+          <li>Steffel J, Collins R, Antz M, et al. 2021 European Heart Rhythm Association Practical Guide on the Use of Non-Vitamin K Antagonist Oral Anticoagulants in Patients with Atrial Fibrillation. <em>Europace</em>. 2021;23(10):1612-1676. doi:10.1093/europace/euab065. PMID: 33895845.</li>
+          <li>Kirchhof P, Camm AJ, Goette A, et al. Early Rhythm-Control Therapy in Patients with Atrial Fibrillation (EAST-AFNET 4). <em>N Engl J Med</em>. 2020;383(14):1305-1316. doi:10.1056/NEJMoa2019422. PMID: 32865375.</li>
+          <li>Van Gelder IC, Groenveld HF, Crijns HJ, et al. Lenient versus strict rate control in patients with atrial fibrillation (RACE II). <em>N Engl J Med</em>. 2010;362(15):1363-1373. doi:10.1056/NEJMoa1001337. PMID: 20231232.</li>
+          <li>Okumura K, Akao M, Yoshida T, et al. Low-Dose Edoxaban in Very Elderly Patients with Atrial Fibrillation (ELDERCARE-AF). <em>N Engl J Med</em>. 2020;383(18):1735-1745. doi:10.1056/NEJMoa2012883. PMID: 32865374.</li>
+          <li>Joosten LPT, van Doorn S, van de Ven PM, et al. Safety of Switching From a Vitamin K Antagonist to a Non-Vitamin K Antagonist Oral Anticoagulant in Frail Older Patients With Atrial Fibrillation: Results of the FRAIL-AF Randomized Controlled Trial. <em>Circulation</em>. 2024;149(4):279-289. doi:10.1161/CIRCULATIONAHA.123.066485. PMID: 37634130.</li>
+          <li>Marrouche NF, Brachmann J, Andresen D, et al. Catheter Ablation for Atrial Fibrillation with Heart Failure (CASTLE-AF). <em>N Engl J Med</em>. 2018;378(5):417-427. doi:10.1056/NEJMoa1707855. PMID: 29385358.</li>
+          <li>Pathak RK, Middeldorp ME, Meredith M, et al. Long-Term Effect of Goal-Directed Weight Management in an Atrial Fibrillation Cohort: A Long-Term Follow-Up Study (LEGACY). <em>J Am Coll Cardiol</em>. 2015;65(20):2159-2169. doi:10.1016/j.jacc.2015.03.002. PMID: 25792361.</li>
+          <li>Chiang CE, Wu TJ, Ueng KC, et al. 2016 Guidelines of the Taiwan Heart Rhythm Society and the Taiwan Society of Cardiology for the management of atrial fibrillation. <em>J Formos Med Assoc</em>. 2016;115(11):893-952. doi:10.1016/j.jfma.2016.10.005. PMID: 27890386.</li>
+          <li>衛生福利部中央健康保險署. 全民健康保險藥品給付規定：第 2 節心臟血管及腎臟藥物（2.1.4.2 Rivaroxaban、2.1.4.3 Apixaban、2.1.4.4 Edoxaban、2.1.5 Dabigatran）及心導管消融／左心耳封堵器特殊材料給付規定.（國內官方規範，非 PubMed 索引，以健保署最新公告為準）</li>
+        </ol>
+      </section>
+
       <footer class="site-footer">
         參考指引：2024 ESC/EACTS Guidelines for the Management of Atrial Fibrillation (AF-CARE)、2023 ACC/AHA/ACCP/HRS AF Guideline、2021 EHRA Practical Guide on NOACs、TSOC/THRS 共識及台灣健保署藥品／特材給付規定｜供醫師臨床輔助決策參考。
       </footer>
@@ -1657,8 +1689,8 @@
             </tr>
             <tr>
               <td><strong>AAD（無結構心臟病）</strong></td>
-              <td>Flecainide／Propafenone（＋AV 阻斷劑）、Dronedarone、Sotalol</td>
-              <td>Class Ic 禁用於 CAD／LVH／心衰；Sotalol 追蹤 QTc。</td>
+              <td>Flecainide／Propafenone（＋AV 阻斷劑）、Dronedarone；Sotalol (Class IIb)</td>
+              <td>Class Ic 禁用於 CAD／LVH／心衰；Sotalol 追蹤 QTc 與腎功能。</td>
             </tr>
             <tr>
               <td><strong>AAD（CAD / HFrEF）</strong></td>
@@ -1697,7 +1729,7 @@
             <tr>
               <td><strong>Edoxaban (~50%)</strong></td>
               <td>60 mg QD</td>
-              <td><strong>30 mg QD：</strong>CrCl 15–49、Wt ≤60 或強效 P-gp（Cyclo/Drone/Erythro/Keto）</td>
+              <td><strong>30 mg QD：</strong>CrCl 15–50、Wt ≤60 或強效 P-gp（Cyclo/Drone/Erythro/Keto）</td>
               <td><strong>CrCl &gt;95</strong> 或 &lt;15 健保禁用；≥80 歲高出血評估 15 mg。</td>
             </tr>
             <tr>
@@ -1935,7 +1967,7 @@
         banner.innerHTML = "尚未輸入完整參數（年齡、體重、Scr、性別）。輸入後將自動計算 <strong>Cockcroft-Gault CrCl</strong> 並產生四種 DOAC 劑量建議與台灣健保檢核。";
         psSummary.textContent = "尚未試算（請依 Cockcroft-Gault CrCl 核對劑量，切勿無實證低劑量）";
         setDoseCard("apix", "", "待試算", "標準：5 mg BID ｜ 減量：2.5 mg BID", "腎臟排泄 ~27%；減量須符合 ≥2/3（Age ≥80、Wt ≤60 kg、Scr ≥1.5）或 CrCl 15–29。");
-        setDoseCard("edox", "", "待試算", "標準：60 mg QD ｜ 減量：30 mg QD", "腎臟排泄 ~50%；CrCl 15–49、Wt ≤60 kg 或強效 P-gp 抑制劑減半；CrCl >95 健保/仿單禁用。");
+        setDoseCard("edox", "", "待試算", "標準：60 mg QD ｜ 減量：30 mg QD", "腎臟排泄 ~50%；CrCl 15–50、Wt ≤60 kg 或強效 P-gp 抑制劑減半；CrCl >95 健保/仿單禁用。");
         setDoseCard("riva", "", "待試算", "標準：20 mg QD ｜ 減量：15 mg QD", "腎臟排泄 ~35%；CrCl 15–49 減至 15 mg QD；須隨餐（晚餐）服用以達足夠吸收。");
         setDoseCard("dabi", "", "待試算", "標準：150 mg BID ｜ 減量：110 mg BID", "腎臟排泄 ~80%（CrCl <30 禁用）；Age ≥80、併 Verapamil、CrCl 30–49 或高出血風險用 110 mg BID；具反轉劑 Idarucizumab。");
         updateNhiCheck();
@@ -1988,10 +2020,10 @@
       } else if (crcl < 15) {
         edoxRec = "Edoxaban 禁用(<15)";
         setDoseCard("edox", "contra", "禁用", "CrCl < 15 mL/min 禁用", "末期腎病禁用，請改評估其他方案。");
-      } else if (crcl <= 49 || wt <= 60 || hasPgp) {
+      } else if (crcl <= 50 || wt <= 60 || hasPgp) {
         edoxRec = "Edoxaban 30 mg QD";
         const rList = [];
-        if (crcl <= 49) rList.push("CrCl 15–49");
+        if (crcl <= 50) rList.push("CrCl 15–50");
         if (wt <= 60) rList.push("體重 ≤60 kg");
         if (hasPgp) rList.push("強效 P-gp 抑制劑");
         setDoseCard("edox", "", "建議減量", "30 mg 每日 1 次 (QD)", "減量原因：" + rList.join("、") + "。" + eldercareHint);
@@ -2024,8 +2056,11 @@
         if (age >= 80) dList.push("Age ≥80");
         if (crcl <= 49) dList.push("CrCl 30–49");
         if (hasGi) dList.push("GI 出血史");
-        if (hasPgp) dList.push("P-gp 抑制劑(如 Verapamil)");
-        setDoseCard("dabi", "", "建議 110 mg", "110 mg 每日 2 次 (BID)", "採低劑量原因：" + dList.join("、") + "；具專用反轉劑 Idarucizumab。");
+        if (hasPgp) dList.push("強效 P-gp 抑制劑");
+        const pgpWarn = hasPgp
+          ? " 注意：若併用 Dronedarone、Cyclosporine 或系統性 Ketoconazole 為禁用；僅併 Verapamil 時採 110 mg BID 並錯開 2 小時。"
+          : " 具專用反轉劑 Idarucizumab。";
+        setDoseCard("dabi", hasPgp ? "caution" : "", "建議 110 mg", "110 mg 每日 2 次 (BID)", "採低劑量原因：" + dList.join("、") + "。" + pgpWarn);
       } else {
         dabiRec = "Dabigatran 150 mg BID";
         setDoseCard("dabi", "", "標準劑量", "150 mg 每日 2 次 (BID)", "年齡 <80、CrCl ≥50 且無高出血風險可用標準劑量；75–79 歲可視出血風險個別考慮 110 mg BID。");
