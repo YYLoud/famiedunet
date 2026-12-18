@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>心房顫動 (AF) 診斷流程與治療 SDM｜2024 ESC × 2023 ACC/AHA × TSOC/THRS 指引</title>
+  <style>
+    /* =========================================================
+       共用 Design Tokens（高齡友善高對比 + 心律紫紅主題）
+       ========================================================= */
+    :root {
+      --primary: #701A75;
+      --primary-dark: #4A044E;
+      --primary-soft: #FDF4FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(74, 4, 78, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(112, 26, 117, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #86198F 58%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 110px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .flow-card {
+      background: var(--primary-soft);
+      border: 1px solid #E9D5FF;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.87rem;
+    }
+
+    .flow-step {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .flow-card strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .box h4 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.91rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 5px;
+    }
+
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 10px;
+      background: #FFFFFF;
+    }
+
+    .cmp-table th,
+    .cmp-table td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cmp-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    /* 核取方塊膠囊群組 */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.89rem;
+      font-weight: 600;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .check-item.warn-item.checked {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #7F1D1D;
+    }
+
+    .match-banner {
+      margin-top: 12px;
+      background: var(--primary-soft);
+      border: 1.5px solid #D8B4FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 0.91rem;
+    }
+
+    /* 選項比較卡片 */
+    .med-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .med-card {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .med-card.matched {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(112, 26, 117, 0.13);
+      background: #FEF9FF;
+    }
+
+    .med-card.picked {
+      border-color: var(--lifestyle);
+      border-width: 2px;
+    }
+
+    .med-card.contra {
+      border-color: var(--danger);
+      background: #FFF9F9;
+    }
+
+    .med-top-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .med-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .med-cost-badge {
+      display: inline-block;
+      background: #F1F5F9;
+      color: #0F172A;
+      border: 1px solid #94A3B8;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .med-match-badge {
+      display: none;
+      background: var(--ok-soft);
+      color: #14532D;
+      border: 1px solid #15803D;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .med-card.matched .med-match-badge {
+      display: inline-block;
+    }
+
+    .med-contra-badge {
+      display: none;
+      background: var(--danger-soft);
+      color: #7F1D1D;
+      border: 1px solid var(--danger);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .med-card.contra .med-contra-badge {
+      display: inline-block;
+    }
+
+    .med-card h3 {
+      margin: 0 0 4px;
+      font-size: 1.01rem;
+      color: var(--primary);
+    }
+
+    .med-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .med-card p {
+      margin: 0 0 6px;
+      font-size: 0.86rem;
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.86rem;
+      user-select: none;
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .med-card.picked .goal-toggle {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* 第 ④ 章非藥物卡片（固定翡翠綠） */
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 11px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      background: #FAFFFE;
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.12);
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .s-card h4 {
+      margin: 0 0 4px;
+      color: var(--lifestyle);
+      font-size: 0.98rem;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 4pt;
+      margin-bottom: 7pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 2pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 4pt 9pt;
+      font-size: 10.5pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 12.5pt;
+      color: var(--primary);
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7pt 9pt;
+      margin-bottom: 7pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 4pt;
+      font-size: 14.5pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.8pt;
+      line-height: 1.4;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .ps-table tr.ps-row-priority {
+      background: #FDF4FF;
+      outline: 2pt solid #000000;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 5pt 7pt;
+      background: #FFFFFF;
+      font-size: 11.2pt;
+      line-height: 1.42;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4pt;
+      font-weight: 700;
+      margin-bottom: 1pt;
+    }
+
+    .ps-badge {
+      font-size: 9.5pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7pt;
+      margin-bottom: 7pt;
+    }
+
+    .ps-list {
+      margin: 2pt 0 0;
+      padding-left: 16pt;
+      font-size: 11.2pt;
+      line-height: 1.44;
+    }
+
+    .ps-list li {
+      margin-bottom: 2pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 3pt 4pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 24pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 10.5pt;
+      color: #1F2937;
+      margin-top: 4pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .btn-print {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .btn-home {
+        width: auto;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2, .grid-3, .grid-4, .check-grid, .med-grid, .life-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>心房顫動 SDM</h2>
+          <span>ESC AF-CARE × TSOC/THRS</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec-1" data-section="sec-1">① 診斷流程與檢查</a>
+          <a class="nav-link" href="#sec-2" data-section="sec-2">② 中風風險與防中風</a>
+          <a class="nav-link" href="#sec-3" data-section="sec-3">③ 心率／心律 SDM</a>
+          <a class="nav-link lifestyle-link" href="#sec-4" data-section="sec-4">④ ★ 護心生活處方</a>
+          <a class="nav-link" href="#sec-5" data-section="sec-5">⑤ 用藥安全與警訊</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">2024 ESC AF-CARE × 2023 ACC/AHA × TSOC/THRS 指引｜診斷流程與治療 SDM</span>
+        <h1>心房顫動 (AF)：診斷流程與治療醫病共享決策 (SDM)</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">心電圖（≥30 秒不規則且無 P 波）正式確診</div>
+          <div class="kpi-pill">AF-CARE：先控共病 → 防中風 → 減症狀 → 動態追蹤</div>
+          <div class="kpi-pill">合適抗凝血劑可降低約 2/3 中風風險</div>
+          <div class="kpi-pill">防中風 × 控節律雙軸醫病共享決策</div>
+        </div>
+      </section>
+
+      <!-- ① 診斷流程、分期與標準檢查 -->
+      <article id="sec-1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 診斷流程、病程分期與標準檢查</h2>
+          <span class="tag" id="diagProgress">已完成 0 / 4 項</span>
+        </div>
+        <p style="margin-top:0;">心房顫動是心房電路訊號混亂，導致心跳忽快忽慢、且心房無法有效收縮排空血液，使血塊容易在「左心耳」形成並流向腦部引發中風。確診須依序完成以下 4 步驟：</p>
+
+        <div class="grid-4">
+          <div class="flow-card">
+            <span class="flow-step">步驟 1｜篩檢與警覺</span>
+            <strong>症狀、把脈與穿戴警示</strong>
+            心悸、喘、頭暈或疲倦，建議 ≥65 歲門診把握機會把脈；智慧手錶／血壓計出現心律不整警示時須就醫確認，<strong>不能單靠手錶確診</strong>。
+          </div>
+          <div class="flow-card">
+            <span class="flow-step">步驟 2｜心電圖確診</span>
+            <strong>12 導程或 ≥30 秒單導程</strong>
+            標準 12 導程心電圖或單導程紀錄 ≥30 秒顯示不規則 RR 間期且無重複 P 波即可確診。陣發性者輔以 24 小時 Holter 或 <strong>7–14 天心電圖貼片（多屬自費）</strong>。
+          </div>
+          <div class="flow-card">
+            <span class="flow-step">步驟 3｜標準評估</span>
+            <strong>抽血查誘因 ＋ 心臟超音波</strong>
+            抽血必查<strong>甲狀腺功能 (TSH)</strong>、腎功能 (CrCl/eGFR)、肝功能、血球與電解質；經胸前心臟超音波 (TTE) 評估左心室射出分率 (LVEF)、左心房大小與心臟瓣膜。
+          </div>
+          <div class="flow-card">
+            <span class="flow-step">步驟 4｜分期與路徑</span>
+            <strong>AF 分期 ＋ AF-CARE 照護</strong>
+            先確定病程分期與可逆誘因（如甲亢、高血壓、飲酒），再進入「C 共病控制 → A 預防中風 → R 心率／心律 → E 動態重評」。
+          </div>
+        </div>
+
+        <table class="cmp-table" aria-label="2023 ACC/AHA 心房顫動疾病進程分期">
+          <thead>
+            <tr>
+              <th style="width:22%;">2023 ACC/AHA 分期</th>
+              <th style="width:42%;">臨床定義</th>
+              <th style="width:36%;">照護與追蹤重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第 1 期：高風險 (At Risk)</strong></td>
+              <td>尚未發病，但具高血壓、肥胖、糖尿病、睡眠呼吸中止或心衰竭等危險因子。</td>
+              <td>控制三高、減重與戒酒，作初級預防。</td>
+            </tr>
+            <tr>
+              <td><strong>第 2 期：前期 (Pre-AF)</strong></td>
+              <td>心臟超音波或監測發現左心房擴大、頻繁心房早期收縮或心房高頻率發作。</td>
+              <td>強化共病治療並定期安排心電圖追蹤。</td>
+            </tr>
+            <tr>
+              <td><strong>第 3 期：臨床 AF</strong><br />（3A 陣發 / 3B 持續 / 3C 長期持續）</td>
+              <td>已由心電圖確診：<strong>3A 陣發性</strong>（≤7 天內自行停止）、<strong>3B 持續性</strong>（&gt;7 天或需電擊／藥物轉復）、<strong>3C 長期持續性</strong>（&gt;1 年）。</td>
+              <td>全面啟動防中風評估、症狀控制（心率／節律）與生活介入。</td>
+            </tr>
+            <tr>
+              <td><strong>第 4 期：永久性 AF</strong></td>
+              <td>醫病經過共同討論後，決定<strong>不再嘗試恢復正常竇性心律</strong>。</td>
+              <td>專注長期心跳速率控制與持續預防中風。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">初診檢查進度核對（勾選已完成項目，預設全不勾）：</p>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" id="diag-ecg" onchange="updateAfSdm()" /><span>已完成標準 12 導程心電圖或長天期心電圖確診</span></label>
+          <label class="check-item"><input type="checkbox" id="diag-lab" onchange="updateAfSdm()" /><span>已完成抽血（甲狀腺 TSH、肝腎功能 CrCl/eGFR、血球）</span></label>
+          <label class="check-item"><input type="checkbox" id="diag-tte" onchange="updateAfSdm()" /><span>已完成經胸前心臟超音波 (TTE) 確認 LVEF 與瓣膜</span></label>
+          <label class="check-item"><input type="checkbox" id="diag-comorb" onchange="updateAfSdm()" /><span>已盤點共病（高血壓、糖尿病、心衰、睡眠呼吸中止）</span></label>
+        </div>
+      </article>
+
+      <!-- ② 中風與出血風險評估 + 防中風 SDM -->
+      <article id="sec-2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 中風風險評估與「預防中風」共享決策 (SDM)</h2>
+          <span class="tag">AF-CARE [A] 防中風</span>
+        </div>
+        <p style="margin-top:0;">心房顫動治療的第一優先是預防腦中風。2024 歐洲指引 (ESC) 改採<strong>無性別差異的 CHA₂DS₂-VA 分數（滿分 8 分）</strong>；台灣健保與美國 2023 指引條文亦常參照傳統 <strong>CHA₂DS₂-VASc（女性另加 1 分）</strong>，臨床上只要非性別危險因子達 1 分以上即須評估保護。</p>
+
+        <p style="margin:10px 0 4px; font-weight:700; color:var(--primary);">步驟一：即時 CHA₂DS₂-VA 中風風險計算（請依病況勾選，預設全不勾）：</p>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" id="rf-chf" onchange="updateAfSdm()" /><span><strong>C</strong>｜心臟衰竭或左心室收縮功能不佳 LVEF ≤40%（+1 分）</span></label>
+          <label class="check-item"><input type="checkbox" id="rf-htn" onchange="updateAfSdm()" /><span><strong>H</strong>｜高血壓病史或正在服用降血壓藥（+1 分）</span></label>
+          <label class="check-item"><input type="checkbox" id="rf-age75" onchange="updateAfSdm('rf-age75')" /><span><strong>A₂</strong>｜年齡 ≥ 75 歲（+2 分，與 65–74 歲互斥）</span></label>
+          <label class="check-item"><input type="checkbox" id="rf-dm" onchange="updateAfSdm()" /><span><strong>D</strong>｜糖尿病（+1 分）</span></label>
+          <label class="check-item"><input type="checkbox" id="rf-stroke" onchange="updateAfSdm()" /><span><strong>S₂</strong>｜曾有腦中風、短暫性腦缺血 (TIA) 或血栓栓塞（+2 分）</span></label>
+          <label class="check-item"><input type="checkbox" id="rf-vasc" onchange="updateAfSdm()" /><span><strong>V</strong>｜血管疾病：心肌梗塞、周邊動脈疾病或主動脈斑塊（+1 分）</span></label>
+          <label class="check-item"><input type="checkbox" id="rf-age65" onchange="updateAfSdm('rf-age65')" /><span><strong>A</strong>｜年齡 65–74 歲（+1 分，與 ≥75 歲互斥）</span></label>
+        </div>
+
+        <p style="margin:12px 0 4px; font-weight:700; color:var(--danger);">關鍵臨床條件（攸關選藥安全性，請一併核對）：</p>
+        <div class="check-grid">
+          <label class="check-item warn-item"><input type="checkbox" id="spec-valve" onchange="updateAfSdm()" /><span>⚠ 合併<strong>中重度二尖瓣狹窄</strong>或<strong>機械性心臟瓣膜</strong></span></label>
+          <label class="check-item warn-item"><input type="checkbox" id="spec-bleed" onchange="updateAfSdm()" /><span>⚠ 曾因抗凝劑<strong>嚴重出血／腦出血</strong>，或規律用藥仍發生中風</span></label>
+        </div>
+
+        <div class="match-banner" id="strokeBanner">
+          尚未勾選風險因子。勾選上方項目後，這裡會即時計算 <strong>CHA₂DS₂-VA</strong> 分數、推估年化中風風險、2024 ESC 建議等級與台灣健保給付參考。
+        </div>
+
+        <div class="callout-warn">
+          <strong>HAS-BLED 出血風險正確觀念（破除兩大迷思）：</strong>
+          <ul class="compact-list" style="margin-top:4px;">
+            <li><strong>高出血風險（HAS-BLED ≥ 3 分）≠ 不能吃抗凝血劑！</strong>分數高的意義是提醒醫師與您一起「消除可控制的出血原因」：把血壓控制好（&lt;130/80）、停用非必要消炎止痛藥 (NSAIDs)、限酒、定期追蹤腎功能。</li>
+            <li><strong>阿斯匹靈 (Aspirin) 不能取代抗凝血劑：</strong>研究證實單用阿斯匹靈預防心房顫動中風效果微弱，出血風險卻與口服抗凝血劑相近，指引已明確<strong>不建議</strong>單用阿斯匹靈來防中風。</li>
+          </ul>
+        </div>
+
+        <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">步驟二：預防中風 3 大治療選項比較（勾選想與醫師討論的選項）：</p>
+        <div class="med-grid">
+          <div class="med-card" id="opt-doac">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">國際與台灣首選</span>
+                <span class="med-cost-badge">符條件健保給付</span>
+                <span class="med-match-badge">★ 契合目前條件</span>
+                <span class="med-contra-badge">⚠ 禁用或須評估替代</span>
+              </div>
+              <h3>直接口服抗凝血劑 (DOAC)</h3>
+              <div class="med-meta">Dabigatran（普栓達，日2次，具專用反轉劑）／Rivaroxaban（拜瑞妥，日1次隨餐）／Apixaban（艾必克凝，日2次）／Edoxaban（里先安，日1次）</div>
+              <p><strong>優點：</strong>預防中風療效優於或等同傳統藥，<strong>腦出血風險低約一半</strong>；<strong>免常規抽血監測 INR</strong>，飲食限制少。</p>
+              <p><strong>限制與注意：</strong>須依腎功能 (CrCl)、年齡與體重決定劑量（<strong>不可自行減半吃</strong>）；禁用於機械瓣膜、中重度二尖瓣狹窄及嚴重腎衰竭 (CrCl &lt;15 mL/min)。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-doac" onchange="updateAfSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+
+          <div class="med-card" id="opt-warfarin">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">特定瓣膜唯一選擇</span>
+                <span class="med-cost-badge">健保給付</span>
+                <span class="med-match-badge">★ 契合目前條件</span>
+                <span class="med-contra-badge">⚠ 須留意出血史</span>
+              </div>
+              <h3>傳統抗凝血劑 Warfarin（可邁丁）</h3>
+              <div class="med-meta">維生素 K 拮抗劑｜每日口服 1 次（依抽血調整）</div>
+              <p><strong>優點：</strong><strong>機械性心臟瓣膜</strong>與<strong>中重度二尖瓣狹窄</strong>病人的唯一實證選擇；重度腎病 (CrCl &lt;15／洗腎) 時常由專科醫師個別評估使用。</p>
+              <p><strong>限制與注意：</strong>須定期抽血追蹤凝血指數 <strong>INR（目標多為 2.0–3.0）</strong>；易受藥物及深綠色蔬菜（維生素 K）變化影響，須維持每日蔬菜「定量」而非完全不吃。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-warfarin" onchange="updateAfSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+
+          <div class="med-card" id="opt-laao">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">微創導管置放</span>
+                <span class="med-cost-badge">符條件健保／未符自費</span>
+                <span class="med-match-badge">★ 契合目前條件</span>
+                <span class="med-contra-badge">⚠ 須評估</span>
+              </div>
+              <h3>左心耳封堵術 (LAAO)</h3>
+              <div class="med-meta">心導管封堵逾 90% 血栓來源（2023 ACC/AHA Class 2a）</div>
+              <p><strong>優點：</strong>封閉左心耳後可大幅減少長期服用強效抗凝血劑的需求，適合高血栓風險卻無法耐受抗凝劑者。</p>
+              <p><strong>台灣健保與注意：</strong>適用於高風險非瓣膜性 AF 且<strong>具抗凝劑禁忌／曾嚴重出血</strong>，或<strong>規則服藥仍發生腦中風</strong>者（經審查給付；未符條件則自費）。術後短期仍須配合抗血小板或抗凝藥至內皮化完成。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-laao" onchange="updateAfSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 心跳速率 vs. 心律節律控制 SDM 與個人偏好 -->
+      <article id="sec-3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 心跳速率 vs. 心律節律控制 SDM 與個人偏好</h2>
+          <span class="tag">AF-CARE [R] 減輕症狀</span>
+        </div>
+        <p style="margin-top:0;">防中風決策完成後，第二軸要決定如何讓心臟跳得更舒服、保護心臟功能：是要<strong>「控制心跳不要太快（Rate Control）」</strong>，還是積極<strong>「把亂掉的節律拉回正常（Rhythm Control）」</strong>？兩者長期可相輔相成。</p>
+
+        <div class="med-grid">
+          <div class="med-card" id="opt-rate">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">基礎安全策略</span>
+                <span class="med-cost-badge">健保口服藥</span>
+              </div>
+              <h3>策略 A｜心跳速率控制 (Rate)</h3>
+              <div class="med-meta">目標：初期寬鬆靜止心跳 &lt;110 次／分（仍有症狀再調至 &lt;80）</div>
+              <p><strong>常用藥物：</strong>乙型阻斷劑 (Beta-blocker)、非二氫吡啶鈣離子阻斷劑 (Diltiazem／Verapamil，<strong>LVEF ≤40% 心衰禁用</strong>)、毛地黃 (Digoxin)。</p>
+              <p><strong>適合族群：</strong>症狀輕微、高齡多重共病，或醫病共識接受第 4 期永久性 AF 者。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-rate" onchange="updateAfSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+
+          <div class="med-card" id="opt-aad">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">口服維持竇律</span>
+                <span class="med-cost-badge">健保口服藥</span>
+              </div>
+              <h3>策略 B｜抗心律不整藥物 (AAD)</h3>
+              <div class="med-meta">診斷 1 年內早期節律控制有助改善心血管預後</div>
+              <p><strong>常用藥物：</strong>Flecainide／Propafenone（限無冠心病與結構性心臟病）、Amiodarone（療效強但須定期追蹤甲狀腺、肝與肺功能）、Dronedarone 等。</p>
+              <p><strong>適合族群：</strong>希望用藥物維持正常心律、減少心悸或暫緩導管手術者。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-aad" onchange="updateAfSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+
+          <div class="med-card" id="opt-ablation">
+            <div>
+              <div class="med-top-badges">
+                <span class="med-badge">2024 ESC 陣發性一線 (Class I)</span>
+                <span class="med-cost-badge">健保／部分自付差額</span>
+              </div>
+              <h3>策略 C｜心導管消融術 (電燒/冷凍/PFA)</h3>
+              <div class="med-meta">肺靜脈隔離｜維持正常節律成功率高於單用藥物</div>
+              <p><strong>適合與優勢：</strong>有症狀的<strong>陣發性 AF 可作第一線治療</strong>；合併心衰竭 (HFrEF) 更有助改善心功能與存活率。</p>
+              <p><strong>台灣 3 種技術與給付：</strong>① <strong>傳統 3D 射頻電燒</strong>（符條件健保給付基本導管，壓力／高密度導管自付差額）；② <strong>冷凍球囊</strong>（陣發性 AF 自付差額；左心房 &gt;55 mm 或重度二尖瓣病變不適用）；③ <strong>脈衝場消融 (PFA)</strong>（非熱能、減少食道與神經傷害，健保自付差額）。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" id="pick-ablation" onchange="updateAfSdm()" />
+              <span>勾選為想與醫師討論的選項</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="callout-danger">
+          <strong>關鍵安全提醒（常見誤解）：</strong>即使電燒／脈衝場消融非常成功、心電圖恢復正常心律，<strong>是否繼續服用抗凝血劑仍取決於您的 CHA₂DS₂-VA 中風分數</strong>，絕不可因為「感覺沒再亂跳」就自行停藥！
+        </div>
+
+        <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">您在決定治療方案時，最在意哪些個人價值與考量？（可複選，同步至列印單）：</p>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" id="pref-stroke" onchange="updateAfSdm()" /><span>最重視降低腦中風與失能風險，願意配合長期保護</span></label>
+          <label class="check-item"><input type="checkbox" id="pref-no-inr" onchange="updateAfSdm()" /><span>希望不用頻繁抽血驗 INR、飲食限制越少越好</span></label>
+          <label class="check-item"><input type="checkbox" id="pref-rhythm" onchange="updateAfSdm()" /><span>心悸、喘或疲倦嚴重，希望積極恢復並維持正常心律</span></label>
+          <label class="check-item"><input type="checkbox" id="pref-no-proc" onchange="updateAfSdm()" /><span>希望優先用口服藥物穩住，暫不考慮侵入性導管手術</span></label>
+          <label class="check-item"><input type="checkbox" id="pref-cost" onchange="updateAfSdm()" /><span>在意自費或醫材自付差額負擔，希望了解健保選項</span></label>
+          <label class="check-item"><input type="checkbox" id="pref-bleed" onchange="updateAfSdm()" /><span>擔心瘀青、腸胃或腦出血風險，想仔細評估安全性</span></label>
+        </div>
+
+        <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">了解選項後，您目前的初步意向是？（單選）：</p>
+        <div class="check-grid">
+          <label class="check-item"><input type="radio" name="decisionRadio" value="討論防中風抗凝藥 ＋ 藥物控制心跳／心律" onchange="updateAfSdm()" /><span>傾向啟動或調整抗凝血藥，搭配口服藥物控制心跳／心律</span></label>
+          <label class="check-item"><input type="radio" name="decisionRadio" value="討論防中風抗凝藥 ＋ 評估導管消融術" onchange="updateAfSdm()" /><span>想進一步評估心導管消融（電燒／冷凍／PFA）改善症狀</span></label>
+          <label class="check-item"><input type="radio" name="decisionRadio" value="具抗凝禁忌或出血史，想評估左心耳封堵術 (LAAO)" onchange="updateAfSdm()" /><span>因出血或用藥禁忌，想進一步了解左心耳封堵術 (LAAO)</span></label>
+          <label class="check-item"><input type="radio" name="decisionRadio" value="帶回重點單與家人討論後，下次門診決定" onchange="updateAfSdm()" /><span>需要帶回 A4 重點單與家人討論，下次門診再決定</span></label>
+        </div>
+      </article>
+
+      <!-- ④ ★ 非藥物治療（固定翡翠綠） -->
+      <article id="sec-4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 非藥物治療：上游共病控制與護心生活處方</h2>
+          <span class="tag lifestyle">AF-CARE [C] 第一步</span>
+        </div>
+        <p style="margin-top:0;">2024 歐洲指引將<strong>「共病與風險因子控制 [C]」</strong>列為 AF-CARE 照護路徑的第一步。若高血壓、肥胖、喝酒或睡眠呼吸中止沒控制好，即使做完電燒仍容易復發。請勾選您願意優先落實的行動（預設全不勾）：</p>
+
+        <div class="life-grid">
+          <div class="s-card" id="lifeCard-W">
+            <div>
+              <h4>W｜體重管理（實證減重 ≥ 10%）</h4>
+              <p style="margin:0; font-size:0.89rem;">過重或肥胖者穩定減重 <strong>≥10%</strong>（如 211 餐盤與減醣），可大幅減輕左心房壓力與心房顫動發作負荷。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-W" onchange="toggleLife('W')" /><span>我願意優先落實</span></label>
+          </div>
+
+          <div class="s-card" id="lifeCard-B">
+            <div>
+              <h4>B｜血壓達標（居家目標 &lt; 130/80 mmHg）</h4>
+              <p style="margin:0; font-size:0.89rem;">執行 722 居家血壓監測、減鈉少喝湯；穩定血壓能減少心房纖維化，更能<strong>直接降低抗凝血期間腦出血風險</strong>。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-B" onchange="toggleLife('B')" /><span>我願意優先落實</span></label>
+          </div>
+
+          <div class="s-card" id="lifeCard-A">
+            <div>
+              <h4>A｜嚴格限酒（≤ 3 標準杯／週，建議戒酒）</h4>
+              <p style="margin:0; font-size:0.89rem;">酒精會直接誘發心房異常放電（假日心臟症候群），2024 指引強烈建議每週 <strong>≤3 杯</strong>（1 杯 ≈ 啤酒 350 mL），最好完全戒酒。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-A" onchange="toggleLife('A')" /><span>我願意優先落實</span></label>
+          </div>
+
+          <div class="s-card" id="lifeCard-E">
+            <div>
+              <h4>E｜規律中等運動（每週 150–300 分鐘）</h4>
+              <p style="margin:0; font-size:0.89rem;">快走、游泳、固定腳踏車等中等強度有氧能改善心肺耐力；但<strong>避免過度極端耐力運動</strong>（如反覆超馬），以免誘發發作。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-E" onchange="toggleLife('E')" /><span>我願意優先落實</span></label>
+          </div>
+
+          <div class="s-card" id="lifeCard-S">
+            <div>
+              <h4>S｜完全戒菸 ＋ 篩檢睡眠呼吸中止 (OSA)</h4>
+              <p style="margin:0; font-size:0.89rem;">戒除紙菸、電子煙與二手菸；若有嚴重打呼、白天嗜睡或夜間嗆醒，請務必評估睡眠檢查，治療 OSA 可減半復發率。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-S" onchange="toggleLife('S')" /><span>我願意優先落實</span></label>
+          </div>
+
+          <div class="s-card" id="lifeCard-T">
+            <div>
+              <h4>T｜控糖、規律作息與提神飲品注意</h4>
+              <p style="margin:0; font-size:0.89rem;">穩定血糖與充足睡眠；研究顯示每日 1–2 杯適量無糖黑咖啡多數安全，但<strong>應避免高濃度能量飲料與熬夜過勞</strong>。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-T" onchange="toggleLife('T')" /><span>我願意優先落實</span></label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ⑤ 抗凝用藥安全、動態追蹤與緊急就醫警訊 -->
+      <article id="sec-5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 抗凝用藥安全、動態追蹤與緊急就醫警訊</h2>
+          <span class="tag">AF-CARE [E] 追蹤與警訊</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="box">
+            <h4>抗凝血劑用藥安全 4 守則</h4>
+            <ul class="compact-list">
+              <li><strong>絕不自行停藥或減量：</strong>忘記吃藥若離下次還久可補吃；快到下次時間則跳過，<strong>切勿一次吃兩倍藥量</strong>。</li>
+              <li><strong>拔牙／內視鏡／手術前先告知：</strong>DOAC 術前通常須依腎功能提前停藥 1–2 天以上，<strong>務必先問原處方醫師</strong>，不可擅自停太久或不停藥。</li>
+              <li><strong>避開出血交互作用：</strong>勿自行購買消炎止痛藥 (NSAIDs)、不明中草藥或高劑量活血保健品（如銀杏、高劑量魚油／納豆／紅麴併用前須詢問醫師）。</li>
+              <li><strong>定期動態重評 [E]：</strong>每 6–12 個月抽血追蹤腎功能 (CrCl)、血紅素與肝功能，並隨年齡及新共病重算中風與出血風險。</li>
+            </ul>
+          </div>
+
+          <div class="box" style="border-color: var(--danger); background: #FEF2F2;">
+            <h4 style="color: var(--danger);">緊急就醫紅旗警訊（出現請立即就醫或撥 119）</h4>
+            <ul class="compact-list">
+              <li><strong>腦中風警訊 (FAST)：</strong>突然臉歪嘴斜、單側手腳無力或麻木、口齒不清、突然單眼模糊或劇烈暈眩步態不穩。</li>
+              <li><strong>嚴重出血警訊：</strong>解黑便如柏油或血便、明顯血尿、咳血或吐出咖啡色液體、流鼻血或傷口加壓 15 分鐘仍止不住，或<strong>撞到頭部後劇烈頭痛</strong>。</li>
+              <li><strong>心臟不穩定警訊：</strong>劇烈胸痛胸悶冒冷汗、呼吸極度困難、昏厥失去意識，或心跳持續 &gt;130 次／分且伴隨頭暈無力。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-info" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <span><strong>準備好進診間討論或帶回家複習了嗎？</strong>點擊列印會同步帶入您勾選的風險分數、討論選項與護心生活目標。</span>
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        參考資料：2024 ESC/EACTS 心房顫動治療指引（AF-CARE）、2023 ACC/AHA/ACCP/HRS 心房顫動診治指引、台灣心臟學會 (TSOC) 暨中華民國心律醫學會 (THRS) 相關指引共識及健保藥品與特材給付規定｜本工具僅供醫病共享決策與衛教參考，實際診斷與處方請遵照醫師指示。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="A4 心房顫動診斷與治療 SDM 重點單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">心房顫動 (AF) 診斷與治療共享決策 (SDM) 單</h1>
+          <div class="ps-sub">依據 2024 ESC AF-CARE × 2023 ACC/AHA × TSOC/THRS 指引｜通用衛教單（第 1 頁／共 2 頁）</div>
+        </div>
+        <div class="ps-target-box">
+          AF-CARE 四步驟<br />
+          <strong>防中風 × 控症狀 × 顧共病</strong>
+        </div>
+      </header>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、我的診斷進度、中風風險與討論意向</span>
+          <span class="ps-block-sub">診間與醫師核對用</span>
+        </div>
+        <div style="font-size:11.5pt; line-height:1.48;">
+          <div><strong>診斷檢查進度：</strong><span id="psDiagSummary">尚未勾選（需完成：☐ 心電圖 ≥30秒　☐ TSH／肝腎抽血　☐ 心臟超音波）</span></div>
+          <div><strong>CHA₂DS₂-VA 中風風險：</strong><span id="psScoreSummary">尚未勾選（0 分低風險；1 分醫病討論考慮抗凝；≥2 分強烈建議抗凝保護）</span></div>
+          <div><strong>最在意的治療考量：</strong><span id="psPrefSummary">尚未勾選（防中風／免抽血／減輕心悸／費用考量／出血安全）</span></div>
+          <div><strong>本次初步意向：</strong><span id="psDecisionText">____________________________________________________________</span></div>
+        </div>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、防中風與控症狀 SDM 選項精要（☑ 討論｜★ 契合實證）</span>
+          <span class="ps-block-sub">依 2024 ESC 與台灣健保規範</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:10%;">討論</th>
+              <th style="width:24%;">治療軸線與選項</th>
+              <th style="width:18%;">台灣健保／費用</th>
+              <th style="width:48%;">核心優點、適用條件與重要注意</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="ps-row-doac">
+              <td id="ps-chk-doac">☐</td>
+              <td><strong>防中風｜DOAC</strong><br />普栓達／拜瑞妥／艾必克凝／里先安</td>
+              <td>符風險門檻<br />健保給付</td>
+              <td><strong>首選：</strong>腦出血風險比傳統藥低約一半、免常規抽血驗 INR。依腎功能 (CrCl) 調整劑量；<strong>禁用於機械瓣膜、中重度二尖瓣狹窄、CrCl &lt;15</strong>。</td>
+            </tr>
+            <tr id="ps-row-warfarin">
+              <td id="ps-chk-warfarin">☐</td>
+              <td><strong>防中風｜Warfarin</strong><br />傳統維生素 K 拮抗劑</td>
+              <td>健保給付</td>
+              <td><strong>機械瓣膜、中重度二尖瓣狹窄唯一選擇</strong>；洗腎或重度腎病評估使用。須定期驗 INR (2.0–3.0) 且維持深綠色蔬菜定量攝取。</td>
+            </tr>
+            <tr id="ps-row-laao">
+              <td id="ps-chk-laao">☐</td>
+              <td><strong>防中風｜左心耳封堵術</strong><br />LAAO 微創導管</td>
+              <td>符條件健保<br />未符則自費</td>
+              <td>適合高血栓風險但<strong>具抗凝禁忌／曾嚴重出血</strong>，或<strong>規則服藥仍中風</strong>者。術後短期仍須配合抗血小板或抗凝治療。</td>
+            </tr>
+            <tr id="ps-row-rate">
+              <td id="ps-chk-rate">☐</td>
+              <td><strong>控症狀｜心跳速率控制</strong><br />Beta-blocker / CCB / Digoxin</td>
+              <td>健保口服藥</td>
+              <td>初期靜止心跳目標 <strong>&lt;110 次／分</strong>（有症狀再調至 &lt;80）。LVEF ≤40% 心衰禁用 Diltiazem／Verapamil。適合輕症或永久性 AF。</td>
+            </tr>
+            <tr id="ps-row-aad">
+              <td id="ps-chk-aad">☐</td>
+              <td><strong>控症狀｜抗心律不整藥</strong><br />維持正常竇性心律</td>
+              <td>健保口服藥</td>
+              <td>診斷 1 年內早期節律控制有助預後。Flecainide／Propafenone 限無結構心臟病；Amiodarone 須定期追蹤甲狀腺、肝與肺。</td>
+            </tr>
+            <tr id="ps-row-ablation">
+              <td id="ps-chk-ablation">☐</td>
+              <td><strong>控症狀｜心導管消融術</strong><br />3D 電燒／冷凍／PFA</td>
+              <td>健保／部分<br />自付差額</td>
+              <td><strong>陣發性 AF 可作第一線治療</strong>；3D 射頻基本導管健保給付，特殊導管／冷凍球囊／PFA 採自付差額。<strong>術後仍須依分數評估續用抗凝藥！</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>心房顫動居家照護：生活處方、用藥安全與 7 天紀錄表</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>三、★ 護心與防復發生活處方（粗框 ☑ 為優先目標）</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選優先實行項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-W">
+            <div class="ps-s-head"><span><span id="ps-mark-W">☐</span> W 減重 ≥ 10%</span><span class="ps-badge" id="ps-badge-W" style="display:none;">優先目標</span></div>
+            <div>過重者減重 ≥10% 可大幅減少心房顫動復發與負荷。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-B">
+            <div class="ps-s-head"><span><span id="ps-mark-B">☐</span> B 控壓 &lt; 130/80</span><span class="ps-badge" id="ps-badge-B" style="display:none;">優先目標</span></div>
+            <div>722 量血壓、減鈉少喝湯，直接降低抗凝血腦出血風險。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-A">
+            <div class="ps-s-head"><span><span id="ps-mark-A">☐</span> A 限酒 ≤ 3 杯／週</span><span class="ps-badge" id="ps-badge-A" style="display:none;">優先目標</span></div>
+            <div>酒精會直接誘發心律不整發作，建議完全戒酒最佳。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-E">
+            <div class="ps-s-head"><span><span id="ps-mark-E">☐</span> E 有氧 150–300 分/週</span><span class="ps-badge" id="ps-badge-E" style="display:none;">優先目標</span></div>
+            <div>快走、游泳等中等有氧佳；避免超馬等極端耐力競技。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-S">
+            <div class="ps-s-head"><span><span id="ps-mark-S">☐</span> S 戒菸 ＋ 篩檢 OSA</span><span class="ps-badge" id="ps-badge-S" style="display:none;">優先目標</span></div>
+            <div>完全戒菸；嚴重打呼／嗜睡應檢查睡眠呼吸中止症。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-T">
+            <div class="ps-s-head"><span><span id="ps-mark-T">☐</span> T 控糖作息少能量飲</span><span class="ps-badge" id="ps-badge-T" style="display:none;">優先目標</span></div>
+            <div>控血糖、睡眠足；適量無糖咖啡多安全，避能量飲與熬夜。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-two-col">
+        <div class="ps-block" style="margin-bottom:0;">
+          <div class="ps-block-title" style="font-size:13.5pt;"><span>四、抗凝血用藥安全 4 守則</span></div>
+          <ul class="ps-list">
+            <li><strong>不自行停藥／減量：</strong>忘記吃接近下次時跳過，<strong>勿吃雙倍</strong>。</li>
+            <li><strong>拔牙／手術前：</strong>提前詢問處方醫師是否暫停 1–2 天以上。</li>
+            <li><strong>避互動出血：</strong>勿擅服止痛藥 (NSAIDs) 或不明活血偏方。</li>
+            <li><strong>定期抽血追蹤：</strong>每 6–12 個月查腎功能 (CrCl) 與血紅素。</li>
+          </ul>
+        </div>
+        <div class="ps-block" style="margin-bottom:0; border:2pt solid #B91C1C; background:#FEF2F2;">
+          <div class="ps-block-title" style="font-size:13.5pt; color:#B91C1C;"><span>五、緊急警訊（立即就醫／119）</span></div>
+          <ul class="ps-list">
+            <li><strong>中風 FAST：</strong>臉歪、單側手腳無力麻木、口齒不清。</li>
+            <li><strong>嚴重出血：</strong>黑便血便、血尿、咳吐血、撞頭後劇烈頭痛。</li>
+            <li><strong>心臟警訊：</strong>劇烈胸痛冒冷汗、嚴重喘、昏厥或心跳 &gt;130。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:4pt;">
+        <div class="ps-block-title">
+          <span>六、7 天居家血壓、脈搏與心律症狀紀錄表（回診請攜回）</span>
+          <span class="ps-block-sub">靜坐 5 分鐘後量測</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:14%;">日期</th>
+              <th style="width:22%;">早上血壓 / 脈搏</th>
+              <th style="width:22%;">晚上血壓 / 脈搏</th>
+              <th style="width:18%;">心跳規律度</th>
+              <th style="width:24%;">症狀 / 漏藥備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>第 1 天 (　/　)</td><td>____/____　脈____</td><td>____/____　脈____</td><td>☐規律 ☐不規則</td><td></td></tr>
+            <tr><td>第 2 天 (　/　)</td><td>____/____　脈____</td><td>____/____　脈____</td><td>☐規律 ☐不規則</td><td></td></tr>
+            <tr><td>第 3 天 (　/　)</td><td>____/____　脈____</td><td>____/____　脈____</td><td>☐規律 ☐不規則</td><td></td></tr>
+            <tr><td>第 4 天 (　/　)</td><td>____/____　脈____</td><td>____/____　脈____</td><td>☐規律 ☐不規則</td><td></td></tr>
+            <tr><td>第 5 天 (　/　)</td><td>____/____　脈____</td><td>____/____　脈____</td><td>☐規律 ☐不規則</td><td></td></tr>
+            <tr><td>第 6 天 (　/　)</td><td>____/____　脈____</td><td>____/____　脈____</td><td>☐規律 ☐不規則</td><td></td></tr>
+            <tr><td>第 7 天 (　/　)</td><td>____/____　脈____</td><td>____/____　脈____</td><td>☐規律 ☐不規則</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        出處：2024 ESC/EACTS 心房顫動指引、2023 ACC/AHA/ACCP/HRS 指引、TSOC/THRS 指引暨健保給付規範｜僅供醫療衛教參考，請遵照醫師指示服藥與回診。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const DIAG_LABELS = {
+      ecg: "心電圖確診",
+      lab: "抽血 (TSH/CrCl)",
+      tte: "心臟超音波 (TTE)",
+      comorb: "共病盤點"
+    };
+
+    const SCORE_ITEMS = [
+      { id: "rf-chf", label: "心衰竭/LVEF≤40%", pts: 1 },
+      { id: "rf-htn", label: "高血壓", pts: 1 },
+      { id: "rf-age75", label: "年齡≥75歲", pts: 2 },
+      { id: "rf-dm", label: "糖尿病", pts: 1 },
+      { id: "rf-stroke", label: "中風/TIA史", pts: 2 },
+      { id: "rf-vasc", label: "血管疾病", pts: 1 },
+      { id: "rf-age65", label: "年齡65–74歲", pts: 1 }
+    ];
+
+    const STROKE_RISK_RATE = {
+      0: "約 0.5%（極低風險）",
+      1: "約 1.5%（低至中度風險）",
+      2: "約 2.9%（中度風險）",
+      3: "約 5.1%（中高度風險）",
+      4: "約 7.3%（高風險）",
+      5: "約 11.2%（高風險）",
+      6: "約 15.5% 以上（極高風險）",
+      7: "約 15.5% 以上（極高風險）",
+      8: "約 19.5% 左右（極高風險）"
+    };
+
+    const PREF_LABELS = {
+      stroke: "重視防中風",
+      "no-inr": "免常規抽血驗 INR",
+      rhythm: "積極緩解心悸與維持竇律",
+      "no-proc": "優先口服藥物暫不手術",
+      cost: "考量健保／自付費用",
+      bleed: "重視出血安全性"
+    };
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function updateAfSdm(changedId) {
+      // 1. 年齡選項互斥（75 歲以上與 65–74 歲不可重複計分）
+      const age75 = document.getElementById("rf-age75");
+      const age65 = document.getElementById("rf-age65");
+      if (changedId === "rf-age75" && age75 && age75.checked && age65) {
+        age65.checked = false;
+      } else if (changedId === "rf-age65" && age65 && age65.checked && age75) {
+        age75.checked = false;
+      } else if (age75 && age75.checked && age65 && age65.checked) {
+        age65.checked = false;
+      }
+
+      // 2. 診斷進度檢核
+      const diagDone = [];
+      Object.keys(DIAG_LABELS).forEach((k) => {
+        const el = document.getElementById("diag-" + k);
+        const chk = Boolean(el && el.checked);
+        if (el && el.parentElement) el.parentElement.classList.toggle("checked", chk);
+        if (chk) diagDone.push(DIAG_LABELS[k]);
+      });
+      const diagBadge = document.getElementById("diagProgress");
+      diagBadge.textContent = "已完成 " + diagDone.length + " / 4 項";
+      diagBadge.style.background = diagDone.length === 4 ? "var(--lifestyle)" : "var(--primary-soft)";
+      diagBadge.style.color = diagDone.length === 4 ? "#FFFFFF" : "var(--primary)";
+      document.getElementById("psDiagSummary").textContent = diagDone.length > 0
+        ? "已完成：" + diagDone.join("、") + (diagDone.length < 4 ? "（其餘項目待補齊）" : "（已完成標準初診評估）")
+        : "尚未勾選（需完成：☐ 心電圖 ≥30秒　☐ TSH／肝腎抽血　☐ 心臟超音波）";
+
+      // 3. CHA2DS2-VA 分數與臨床條件計算
+      let score = 0;
+      const chosenFactors = [];
+      let anyScoreSelected = false;
+      SCORE_ITEMS.forEach((item) => {
+        const el = document.getElementById(item.id);
+        const chk = Boolean(el && el.checked);
+        if (el && el.parentElement) el.parentElement.classList.toggle("checked", chk);
+        if (chk) {
+          anyScoreSelected = true;
+          score += item.pts;
+          chosenFactors.push(item.label + "(+" + item.pts + ")");
+        }
+      });
+
+      const specValveEl = document.getElementById("spec-valve");
+      const specBleedEl = document.getElementById("spec-bleed");
+      const hasValve = Boolean(specValveEl && specValveEl.checked);
+      const hasBleed = Boolean(specBleedEl && specBleedEl.checked);
+      if (specValveEl && specValveEl.parentElement) specValveEl.parentElement.classList.toggle("checked", hasValve);
+      if (specBleedEl && specBleedEl.parentElement) specBleedEl.parentElement.classList.toggle("checked", hasBleed);
+
+      const strokeBanner = document.getElementById("strokeBanner");
+      const psScoreSummary = document.getElementById("psScoreSummary");
+      if (!anyScoreSelected && !hasValve && !hasBleed) {
+        strokeBanner.innerHTML = "尚未勾選風險因子。勾選上方項目後，這裡會即時計算 <strong>CHA₂DS₂-VA</strong> 分數、推估年化中風風險、2024 ESC 建議等級與台灣健保給付參考。";
+        psScoreSummary.textContent = "尚未勾選（0 分低風險；1 分醫病討論考慮抗凝；≥2 分強烈建議抗凝保護）";
+      } else {
+        const rateText = STROKE_RISK_RATE[score] || "極高風險";
+        let escRec = "";
+        let nhiNote = "";
+        if (hasValve) {
+          escRec = "合併中重度二尖瓣狹窄或機械性瓣膜：無論分數高低皆須使用傳統抗凝劑 <strong>Warfarin</strong>（<strong>禁用 DOAC</strong>）。";
+          nhiNote = "健保給付 Warfarin；DOAC 明確排除嚴重瓣膜性心房顫動。";
+        } else if (score >= 2) {
+          escRec = "2024 ESC 強烈建議使用口服抗凝血劑（<strong>Class I，優先選 DOAC</strong>）。";
+          nhiNote = "多數高風險因子（如 ≥75 歲、中風史、心衰、65–74 歲併高血壓/糖尿病/冠心病）符合台灣健保 DOAC 給付規範（須確認 CrCl ≥15 mL/min）。";
+        } else if (score === 1) {
+          escRec = "2024 ESC 建議醫病共同討論並考慮使用抗凝血劑（<strong>Class IIa</strong>），權衡出血風險與個人意願。";
+          nhiNote = "健保針對單一風險因子依年齡及合併高血壓/糖尿病/冠心病/心衰條文審核，須由醫師核對最新給付條件。";
+        } else {
+          escRec = "CHA₂DS₂-VA = 0 分：目前無額外非性別危險因子，2024 ESC <strong>不建議例行使用抗凝血劑</strong>（亦不建議用阿斯匹靈），請定期隨年齡與共病變化重評。";
+          nhiNote = "0 分通常未達抗凝藥物治療與健保給付門檻。";
+        }
+        const bleedNote = hasBleed
+          ? "<br /><span style='color:var(--danger); font-weight:700;'>⚠ 特別提示：曾因抗凝劑嚴重出血／腦出血或服藥仍中風，建議與心臟科專科討論評估「左心耳封堵術 (LAAO)」。</span>"
+          : "";
+        const factorsText = chosenFactors.length > 0 ? chosenFactors.join("、") : "無勾選（0 分）";
+        strokeBanner.innerHTML =
+          "<strong>CHA₂DS₂-VA 總分：" + score + " 分</strong>（已勾選：" + factorsText + "）｜未用藥推估年中風率：" + rateText + "<br />" +
+          escRec + "<br /><span style='color:var(--muted);'>台灣健保參考：" + nhiNote + "</span>" + bleedNote;
+
+        const valveTag = hasValve ? "；⚠ 機械瓣膜／中重度二尖瓣狹窄（必用 Warfarin）" : "";
+        const bleedTag = hasBleed ? "；⚠ 具抗凝出血史／服藥仍中風（評估 LAAO）" : "";
+        psScoreSummary.textContent = score + " 分（" + factorsText + "，年風險 " + rateText + "）" + valveTag + bleedTag;
+      }
+
+      // 4. 治療選項卡片高亮、禁忌與表格同步
+      const matchedOpts = new Set();
+      const contraOpts = new Set();
+      if (hasValve) {
+        matchedOpts.add("warfarin");
+        contraOpts.add("doac");
+      } else {
+        if (hasBleed) {
+          matchedOpts.add("laao");
+          contraOpts.add("doac");
+          contraOpts.add("warfarin");
+        } else if (score >= 1) {
+          matchedOpts.add("doac");
+        }
+      }
+
+      const allOpts = ["doac", "warfarin", "laao", "rate", "aad", "ablation"];
+      allOpts.forEach((opt) => {
+        const card = document.getElementById("opt-" + opt);
+        const pickChk = document.getElementById("pick-" + opt);
+        const isPicked = Boolean(pickChk && pickChk.checked);
+        const isMatched = matchedOpts.has(opt);
+        const isContra = contraOpts.has(opt);
+
+        if (card) {
+          card.classList.toggle("picked", isPicked);
+          card.classList.toggle("matched", isMatched && !isContra);
+          card.classList.toggle("contra", isContra);
+        }
+
+        const row = document.getElementById("ps-row-" + opt);
+        const cell = document.getElementById("ps-chk-" + opt);
+        if (row) row.classList.toggle("ps-row-priority", isPicked);
+        if (cell) {
+          if (isPicked) {
+            cell.textContent = "☑ 討論";
+          } else if (isContra) {
+            cell.textContent = "⚠ 注意";
+          } else if (isMatched) {
+            cell.textContent = "★ 契合";
+          } else {
+            cell.textContent = "☐";
+          }
+        }
+      });
+
+      // 5. 個人偏好與初步意向
+      const prefs = [];
+      Object.keys(PREF_LABELS).forEach((k) => {
+        const el = document.getElementById("pref-" + k);
+        const chk = Boolean(el && el.checked);
+        if (el && el.parentElement) el.parentElement.classList.toggle("checked", chk);
+        if (chk) prefs.push(PREF_LABELS[k]);
+      });
+      document.getElementById("psPrefSummary").textContent = prefs.length > 0
+        ? prefs.join("、")
+        : "尚未勾選（防中風／免抽血／減輕心悸／費用考量／出血安全）";
+
+      const radios = document.querySelectorAll('input[name="decisionRadio"]');
+      let chosenDecision = "____________________________________________________________";
+      radios.forEach((r) => {
+        if (r.parentElement) r.parentElement.classList.toggle("checked", r.checked);
+        if (r.checked) chosenDecision = r.value;
+      });
+      document.getElementById("psDecisionText").textContent = chosenDecision;
+    }
+
+    function toggleLife(code) {
+      const chk = document.getElementById("life-" + code);
+      const isChk = Boolean(chk && chk.checked);
+      const card = document.getElementById("lifeCard-" + code);
+      const psItem = document.getElementById("ps-item-" + code);
+      const psBadge = document.getElementById("ps-badge-" + code);
+      const psMark = document.getElementById("ps-mark-" + code);
+
+      if (card) card.classList.toggle("selected", isChk);
+      if (psItem) psItem.classList.toggle("ps-priority", isChk);
+      if (psBadge) psBadge.style.display = isChk ? "inline-block" : "none";
+      if (psMark) psMark.textContent = isChk ? "☑" : "☐";
+
+      const selectedCodes = ["W", "B", "A", "E", "S", "T"].filter((c) => {
+        const el = document.getElementById("life-" + c);
+        return el && el.checked;
+      });
+      document.getElementById("psGoalSummary").textContent = selectedCodes.length > 0
+        ? "已選定優先目標：" + selectedCodes.join("、")
+        : "請勾選優先實行項目";
+    }
+
+    initScrollSpy();
+  </script>
+</body>
+</html>
