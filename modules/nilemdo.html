@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nilemdo 寧脂穩（Bempedoic acid）藥物衛教｜適用族群・效果・安全性</title>
+  <style>
+    :root {
+      --primary: #881337;
+      --primary-dark: #5B0B24;
+      --primary-soft: #FFF1F2;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(136, 19, 55, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(136, 19, 55, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #9F1239 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .pill-badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .pill-badge.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #FECDD3;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* 第 4 章：翡翠綠安全檢核 */
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .check-result-box {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle);
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 3pt;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 5.5pt 9pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      margin-bottom: 8pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7.5pt 9.5pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.8pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 5.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6.5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11.5pt;
+      line-height: 1.4;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 10pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 12pt;
+      line-height: 1.46;
+    }
+
+    .ps-list li {
+      margin-bottom: 3.5pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4.5pt 6pt;
+      text-align: left;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 26pt;
+    }
+
+    .ps-danger-box {
+      border: 1.8pt solid #B91C1C;
+      background: #FEF2F2;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      margin-bottom: 6pt;
+    }
+
+    .ps-footer {
+      font-size: 10.5pt;
+      color: #374151;
+      border-top: 1pt solid #CBD5E1;
+      padding-top: 5pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2,
+      .grid-3,
+      .goal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間 Nilemdo 藥物衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>Nilemdo 寧脂穩衛教</h2>
+          <span>Bempedoic acid 180 mg</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#intro" data-section="intro">① 藥物機轉與特色</a>
+          <a class="nav-link" href="#efficacy" data-section="efficacy">② 適用族群與療效</a>
+          <a class="nav-link" href="#safety" data-section="safety">③ 安全性與交互作用</a>
+          <a class="nav-link lifestyle-link" href="#check" data-section="check">④ ★ 用藥前安全檢核</a>
+          <a class="nav-link" href="#usage" data-section="usage">⑤ 服法追蹤與警訊</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="dyslipidemia-meds-sdm.html">→ 自費降血脂藥物 SDM</a>
+          <a class="btn btn-home" href="dyslipidemia.html">← 高血脂總覽</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">三高與心血管用藥專介｜CLEAR Outcomes 實證 ＆ 台灣血脂路徑共識</span>
+        <h1>Nilemdo 寧脂穩（Bempedoic acid）藥物使用指南</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">用法與規格：<strong>每日口服 1 顆 (180 mg)・免打針</strong></div>
+          <div class="kpi-pill">最大優勢：<strong>僅肝臟活化、不在骨骼肌作用（大幅避開肌肉痛）</strong></div>
+          <div class="kpi-pill">實證降幅：<strong>單用降 LDL-C 約 21–28%（搭 Ezetimibe 約 38%）</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 藥物機轉與特色 -->
+      <article id="intro" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 認識 Nilemdo（寧脂穩）：為何能避開肌肉痠痛？</h2>
+          <span class="tag">口服 ACL 抑制劑</span>
+        </div>
+        <p style="margin-top:0;">
+          <strong>Nilemdo（學名 Bempedoic acid 180 mg）</strong>是新一代口服降壞膽固醇（LDL-C）藥物，作用在肝臟合成膽固醇路徑比 Statin 更上游的 <strong>ACL（ATP 檸檬酸裂解酶）</strong>。它最大的設計巧思在於「<strong>肝臟專一前驅藥</strong>」特性：
+        </p>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. 肌肉沒有活化酵素 <span class="pill-badge ok">避開肌肉痛</span></h3>
+            <ul>
+              <li>藥物需要肝臟特有的 <strong>ACSVL1 酵素</strong>轉化才有活性。</li>
+              <li><strong>人體骨骼肌幾乎沒有這種酵素</strong>，因此不會像 Statin 類一樣直接干擾肌肉細胞、引發明顯肌肉痠痛或無力。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. 每日 1 顆口服超便利 <span class="pill-badge">免冰箱自打</span></h3>
+            <ul>
+              <li>不需要每兩週自己打針或煩惱冷藏保存，每天固定時間口服 1 顆即可。</li>
+              <li>食物不影響吸收，<strong>飯前、飯後皆可服用</strong>。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 台灣健保與自費定位 <span class="pill-badge warn">目前多為自費</span></h3>
+            <ul>
+              <li>目前在台灣臨床多屬<strong>自費口服降脂新藥</strong>（月藥費通常低於注射針劑）。</li>
+              <li>實際藥價與健保動態給付以健保署及各醫療院所公告為準。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 適用族群與實證降脂護心效果 -->
+      <article id="efficacy" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 適用族群與臨床降脂／護心實證效果</h2>
+          <span class="tag">CLEAR 系列大型研究實證</span>
+        </div>
+
+        <div class="callout-info" style="margin-bottom:12px;">
+          <strong>🎯 最推薦考慮 Nilemdo 的三大適用族群：</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li><strong>1. Statin 不耐受者：</strong>吃傳統 Statin 類後出現明顯肌肉痠痛、無力或無法加量，又不希望打針的病患。</li>
+            <li><strong>2. 口服雙藥仍微差臨門一腳：</strong>已使用最大耐受 Statin（或 Ezetimibe）後，LDL-C 距個人目標還差約 15%–38% 想靠口服補足者。</li>
+            <li><strong>3. 血糖偏高／糖尿病前期高血脂者：</strong>與中高強度 Statin 相比，<strong>Nilemdo 在大型試驗中並未增加新發糖尿病風險</strong>，血糖控制友善。</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:28%;">治療搭配方案／評估指標</th>
+                <th style="width:28%;">實證效果與降幅數據</th>
+                <th style="width:44%;">臨床解讀（對照 CLEAR Outcomes, <em>NEJM</em> 2023）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>單獨使用 Nilemdo 180 mg</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（於 Statin 不耐受族群）</span></td>
+                <td>壞膽固醇 (LDL-C) 下降 <strong>約 21%–28%</strong></td>
+                <td>顯著降脂且肌肉痛副作用與安慰劑相近，特別適合完全無法耐受 Statin 者。</td>
+              </tr>
+              <tr>
+                <td><strong>併用既有 Statin 治療</strong></td>
+                <td>在原 Statin 基礎上再降 LDL-C <strong>約 17%–18%</strong></td>
+                <td>當低／中劑量 Statin 加上去仍未達標，可再補上約兩成降幅。</td>
+              </tr>
+              <tr>
+                <td><strong>併用 Ezetimibe（雙機轉口服）</strong></td>
+                <td>雙重阻斷肝合成＋腸吸收，LDL-C <strong>共降約 38%</strong></td>
+                <td>降幅可媲美中高強度 Statin，為「免挨針全口服」的黃金替代組合。</td>
+              </tr>
+              <tr>
+                <td><strong>血管發炎指標（hs-CRP）</strong></td>
+                <td>發炎指標下降 <strong>約 21%–22%</strong></td>
+                <td>同步降低動脈硬化發炎反應，有助於穩定血管壁斑塊。</td>
+              </tr>
+              <tr>
+                <td><strong>護心護血管硬終點（13,970 人試驗）</strong></td>
+                <td>主要心血管事件 <strong>↓ 13%</strong><br />非致命心肌梗塞 <strong>↓ 23%</strong>・血管再通術 <strong>↓ 19%</strong></td>
+                <td>證實不只把檢驗單上的膽固醇數字變漂亮，更能真正減少心臟病發作與放支架機率。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ③ 安全性、副作用、禁忌症與交互作用 -->
+      <article id="safety" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 安全性、常見副作用、禁忌症與藥物交互作用</h2>
+          <span class="tag">痛風與 Statin 併用把關</span>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:23%;">副作用／安全項目</th>
+                <th style="width:25%;">發生原因與常見表現</th>
+                <th style="width:27%;">誰需要特別小心或禁用？</th>
+                <th style="width:25%;">醫師端管理與處理對策</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 血中尿酸升高／痛風</strong><br /><span class="pill-badge warn">最需主動評估</span></td>
+                <td>因抑制腎小管 OAT2 轉運蛋白，減少尿酸排出；前 4 週可見尿酸微升（約 0.8 mg/dL），痛風發作約 <strong>3.1% vs 2.1%</strong>。</td>
+                <td>有<strong>痛風發作史、高尿酸血症</strong>者風險較高。</td>
+                <td>用藥前宜確認基礎尿酸與痛風史；<strong>停藥後尿酸可逆回降</strong>，必要時配合降尿酸處置。</td>
+              </tr>
+              <tr>
+                <td><strong>2. 膽結石風險微增</strong></td>
+                <td>長期試驗中膽結石發生率略高於安慰劑（約 <strong>2.2% vs 1.2%</strong>）。</td>
+                <td>過去曾有膽囊結石或膽絞痛病史者。</td>
+                <td>服藥期間留意右上腹劇痛、油膩食物後腹脹嘔吐。</td>
+              </tr>
+              <tr>
+                <td><strong>3. 肌腱斷裂（極罕見警語）</strong></td>
+                <td>試驗中極少數個案出現（約 0.5% vs 0%），好發於阿基里斯腱、肩旋轉肌袖或二頭肌腱。</td>
+                <td><strong>60 歲以上、併用口服類固醇或 Fluoroquinolone 抗生素</strong>、腎衰竭或曾肌腱損傷者。</td>
+                <td>一旦出現任何肌腱腫脹、發熱或局部劇痛，<strong>立刻停藥休息並就醫</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>4. 禁忌症與肝腎功能</strong></td>
+                <td>少數出現肝酵素或肌酸酐微幅可逆上升、輕微貧血。</td>
+                <td>• <strong>懷孕與哺乳期嚴格禁用</strong>（影響胚胎膽固醇合成）<br />• 重度腎病 (eGFR &lt; 30)／重度肝不全慎用。</td>
+                <td>輕中度腎病（eGFR ≥ 30）通常不需調整劑量。</td>
+              </tr>
+              <tr>
+                <td><strong>5. Statin 併用上限（紅線）</strong></td>
+                <td>會提高部分 Statin 類藥物血中暴露濃度。</td>
+                <td><strong>禁止併用 Simvastatin &gt; 20 mg／日 或 Pravastatin &gt; 40 mg／日！</strong></td>
+                <td>若需併用較強 Statin，通常選擇 <strong>Atorvastatin</strong> 或 <strong>Rosuvastatin</strong> 較安全。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ④ ★ 用藥前安全檢核（翡翠綠強化區） -->
+      <article id="check" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 用藥前安全檢核與個人注意事項</h2>
+          <span class="tag lifestyle">開藥前先勾選確認</span>
+        </div>
+
+        <div class="goal-toolbar">
+          <span style="font-weight:700;color:var(--lifestyle);">勾選您目前符合的狀況（預設全不勾，將產出注意提醒並同步至 A4 重點單）：</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="checkCountBadge" class="tag lifestyle">已勾 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearNilemdoCheck()">清除全部</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="chk-1">
+            <input id="chk-1" class="nil-chk" type="checkbox" onchange="updateNilemdoCheck()" />
+            <div>
+              <div class="goal-title">1. 曾有痛風發作病史或抽血尿酸偏高</div>
+              <div class="goal-desc">用藥前應評估基礎尿酸濃度，或比較針劑替代方案。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="chk-2">
+            <input id="chk-2" class="nil-chk" type="checkbox" onchange="updateNilemdoCheck()" />
+            <div>
+              <div class="goal-title">2. 目前正在服用 Simvastatin 或 Pravastatin</div>
+              <div class="goal-desc">併用 Nilemdo 時不可超過 Simvastatin 20 mg 或 Pravastatin 40 mg。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="chk-3">
+            <input id="chk-3" class="nil-chk" type="checkbox" onchange="updateNilemdoCheck()" />
+            <div>
+              <div class="goal-title">3. 正服用口服類固醇、特定抗生素或曾肌腱發炎</div>
+              <div class="goal-desc">含 Fluoroquinolone 類抗生素（如左氧氟沙星）者須留意肌腱不適風險。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="chk-4">
+            <input id="chk-4" class="nil-chk" type="checkbox" onchange="updateNilemdoCheck()" />
+            <div>
+              <div class="goal-title">4. 曾診斷膽結石或曾因膽囊問題不適</div>
+              <div class="goal-desc">服藥期間留意右上腹絞痛與消化症狀變化。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="chk-5">
+            <input id="chk-5" class="nil-chk" type="checkbox" onchange="updateNilemdoCheck()" />
+            <div>
+              <div class="goal-title">5. 目前懷孕中、計畫懷孕或正在哺乳</div>
+              <div class="goal-desc">孕期及哺乳期禁用本藥；育齡女性服藥期間應做好可靠避孕。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="chk-6">
+            <input id="chk-6" class="nil-chk" type="checkbox" onchange="updateNilemdoCheck()" />
+            <div>
+              <div class="goal-title">6. 有重度腎臟病 (eGFR &lt; 30) 或重度肝硬化</div>
+              <div class="goal-desc">藥物代謝與安全資料有限，須由醫師個別審慎評估。</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="check-result-box" id="nilemdoCheckBox">
+          <strong>🩺 用藥安全檢核提醒：</strong>若您皆未勾選上方 6 項注意條件，通常對 Nilemdo 耐受度良好；開藥前仍請帶完整慢性病藥單給醫師核對一次。
+        </div>
+      </article>
+
+      <!-- ⑤ 正確服法、追蹤檢驗與緊急警訊 -->
+      <article id="usage" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 正確服法、回診抽血與緊急停藥警訊</h2>
+          <span class="tag">安全長期控脂</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="info-card">
+            <h3>💊 日常服藥 3 原則</h3>
+            <ul>
+              <li><strong>固定時間吃：</strong>每日一次 180 mg（1 顆），可隨餐或空腹整顆吞服；忘記服藥當日補吃，隔天想起切勿補雙倍。</li>
+              <li><strong>可搭配 Ezetimibe：</strong>若單用降幅不夠，搭配健保 Ezetimibe 總降幅可達近四成。</li>
+              <li><strong>不取代生活處方：</strong>仍須配合少油炸肥肉、高纖飲食與有氧運動。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🔬 何時要抽血追蹤？</h3>
+            <ul>
+              <li><strong>調藥後 6–8 週複驗：</strong>抽血確認 LDL-C 降幅與肝腎指數。</li>
+              <li><strong>尿酸監測：</strong>尤其原本尿酸偏高者，前 1–2 個月可順便追蹤血中尿酸變化。</li>
+              <li><strong>避免併用高劑量紅麴：</strong>避免不必要的藥物代謝負擔。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-danger" style="margin-top:0;">
+          <strong>🚨 需立即停藥並回診評估之警訊（出現任一項請立刻聯繫醫師）：</strong>
+          阿基里斯腱（腳後跟上方）、肩膀或手臂肌腱出現<strong>腫脹、局部壓痛、發出響聲或無法使力</strong>；關節突發紅腫熱痛（急性痛風）；右上腹劇痛發燒黃疸；或服藥期間發現懷孕。
+        </div>
+
+        <div style="text-align:right;margin-top:14px;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 藥物衛教單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：CLEAR Outcomes 臨床試驗 (<em>NEJM</em> 2023)、Nilemdo 藥品仿單安全規範暨台灣血脂管理臨床路徑共識｜本單僅供衛教參考，實際開藥與劑量調整請遵照醫師指導。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="Nilemdo 寧脂穩藥物衛教 A4 重點單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">Nilemdo 寧脂穩（Bempedoic acid）重點單</h1>
+          <div class="ps-sub">口服 ACL 抑制劑・免打針避開肌肉痛｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          給藥方式與規格：<br />
+          <strong>每日口服 1 顆 (180 mg)・目前多為自費</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <strong>用藥前安全檢核摘要：</strong><span id="psCheckSummary">尚未勾選特殊風險條件（開藥前請與醫師核對痛風病史、目前 Statin 藥名劑量與是否計畫懷孕）。</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、適用族群與實證降脂護心效果</span>
+          <span class="ps-block-sub">僅肝臟活化、不在骨骼肌活化 → 大幅避開肌肉痠痛</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:28%;">項目／搭配方式</th>
+              <th style="width:30%;">實證效果數據</th>
+              <th style="width:42%;">臨床定位與適用族群</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>單獨使用（180 mg）</strong></td>
+              <td>LDL-C 降 <strong>約 21%–28%</strong></td>
+              <td>對傳統 Statin 產生<strong>肌肉痠痛不耐受</strong>且不想打針者。</td>
+            </tr>
+            <tr>
+              <td><strong>併用 Statin</strong></td>
+              <td>額外再降 LDL-C <strong>17%–18%</strong></td>
+              <td>已吃最大耐受 Statin 但血脂仍微幅超標者。</td>
+            </tr>
+            <tr>
+              <td><strong>併用 Ezetimibe</strong></td>
+              <td>LDL-C <strong>共降約 38%</strong></td>
+              <td>「免打針全口服」強效組合，降幅接近中高強度 Statin。</td>
+            </tr>
+            <tr>
+              <td><strong>CLEAR Outcomes 護心實證</strong></td>
+              <td>心血管事件 <strong>↓ 13%</strong>・心梗 <strong>↓ 23%</strong>；hs-CRP 發炎指標 <strong>↓ 21%</strong></td>
+              <td>13,970 人大試驗證實能降低心梗與放支架機率，<strong>且不增加新發糖尿病風險</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 用藥前六大安全條件自我檢核</span>
+          <span class="ps-block-sub" id="psFlagBadge">黑粗框標示為須與醫師特別核對項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-N1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 曾有痛風史或高尿酸血症</span><span class="ps-badge" style="display:none;">須留意</span></div>
+            <div>可能使血中尿酸微升，須事前評估並追蹤。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-N2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 服用 Simvastatin／Pravastatin</span><span class="ps-badge" style="display:none;">須調整</span></div>
+            <div>禁止併用 Simvastatin &gt; 20 或 Pravastatin &gt; 40 mg。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-N3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 用口服類固醇或特定抗生素</span><span class="ps-badge" style="display:none;">須留意</span></div>
+            <div>併類固醇／Fluoroquinolone 應留意肌腱疼痛風險。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-N4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 曾有膽結石或膽囊病史</span><span class="ps-badge" style="display:none;">須留意</span></div>
+            <div>留意膽結石微增風險及右上腹絞痛警訊。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-N5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 懷孕、備孕中或哺乳期</span><span class="ps-badge" style="display:none;">禁用</span></div>
+            <div><strong>孕婦與哺乳禁用</strong>；育齡期應採可靠避孕。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-N6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 重度腎不全或重度肝硬化</span><span class="ps-badge" style="display:none;">須評估</span></div>
+            <div>eGFR &lt; 30 或 Child-Pugh C 須由醫師審慎評估。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>Nilemdo 寧脂穩｜正確服法、追蹤檢驗與停藥警訊</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、安全性、副作用與藥物交互作用重點</span></div>
+        <ul class="ps-list">
+          <li><strong>痛風與尿酸：</strong>抑制腎小管尿酸排出使尿酸略升（停藥可逆），痛風史者若關節突發紅腫劇痛應回診。</li>
+          <li><strong>肌腱警語（極罕見）：</strong>≥ 60 歲或併用類固醇／Fluoroquinolone 者留意腳後跟、肩膀肌腱有無腫痛。</li>
+          <li><strong>藥物禁忌：</strong>禁與 Simvastatin &gt; 20 mg／日 或 Pravastatin &gt; 40 mg／日併用；孕婦與哺乳禁用。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、日常正確服法與回診抽血時機</span></div>
+        <ul class="ps-list">
+          <li><strong>每日 1 顆 180 mg：</strong>空腹或飯後皆可整顆吞服；忘記吃當日補吃，絕不可一次吃雙倍。</li>
+          <li><strong>調藥後 6–8 週複驗：</strong>抽血追蹤壞膽固醇 (LDL-C) 達標狀況，並依需要檢測血中尿酸與肝腎指數。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>五、門診血脂目標與用藥追蹤備忘欄</span></div>
+        <table class="ps-log-table">
+          <tbody>
+            <tr><th style="width:28%;">本次 LDL-C ／ 個人目標</th><td style="width:72%;"></td></tr>
+            <tr><th>併用藥物（如 Ezetimibe／Statin）</th><td></td></tr>
+            <tr><th>預估藥費與下次抽血複驗日</th><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-danger-box">
+        <strong>🚨 緊急停藥與就醫警訊：</strong>若出現<strong>腳跟／肩膀肌腱腫脹劇痛或無力、關節突發紅腫劇痛、右上腹劇痛發燒</strong>，或確認懷孕，請立刻停藥聯繫醫師！
+      </div>
+
+      <div class="ps-footer">
+        依據：CLEAR Outcomes 臨床試驗暨藥品仿單編製；台灣臨床目前多屬自費品項，實際處方與藥價以診治評估及各院所公告為準。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function updateNilemdoCheck() {
+      let count = 0;
+      const flags = [];
+      const labels = {
+        "chk-1": "痛風／高尿酸史（用前測尿酸）",
+        "chk-2": "併用 Simvastatin／Pravastatin（注意上限 20/40 mg）",
+        "chk-3": "併用類固醇或 Fluoroquinolone（留意肌腱）",
+        "chk-4": "膽結石病史（留意腹痛）",
+        "chk-5": "懷孕／備孕／哺乳（本藥禁用）",
+        "chk-6": "重度腎／肝不全（須醫師審慎評估）"
+      };
+
+      document.querySelectorAll(".nil-chk").forEach((chk, idx) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const psItem = document.getElementById("ps-item-N" + (idx + 1));
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) {
+          count++;
+          if (labels[chk.id]) flags.push(labels[chk.id]);
+        }
+      });
+
+      document.getElementById("checkCountBadge").textContent = "已勾 " + count + " 項";
+      const box = document.getElementById("nilemdoCheckBox");
+      const psSummary = document.getElementById("psCheckSummary");
+      const psBadge = document.getElementById("psFlagBadge");
+
+      if (count === 0) {
+        box.innerHTML =
+          "<strong>🩺 用藥安全檢核提醒：</strong>若您皆未勾選上方 6 項注意條件，通常對 Nilemdo 耐受度良好；開藥前仍請帶完整慢性病藥單給醫師核對一次。";
+        psSummary.textContent =
+          "尚未勾選特殊風險條件（開藥前請與醫師核對痛風病史、目前 Statin 藥名劑量與是否計畫懷孕）。";
+        psBadge.textContent = "可勾選與醫師特別核對的項目";
+      } else {
+        box.innerHTML =
+          "<strong>⚠️ 開藥前務必主動告知醫師以下 " + count + " 項條件：</strong><ul style='margin:6px 0 0;padding-left:20px;'>" +
+          flags.map((f) => "<li>" + f + "</li>").join("") + "</ul>";
+        psSummary.textContent = "已勾選 " + count + " 項須核對條件：" + flags.join("；") + "。";
+        psBadge.textContent = "已勾選 " + count + " 項須核對條件（黑粗框標示）";
+      }
+    }
+
+    function clearNilemdoCheck() {
+      document.querySelectorAll(".nil-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      updateNilemdoCheck();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetToTwoPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    updateNilemdoCheck();
+  </script>
+</body>
+</html>
