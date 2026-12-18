@@ -18,6 +18,7 @@ index.html                              —— 首頁（家醫科臨床分組快
 ├── modules/dyslipidemia.html           —— 高血脂 (Dyslipidemia)              [已完成]
 ├── modules/dyslipidemia-meds-sdm.html  —— 進階／自費高血脂藥物 SDM            [已完成]
 ├── modules/atrial-fibrillation.html    —— 心房顫動 (AF) 診斷與治療 SDM        [已完成]
+├── modules/atrial-fibrillation-pathway.html —— 心房顫動 (AF) 醫師臨床路徑     [已完成]
 ├── modules/gout.html                   —— 高尿酸與痛風 (Gout)                [已完成]
 ├── modules/masld.html                  —— 脂肪肝 (MASLD)                     [已完成]
 ├── modules/colonoscopy-prep-sdm.html   —— 大腸鏡清腸藥物 SDM 與使用指導     [已完成]
@@ -63,6 +64,7 @@ index.html                              —— 首頁（家醫科臨床分組快
 | Phase 2 | 三高與心血管 | 疾病衛教 | 高血脂 | 台灣血脂管理臨床路徑共識 | 減少飽和／反式脂肪、水溶性膳食纖維、減重、戒菸與有氧運動 |
 | **Phase 3** | 三高與心血管 | 醫病共享決策 SDM | **進階／自費高血脂藥物 SDM** | 台灣血脂管理臨床路徑共識／健保署規範 | 比較 PCSK9i（瑞百安／保脂通）、Inclisiran（半年針）與 Nilemdo（免肌肉痛口服），含 LDL-C > 100 健保門檻、痛風留意與價值澄清 |
 | **Phase 4** | 三高與心血管 | 醫病共享決策 SDM | **心房顫動 (AF) 診斷與治療 SDM** | 2024 ESC AF-CARE / 2023 ACC/AHA / TSOC·THRS | 4 步驟確診、CHA₂DS₂-VA 即時算分、DOAC／Warfarin／LAAO 與心率／節律／消融 (PFA) SDM、減重 ≥10%＋限酒＋OSA 篩檢 |
+| **Phase 4** | 三高與心血管 | 疾病衛教 | **心房顫動 (AF) 醫師臨床路徑 (Clinical Pathway)** | 2024 ESC AF-CARE / 2023 ACC/AHA / 2021 EHRA | Rate vs. Rhythm 分流、藥物 vs. 消融／LAAO／Ablate & Pace、AAD 依 SHD 分流、CG CrCl DOAC 劑量試算與 8 大特殊族群速查 |
 | Phase 2 | 內分泌與代謝 | 疾病衛教 | 高尿酸與痛風 | 台灣痛風與高尿酸血症診治指引 | 足量飲水、戒果糖含糖飲與啤酒、高普林紅綠燈飲食、漸進減重 |
 | Phase 2 | 肝膽腸胃 | 疾病衛教 | 脂肪肝 (MASLD) | TASL / 國際 MASLD 指引 | 減重 5–10%、地中海飲食、戒手搖含糖飲、有氧＋肌力訓練 |
 | **Phase 3** | 肝膽腸胃 | 醫病共享決策 SDM | **大腸鏡清腸藥物 SDM 與使用指導** | 消化系內視鏡清腸指引／藥品仿單 | 比較 Fulisay、Bowklean 與 GI Klean 安全性及自費差異，含低渣飲食、上午／下午專屬時間表與慢性病藥提醒 |

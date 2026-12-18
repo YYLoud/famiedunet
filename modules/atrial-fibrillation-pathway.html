@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>心房顫動 (AF) 醫師臨床路徑 Clinical Pathway｜2024 ESC × 2023 ACC/AHA × EHRA</title>
+  <style>
+    /* =========================================================
+       共用 Design Tokens（高齡／診間高對比 + 心律紫紅主題）
+       ========================================================= */
+    :root {
+      --primary: #701A75;
+      --primary-dark: #4A044E;
+      --primary-soft: #FDF4FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(74, 4, 78, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.04rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.91rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(112, 26, 117, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #86198F 58%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 110px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .flow-card {
+      background: var(--primary-soft);
+      border: 1px solid #E9D5FF;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.86rem;
+    }
+
+    .flow-step {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .flow-card strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.93rem;
+      margin-bottom: 4px;
+    }
+
+    .box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .box h4 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 5px;
+    }
+
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      background: #FFFFFF;
+    }
+
+    .cmp-table th,
+    .cmp-table td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cmp-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .check-item.warn-item.checked {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #7F1D1D;
+    }
+
+    .match-banner {
+      margin-top: 12px;
+      background: var(--primary-soft);
+      border: 1.5px solid #D8B4FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    /* CG CrCl 試算器樣式 */
+    .calc-panel {
+      background: #F9FAFB;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .num-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .sex-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sex-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 6px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sex-pill input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .sex-pill.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .dose-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .dose-card {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .dose-card.prefer {
+      border-color: var(--ok);
+      background: #F4FBF6;
+    }
+
+    .dose-card.caution {
+      border-color: var(--warn);
+      background: #FFFBEB;
+    }
+
+    .dose-card.contra {
+      border-color: var(--danger);
+      background: #FEF2F2;
+    }
+
+    .dose-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .dose-head h4 {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+
+    .dose-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .dose-card.prefer .dose-badge {
+      background: var(--ok-soft);
+      color: #14532D;
+    }
+
+    .dose-card.caution .dose-badge {
+      background: var(--warn-soft);
+      color: #78350F;
+    }
+
+    .dose-card.contra .dose-badge {
+      background: var(--danger-soft);
+      color: #7F1D1D;
+    }
+
+    .dose-main {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .dose-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* 第 ④ 章非藥物卡片（固定翡翠綠） */
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 11px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      background: #FAFFFE;
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.12);
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.86rem;
+      user-select: none;
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .s-card h4 {
+      margin: 0 0 4px;
+      color: var(--lifestyle);
+      font-size: 0.98rem;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 醫師臨床路徑 2 頁速查列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 4pt;
+      margin-bottom: 7pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 7pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 2pt;
+      font-size: 19pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.24;
+    }
+
+    .ps-sub {
+      font-size: 10.2pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 4pt 9pt;
+      font-size: 10.2pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 12pt;
+      color: var(--primary);
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 6.5pt 8.5pt;
+      margin-bottom: 6.5pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 4pt;
+      font-size: 13.8pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.2pt;
+      line-height: 1.36;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 3.5pt 4.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 4.5pt 6.5pt;
+      background: #FFFFFF;
+      font-size: 10.8pt;
+      line-height: 1.38;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4pt;
+      font-weight: 700;
+      margin-bottom: 1pt;
+    }
+
+    .ps-badge {
+      font-size: 9.2pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 3pt 4pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 24pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 10.2pt;
+      color: #1F2937;
+      margin-top: 4pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 8px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .btn-print {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .btn-home {
+        width: auto;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .grid-2, .grid-3, .grid-4, .check-grid, .calc-inputs, .dose-grid, .life-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：醫師診間臨床決策介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>AF 臨床路徑</h2>
+          <span>醫師決策速查 Pathway</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec-1" data-section="sec-1">① Rate vs. Rhythm</a>
+          <a class="nav-link" href="#sec-2" data-section="sec-2">② 藥物 vs. 非藥物</a>
+          <a class="nav-link" href="#sec-3" data-section="sec-3">③ AAD 與 DOAC 選藥</a>
+          <a class="nav-link lifestyle-link" href="#sec-4" data-section="sec-4">④ ★ 上游共病 [C]</a>
+          <a class="nav-link" href="#sec-5" data-section="sec-5">⑤ 特殊族群 DOAC</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 臨床速查</button>
+          <a class="btn btn-home" href="atrial-fibrillation.html">→ 病患診斷與治療 SDM</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">2024 ESC AF-CARE × 2023 ACC/AHA × EHRA × TSOC/THRS｜醫師臨床路徑 Clinical Pathway</span>
+        <h1>心房顫動 (AF) 醫師臨床路徑：策略分流、精準選藥與特殊族群</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">不穩定立即 DCCV；穩定進 AF-CARE 分流</div>
+          <div class="kpi-pill">Early Rhythm ≤12 月降心血管事件 (EAST-AFNET 4)</div>
+          <div class="kpi-pill">Cockcroft-Gault CrCl 精準 DOAC 劑量（忌不當低劑量）</div>
+          <div class="kpi-pill">涵蓋 CKD／高齡衰弱／GI出血／PCI／肝病／圍手術期</div>
+        </div>
+      </section>
+
+      <!-- ① Rate vs. Rhythm Control 臨床決策路徑 -->
+      <article id="sec-1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① Rate Control vs. Rhythm Control 臨床決策路徑</h2>
+          <span class="tag">AF-CARE [R] 策略分流</span>
+        </div>
+
+        <div class="callout-danger" style="margin-top:0; margin-bottom:12px;">
+          <strong>Step 0｜急性血行動力學評估（優先排除急症）：</strong>若出現低血壓／休克、急性肺水腫、進行性心肌缺血胸痛或意識改變，<strong>立即安排同步直流電擊整流 (DCCV)</strong>，並同步啟動抗凝血評估（發作 ≥48 小時或時間不明者，轉復前須 TEE 排除血栓或完整抗凝 ≥3 週，且轉復後至少維持抗凝 4 週）。
+        </div>
+
+        <div class="grid-4">
+          <div class="flow-card">
+            <span class="flow-step">Step 1｜症狀與病程</span>
+            <strong>EHRA 分級與確診時程</strong>
+            評估症狀嚴重度（EHRA I–IV）及發病是否 <strong>≤12 個月（Early AF）</strong>；初診均需先給予適當 Rate control 緩解心室反應。
+          </div>
+          <div class="flow-card">
+            <span class="flow-step">Step 2｜心臟結構與誘因</span>
+            <strong>TTE 指標與可逆病因</strong>
+            確認 LVEF（≤40% vs. &gt;40%）、左心房大小/體積、瓣膜病變；排除甲亢、發燒感染、急性酒精、手術後或心衰失代償等次發性誘因。
+          </div>
+          <div class="flow-card">
+            <span class="flow-step">Step 3｜策略分流</span>
+            <strong>Rhythm vs. Rate 權衡</strong>
+            陣發性／早期 AF、有症狀或合併 HFrEF/TIC 應積極考慮 Rhythm control（AAD 或第一線 PVI）；高齡無症狀、左房極大或共識接受者採 Rate control。
+          </div>
+          <div class="flow-card">
+            <span class="flow-step">Step 4｜動態重評 [E]</span>
+            <strong>抗凝與目標定期檢視</strong>
+            Rate control 初期寬鬆目標 <strong>&lt;110 bpm</strong>（RACE II），有症狀再採 &lt;80 bpm；無論選擇何種節律策略，抗凝永遠依 CHA₂DS₂-VA 決定。
+          </div>
+        </div>
+
+        <table class="cmp-table" aria-label="Rate Control 與 Rhythm Control 臨床傾向比較">
+          <thead>
+            <tr>
+              <th style="width:22%;">臨床評估維度</th>
+              <th style="width:39%;">傾向 Rhythm Control（恢復／維持竇律）</th>
+              <th style="width:39%;">傾向 Rate Control（控制心室速率）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>確診時間與型態</strong></td>
+              <td><strong>≤ 12 個月內新診斷</strong>（EAST-AFNET 4 降心血管事件）、陣發性 AF</td>
+              <td>長期持續性（&gt;1 年）或醫病共識第 4 期永久性 AF</td>
+            </tr>
+            <tr>
+              <td><strong>症狀與生活品質</strong></td>
+              <td>經妥善降心率後仍有明顯症狀（EHRA IIb–IV）、運動耐力受限</td>
+              <td>無症狀（EHRA I）或藥物控制心率後已完全緩解（EHRA I–IIa）</td>
+            </tr>
+            <tr>
+              <td><strong>左心室與心房結構</strong></td>
+              <td><strong>合併 HFrEF 或疑似頻脈誘發心肌病變 (TIC)</strong>、左心房未重度擴大</td>
+              <td>左心房重度擴大（如 LA &gt;50–55 mm）或嚴重器質性瓣膜病</td>
+            </tr>
+            <tr>
+              <td><strong>年齡與共病耐受</strong></td>
+              <td>較年輕、共病少、期待減少長期藥物或能配合導管消融術</td>
+              <td>高齡衰弱多重共病、AAD 副作用或多次消融復發</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">門診快速分流檢核（勾選符合條件，預設全不勾，即時提示策略傾向）：</p>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" id="rr-symp" onchange="updatePathway()" /><span>經 Rate control 後仍有明顯心悸／喘／倦怠（EHRA ≥ IIb）</span></label>
+          <label class="check-item"><input type="checkbox" id="rr-early" onchange="updatePathway()" /><span>確診 ≤ 12 個月（Early AF）或屬於陣發性 AF</span></label>
+          <label class="check-item"><input type="checkbox" id="rr-hfref" onchange="updatePathway()" /><span>合併 HFrEF (LVEF ≤ 40%) 或疑似頻脈誘發心肌病變 (TIC)</span></label>
+          <label class="check-item"><input type="checkbox" id="rr-young" onchange="updatePathway()" /><span>年齡相對較輕或左心房未重度擴大（LA ≤ 50 mm）</span></label>
+          <label class="check-item"><input type="checkbox" id="rr-asymp" onchange="updatePathway()" /><span>無症狀（EHRA I）或高齡衰弱伴多重共病</span></label>
+          <label class="check-item"><input type="checkbox" id="rr-la-big" onchange="updatePathway()" /><span>長期持續性 AF（&gt; 1 年）且左心房明顯擴大（&gt; 55 mm）</span></label>
+          <label class="check-item"><input type="checkbox" id="rr-failed" onchange="updatePathway()" /><span>曾多次使用 AAD 失敗／不耐受或多次消融後仍復發</span></label>
+          <label class="check-item"><input type="checkbox" id="rr-perm" onchange="updatePathway()" /><span>病患與家屬充分討論後偏好單純口服控速（不欲介入處置）</span></label>
+        </div>
+
+        <div class="match-banner" id="rrBanner">
+          尚未勾選分流條件。勾選上方臨床特徵後，系統將即時提示 Rhythm vs. Rate Control 傾向與建議下一步。
+        </div>
+      </article>
+
+      <!-- ② 藥物治療 vs. 非藥物處置選擇 -->
+      <article id="sec-2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 藥物治療 vs. 非藥物處置選擇（Ablation / LAAO / Ablate &amp; Pace）</h2>
+          <span class="tag">介入性治療決策</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="box">
+            <h4>1. 心導管消融術 (PVI) vs. 藥物</h4>
+            <ul class="compact-list">
+              <li><strong>2024 ESC 陣發性 AF 一線治療 (Class I)：</strong>有症狀的陣發性 AF，可與病患 SDM 後<strong>直接作為第一線節律控制</strong>（維持竇律優於單用 AAD）。</li>
+              <li><strong>AAD 無效或不耐受：</strong>陣發性或持續性 AF 對至少一種 Class I/III AAD 反應不佳時建議消融。</li>
+              <li><strong>合併 HFrEF (LVEF ≤40%)：</strong>精選 HFrEF 病患行導管消融可顯著降低住院與死亡率並改善 LVEF。</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h4>2. 左心耳封堵術 (LAAO)</h4>
+            <ul class="compact-list">
+              <li><strong>指引定位 (2023 ACC/AHA Class 2a)：</strong>高血栓風險（CHA₂DS₂-VA ≥2）但具<strong>長期 OAC 絕對禁忌或曾發生重大出血</strong>（如 ICH、反覆 GI 大出血）。</li>
+              <li><strong>台灣健保給付條件：</strong>非瓣膜性 AF 併高血栓風險，具抗凝禁忌／不耐受，或<strong>規則服藥仍發生缺血性中風</strong>（須事前審查；未符者自費）。</li>
+              <li><strong>術後照護：</strong>仍須短期抗血小板或抗凝至內皮化完成（約 45 天–6 個月）。</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h4>3. 房室結消融＋起搏 / 外科消融</h4>
+            <ul class="compact-list">
+              <li><strong>Ablate &amp; Pace：</strong>藥物無法控制快速心室反應且不適合節律控制之嚴重症狀者（特別是年長或 HFrEF 病患），可採房室結消融搭配<strong>CRT 或傳導系統起搏 (CSP)</strong>。</li>
+              <li><strong>外科／混合消融 (Maze)：</strong>因其他心臟手術（如瓣膜手術、CABG）開胸時併行外科消融，或經導管多次失敗之難治持續性 AF。</li>
+            </ul>
+          </div>
+        </div>
+
+        <table class="cmp-table" aria-label="台灣常見心房顫動導管消融技術比較">
+          <thead>
+            <tr>
+              <th style="width:22%;">消融方式</th>
+              <th style="width:30%;">臨床特色與適用性</th>
+              <th style="width:24%;">主要風險與限制</th>
+              <th style="width:24%;">台灣健保給付規範</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>傳統 3D 射頻電燒 (RFA)</strong></td>
+              <td>逐點熱能消融，適應範圍最廣（陣發性、持續性及合併心房撲動／複雜基質）。</td>
+              <td>手術時間較長；極少數心包填塞、肺靜脈狹窄或食道傷害。</td>
+              <td>符合健保條件者給付基本手術與傳統導管；壓力感應／高密度標測導管<strong>自付差額</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>冷凍球囊消融 (Cryo)</strong></td>
+              <td>單次定位球囊冷凍隔離肺靜脈，手術流程標準化、較省時。</td>
+              <td>膈神經暫時麻痺風險；<strong>重度二尖瓣病變或左心房 &gt;55 mm 健保不適用</strong>。</td>
+              <td>納入<strong>健保自付差額特材</strong>（限陣發性 AF 肺靜脈隔離）。</td>
+            </tr>
+            <tr>
+              <td><strong>脈衝場消融 (PFA)</strong></td>
+              <td>高壓電場非熱能電穿孔，具心肌組織選擇性、大幅降低食道與膈神經傷害、手術時間最短。</td>
+              <td>冠狀動脈痙攣（靠近峽部時須預給硝化甘油）、溶血風險（大量消融時須補水）。</td>
+              <td>已納入<strong>健保自付差額特材</strong>（限 AF 肺靜脈隔離，須簽署自付差額同意書）。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout-danger">
+          <strong>消融術後抗凝鐵則（避免停藥中風）：</strong>無論採用 RFA、冷凍球囊或 PFA，<strong>術後至少須持續服用抗凝血劑 2 個月</strong>；2 個月後是否繼續長期抗凝，<strong>完全取決於原本的 CHA₂DS₂-VA 分數</strong>，切勿以「無症狀或轉回竇律」作為停用 OAC 之依據。
+        </div>
+      </article>
+
+      <!-- ③ 藥物治療選擇：心率藥、AAD 與 DOAC 試算 -->
+      <article id="sec-3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 藥物治療選擇：心率／AAD 分流與 DOAC 精準試算</h2>
+          <span class="tag">藥理路徑與 CG CrCl</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="box">
+            <h4>A. 心率控制藥物分流（依 LVEF 決定）</h4>
+            <ul class="compact-list">
+              <li><strong>LVEF &gt; 40%（無收縮性心衰）：</strong>Beta-blocker、Non-DHP CCB（Diltiazem／Verapamil）或 Digoxin 皆可一線選用。</li>
+              <li><strong>LVEF ≤ 40%（HFrEF）：</strong>Beta-blocker 及／或 Digoxin（必要時短期 Amiodarone）。<strong>嚴禁使用 Diltiazem／Verapamil</strong>（負性肌力惡化心衰）。</li>
+              <li><strong>用藥提醒：</strong>勿將 Beta-blocker 與 Non-DHP CCB 隨意併用（易致高度房室傳導阻滯）。</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h4>B. 抗心律不整藥 AAD（依結構性心臟病 SHD 分流）</h4>
+            <ul class="compact-list">
+              <li><strong>無結構性心臟病：</strong><strong>Flecainide、Propafenone</strong>（必併用 AV 結阻斷劑防 1:1 心房撲動；可作 Pill-in-the-Pocket）、Dronedarone、Sotalol（密切監測 QTc 與低血鉀）。</li>
+              <li><strong>CAD／顯著瓣膜病／HFmrEF (41–49%)：</strong><strong>Dronedarone 或 Amiodarone</strong>（<strong>嚴禁 Class Ic</strong>）。</li>
+              <li><strong>HFrEF (LVEF ≤ 40%)：</strong><strong>僅 Amiodarone (Class I)</strong>（Dofetilide 台灣未上市；<strong>嚴禁 Class Ic 與 Dronedarone</strong>）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin:16px 0 6px; font-size:1.03rem; color:var(--primary);">C. 門診 DOAC 劑量與選藥試算器（依 Cockcroft-Gault CrCl 與台灣健保規範）</h3>
+        <p style="margin:0 0 8px; font-size:0.88rem; color:var(--muted);">所有欄位預設空白／未勾選。請依病患實際數值輸入（注意：DOAC 劑量須以 <strong>Cockcroft-Gault CrCl</strong> 而非 eGFR 計算，且切勿無實證依據自行低劑量處方）。</p>
+
+        <div class="calc-panel">
+          <div class="calc-inputs">
+            <div class="field-group">
+              <label for="cgAge">年齡（歲）</label>
+              <input id="cgAge" class="num-input" type="number" min="18" max="120" step="1" placeholder="例：76" oninput="calcDoac()" />
+            </div>
+            <div class="field-group">
+              <label for="cgWeight">體重（kg）</label>
+              <input id="cgWeight" class="num-input" type="number" min="20" max="250" step="0.1" placeholder="例：58" oninput="calcDoac()" />
+            </div>
+            <div class="field-group">
+              <label for="cgScr">血清肌酸酐 Scr（mg/dL）</label>
+              <input id="cgScr" class="num-input" type="number" min="0.2" max="20" step="0.01" placeholder="例：1.4" oninput="calcDoac()" />
+            </div>
+            <div class="field-group">
+              <label>生理性別（CG 係數）</label>
+              <div class="sex-row">
+                <label class="sex-pill"><input type="radio" name="cgSex" value="M" onchange="calcDoac()" /><span>男 (×1.0)</span></label>
+                <label class="sex-pill"><input type="radio" name="cgSex" value="F" onchange="calcDoac()" /><span>女 (×0.85)</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="check-grid" style="margin-top:10px;">
+            <label class="check-item"><input type="checkbox" id="doac-pgp" onchange="calcDoac()" /><span>併用強效 P-gp 抑制劑（如 Dronedarone、Verapamil、Cyclosporine 等）</span></label>
+            <label class="check-item"><input type="checkbox" id="doac-gi" onchange="calcDoac()" /><span>高腸胃道 (GI) 出血風險或曾有 GI 出血病史</span></label>
+            <label class="check-item warn-item"><input type="checkbox" id="doac-valve" onchange="calcDoac()" /><span>⚠ 機械性心臟瓣膜 或 中重度二尖瓣狹窄（禁用所有 DOAC）</span></label>
+            <div style="display:flex; align-items:center;">
+              <button type="button" class="btn" style="width:100%;" onclick="clearDoacCalc()">清除數值與條件</button>
+            </div>
+          </div>
+
+          <div class="match-banner" id="doacCalcResult">
+            尚未輸入完整參數（年齡、體重、Scr、性別）。輸入後將自動計算 <strong>Cockcroft-Gault CrCl</strong> 並產生四種 DOAC 劑量建議與台灣健保檢核。
+          </div>
+
+          <div class="dose-grid">
+            <div class="dose-card" id="dose-apix">
+              <div class="dose-head">
+                <h4>Apixaban（艾必克凝 Eliquis）</h4>
+                <span class="dose-badge" id="dose-badge-apix">待試算</span>
+              </div>
+              <div class="dose-main" id="dose-txt-apix">標準：5 mg BID ｜ 減量：2.5 mg BID</div>
+              <div class="dose-note" id="dose-note-apix">腎臟排泄 ~27%；減量須符合 ≥2/3（Age ≥80、Wt ≤60 kg、Scr ≥1.5）或 CrCl 15–29。</div>
+            </div>
+
+            <div class="dose-card" id="dose-edox">
+              <div class="dose-head">
+                <h4>Edoxaban（里先安 Lixiana）</h4>
+                <span class="dose-badge" id="dose-badge-edox">待試算</span>
+              </div>
+              <div class="dose-main" id="dose-txt-edox">標準：60 mg QD ｜ 減量：30 mg QD</div>
+              <div class="dose-note" id="dose-note-edox">腎臟排泄 ~50%；CrCl 15–49、Wt ≤60 kg 或強效 P-gp 抑制劑減半；<strong>CrCl &gt;95 健保/仿單禁用</strong>。</div>
+            </div>
+
+            <div class="dose-card" id="dose-riva">
+              <div class="dose-head">
+                <h4>Rivaroxaban（拜瑞妥 Xarelto）</h4>
+                <span class="dose-badge" id="dose-badge-riva">待試算</span>
+              </div>
+              <div class="dose-main" id="dose-txt-riva">標準：20 mg QD ｜ 減量：15 mg QD</div>
+              <div class="dose-note" id="dose-note-riva">腎臟排泄 ~35%；CrCl 15–49 減至 15 mg QD；<strong>須隨餐（晚餐）服用</strong>以達足夠吸收。</div>
+            </div>
+
+            <div class="dose-card" id="dose-dabi">
+              <div class="dose-head">
+                <h4>Dabigatran（普栓達 Pradaxa）</h4>
+                <span class="dose-badge" id="dose-badge-dabi">待試算</span>
+              </div>
+              <div class="dose-main" id="dose-txt-dabi">標準：150 mg BID ｜ 減量：110 mg BID</div>
+              <div class="dose-note" id="dose-note-dabi">腎臟排泄 ~80%（<strong>CrCl &lt;30 禁用</strong>）；Age ≥80、併 Verapamil、CrCl 30–49 或高出血風險用 110 mg BID；具反轉劑 Idarucizumab。</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 上游共病與非藥物介入 (AF-CARE [C]，固定翡翠綠) -->
+      <article id="sec-4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 上游共病與非藥物核心介入（AF-CARE [C] 醫師檢核）</h2>
+          <span class="tag lifestyle">AF-CARE [C] 第一步</span>
+        </div>
+        <p style="margin-top:0;">2024 ESC 將 <strong>[C] Comorbidity &amp; risk factor management</strong> 置於首位。未控制上游心房基質重塑，無論藥物或電燒復發率皆高。勾選本次門診優先處置目標（預設全不勾）：</p>
+
+        <div class="life-grid">
+          <div class="s-card" id="lifeCard-H">
+            <div>
+              <h4>H｜高血壓嚴格控壓（&lt; 130/80 mmHg）</h4>
+              <p style="margin:0; font-size:0.88rem;">降低心房壓力與纖維化，同時大幅減少抗凝治療期間顱內出血 (ICH) 與 GI 出血風險。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-H" onchange="toggleLife('H')" /><span>納入本次醫囑處置目標</span></label>
+          </div>
+
+          <div class="s-card" id="lifeCard-W">
+            <div>
+              <h4>W｜過重／肥胖實證減重 ≥ 10%</h4>
+              <p style="margin:0; font-size:0.88rem;">LEGACY 實證減重 ≥10% 顯著降低 AF 負荷與電燒復發；可連結肥胖門診或評估具心血管實證之 GLP-1 RA。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-W" onchange="toggleLife('W')" /><span>納入本次醫囑處置目標</span></label>
+          </div>
+
+          <div class="s-card" id="lifeCard-A">
+            <div>
+              <h4>A｜酒精介入（≤ 3 標準杯／週或完全戒酒）</h4>
+              <p style="margin:0; font-size:0.88rem;">2024 ESC Class I 建議每週 ≤3 標準杯；對陣發性／電燒後病患建議完全戒酒可明顯減少發作。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-A" onchange="toggleLife('A')" /><span>納入本次醫囑處置目標</span></label>
+          </div>
+
+          <div class="s-card" id="lifeCard-O">
+            <div>
+              <h4>O｜阻塞性睡眠呼吸中止症 (OSA) 篩檢治療</h4>
+              <p style="margin:0; font-size:0.88rem;">以 STOP-Bang 篩檢或轉介睡眠檢查 (PSG)；CPAP 治療合併電燒可顯著降低 AF 復發。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-O" onchange="toggleLife('O')" /><span>納入本次醫囑處置目標</span></label>
+          </div>
+
+          <div class="s-card" id="lifeCard-F">
+            <div>
+              <h4>F｜心衰竭 GDMT 優化與控糖達標</h4>
+              <p style="margin:0; font-size:0.88rem;">合併心衰者完整啟用 GDMT（ARNI/ACEi、BB、MRA、SGLT2i）；糖尿病控糖減少心房結構重塑。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-F" onchange="toggleLife('F')" /><span>納入本次醫囑處置目標</span></label>
+          </div>
+
+          <div class="s-card" id="lifeCard-E">
+            <div>
+              <h4>E｜規律中等有氧 (150–300 分/週) ＋ 戒菸</h4>
+              <p style="margin:0; font-size:0.88rem;">鼓勵中強度有氧提升心肺適能，但避免極端耐力競技；協助轉介二代戒菸門診。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="life-E" onchange="toggleLife('E')" /><span>納入本次醫囑處置目標</span></label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ⑤ 特殊族群 DOAC 選擇與臨床陷阱速查 -->
+      <article id="sec-5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 特殊族群 DOAC 選擇與臨床陷阱速查</h2>
+          <span class="tag">Special Populations</span>
+        </div>
+
+        <table class="cmp-table" aria-label="特殊族群 DOAC 選藥與臨床考量">
+          <thead>
+            <tr>
+              <th style="width:20%;">特殊族群</th>
+              <th style="width:42%;">推薦用藥策略（2024 ESC × EHRA × 健保）</th>
+              <th style="width:38%;">關鍵臨床禁忌與注意事項</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 慢性腎臟病 (CKD) 與透析</strong></td>
+              <td><strong>CrCl 15–49：</strong>優先選腎排比例較低之 <strong>Apixaban</strong>（依標準調劑量），或減量 Edoxaban 30 / Rivaroxaban 15；CrCl ≥30 可用 Dabigatran 110。</td>
+              <td><strong>CrCl &lt;15／透析：</strong>台灣健保排除 DOAC；Edoxaban 與 Rivaroxaban 禁用，Dabigatran CrCl &lt;30 禁用。透析患者用 Warfarin 或 Apixaban 2.5 mg BID 須由心臟／腎臟專科個別評估。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 高齡衰弱與跌倒風險</strong></td>
+              <td><strong>切勿僅因年齡或跌倒風險停用 OAC。</strong>新啟用首選 DOAC（ICH 遠低於 Warfarin）；高齡 GI 安全可優先考慮 Apixaban 或 Dabigatran 110。</td>
+              <td><strong>FRAIL-AF 實證：</strong>原本服用 Warfarin 且 TTR 穩定（≥70%）之衰弱長者，<strong>不建議貿然轉換為 DOAC</strong>（出血反增）；優先修正跌倒環境與多重用藥。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 腸胃道 (GI) 出血病史</strong></td>
+              <td>待內視鏡確認並徹底治療出血灶後盡快復藥；優先考慮 <strong>Apixaban</strong> 或 <strong>Dabigatran 110 mg BID</strong>（或考慮 LAAO）。</td>
+              <td><strong>必加用 PPI</strong> 降低上消化道再出血風險；避免併用 NSAIDs；高劑量 Dabigatran 150 及 Rivaroxaban 20 相對具較高 GI 出血訊號。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 冠心病 ACS / PCI（支架術後）</strong></td>
+              <td><strong>三聯療法最短化：</strong>DOAC + Clopidogrel + Aspirin 僅維持住院期至 <strong>≤1 週–1 個月</strong>；接著轉 <strong>DOAC + Clopidogrel 雙聯</strong>至 6–12 月；12 月後單用 <strong>DOAC</strong>。</td>
+              <td><strong>抗血小板首選 Clopidogrel</strong>（避用 Prasugrel／Ticagrelor 以免大出血）；Rivaroxaban 併用雙抗時常考慮暫用 15 mg QD；切勿長期三聯用藥。</td>
+            </tr>
+            <tr>
+              <td><strong>5. 瓣膜性心臟病 (VHD)</strong></td>
+              <td>輕中度主動脈／二尖瓣逆流、主動脈瓣狹窄及<strong>生物瓣膜術後穩定（&gt;3 月）</strong>：<strong>優先選用 DOAC</strong>。</td>
+              <td><strong>機械性心臟瓣膜</strong>與<strong>中重度二尖瓣狹窄</strong>：<strong>嚴禁所有 DOAC</strong>，唯一標準為 <strong>Warfarin</strong>（依瓣膜位置維持目標 INR）。</td>
+            </tr>
+            <tr>
+              <td><strong>6. 肝病 (Child-Pugh A/B/C)</strong></td>
+              <td><strong>Child-Pugh A：</strong>四大 DOAC 皆可用。<strong>Child-Pugh B：</strong>可謹慎考慮 Apixaban、Dabigatran 或 Edoxaban（先查基線 PT/INR 與血小板）。</td>
+              <td><strong>Child-Pugh B 併凝血異常或 Child-Pugh C：</strong><strong>禁用所有 DOAC</strong>（Rivaroxaban 於 Child-Pugh B/C 禁用）。須與肝膽科評估凝血平衡與 Warfarin 風險。</td>
+            </tr>
+            <tr>
+              <td><strong>7. 圍手術期停藥與復藥</strong></td>
+              <td>依出血風險與腎功能決定停藥時長（低出血風險如一般拔牙可不停或停 24 時；高風險手術多停 <strong>48 小時</strong>，Dabigatran 伴腎衰須停 72–96 小時）。</td>
+              <td><strong>DOAC 圍手術期絕對不需肝素橋接 (No Heparin Bridging)</strong>，橋接只會顯著增加大出血而不降血栓。止血穩定後 24–72 小時內盡快復藥。</td>
+            </tr>
+            <tr>
+              <td><strong>8. 極端體重 / 癌症 / 懷孕</strong></td>
+              <td>體重 &gt;120 kg 或 BMI &gt;40：優先選 <strong>Apixaban 或 Rivaroxaban</strong>（避開 Dabigatran 與 Edoxaban 數據較少者）；癌症相關 AF 可用 Xa 抑制劑（須對照化療 P-gp/CYP3A4 交互作用）。</td>
+              <td><strong>懷孕與哺乳期禁用所有 DOAC</strong>（改採 LMWH）。極端低體重（&lt;50 kg）或雙重強效 CYP3A4/P-gp 抑制劑（如部分抗黴菌藥、Paxlovid）須查交互作用並必要時改藥。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout-info" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <span><strong>門診決策完成：</strong>可列印 2 頁 A4 醫師臨床路徑與特殊族群速查表留存或隨病歷追蹤，或切換至「病患 SDM 頁面」與病患共同勾選列印。</span>
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 臨床速查</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        參考指引：2024 ESC/EACTS Guidelines for the Management of Atrial Fibrillation (AF-CARE)、2023 ACC/AHA/ACCP/HRS AF Guideline、2021 EHRA Practical Guide on NOACs、TSOC/THRS 共識及台灣健保署藥品／特材給付規定｜供醫師臨床輔助決策參考。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 醫師臨床路徑 2 頁速查列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="A4 心房顫動醫師臨床路徑速查單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">心房顫動 (AF) 醫師臨床路徑速查表</h1>
+          <div class="ps-sub">2024 ESC AF-CARE × 2023 ACC/AHA × EHRA × 台灣健保規範（第 1 頁／共 2 頁）</div>
+        </div>
+        <div class="ps-target-box">
+          急性不穩定 → 立即 DCCV<br />
+          <strong>CG CrCl 精準調劑量</strong>
+        </div>
+      </header>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、本次門診策略分流與 DOAC 試算摘要</span>
+          <span class="ps-block-sub">診間即時帶入</span>
+        </div>
+        <div style="font-size:10.8pt; line-height:1.42;">
+          <div><strong>Rate vs. Rhythm 判讀：</strong><span id="psRrSummary">尚未勾選分流條件（不穩定先 DCCV；Early AF ≤12 月、HFrEF/TIC 或明顯症狀優先考量 Rhythm Control）</span></div>
+          <div><strong>CG CrCl 與 DOAC 試算：</strong><span id="psDoacSummary">尚未試算（請依 Cockcroft-Gault CrCl 核對劑量，切勿無實證低劑量）</span></div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>二、藥物分流（心率藥／AAD 依 SHD）與導管非藥物處置</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:22%;">臨床情境</th>
+              <th style="width:42%;">推薦藥物／處置</th>
+              <th style="width:36%;">關鍵禁忌與健保備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rate（LVEF &gt;40%）</strong></td>
+              <td>Beta-blocker、Diltiazem/Verapamil 或 Digoxin</td>
+              <td>寬鬆目標 &lt;110 bpm（有症狀 &lt;80）；忌隨意併 BB＋CCB。</td>
+            </tr>
+            <tr>
+              <td><strong>Rate（LVEF ≤40%）</strong></td>
+              <td>Beta-blocker 及／或 Digoxin</td>
+              <td><strong>嚴禁 Diltiazem／Verapamil</strong>（負性肌力）。</td>
+            </tr>
+            <tr>
+              <td><strong>AAD（無結構心臟病）</strong></td>
+              <td>Flecainide／Propafenone（＋AV 阻斷劑）、Dronedarone、Sotalol</td>
+              <td>Class Ic 禁用於 CAD／LVH／心衰；Sotalol 追蹤 QTc。</td>
+            </tr>
+            <tr>
+              <td><strong>AAD（CAD / HFrEF）</strong></td>
+              <td>CAD/HFmrEF：Dronedarone 或 Amiodarone｜<strong>HFrEF：僅 Amiodarone</strong></td>
+              <td><strong>HFrEF 嚴禁 Class Ic 與 Dronedarone</strong>；Amiodarone 查甲狀腺/肝/肺。</td>
+            </tr>
+            <tr>
+              <td><strong>導管消融 / LAAO</strong></td>
+              <td>陣發性 AF 第一線 PVI（Class I）；HFrEF 消融；抗凝禁忌者 LAAO</td>
+              <td>冷凍／PFA 健保自付差額；<strong>消融後抗凝仍依 CHA₂DS₂-VA 決定</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>三、四大 DOAC 劑量調整與台灣健保排除規範速查</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">成分（腎排%）</th>
+              <th style="width:16%;">標準劑量</th>
+              <th style="width:38%;">仿單／健保減量條件</th>
+              <th style="width:28%;">禁用與健保排除條件</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Apixaban (~27%)</strong></td>
+              <td>5 mg BID</td>
+              <td><strong>2.5 mg BID：</strong>符合 ≥2/3（Age ≥80、Wt ≤60 kg、Scr ≥1.5）或 CrCl 15–29</td>
+              <td>CrCl &lt;15 健保排除；禁機械瓣膜／中重度 MS。</td>
+            </tr>
+            <tr>
+              <td><strong>Edoxaban (~50%)</strong></td>
+              <td>60 mg QD</td>
+              <td><strong>30 mg QD：</strong>符合 ≥1 項（CrCl 15–49、Wt ≤60 kg、強效 P-gp 抑制劑）</td>
+              <td><strong>CrCl &gt;95</strong> 或 &lt;15 健保／仿單禁用。</td>
+            </tr>
+            <tr>
+              <td><strong>Rivaroxaban (~35%)</strong></td>
+              <td>20 mg QD 隨晚餐</td>
+              <td><strong>15 mg QD 隨晚餐：</strong>CrCl 15–49（併抗血小板常考慮 15 mg）</td>
+              <td>CrCl &lt;15 禁用；禁 Child-Pugh B/C 肝病。</td>
+            </tr>
+            <tr>
+              <td><strong>Dabigatran (~80%)</strong></td>
+              <td>150 mg BID</td>
+              <td><strong>110 mg BID：</strong>Age ≥80（或 ≥75）、CrCl 30–49、併 Verapamil、高出血風險</td>
+              <td><strong>CrCl &lt;30 禁用</strong>；GI 出血風險較高。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>AF 醫師臨床路徑：上游共病 AF-CARE [C]、特殊族群與動態追蹤 [E]</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>四、★ 上游共病介入 AF-CARE [C]（粗框 ☑ 為本次優先處置）</span>
+          <span class="ps-block-sub" id="psGoalSummary">未勾選優先項</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-H"><div class="ps-s-head"><span><span id="ps-mark-H">☐</span> H 血壓 &lt;130/80</span><span class="ps-badge" id="ps-badge-H" style="display:none;">優先處置</span></div><div>降低心房壓力並減少抗凝血 ICH 風險。</div></div>
+          <div class="ps-s-item" id="ps-item-W"><div class="ps-s-head"><span><span id="ps-mark-W">☐</span> W 減重 ≥10%</span><span class="ps-badge" id="ps-badge-W" style="display:none;">優先處置</span></div><div>降低 AF 負荷與電燒復發（必要時轉介減重）。</div></div>
+          <div class="ps-s-item" id="ps-item-A"><div class="ps-s-head"><span><span id="ps-mark-A">☐</span> A 限酒 ≤3 杯/週</span><span class="ps-badge" id="ps-badge-A" style="display:none;">優先處置</span></div><div>陣發性／電燒後建議完全戒酒最佳。</div></div>
+          <div class="ps-s-item" id="ps-item-O"><div class="ps-s-head"><span><span id="ps-mark-O">☐</span> O 篩檢治療 OSA</span><span class="ps-badge" id="ps-badge-O" style="display:none;">優先處置</span></div><div>STOP-Bang 篩檢與 PSG；CPAP 降低復發。</div></div>
+          <div class="ps-s-item" id="ps-item-F"><div class="ps-s-head"><span><span id="ps-mark-F">☐</span> F 心衰 GDMT＋控糖</span><span class="ps-badge" id="ps-badge-F" style="display:none;">優先處置</span></div><div>完整 HFrEF 四大支柱＋穩定血糖防重塑。</div></div>
+          <div class="ps-s-item" id="ps-item-E"><div class="ps-s-head"><span><span id="ps-mark-E">☐</span> E 中等運動＋戒菸</span><span class="ps-badge" id="ps-badge-E" style="display:none;">優先處置</span></div><div>每週 150–300 分（避極端超馬）＋戒菸。</div></div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>五、特殊族群 DOAC 速查摘要</span>
+        </div>
+        <table class="ps-table">
+          <tbody>
+            <tr><td style="width:24%;"><strong>CKD / 透析</strong></td><td>CrCl 15–49 優先 Apixaban／減量 Xa；CrCl &lt;15 健保排除 DOAC（Dabigatran CrCl &lt;30 禁）。</td></tr>
+            <tr><td><strong>高齡衰弱 / 跌倒</strong></td><td>勿因年齡或跌倒停 OAC；FRAIL-AF 顯示原 Warfarin TTR 穩定之衰弱長者不建議貿然改換 DOAC。</td></tr>
+            <tr><td><strong>GI 出血病史</strong></td><td>根治出血灶後優先選 Apixaban 或 Dabigatran 110 ＋ <strong>常規併用 PPI</strong>；避免 NSAIDs。</td></tr>
+            <tr><td><strong>ACS / PCI 支架</strong></td><td>三聯（DOAC＋Clopidogrel＋Aspirin）≤1 週–1 月 → 雙聯至 6–12 月 → 12 月後單用 DOAC。</td></tr>
+            <tr><td><strong>肝病 / 圍手術期</strong></td><td>Child-Pugh C 禁所有 DOAC（Riva 於 B 亦禁）；圍手術期停藥 24–48+ 小時，<strong>不需肝素橋接</strong>。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:4pt;">
+        <div class="ps-block-title">
+          <span>六、AF-CARE [E] 門診動態重評與追蹤紀錄表</span>
+          <span class="ps-block-sub">每 6–12 月評估 CrCl、Hb、CHA₂DS₂-VA、HAS-BLED</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">追蹤時點</th>
+              <th style="width:20%;">CG CrCl / Scr</th>
+              <th style="width:18%;">Hb / 肝功能</th>
+              <th style="width:24%;">目前用藥與劑量確認</th>
+              <th style="width:22%;">共病／出血／依從性</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>初診／調藥</td><td>CrCl ____ (Scr ___)</td><td>Hb ___ / ALT ___</td><td></td><td></td></tr>
+            <tr><td>第 3 個月</td><td>CrCl ____ (Scr ___)</td><td>Hb ___ / ALT ___</td><td></td><td></td></tr>
+            <tr><td>第 6 個月</td><td>CrCl ____ (Scr ___)</td><td>Hb ___ / ALT ___</td><td></td><td></td></tr>
+            <tr><td>第 12 個月</td><td>CrCl ____ (Scr ___)</td><td>Hb ___ / ALT ___</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        出處：2024 ESC AF-CARE、2023 ACC/AHA、2021 EHRA Practical Guide、TSOC/THRS 共識暨台灣健保署規範｜供臨床醫師決策參考。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function updatePathway() {
+      const rhythmIds = [
+        { id: "rr-symp", label: "明顯症狀(EHRA ≥IIb)" },
+        { id: "rr-early", label: "早期/陣發性(≤12月)" },
+        { id: "rr-hfref", label: "合併 HFrEF/TIC" },
+        { id: "rr-young", label: "較年輕/LA≤50mm" }
+      ];
+      const rateIds = [
+        { id: "rr-asymp", label: "無症狀/高齡衰弱" },
+        { id: "rr-la-big", label: "長期持續且 LA>55mm" },
+        { id: "rr-failed", label: "多次 AAD/消融復發" },
+        { id: "rr-perm", label: "病患偏好單純控速" }
+      ];
+
+      let rhythmPts = 0;
+      let ratePts = 0;
+      const pickedRhythm = [];
+      const pickedRate = [];
+
+      rhythmIds.forEach((item) => {
+        const el = document.getElementById(item.id);
+        const chk = Boolean(el && el.checked);
+        if (el && el.parentElement) el.parentElement.classList.toggle("checked", chk);
+        if (chk) {
+          rhythmPts += 1;
+          pickedRhythm.push(item.label);
+        }
+      });
+
+      rateIds.forEach((item) => {
+        const el = document.getElementById(item.id);
+        const chk = Boolean(el && el.checked);
+        if (el && el.parentElement) el.parentElement.classList.toggle("checked", chk);
+        if (chk) {
+          ratePts += 1;
+          pickedRate.push(item.label);
+        }
+      });
+
+      const rrBanner = document.getElementById("rrBanner");
+      const psRrSummary = document.getElementById("psRrSummary");
+
+      if (rhythmPts === 0 && ratePts === 0) {
+        rrBanner.innerHTML = "尚未勾選分流條件。勾選上方臨床特徵後，系統將即時提示 Rhythm vs. Rate Control 傾向與建議下一步。";
+        psRrSummary.textContent = "尚未勾選分流條件（不穩定先 DCCV；Early AF ≤12 月、HFrEF/TIC 或明顯症狀優先考量 Rhythm Control）";
+        return;
+      }
+
+      let verdict = "";
+      if (rhythmPts > ratePts) {
+        verdict = "<strong>臨床傾向：優先考慮 Rhythm Control（恢復／維持竇律）</strong>。若為陣發性 AF 或合併 HFrEF，可依 2024 ESC 與病患 SDM 考慮<strong>第一線導管消融 (PVI)</strong> 或依結構性心臟病選用 AAD。";
+      } else if (ratePts > rhythmPts) {
+        verdict = "<strong>臨床傾向：優先考慮 Rate Control（控制心室速率）</strong>。初期寬鬆靜止目標 &lt;110 bpm（LVEF ≤40% 禁用 Non-DHP CCB），若仍持續有症狀再調整為 &lt;80 bpm 或與病患重談轉向 Ablate &amp; Pace／Rhythm 方案。";
+      } else {
+        verdict = "<strong>臨床傾向：Rhythm 與 Rate 條件相當（需強化 SDM）</strong>。建議先以藥物穩住心率評估症狀改善幅度，並與病患討論生活品質期待與導管消融意願。";
+      }
+
+      const detail = "（Rhythm 傾向：" + (pickedRhythm.join("、") || "無") + " ｜ Rate 傾向：" + (pickedRate.join("、") || "無") + "）";
+      rrBanner.innerHTML = verdict + "<br /><span style='color:var(--muted);'>" + detail + "</span>";
+      psRrSummary.textContent = (rhythmPts > ratePts ? "優先 Rhythm Control" : ratePts > rhythmPts ? "優先 Rate Control" : "Rhythm / Rate 均衡待 SDM") + " " + detail;
+    }
+
+    function setDoseCard(drug, stateClass, badge, mainText, noteText) {
+      const card = document.getElementById("dose-" + drug);
+      card.classList.remove("prefer", "caution", "contra");
+      if (stateClass) card.classList.add(stateClass);
+      document.getElementById("dose-badge-" + drug).textContent = badge;
+      document.getElementById("dose-txt-" + drug).textContent = mainText;
+      document.getElementById("dose-note-" + drug).textContent = noteText;
+    }
+
+    function calcDoac() {
+      const age = parseFloat(document.getElementById("cgAge").value);
+      const wt = parseFloat(document.getElementById("cgWeight").value);
+      const scr = parseFloat(document.getElementById("cgScr").value);
+      const sexRadios = document.querySelectorAll('input[name="cgSex"]');
+      let sex = "";
+      sexRadios.forEach((r) => {
+        if (r.parentElement) r.parentElement.classList.toggle("checked", r.checked);
+        if (r.checked) sex = r.value;
+      });
+
+      const pgpEl = document.getElementById("doac-pgp");
+      const giEl = document.getElementById("doac-gi");
+      const valveEl = document.getElementById("doac-valve");
+      const hasPgp = Boolean(pgpEl && pgpEl.checked);
+      const hasGi = Boolean(giEl && giEl.checked);
+      const hasValve = Boolean(valveEl && valveEl.checked);
+      if (pgpEl && pgpEl.parentElement) pgpEl.parentElement.classList.toggle("checked", hasPgp);
+      if (giEl && giEl.parentElement) giEl.parentElement.classList.toggle("checked", hasGi);
+      if (valveEl && valveEl.parentElement) valveEl.parentElement.classList.toggle("checked", hasValve);
+
+      const banner = document.getElementById("doacCalcResult");
+      const psSummary = document.getElementById("psDoacSummary");
+
+      if (hasValve) {
+        banner.innerHTML = "<strong style='color:var(--danger);'>⚠ 機械瓣膜／中重度二尖瓣狹窄：嚴禁所有 DOAC！</strong>唯一實證標準為傳統抗凝血劑 <strong>Warfarin</strong>（依瓣膜類型設定目標 INR）。";
+        psSummary.textContent = "⚠ 機械瓣膜／中重度二尖瓣狹窄：禁用所有 DOAC，須使用 Warfarin";
+        setDoseCard("apix", "contra", "禁用", "禁止用於機械瓣膜或中重度 MS", "請改用 Warfarin 並監測 INR。");
+        setDoseCard("edox", "contra", "禁用", "禁止用於機械瓣膜或中重度 MS", "請改用 Warfarin 並監測 INR。");
+        setDoseCard("riva", "contra", "禁用", "禁止用於機械瓣膜或中重度 MS", "請改用 Warfarin 並監測 INR。");
+        setDoseCard("dabi", "contra", "禁用", "禁止用於機械瓣膜或中重度 MS", "請改用 Warfarin 並監測 INR。");
+        return;
+      }
+
+      if (!Number.isFinite(age) || age <= 0 || !Number.isFinite(wt) || wt <= 0 || !Number.isFinite(scr) || scr <= 0 || !sex) {
+        banner.innerHTML = "尚未輸入完整參數（年齡、體重、Scr、性別）。輸入後將自動計算 <strong>Cockcroft-Gault CrCl</strong> 並產生四種 DOAC 劑量建議與台灣健保檢核。";
+        psSummary.textContent = "尚未試算（請依 Cockcroft-Gault CrCl 核對劑量，切勿無實證低劑量）";
+        setDoseCard("apix", "", "待試算", "標準：5 mg BID ｜ 減量：2.5 mg BID", "腎臟排泄 ~27%；減量須符合 ≥2/3（Age ≥80、Wt ≤60 kg、Scr ≥1.5）或 CrCl 15–29。");
+        setDoseCard("edox", "", "待試算", "標準：60 mg QD ｜ 減量：30 mg QD", "腎臟排泄 ~50%；CrCl 15–49、Wt ≤60 kg 或強效 P-gp 抑制劑減半；CrCl >95 健保/仿單禁用。");
+        setDoseCard("riva", "", "待試算", "標準：20 mg QD ｜ 減量：15 mg QD", "腎臟排泄 ~35%；CrCl 15–49 減至 15 mg QD；須隨餐（晚餐）服用以達足夠吸收。");
+        setDoseCard("dabi", "", "待試算", "標準：150 mg BID ｜ 減量：110 mg BID", "腎臟排泄 ~80%（CrCl <30 禁用）；Age ≥80、併 Verapamil、CrCl 30–49 或高出血風險用 110 mg BID；具反轉劑 Idarucizumab。");
+        return;
+      }
+
+      const rawCrCl = ((140 - age) * wt * (sex === "F" ? 0.85 : 1)) / (72 * scr);
+      const crcl = Math.max(0, Math.round(rawCrCl * 10) / 10);
+
+      let renalStage = "";
+      if (crcl > 95) renalStage = "CrCl >95 mL/min（腎功能極佳，注意 Edoxaban 排除）";
+      else if (crcl >= 50) renalStage = "CrCl 50–95 mL/min（腎功能足夠多數標準劑量）";
+      else if (crcl >= 30) renalStage = "CrCl 30–49 mL/min（中度腎功能不全，須調降劑量）";
+      else if (crcl >= 15) renalStage = "CrCl 15–29 mL/min（重度腎功能不全，禁用 Dabigatran）";
+      else renalStage = "CrCl <15 mL/min（末期腎病，台灣健保排除 DOAC）";
+
+      const flags = [];
+      if (hasPgp) flags.push("併強效 P-gp 抑制劑");
+      if (hasGi) flags.push("高 GI 出血風險");
+      const flagStr = flags.length > 0 ? "｜特殊條件：" + flags.join("、") : "";
+
+      banner.innerHTML =
+        "<strong>Cockcroft-Gault CrCl：" + crcl + " mL/min</strong>（" + (sex === "F" ? "女" : "男") + "、" + age + " 歲、" + wt + " kg、Scr " + scr + "）<br />" +
+        renalStage + flagStr;
+
+      // 1. Apixaban
+      const apixCriteria = (age >= 80 ? 1 : 0) + (wt <= 60 ? 1 : 0) + (scr >= 1.5 ? 1 : 0);
+      let apixRec = "";
+      if (crcl < 15) {
+        apixRec = "Apixaban 健保排除";
+        setDoseCard("apix", "caution", "健保排除 / 慎評", "CrCl < 15 mL/min 健保不給付", "依台灣健保規定 CrCl <15 排除；部分透析個案由心/腎專科評估 2.5 mg BID，或改 Warfarin。");
+      } else if (apixCriteria >= 2 || crcl < 30) {
+        apixRec = "Apixaban 2.5 mg BID";
+        const reason = apixCriteria >= 2 ? "符合 " + apixCriteria + "/3 減量標準" : "CrCl 15–29 mL/min";
+        setDoseCard("apix", hasGi ? "prefer" : "", hasGi ? "★ GI 安全優先｜減量" : "建議減量", "2.5 mg 每日 2 次 (BID)", "減量原因：" + reason + "。" + (hasGi ? "具 GI 出血史時優先推薦。" : ""));
+      } else {
+        apixRec = "Apixaban 5 mg BID";
+        setDoseCard("apix", hasGi ? "prefer" : "", hasGi ? "★ GI 安全優先｜標準" : "標準劑量", "5 mg 每日 2 次 (BID)", "僅符合 " + apixCriteria + "/3 減量條件且 CrCl ≥30，維持全劑量防中風。" + (hasGi ? "具 GI 出血史時優先推薦。" : ""));
+      }
+
+      // 2. Edoxaban
+      let edoxRec = "";
+      if (crcl > 95) {
+        edoxRec = "Edoxaban 禁用(>95)";
+        setDoseCard("edox", "contra", "禁用 / 健保排除", "CrCl > 95 mL/min 不建議使用", "腎清除過快導致缺血性中風風險升高（ENGAGE AF-TIMI 48），台灣健保明確排除。");
+      } else if (crcl < 15) {
+        edoxRec = "Edoxaban 禁用(<15)";
+        setDoseCard("edox", "contra", "禁用", "CrCl < 15 mL/min 禁用", "末期腎病禁用，請改評估其他方案。");
+      } else if (crcl <= 49 || wt <= 60 || hasPgp) {
+        edoxRec = "Edoxaban 30 mg QD";
+        const rList = [];
+        if (crcl <= 49) rList.push("CrCl 15–49");
+        if (wt <= 60) rList.push("體重 ≤60 kg");
+        if (hasPgp) rList.push("強效 P-gp 抑制劑");
+        setDoseCard("edox", "", "建議減量", "30 mg 每日 1 次 (QD)", "減量原因：" + rList.join("、") + "。");
+      } else {
+        edoxRec = "Edoxaban 60 mg QD";
+        setDoseCard("edox", "", "標準劑量", "60 mg 每日 1 次 (QD)", "CrCl 50–95、體重 >60 kg 且無強效 P-gp 抑制劑。");
+      }
+
+      // 3. Rivaroxaban
+      let rivaRec = "";
+      if (crcl < 15) {
+        rivaRec = "Rivaroxaban 禁用(<15)";
+        setDoseCard("riva", "contra", "禁用", "CrCl < 15 mL/min 禁用", "末期腎病禁用。");
+      } else if (crcl <= 49) {
+        rivaRec = "Rivaroxaban 15 mg QD";
+        setDoseCard("riva", hasGi ? "caution" : "", hasGi ? "留意 GI 出血｜減量" : "建議減量", "15 mg 每日 1 次（隨晚餐）", "CrCl 15–49 須減至 15 mg QD。" + (hasGi ? "20/15 mg GI 出血訊號較高，必要時必併 PPI。" : ""));
+      } else {
+        rivaRec = "Rivaroxaban 20 mg QD";
+        setDoseCard("riva", hasGi ? "caution" : "", hasGi ? "留意 GI 出血｜標準" : "標準劑量", "20 mg 每日 1 次（隨晚餐）", "CrCl ≥50 使用標準劑量，務必隨晚餐服用。" + (hasGi ? "具 GI 出血史建議優先考慮 Apixaban。" : ""));
+      }
+
+      // 4. Dabigatran
+      let dabiRec = "";
+      if (crcl < 30) {
+        dabiRec = "Dabigatran 禁用(<30)";
+        setDoseCard("dabi", "contra", "禁用", "CrCl < 30 mL/min 禁用", "約 80% 經腎排除，CrCl <30 禁止使用。");
+      } else if (age >= 80 || crcl <= 49 || hasGi || hasPgp) {
+        dabiRec = "Dabigatran 110 mg BID";
+        const dList = [];
+        if (age >= 80) dList.push("Age ≥80");
+        if (crcl <= 49) dList.push("CrCl 30–49");
+        if (hasGi) dList.push("GI 出血史");
+        if (hasPgp) dList.push("P-gp 抑制劑(如 Verapamil)");
+        setDoseCard("dabi", "", "建議 110 mg", "110 mg 每日 2 次 (BID)", "採低劑量原因：" + dList.join("、") + "；具專用反轉劑 Idarucizumab。");
+      } else {
+        dabiRec = "Dabigatran 150 mg BID";
+        setDoseCard("dabi", "", "標準劑量", "150 mg 每日 2 次 (BID)", "年齡 <80、CrCl ≥50 且無高出血風險可用標準劑量；75–79 歲可視出血風險個別考慮 110 mg BID。");
+      }
+
+      psSummary.textContent = "CG CrCl " + crcl + " mL/min｜" + apixRec + "；" + edoxRec + "；" + rivaRec + "；" + dabiRec + flagStr;
+    }
+
+    function clearDoacCalc() {
+      document.getElementById("cgAge").value = "";
+      document.getElementById("cgWeight").value = "";
+      document.getElementById("cgScr").value = "";
+      document.querySelectorAll('input[name="cgSex"]').forEach((r) => { r.checked = false; });
+      ["doac-pgp", "doac-gi", "doac-valve"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+      calcDoac();
+    }
+
+    function toggleLife(code) {
+      const chk = document.getElementById("life-" + code);
+      const isChk = Boolean(chk && chk.checked);
+      const card = document.getElementById("lifeCard-" + code);
+      const psItem = document.getElementById("ps-item-" + code);
+      const psBadge = document.getElementById("ps-badge-" + code);
+      const psMark = document.getElementById("ps-mark-" + code);
+
+      if (card) card.classList.toggle("selected", isChk);
+      if (psItem) psItem.classList.toggle("ps-priority", isChk);
+      if (psBadge) psBadge.style.display = isChk ? "inline-block" : "none";
+      if (psMark) psMark.textContent = isChk ? "☑" : "☐";
+
+      const selectedCodes = ["H", "W", "A", "O", "F", "E"].filter((c) => {
+        const el = document.getElementById("life-" + c);
+        return el && el.checked;
+      });
+      document.getElementById("psGoalSummary").textContent = selectedCodes.length > 0
+        ? "已選定優先處置：" + selectedCodes.join("、")
+        : "未勾選優先項";
+    }
+
+    initScrollSpy();
+  </script>
+</body>
+</html>
