@@ -713,6 +713,34 @@
       font-size: 0.89rem;
     }
 
+    .epa-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-top: 12px;
+      margin-bottom: 10px;
+    }
+
+    .epa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .epa-table th,
+    .epa-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .epa-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
     .site-footer {
       text-align: center;
       color: var(--muted);
@@ -1077,6 +1105,7 @@
         <div class="sidebar-actions">
           <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
           <a class="btn btn-home" href="dyslipidemia-meds-sdm.html">→ 自費降血脂藥物 SDM</a>
+          <a class="btn btn-home" href="nilemdo.html">→ Nilemdo 寧脂穩專介</a>
           <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
         </div>
       </div>
@@ -1482,6 +1511,52 @@
           </div>
         </div>
 
+        <h3 style="margin:14px 0 6px;color:var(--primary);font-size:1.05rem;">🐟 處方級純 EPA（降 TG 與護心）vs Omacor（脂平妥）＆ 市售魚油比較</h3>
+        <p style="margin:0 0 8px;font-size:0.89rem;">
+          許多高三酸甘油酯患者在吃 Statin 後仍面臨殘餘心血管風險，或疑惑能不能吃魚油代替處方藥。其實「<strong>純 EPA</strong>」與「<strong>混合 EPA＋DHA（如 Omacor）</strong>」及市售保健品在成分與心血管護心證據上有顯著差異：
+        </p>
+        <div class="epa-table-wrap">
+          <table class="epa-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">魚油／Omega-3 類型</th>
+                <th style="width:18%;">成分與劑量</th>
+                <th style="width:22%;">對 TG 與 LDL-C 的影響</th>
+                <th style="width:24%;">心血管事件實證 (RCT)</th>
+                <th style="width:14%;">台灣健保／自費</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>高純度純 EPA 處方藥</strong><br /><span style="font-size:0.76rem;color:var(--muted);">（Icosapent ethyl：Vascepa／Epadel 類）</span></td>
+                <td><strong>≥ 96% 純 EPA 乙酯</strong>（不含 DHA）；研究劑量每日 4 g</td>
+                <td>降 TG 約 <strong>18%–20%</strong>，且<strong>不會使 LDL-C 反彈升高</strong>。</td>
+                <td><strong>REDUCE-IT 試驗：</strong>於 Statin 基礎上顯著降低重大心血管事件（心梗、中風、心血管死亡）<strong>約 25%</strong>（TG 135–499 高風險者）。</td>
+                <td>目前台灣多為<strong>自費／特定院所引進</strong></td>
+              </tr>
+              <tr>
+                <td><strong>混合型處方魚油</strong><br /><span style="font-size:0.76rem;color:var(--muted);">（Omacor 脂平妥，EPA＋DHA 乙酯）</span></td>
+                <td>每 1 g 含 <strong>EPA 460 mg ＋ DHA 380 mg</strong>（每日 2–4 g）</td>
+                <td>降 TG 約 <strong>20%–30%</strong>，主攻嚴重高 TG（≥ 500）防急性胰臟炎；因含 DHA <strong>可能微升 LDL-C</strong>。</td>
+                <td>大型混合型試驗（STRENGTH）對降低心血管事件<strong>未達顯著效益</strong>，定位偏向單純降極高三酸甘油酯。</td>
+                <td>符合極高 TG 規範<strong>健保條件給付</strong>；餘自費</td>
+              </tr>
+              <tr>
+                <td><strong>市售保健魚油膠囊</strong><br /><span style="font-size:0.76rem;color:var(--muted);">（一般營養補充品）</span></td>
+                <td>EPA／DHA 純度與比例參差，常含其他脂肪酸</td>
+                <td>一般保健劑量降 TG 幅度有限，難達每日 4 g 治療量。</td>
+                <td><strong>無大型降低心梗／中風硬終點實證</strong>，絕對不可用來取代 Statin 或處方級純 EPA。</td>
+                <td><strong>一般自費保健品</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-info" style="margin-top:0;margin-bottom:10px;">
+          <strong>💓 處方高劑量 Omega-3 安全性提醒（心房顫動 ＆ 出血評估）：</strong>
+          REDUCE-IT 等試驗觀察到高劑量處方 Omega-3（如每日 4 g）治療組發生<strong>心房顫動 (AF)</strong> 住院比例略高於安慰劑組（約 <strong>3.1% vs 2.1%</strong>），且具輕微抗血小板出血傾向；若本身有心律不整／AF 病史或併用抗凝血藥，須由醫師權衡心血管保護與心律風險。
+        </div>
+
         <div class="callout-warn">
           <strong>🛡️ 常見迷思與保健品警告：</strong>
           (1) <strong>數值正常不可自行停藥</strong>：膽固醇約 7–8 成由肝臟自行製造，停藥後數週內便會回升，高風險族群停藥會增加心血管事件風險。<br />
@@ -1612,6 +1687,7 @@
           <li><strong>勿併用紅麴保健品：</strong>紅麴成分與 Statin 相同，併用處方藥易增加肌肉痠痛與肝損傷風險。</li>
           <li><strong>留意交互作用：</strong>部分 Statin 避免配大量葡萄柚汁；長效藥物每天固定時間規律服用即可。</li>
           <li><strong>高風險護血管：</strong>糖尿病、腎病或曾中風／心梗者，請依醫囑配合 Statin 等藥物及早穩定斑塊。</li>
+          <li><strong>處方純 EPA vs 魚油：</strong>高純度純 EPA（Vascepa）具降 TG 且降心血管事件 25% 實證（不升 LDL-C）；Omacor（EPA＋DHA）主攻極高 TG 防胰臟炎；市售魚油無護心實證且高劑量須留意心房顫動風險。</li>
         </ul>
       </div>
 

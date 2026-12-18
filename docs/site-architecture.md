@@ -17,6 +17,7 @@ index.html                              —— 首頁（家醫科臨床分組快
 ├── modules/diabetes.html               —— 糖尿病 (Diabetes)                  [已完成]
 ├── modules/dyslipidemia.html           —— 高血脂 (Dyslipidemia)              [已完成]
 ├── modules/dyslipidemia-meds-sdm.html  —— 進階／自費高血脂藥物 SDM            [已完成]
+├── modules/nilemdo.html                —— Nilemdo 寧脂穩藥物衛教              [已完成]
 ├── modules/atrial-fibrillation.html    —— 心房顫動 (AF) 診斷與治療 SDM        [已完成]
 ├── modules/atrial-fibrillation-pathway.html —— 心房顫動 (AF) 醫師臨床路徑     [已完成]
 ├── modules/gout.html                   —— 高尿酸與痛風 (Gout)                [已完成]
@@ -61,8 +62,9 @@ index.html                              —— 首頁（家醫科臨床分組快
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1** | 三高與心血管 | 疾病衛教 | **高血壓** | 2022 TSOC / THS 高血壓治療指引 | **S-ABCDE** 六大面向、外食減鈉、DASH 得舒飲食、規律運動 |
 | Phase 2 | 內分泌與代謝 | 疾病衛教 | 糖尿病 | DAROC 糖尿病臨床照護指引 | 211 餐盤、醣類份量控制、餐後運動與體重管理 |
-| Phase 2 | 三高與心血管 | 疾病衛教 | 高血脂 | 台灣血脂管理臨床路徑共識 | 減少飽和／反式脂肪、水溶性膳食纖維、減重、戒菸與有氧運動 |
+| Phase 2 | 三高與心血管 | 疾病衛教 | 高血脂 | 台灣血脂管理臨床路徑共識 | 減少飽和／反式脂肪、水溶性膳食纖維、減重、戒菸、純 EPA (Vascepa) vs Omacor 魚油比較與有氧運動 |
 | **Phase 3** | 三高與心血管 | 醫病共享決策 SDM | **進階／自費高血脂藥物 SDM** | 台灣血脂管理臨床路徑共識／健保署規範 | 比較 PCSK9i（瑞百安／保脂通）、Inclisiran（半年針）與 Nilemdo（免肌肉痛口服），含 LDL-C > 100 健保門檻、痛風留意與價值澄清 |
+| **Phase 3** | 三高與心血管 | 疾病衛教 | **Nilemdo 寧脂穩藥物衛教** | CLEAR Outcomes (NEJM 2023)／台灣共識 | 肝臟專一活化避開 Statin 肌肉痛、單用／搭 Ezetimibe 降 21–38%、痛風／肌腱／Simvastatin 上限安全檢核與追蹤 |
 | **Phase 4** | 三高與心血管 | 醫病共享決策 SDM | **心房顫動 (AF) 診斷與治療 SDM** | 2024 ESC AF-CARE / 2023 ACC/AHA / TSOC·THRS | 4 步驟確診、CHA₂DS₂-VA 即時算分、DOAC／Warfarin／LAAO 與心率／節律／消融 (PFA) SDM、減重 ≥10%＋限酒＋OSA 篩檢 |
 | **Phase 4** | 三高與心血管 | 疾病衛教 | **心房顫動 (AF) 醫師臨床路徑 (Clinical Pathway)** | 2024 ESC AF-CARE / 2023 ACC/AHA / 2021 EHRA / 健保規範 | Rate vs. Rhythm 分流、藥物 vs. 消融／LAAO、AAD 依 SHD 分流、CG CrCl／CKD 分層 DOAC 調量、強效 P-gp 列表、台灣健保給付查詢與 Lixiana 15mg 專區 |
 | Phase 2 | 內分泌與代謝 | 疾病衛教 | 高尿酸與痛風 | 台灣痛風與高尿酸血症診治指引 | 足量飲水、戒果糖含糖飲與啤酒、高普林紅綠燈飲食、漸進減重 |
