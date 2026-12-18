@@ -1505,8 +1505,9 @@
             <label class="check-item"><input type="checkbox" id="nhi-stroke" onchange="updateNhiCheck()" /><span>曾發生過中風 (Stroke) 或全身性栓塞</span></label>
             <label class="check-item"><input type="checkbox" id="nhi-lvef" onchange="updateNhiCheck()" /><span>左心室射出分率 LVEF &lt; 40%</span></label>
             <label class="check-item"><input type="checkbox" id="nhi-nyha" onchange="updateNhiCheck()" /><span>有症狀心臟衰竭（NYHA Class ≥ II）</span></label>
-            <label class="check-item"><input type="checkbox" id="nhi-age75" onchange="updateNhiCheck()" /><span>年齡 ≥ 75 歲</span></label>
-            <label class="check-item"><input type="checkbox" id="nhi-age65" onchange="updateNhiCheck()" /><span>年齡 65–74 歲（部分條文 50–74 歲），且合併糖尿病、高血壓或冠心病</span></label>
+            <label class="check-item"><input type="checkbox" id="nhi-age75" onchange="updateNhiCheck()" /><span>年齡 ≥ 75 歲（四款 DOAC 皆符）</span></label>
+            <label class="check-item"><input type="checkbox" id="nhi-age65" onchange="updateNhiCheck()" /><span>年齡 65–74 歲，且合併糖尿病、高血壓或冠狀動脈疾病（四款 DOAC 皆符）</span></label>
+            <label class="check-item"><input type="checkbox" id="nhi-age50" onchange="updateNhiCheck()" /><span>年齡 50–64 歲，且合併糖尿病、高血壓或冠狀動脈疾病（僅 Rivaroxaban 2.1.4.2 給付）</span></label>
           </div>
 
           <p style="margin:12px 0 6px; font-weight:700; color:var(--danger);">2. 健保共通排除標準（不可符合以下任一項；腎功能 CrCl 自動連動上方試算）：</p>
@@ -1528,49 +1529,100 @@
 
         <details class="nhi-details">
           <summary>
-            <span>📋 台灣健保 AF 藥品（DOAC 2.1.4.2–2.1.4.4 / 2.1.5）與介入特材給付規範總表</span>
+            <span>📋 台灣健保 AF 藥品（DOAC 2.1.4.2–2.1.4.4 / 2.1.5）與介入特材給付規範總表（含 50–64 / 65–74 / ≥75 歲差異）</span>
             <span class="nhi-toggle-hint" aria-hidden="true"></span>
           </summary>
           <div class="nhi-details-body">
-            <table class="cmp-table" aria-label="台灣健保 AF 藥品與特材給付規範總表">
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div class="box" style="border-color:var(--ok); background:#F4FBF6;">
+                <h4 style="color:#14532D;">四款 DOAC 共通適應症門檻（18 歲以上 NVAF 符合 ≥ 1 項）</h4>
+                <ul class="compact-list">
+                  <li>① 曾發生<strong>中風或全身性栓塞</strong></li>
+                  <li>② <strong>左心室射出分率 (LVEF) &lt; 40%</strong></li>
+                  <li>③ <strong>有症狀心臟衰竭</strong>（收案前 NYHA 功能分級 ≥ II 級）</li>
+                  <li>④ <strong>年齡 ≥ 75 歲</strong>（四款 DOAC 皆單獨符合）</li>
+                  <li>⑤ <strong>年齡＋共病（DM／HTN／CAD）</strong>：<strong>65–74 歲</strong>四款皆符；<strong>50–64 歲僅 Rivaroxaban 給付</strong>（詳見下表）</li>
+                </ul>
+              </div>
+              <div class="box" style="border-color:var(--danger); background:#FEF2F2;">
+                <h4 style="color:#7F1D1D;">四款 DOAC 共通排除標準（符合任一即不給付）</h4>
+                <ul class="compact-list">
+                  <li>① 曾有<strong>嚴重心臟瓣膜疾病</strong>（中重度二尖瓣狹窄或機械瓣膜）</li>
+                  <li>② <strong>14 天內發生中風</strong>，或收案前 <strong>6 個月內發生嚴重中風</strong></li>
+                  <li>③ 有<strong>明顯增加出血風險</strong>之情況（活動性出血、凝血障礙等）</li>
+                  <li>④ <strong>活動性肝病</strong>或<strong>懷孕中</strong></li>
+                  <li>⑤ <strong>腎功能逾給付極限</strong>（CrCl &lt;15、Edoxaban &gt;95、Dabigatran &lt;30）</li>
+                </ul>
+              </div>
+            </div>
+
+            <p style="margin:8px 0 4px; font-weight:700; color:var(--primary); font-size:0.9rem;">1. 四大 DOAC 健保條文關鍵差異一覽表（年齡門檻 × CrCl 限制 × 每日粒數上限）</p>
+            <table class="cmp-table" aria-label="四大 DOAC 健保條文關鍵差異一覽表">
               <thead>
                 <tr>
-                  <th style="width:18%;">項目／健保條文</th>
-                  <th style="width:28%;">給付適應症與門檻</th>
-                  <th style="width:26%;">腎功能 CrCl 與劑量／給付限制</th>
-                  <th style="width:28%;">共通排除條件與申報注意</th>
+                  <th style="width:18%;">成分／健保條文</th>
+                  <th style="width:16%;">50–64 歲<br />＋DM/HTN/CAD</th>
+                  <th style="width:14%;">65–74 歲<br />＋DM/HTN/CAD</th>
+                  <th style="width:22%;">CrCl 健保給付範圍</th>
+                  <th style="width:30%;">每日粒數上限與申報備註</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Rivaroxaban（拜瑞妥）</strong><br />條文 2.1.4.2</td>
-                  <td>非瓣膜性心房纖維顫動 (NVAF)，須符合至少 1 項：曾中風／全身性栓塞、LVEF &lt;40%、有症狀心衰 (NYHA ≥II)、年齡 ≥75 歲，或 65–74 歲併糖尿病／高血壓／冠心病。</td>
-                  <td>CrCl ≥50 用 20 mg QD；CrCl 15–49 用 15 mg QD；<strong>CrCl &lt;15 mL/min 不給付</strong>（須隨晚餐服用）。</td>
-                  <td>排除機械瓣膜、中重度二尖瓣狹窄、14 天內中風或 6 個月內嚴重中風、活動性出血／高出血風險、Child-Pugh B/C 肝病、懷孕；限每日最多 1 粒。</td>
+                  <td><strong>Rivaroxaban</strong><br />（拜瑞妥）<br />條文 2.1.4.2</td>
+                  <td><strong style="color:var(--ok);">✅ 符合給付</strong><br /><span style="font-size:0.8rem; color:var(--muted);">條文寫「50 歲以上未滿 75 歲」</span></td>
+                  <td><strong style="color:var(--ok);">✅ 符合</strong></td>
+                  <td><strong>CrCl ≥ 15 mL/min</strong><br />（<strong style="color:var(--danger);">&lt;15 不給付</strong>；15–49 用 15 mg、≥50 用 20 mg QD）</td>
+                  <td>每日 1 次，每次限 1 粒（<strong>須隨晚餐服用</strong>；限每日最多 1 粒）。</td>
                 </tr>
                 <tr>
-                  <td><strong>Apixaban（艾必克凝）</strong><br />條文 2.1.4.3</td>
-                  <td>同左 NVAF 風險門檻（符合至少 1 項）。</td>
-                  <td>標準 5 mg BID；符合 ≥2/3 項（年齡 ≥80 歲、體重 ≤60 kg、Scr ≥1.5 mg/dL）或 CrCl 15–29 用 2.5 mg BID；<strong>CrCl &lt;15 mL/min 不給付</strong>。</td>
-                  <td>同上共通排除條件（機械瓣膜、中重度二尖瓣狹窄、近期中風、高出血風險、活動性肝病、懷孕）；限每日最多 2 粒。</td>
+                  <td><strong>Apixaban</strong><br />（艾必克凝）<br />條文 2.1.4.3</td>
+                  <td><strong style="color:var(--danger);">❌ 不符給付</strong><br /><span style="font-size:0.8rem; color:var(--muted);">條文須「≥65 歲」</span></td>
+                  <td><strong style="color:var(--ok);">✅ 符合</strong></td>
+                  <td><strong>CrCl ≥ 15 mL/min</strong><br />（<strong style="color:var(--danger);">&lt;15 不給付</strong>；符 ≥2/3 或 15–29 用 2.5 mg BID）</td>
+                  <td>每日 2 次，每次限 1 粒（每日最多 2 粒）。</td>
                 </tr>
                 <tr>
-                  <td><strong>Edoxaban（里先安）</strong><br />條文 2.1.4.4</td>
-                  <td>同左 NVAF 風險門檻（符合至少 1 項）。</td>
-                  <td>標準 60 mg QD；CrCl 15–50、體重 ≤60 kg 或併用強效 P-gp 抑制劑減為 30 mg QD；<strong>CrCl &gt;95 或 &lt;15 mL/min 健保不給付</strong>。</td>
-                  <td>同上共通排除條件；15 mg QD（ELDERCARE-AF）已獲台灣 TFDA 核准，健保申報須依健保署最新公告核對；限每日最多 1 粒。</td>
+                  <td><strong>Edoxaban</strong><br />（里先安）<br />條文 2.1.4.4</td>
+                  <td><strong style="color:var(--danger);">❌ 不符給付</strong><br /><span style="font-size:0.8rem; color:var(--muted);">條文須「≥65 歲」</span></td>
+                  <td><strong style="color:var(--ok);">✅ 符合</strong></td>
+                  <td><strong>CrCl 15 – 95 mL/min</strong><br />（<strong style="color:var(--danger);">&gt;95 或 &lt;15 皆不給付</strong>；15–50 減為 30 mg QD）</td>
+                  <td>每日 1 次，每次限 1 粒；<strong>15 mg QD (ELDERCARE-AF)</strong> 已獲台灣 TFDA 核准，健保申報依最新公告核對。</td>
                 </tr>
                 <tr>
-                  <td><strong>Dabigatran（普栓達）</strong><br />條文 2.1.5</td>
-                  <td>同左 NVAF 風險門檻（符合至少 1 項；部分條文涵蓋 65–74 歲或高風險族群）。</td>
-                  <td>CrCl ≥50 用 150 mg BID（年齡 ≥80 歲、併用 Verapamil 或高出血風險用 110 mg BID）；CrCl 30–49 用 110 mg BID；<strong>CrCl &lt;30 mL/min 禁用且不給付</strong>。</td>
-                  <td>同上共通排除條件；不可剝開膠囊或管灌；禁併 Dronedarone、Cyclosporine 或系統性 Ketoconazole；限每日最多 2 粒。</td>
+                  <td><strong>Dabigatran</strong><br />（普栓達）<br />條文 2.1.5</td>
+                  <td><strong style="color:var(--danger);">❌ 不符給付</strong><br /><span style="font-size:0.8rem; color:var(--muted);">條文須「≥65 歲」</span></td>
+                  <td><strong style="color:var(--ok);">✅ 符合</strong></td>
+                  <td><strong>CrCl ≥ 30 mL/min</strong><br />（<strong style="color:var(--danger);">&lt;30 禁用且不給付</strong>；30–49 用 110 mg BID）</td>
+                  <td>150／110 mg 每日 2 次每次限 1 粒（75 mg 每日 2 次每次限 2 粒）；膠囊不可剝開／管灌。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p style="margin:12px 0 4px; font-weight:700; color:var(--primary); font-size:0.9rem;">2. AF 非藥物介入特材健保給付規定</p>
+            <table class="cmp-table" aria-label="AF 非藥物介入特材健保給付規定">
+              <thead>
+                <tr>
+                  <th style="width:24%;">處置項目</th>
+                  <th style="width:22%;">健保給付方式</th>
+                  <th style="width:54%;">給付條件、排除與申報注意</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>傳統 3D 射頻電燒 (RFA)</strong></td>
+                  <td><strong>健保基本給付</strong>（特定高階導管為自付差額）</td>
+                  <td>給付基本手術與傳統導管；壓力感應／高密度標測導管為自付差額；申報須附完整心電圖紀錄。</td>
                 </tr>
                 <tr>
-                  <td><strong>AF 非藥物介入特材</strong><br />導管消融 / LAAO 特材規定</td>
-                  <td>藥物難治有症狀 AF 或符合一線消融條件；LAAO 限高血栓風險併長期抗凝禁忌／不耐受，或規則服藥仍發生缺血性中風。</td>
-                  <td>傳統 3D RFA 給付基本手術與傳統導管（壓力感應／高密度標測為自付差額）；Cryo 與 PFA 屬<strong>健保自付差額特材</strong>。</td>
-                  <td>LAAO 須<strong>事前審查</strong>；Cryo 限陣發性 AF（重度二尖瓣病變或 LA &gt;55 mm 不適用）；申報須檢附完整心電圖與影像佐證。</td>
+                  <td><strong>冷凍球囊 (Cryo) ／ 脈衝場消融 (PFA)</strong></td>
+                  <td><strong>健保自付差額特材</strong></td>
+                  <td>須簽署自付差額同意書；<strong>Cryo 限陣發性 AF 肺靜脈隔離</strong>（重度二尖瓣病變或 LA &gt;55 mm 不適用）。</td>
+                </tr>
+                <tr>
+                  <td><strong>左心耳封堵術 (LAAO)</strong></td>
+                  <td><strong>須健保事前審查</strong></td>
+                  <td>限非瓣膜性 AF 併高血栓風險，具長期抗凝禁忌／不耐受，或規則服藥仍發生缺血性中風；須檢附影像與評估佐證。</td>
                 </tr>
               </tbody>
             </table>
@@ -1728,7 +1780,7 @@
             <tr>
               <td><strong>1. 中風風險分層與年齡門檻</strong></td>
               <td>2024 ESC 改採 <strong>CHA₂DS₂-VA</strong>（移除女性性別；≥2 分 Class I、1 分 Class IIa；65–74 歲 1 分、≥75 歲 2 分）。</td>
-              <td>2021 APHRS 指出亞洲 AF 病患在 <strong>50–64 歲</strong>即具顯著較高中風風險（源自台灣健保資料庫之 <strong>mCHA₂DS₂-VASc</strong> 實證）；台灣健保 DOAC 給付則依明確條件（如 ≥75 歲，或 65–74 歲［部分條文 50–74 歲］併 DM/HTN/CAD）。</td>
+              <td>2021 APHRS 指出亞洲 AF 病患在 <strong>50–64 歲</strong>即具顯著較高中風風險（源自台灣健保資料庫之 <strong>mCHA₂DS₂-VASc</strong> 實證）；<strong>台灣健保對 50–64 歲併 DM/HTN/CAD 僅給付 Rivaroxaban (2.1.4.2)</strong>，Apixaban、Edoxaban、Dabigatran 則須滿 <strong>65–74 歲併 DM/HTN/CAD</strong>（四款皆涵蓋 ≥75 歲）。</td>
             </tr>
             <tr>
               <td><strong>2. 出血體質與極低劑量 DOAC</strong></td>
@@ -1966,45 +2018,54 @@
       <div class="ps-block-title">
         <span>五、台灣健保 AF 藥品（2.1.4.2–2.1.4.4 / 2.1.5）與介入特材給付規範總表</span>
       </div>
+      <div style="font-size:9.6pt; line-height:1.4; margin-bottom:4pt;">
+        <div><strong>共通適應症門檻（NVAF ≥1 項）：</strong>①曾中風／全身性栓塞、②LVEF &lt;40%、③有症狀心衰 (NYHA ≥II)、④<strong>≥75 歲</strong>、⑤年齡＋DM/HTN/CAD（詳下表）。</div>
+        <div><strong>共通排除條件（符合任一不給付）：</strong>嚴重瓣膜病（中重度 MS/機械瓣膜）、14 天內中風／6 月內嚴重中風、高出血風險、活動肝病／懷孕、逾各藥 CrCl 極限。</div>
+      </div>
       <table class="ps-table">
         <thead>
           <tr>
-            <th style="width:18%;">項目／健保條文</th>
-            <th style="width:28%;">給付適應症與門檻</th>
-            <th style="width:26%;">腎功能 CrCl 與劑量／給付限制</th>
-            <th style="width:28%;">共通排除條件與申報注意</th>
+            <th style="width:18%;">成分／健保條文</th>
+            <th style="width:16%;">50–64 歲<br />＋DM/HTN/CAD</th>
+            <th style="width:14%;">65–74 歲<br />＋DM/HTN/CAD</th>
+            <th style="width:22%;">CrCl 健保給付範圍</th>
+            <th style="width:30%;">每日粒數上限與注意事項</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Rivaroxaban (2.1.4.2)</strong></td>
-            <td>NVAF 符 ≥1 項：曾中風／全身性栓塞、LVEF &lt;40%、NYHA ≥II、Age ≥75、或 65–74 併 DM/HTN/CAD。</td>
-            <td>CrCl ≥50 用 20 QD；15–49 用 15 QD；<strong>CrCl &lt;15 不給付</strong>（隨晚餐）。</td>
-            <td>排除機械瓣膜、中重度 MS、14 天內中風／6 月內嚴重中風、高出血風險、Child-Pugh B/C、懷孕；限每日 1 粒。</td>
+            <td><strong>✅ 符合給付</strong></td>
+            <td>✅ 符合</td>
+            <td><strong>CrCl ≥15 mL/min</strong>（&lt;15 不給付）</td>
+            <td>每日 1 次限 1 粒；<strong>務必隨晚餐服用</strong>。</td>
           </tr>
           <tr>
             <td><strong>Apixaban (2.1.4.3)</strong></td>
-            <td>同上 NVAF 風險門檻（符合 ≥1 項）。</td>
-            <td>標準 5 BID；符 ≥2/3（Age ≥80、Wt ≤60、Scr ≥1.5）或 CrCl 15–29 用 2.5 BID；<strong>CrCl &lt;15 不給付</strong>。</td>
-            <td>同上共通排除條件；限每日 2 粒。</td>
+            <td><strong>❌ 不符（須 ≥65 歲）</strong></td>
+            <td>✅ 符合</td>
+            <td><strong>CrCl ≥15 mL/min</strong>（&lt;15 不給付）</td>
+            <td>每日 2 次每次限 1 粒（每日最多 2 粒）。</td>
           </tr>
           <tr>
             <td><strong>Edoxaban (2.1.4.4)</strong></td>
-            <td>同上 NVAF 風險門檻（符合 ≥1 項）。</td>
-            <td>標準 60 QD；CrCl 15–50、Wt ≤60 或強效 P-gp 減為 30 QD；<strong>CrCl &gt;95 或 &lt;15 不給付</strong>。</td>
-            <td>同上共通排除條件；15 mg QD 已獲台灣 TFDA 核准，健保申報依最新公告核對；限每日 1 粒。</td>
+            <td><strong>❌ 不符（須 ≥65 歲）</strong></td>
+            <td>✅ 符合</td>
+            <td><strong>CrCl 15–95</strong>（<strong>&gt;95 或 &lt;15 皆不給付</strong>）</td>
+            <td>每日 1 次限 1 粒；15 mg QD 已獲 TFDA 核准，申報依健保最新公告。</td>
           </tr>
           <tr>
             <td><strong>Dabigatran (2.1.5)</strong></td>
-            <td>同上 NVAF 風險門檻（部分條文含 65–74 歲或高風險）。</td>
-            <td>CrCl ≥50 用 150 BID（Age ≥80／Verapamil／高出血用 110 BID）；30–49 用 110 BID；<strong>CrCl &lt;30 禁用且不給付</strong>。</td>
-            <td>同上共通排除條件；不可剝開或管灌；禁併 Dronedarone／Cyclo／Keto；限每日 2 粒。</td>
+            <td><strong>❌ 不符（須 ≥65 歲）</strong></td>
+            <td>✅ 符合</td>
+            <td><strong>CrCl ≥30 mL/min</strong>（<strong>&lt;30 禁用不給付</strong>）</td>
+            <td>150/110 mg 每日 2 次限 1 粒（75 mg 每次限 2 粒）；禁剝開／管灌。</td>
           </tr>
           <tr>
             <td><strong>消融 / LAAO 特材</strong></td>
-            <td>藥物難治或一線消融；LAAO 限抗凝禁忌／不耐受或規則服藥仍中風。</td>
-            <td>3D RFA 給付基本手術與傳統導管；Cryo 與 PFA 屬<strong>健保自付差額特材</strong>。</td>
-            <td>LAAO 須<strong>事前審查</strong>；Cryo 限陣發性（重度 MV 病變或 LA &gt;55 mm 不適用）；申報須附 ECG 與影像佐證。</td>
+            <td colspan="2">藥物難治／一線消融；LAAO 限抗凝禁忌或規則服藥仍中風</td>
+            <td>3D RFA 健保基本給付；Cryo / PFA <strong>自付差額</strong></td>
+            <td>LAAO 須<strong>事前審查</strong>；Cryo 限陣發性（重度 MV 病變／LA &gt;55 mm 不適用）。</td>
           </tr>
         </tbody>
       </table>
@@ -2404,6 +2465,10 @@
         if (chk) incs.push(item.label);
       });
 
+      const age50El = document.getElementById("nhi-age50");
+      const hasAge50 = Boolean(age50El && age50El.checked);
+      if (age50El && age50El.parentElement) age50El.parentElement.classList.toggle("checked", hasAge50);
+
       const exs = [];
       exIds.forEach((item) => {
         const el = document.getElementById(item.id);
@@ -2414,7 +2479,7 @@
 
       const nhiBanner = document.getElementById("nhiResultBanner");
       const psNhi = document.getElementById("psNhiSummary");
-      if (incs.length === 0 && exs.length === 0 && latestCgCrCl === null) {
+      if (incs.length === 0 && !hasAge50 && exs.length === 0 && latestCgCrCl === null) {
         nhiBanner.innerHTML = "尚未勾選健保給付條件。勾選上方項目後，系統將綜合上方 CG CrCl 與健保條文（2.1.4.2–2.1.4.4 / 2.1.5）即時判讀是否符合健保給付。";
         if (psNhi) psNhi.textContent = "尚未勾選健保給付條件";
         return;
@@ -2437,21 +2502,31 @@
         return;
       }
 
-      if (incs.length === 0) {
+      if (incs.length === 0 && !hasAge50) {
         nhiBanner.innerHTML = "<strong style='color:var(--warn);'>⚠ 尚未符合健保給付門檻：</strong>目前未勾選任何一項 NVAF 高風險給付條件（且無排除條件）。" + (crclVal !== null ? " 目前 CG CrCl：" + crclVal + " mL/min。" : "");
         if (psNhi) psNhi.textContent = "尚未勾選 NVAF 高風險給付條件" + (crclVal !== null ? "（CG CrCl " + crclVal + " mL/min）" : "");
         return;
       }
 
+      if (incs.length === 0 && hasAge50) {
+        const rivaRenalText = crclVal !== null
+          ? "（CG CrCl：" + crclVal + " mL/min，Rivaroxaban 符合 CrCl ≥15 範圍）"
+          : "（請同步輸入上方 CG CrCl 確認 CrCl ≥15 mL/min）";
+        nhiBanner.innerHTML = "<strong style='color:var(--ok);'>✅ 僅 Rivaroxaban (2.1.4.2) 符合台灣健保給付：</strong>「50–64 歲合併 DM/HTN/CAD」僅 Rivaroxaban 條文涵蓋；Apixaban (2.1.4.3)、Edoxaban (2.1.4.4) 與 Dabigatran (2.1.5) 須滿 65 歲（或具中風／心衰／LVEF &lt;40% 等條件）方予給付" + rivaRenalText + "。";
+        if (psNhi) psNhi.textContent = "僅 Rivaroxaban (2.1.4.2) 符合健保給付（50–64 歲併 DM/HTN/CAD）" + rivaRenalText;
+        return;
+      }
+
+      const incListText = hasAge50 ? incs.join("、") + "（含 50–64 歲條件）" : incs.join("、");
       const renalText = crclVal !== null
         ? "（CG CrCl：" + crclVal + " mL/min" + (renalNotes.length > 0 ? "；注意：" + renalNotes.join("、") : "；四款 DOAC 腎功能均未遭健保排除") + "）"
         : "（請同步輸入上方 CG CrCl 確認是否符合各藥腎功能範圍）";
-      nhiBanner.innerHTML = "<strong style='color:var(--ok);'>✅ 符合台灣健保 NVAF 給付條件：</strong>已具備「" + incs.join("、") + "」且無勾選排除條件" + renalText + "。實際開立請依健保署最新公告之藥品給付條文（2.1.4 / 2.1.5）辦理。";
-      if (psNhi) psNhi.textContent = "符合健保給付（" + incs.join("、") + "）" + renalText;
+      nhiBanner.innerHTML = "<strong style='color:var(--ok);'>✅ 四款 DOAC 均符合台灣健保 NVAF 風險門檻：</strong>已具備「" + incListText + "」且無勾選排除條件" + renalText + "。實際開立請依健保署最新公告之藥品給付條文（2.1.4 / 2.1.5）辦理。";
+      if (psNhi) psNhi.textContent = "四款 DOAC 均符合健保風險門檻（" + incListText + "）" + renalText;
     }
 
     function clearNhiCheck() {
-      ["nhi-stroke", "nhi-lvef", "nhi-nyha", "nhi-age75", "nhi-age65", "nhi-ex-valve", "nhi-ex-acute", "nhi-ex-bleed", "nhi-ex-liver"].forEach((id) => {
+      ["nhi-stroke", "nhi-lvef", "nhi-nyha", "nhi-age75", "nhi-age65", "nhi-age50", "nhi-ex-valve", "nhi-ex-acute", "nhi-ex-bleed", "nhi-ex-liver"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.checked = false;
       });
