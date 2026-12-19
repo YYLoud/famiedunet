@@ -659,6 +659,66 @@
       font-size: 0.89rem;
     }
 
+    .cw-panel {
+      margin-top: 12px;
+      background: #FFFBEB;
+      border: 1.5px solid #F59E0B;
+      border-radius: 11px;
+      padding: 14px 15px;
+    }
+
+    .cw-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .cw-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: #92400E;
+    }
+
+    .cw-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #92400E;
+      color: #FFFFFF;
+    }
+
+    .cw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .cw-item {
+      background: #FFFFFF;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.87rem;
+    }
+
+    .cw-item strong {
+      display: block;
+      color: var(--danger);
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .cw-item.cw-full {
+      grid-column: 1 / -1;
+    }
+
     .site-footer {
       text-align: center;
       color: var(--muted);
@@ -776,16 +836,27 @@
     .ps-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 10.8pt;
-      line-height: 1.4;
+      font-size: 10.4pt;
+      line-height: 1.36;
     }
 
     .ps-table th,
     .ps-table td {
       border: 1pt solid #374151;
-      padding: 4pt 5pt;
+      padding: 3.5pt 4.5pt;
       text-align: left;
       vertical-align: top;
+    }
+
+    .ps-cw-strip {
+      margin-top: 5pt;
+      padding: 4pt 7pt;
+      border: 1.2pt solid #92400E;
+      border-radius: 5pt;
+      background: #FFFBEB;
+      font-size: 9.8pt;
+      line-height: 1.38;
+      color: #000000;
     }
 
     .ps-table th {
@@ -982,7 +1053,7 @@
         padding: 14px 12px 36px;
         width: 100%;
       }
-      .grid-2, .grid-3, .grid-4, .check-grid, .med-grid, .life-grid {
+      .grid-2, .grid-3, .grid-4, .check-grid, .med-grid, .life-grid, .cw-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1129,13 +1200,13 @@
 
     <main class="main-content">
       <section class="hero">
-        <span class="hero-badge">2024 ESC AF-CARE × 2023 ACC/AHA × TSOC/THRS 指引｜診斷流程與治療 SDM</span>
+        <span class="hero-badge">2024 ESC AF-CARE × 2023 ACC/AHA × TSOC/THRS × Choosing Wisely｜診斷流程與治療 SDM</span>
         <h1>心房顫動 (AF)：診斷流程與治療醫病共享決策 (SDM)</h1>
         <div class="hero-kpi">
           <div class="kpi-pill">心電圖（≥30 秒不規則且無 P 波）正式確診</div>
           <div class="kpi-pill">AF-CARE：先控共病 → 防中風 → 減症狀 → 動態追蹤</div>
           <div class="kpi-pill">合適抗凝血劑可降低約 2/3 中風風險</div>
-          <div class="kpi-pill">防中風 × 控節律雙軸醫病共享決策</div>
+          <div class="kpi-pill">Choosing Wisely 明智選擇（先避迷思）× SDM 雙軸決策</div>
         </div>
       </section>
 
@@ -1211,6 +1282,10 @@
           <label class="check-item"><input type="checkbox" id="diag-tte" onchange="updateAfSdm()" /><span>已完成經胸前心臟超音波 (TTE) 確認 LVEF 與瓣膜</span></label>
           <label class="check-item"><input type="checkbox" id="diag-comorb" onchange="updateAfSdm()" /><span>已盤點共病（高血壓、糖尿病、心衰、睡眠呼吸中止）</span></label>
         </div>
+
+        <div class="callout-info">
+          <strong>💡 Choosing Wisely 檢查原則（避免過度檢查）：</strong>病情穩定且無新症狀時，<strong>不需每年例行重複昂貴或具輻射的高階心臟影像／壓力測試</strong>；穿戴裝置警訊須經正規心電圖（≥30 秒）確診，切勿單憑手錶就焦慮用藥。
+        </div>
       </article>
 
       <!-- ② 中風與出血風險評估 + 防中風 SDM -->
@@ -1242,12 +1317,33 @@
           尚未勾選風險因子。勾選上方項目後，這裡會即時計算 <strong>CHA₂DS₂-VA</strong> 分數、推估年化中風風險、2024 ESC 建議等級與台灣健保給付參考。
         </div>
 
-        <div class="callout-warn">
-          <strong>HAS-BLED 出血風險正確觀念（破除兩大迷思）：</strong>
-          <ul class="compact-list" style="margin-top:4px;">
-            <li><strong>高出血風險（HAS-BLED ≥ 3 分）≠ 不能吃抗凝血劑！</strong>分數高的意義是提醒醫師與您一起「消除可控制的出血原因」：把血壓控制好（&lt;130/80）、停用非必要消炎止痛藥 (NSAIDs)、限酒、定期追蹤腎功能。</li>
-            <li><strong>阿斯匹靈 (Aspirin) 不能取代抗凝血劑：</strong>研究證實單用阿斯匹靈預防心房顫動中風效果微弱，出血風險卻與口服抗凝血劑相近，指引已明確<strong>不建議</strong>單用阿斯匹靈來防中風。</li>
-          </ul>
+        <div class="cw-panel" aria-label="Choosing Wisely 明智選擇 5 大避坑守則">
+          <div class="cw-head">
+            <h3>💡 Choosing Wisely 明智選擇：進入 SDM 前，先避開這 5 個地雷</h3>
+            <span class="cw-badge">ACC / HRS × 醫策會明智選擇</span>
+          </div>
+          <div class="cw-grid">
+            <div class="cw-item">
+              <strong>❌ 不單用阿斯匹靈 (Aspirin) 預防 AF 中風</strong>
+              實證顯示單用阿斯匹靈防中風效果微弱，出血風險卻接近抗凝血劑，國際指引明確不建議取代抗凝劑。
+            </div>
+            <div class="cw-item">
+              <strong>❌ 不為了「以後免吃抗凝劑」而選擇電燒／PFA</strong>
+              ACC/HRS Choosing Wisely 核心建議：導管消融主軸是減輕症狀與維持竇律，術後能否停用抗凝劑仍完全取決於 CHA₂DS₂-VA 分數。
+            </div>
+            <div class="cw-item">
+              <strong>❌ 不因怕出血自行剝半吃，或高 HAS-BLED 就拒藥</strong>
+              自行減半會讓防中風破功卻仍承受出血風險；HAS-BLED ≥3 不是停藥理由，而是提醒控好血壓 (&lt;130/80)、停用 NSAIDs 與限酒。
+            </div>
+            <div class="cw-item">
+              <strong>❌ 極低風險（CHA₂DS₂-VA = 0 分）不吃抗凝劑「保心安」</strong>
+              2024 ESC 明確指出 0 分極低風險例行服抗凝劑「出血風險大於防中風好處」，屬過度治療，定期追蹤重評即可。
+            </div>
+            <div class="cw-item cw-full">
+              <strong>❌ 穩定無新症狀不例行重複高階心臟影像、不單靠手錶確診</strong>
+              避免無症狀下重複心臟負荷影像或電腦斷層造成醫療浪費與輻射暴露；所有治療決策須以正規心電圖確診為基礎。
+            </div>
+          </div>
         </div>
 
         <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">步驟二：預防中風 3 大治療選項比較（勾選想與醫師討論的選項）：</p>
@@ -1373,7 +1469,7 @@
         </div>
 
         <div class="callout-danger">
-          <strong>關鍵安全提醒（常見誤解）：</strong>即使電燒／脈衝場消融非常成功、心電圖恢復正常心律，<strong>是否繼續服用抗凝血劑仍取決於您的 CHA₂DS₂-VA 中風分數</strong>，絕不可因為「感覺沒再亂跳」就自行停藥！
+          <strong>Choosing Wisely 關鍵底線（常見誤解）：</strong>請勿僅為了「以後停吃抗凝血劑」而選擇導管消融；即使電燒／脈衝場消融非常成功、恢復正常心律，<strong>是否續用抗凝血劑仍完全取決於您的 CHA₂DS₂-VA 中風分數</strong>，絕不可因「感覺沒再亂跳」就自行停藥！
         </div>
 
         <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">您在決定治療方案時，最在意哪些個人價值與考量？（可複選，同步至列印單）：</p>
@@ -1384,6 +1480,15 @@
           <label class="check-item"><input type="checkbox" id="pref-no-proc" onchange="updateAfSdm()" /><span>希望優先用口服藥物穩住，暫不考慮侵入性導管手術</span></label>
           <label class="check-item"><input type="checkbox" id="pref-cost" onchange="updateAfSdm()" /><span>在意自費或醫材自付差額負擔，希望了解健保選項</span></label>
           <label class="check-item"><input type="checkbox" id="pref-bleed" onchange="updateAfSdm()" /><span>擔心瘀青、腸胃或腦出血風險，想仔細評估安全性</span></label>
+        </div>
+
+        <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">聰明就醫 5 問（Choosing Wisely Taiwan｜勾選進診間最想問醫師的問題，將同步印在 A4 決策單）：</p>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" id="cw-q1" onchange="updateAfSdm()" /><span>1. 我真的需要這項檢查或處置（如自費貼片、導管消融或 LAAO）嗎？</span></label>
+          <label class="check-item"><input type="checkbox" id="cw-q2" onchange="updateAfSdm()" /><span>2. 這個藥物或手術有哪些主要風險、出血或副作用？</span></label>
+          <label class="check-item"><input type="checkbox" id="cw-q3" onchange="updateAfSdm()" /><span>3. 有沒有更簡單、安全或健保給付的替代選項？</span></label>
+          <label class="check-item"><input type="checkbox" id="cw-q4" onchange="updateAfSdm()" /><span>4. 如果我先調整生活與共病、暫緩這項處置，會有什麼後果？</span></label>
+          <label class="check-item"><input type="checkbox" id="cw-q5" onchange="updateAfSdm()" /><span>5. 整體費用大概多少（健保給付 vs. 自付差額）？</span></label>
         </div>
 
         <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">了解選項後，您目前的初步意向是？（單選）：</p>
@@ -1489,7 +1594,7 @@
       </article>
 
       <footer class="site-footer">
-        參考資料：2024 ESC/EACTS 心房顫動治療指引（AF-CARE）、2023 ACC/AHA/ACCP/HRS 心房顫動診治指引、台灣心臟學會 (TSOC) 暨中華民國心律醫學會 (THRS) 相關指引共識及健保藥品與特材給付規定｜本工具僅供醫病共享決策與衛教參考，實際診斷與處方請遵照醫師指示。
+        參考資料：2024 ESC/EACTS 心房顫動治療指引（AF-CARE）、2023 ACC/AHA/ACCP/HRS 心房顫動診治指引、台灣心臟學會 (TSOC) 暨中華民國心律醫學會 (THRS) 相關指引共識及健保藥品與特材給付規定、ACC/HRS Choosing Wisely 明智選擇原則暨台灣醫策會「聰明就醫 5 問 × SDM」架構｜本工具僅供醫病共享決策與衛教參考，實際診斷與處方請遵照醫師指示。
       </footer>
     </main>
   </div>
@@ -1503,7 +1608,7 @@
       <header class="ps-header">
         <div>
           <h1 class="ps-title">心房顫動 (AF) 診斷與治療共享決策 (SDM) 單</h1>
-          <div class="ps-sub">依據 2024 ESC AF-CARE × 2023 ACC/AHA × TSOC/THRS 指引｜通用衛教單（第 1 頁／共 2 頁）</div>
+          <div class="ps-sub">依據 2024 ESC AF-CARE × 2023 ACC/AHA × TSOC/THRS × Choosing Wisely｜通用決策單（第 1 頁／共 2 頁）</div>
         </div>
         <div class="ps-target-box">
           AF-CARE 四步驟<br />
@@ -1516,10 +1621,11 @@
           <span>一、我的診斷進度、中風風險與討論意向</span>
           <span class="ps-block-sub">診間與醫師核對用</span>
         </div>
-        <div style="font-size:11.5pt; line-height:1.48;">
+        <div style="font-size:10.8pt; line-height:1.42;">
           <div><strong>診斷檢查進度：</strong><span id="psDiagSummary">尚未勾選（需完成：☐ 心電圖 ≥30秒　☐ TSH／肝腎抽血　☐ 心臟超音波）</span></div>
           <div><strong>CHA₂DS₂-VA 中風風險：</strong><span id="psScoreSummary">尚未勾選（0 分低風險；1 分醫病討論考慮抗凝；≥2 分強烈建議抗凝保護）</span></div>
           <div><strong>最在意的治療考量：</strong><span id="psPrefSummary">尚未勾選（防中風／免抽血／減輕心悸／費用考量／出血安全）</span></div>
+          <div><strong>我想問醫師（聰明就醫 5 問）：</strong><span id="psCwQuestions">尚未勾選（必要性／風險／替代方案／暫緩後果／健保與自付費用）</span></div>
           <div><strong>本次初步意向：</strong><span id="psDecisionText">____________________________________________________________</span></div>
         </div>
       </div>
@@ -1577,6 +1683,7 @@
             </tr>
           </tbody>
         </table>
+        <div class="ps-cw-strip"><strong>Choosing Wisely 明智選擇必記底線：</strong>① 不以阿斯匹靈取代抗凝血劑　② 不為「以後停藥」而電燒，術後停藥看分數　③ 不自行剝半減量；0 分不亂吃、穩定不例行做高階影像。</div>
       </div>
     </div>
 
@@ -1668,7 +1775,7 @@
       </div>
 
       <div class="ps-footer">
-        出處：2024 ESC/EACTS 心房顫動指引、2023 ACC/AHA/ACCP/HRS 指引、TSOC/THRS 指引暨健保給付規範｜僅供醫療衛教參考，請遵照醫師指示服藥與回診。
+        出處：2024 ESC/EACTS 心房顫動指引、2023 ACC/AHA/ACCP/HRS 指引、TSOC/THRS 指引暨健保給付規範、ACC/HRS Choosing Wisely × 醫策會聰明就醫 5 問｜僅供醫療衛教參考，請遵照醫師指示服藥與回診。
       </div>
     </div>
   </section>
@@ -1710,6 +1817,14 @@
       "no-proc": "優先口服藥物暫不手術",
       cost: "考量健保／自付費用",
       bleed: "重視出血安全性"
+    };
+
+    const CW_Q_LABELS = {
+      q1: "1.真的需要這項檢查/處置嗎",
+      q2: "2.主要風險與出血副作用",
+      q3: "3.更簡單或健保替代選項",
+      q4: "4.先控生活/暫緩的後果",
+      q5: "5.健保給付與自付費用"
     };
 
     function initScrollSpy() {
@@ -1886,6 +2001,17 @@
       document.getElementById("psPrefSummary").textContent = prefs.length > 0
         ? prefs.join("、")
         : "尚未勾選（防中風／免抽血／減輕心悸／費用考量／出血安全）";
+
+      const cwQs = [];
+      Object.keys(CW_Q_LABELS).forEach((k) => {
+        const el = document.getElementById("cw-" + k);
+        const chk = Boolean(el && el.checked);
+        if (el && el.parentElement) el.parentElement.classList.toggle("checked", chk);
+        if (chk) cwQs.push(CW_Q_LABELS[k]);
+      });
+      document.getElementById("psCwQuestions").textContent = cwQs.length > 0
+        ? cwQs.join("；")
+        : "尚未勾選（必要性／風險／替代方案／暫緩後果／健保與自付費用）";
 
       const radios = document.querySelectorAll('input[name="decisionRadio"]');
       let chosenDecision = "____________________________________________________________";
