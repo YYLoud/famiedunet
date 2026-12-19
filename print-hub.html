@@ -572,7 +572,19 @@
       }
     }
 
-    @media (max-width: 900px) {
+    /* iPad 與手機觸控與響應式強化 */
+    button, a, label, input {
+      touch-action: manipulation;
+    }
+
+    .mobile-queue-bar {
+      display: none;
+    }
+
+    @media screen and (max-width: 900px) {
+      .container {
+        padding-bottom: 96px;
+      }
       .hub-layout {
         grid-template-columns: 1fr;
       }
@@ -581,6 +593,92 @@
       }
       .check-grid {
         grid-template-columns: 1fr;
+      }
+      .btn-mini {
+        min-width: 44px;
+        min-height: 44px;
+      }
+      .mobile-queue-bar.visible {
+        display: flex;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        z-index: 60;
+        background: var(--primary-dark);
+        color: #FFFFFF;
+        border-radius: 13px;
+        padding: 10px 14px;
+        box-shadow: 0 8px 26px rgba(15, 23, 42, 0.28);
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .mobile-queue-text {
+        font-size: 0.88rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .mobile-queue-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn-mq-jump {
+        min-height: 44px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        background: transparent;
+        color: #FFFFFF;
+        font-size: 0.82rem;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .btn-mq-print {
+        min-height: 44px;
+        padding: 7px 14px;
+        border-radius: 9px;
+        border: none;
+        background: #2A9D8F;
+        color: #FFFFFF;
+        font-size: 0.84rem;
+        font-weight: 800;
+        font-family: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      html {
+        font-size: 16px;
+      }
+      .hub-header {
+        padding: 15px 16px;
+      }
+      .btn-back-home {
+        width: 100%;
+      }
+      .search-input {
+        min-width: 0;
+        width: 100%;
+        font-size: 16px;
+      }
+      .preset-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .preset-row::-webkit-scrollbar {
+        display: none;
+      }
+      .btn-preset {
+        white-space: nowrap;
+        flex-shrink: 0;
       }
     }
   </style>
@@ -623,7 +721,7 @@
     <div class="hub-layout">
       <div id="groupsContainer" aria-label="可複選之衛教單清單"></div>
 
-      <aside class="queue-panel" aria-label="已選列印佇列">
+      <aside id="queuePanel" class="queue-panel" aria-label="已選列印佇列">
         <div class="queue-header">
           <h2>待列印衛教單順序</h2>
           <div class="queue-stats" id="queueStats">尚未選擇主題（0 份）</div>
@@ -655,6 +753,14 @@
           ② 建議列印設定：紙張 <strong>A4 直向</strong>、開啟<strong>雙面列印（沿長邊翻面）</strong>、取消勾選頁首頁尾、勾選背景圖形。
         </div>
       </aside>
+    </div>
+  </div>
+
+  <div id="mobileQueueBar" class="mobile-queue-bar screen-only" aria-label="快速列印列">
+    <span id="mobileQueueText" class="mobile-queue-text">已選 0 份</span>
+    <div class="mobile-queue-actions">
+      <button type="button" class="btn-mq-jump" onclick="scrollToQueue()">查看佇列</button>
+      <button type="button" class="btn-mq-print" onclick="printSelectedHandouts()">🖨️ 立即列印</button>
     </div>
   </div>
 
@@ -806,12 +912,23 @@
       container.innerHTML = html;
     }
 
+    function scrollToQueue() {
+      const panel = document.getElementById("queuePanel");
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     function renderQueue() {
       const stats = document.getElementById("queueStats");
       const list = document.getElementById("queueList");
       const btn = document.getElementById("batchPrintBtn");
+      const mobileBar = document.getElementById("mobileQueueBar");
+      const mobileText = document.getElementById("mobileQueueText");
 
       const count = selectedOrder.length;
+      if (mobileBar && mobileText) {
+        mobileBar.classList.toggle("visible", count > 0);
+        mobileText.textContent = "已選 " + count + " 份（約 " + (count * 2) + " 頁）";
+      }
       if (count === 0) {
         stats.textContent = "尚未選擇主題（0 份）";
         list.innerHTML = '<div class="queue-empty">請從左側勾選需要列印的衛教單，或點選上方「診間常用組合」。</div>';

@@ -88,7 +88,10 @@ description: >-
   - 所有數值輸入框預設空白、生活處方／SDM 考量／提問勾選框與單選題預設**完全未勾選／未選取**，不放示範資料按鈕。
   - 不設字體大小切換按鈕（交由瀏覽器 `Ctrl + +/-` 或滾輪縮放）。
   - 不設自訂列印預覽按鈕，僅提供單一列印按鈕（`🖨️ 列印 A4 重點單` 或 `🖨️ 列印 A4 決策單`，直接呼叫原生 `onclick="window.print()"`）。
-  - 桌面版左側固定導覽列 `width: 230px` ＋ `IntersectionObserver` ScrollSpy（`<= 860px` 轉為頂部導覽列）。
+  - 桌面版左側固定導覽列 `width: 230px`（`max-height: 100dvh`、`.sidebar-panel` 具 `overflow-y: auto` 支援 iPad 橫向捲動）＋ `IntersectionObserver` ScrollSpy。
+  - **iPad 與手機響應式標準（皆限定於 `@media screen` 避免干擾列印）**：
+    - `<= 860px`（iPad 直向）：導覽列與按鈕列改為單排橫向滑動（`overflow-x: auto; white-space: nowrap`），`.section-card { scroll-margin-top: 118px; }`，防止固定頂欄遮蔽標題；所有螢幕視圖表格皆須包覆 `.table-wrap` 或 `.table-scroll-wrap`（`min-width: 520px` 橫向滑動）。
+    - `<= 600px`（手機）：`html { font-size: 16px; }`、`.sidebar { position: static; }` 釋放閱讀空間、非勾選之 `input`/`select`/`textarea` 維持 `font-size: 16px` 避免 iOS Safari 自動放大；全站互動元件套用 `touch-action: manipulation`。
   - 左側欄 `.sidebar-actions` 提供列印按鈕與 `<a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>`；若該專篇隸屬於某個主疾病模組（如 `ckd-nutrition.html` 對應 `ckd.html`），可一併提供返回主疾病頁之連結（如 `← 慢性腎臟病總覽`），點擊熱區高度皆 `>= 44px`。
 - **高齡友善網頁規範（`@media screen`）**：`html { font-size: 18px; }`、`body { line-height: 1.72; letter-spacing: 0.02em; text-align: left; }`、互動按鈕與核取方塊熱區高度 `>= 44px`。
 - **2 頁 A4 列印規範（`.print-sheet` / `@media print`）**：

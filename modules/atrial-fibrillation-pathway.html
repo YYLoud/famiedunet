@@ -1068,6 +1068,117 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* iPad 與手機觸控與響應式強化 */
+    button, a, label, input, select {
+      touch-action: manipulation;
+    }
+    .sidebar {
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+    }
+    .sidebar-panel {
+      height: auto;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .table-wrap,
+    .table-scroll-wrap,
+    .epa-table-wrap,
+    .kdigo-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .table-scroll-wrap {
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    @media screen and (max-width: 860px) {
+      .sidebar {
+        max-height: none;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 8px 12px;
+      }
+      .sidebar-panel {
+        max-height: none;
+        overflow: visible;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .nav-list {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        padding-bottom: 2px;
+      }
+      .nav-list::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .sidebar-actions {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+      }
+      .sidebar-actions::-webkit-scrollbar {
+        display: none;
+      }
+      .btn-print,
+      .btn-home {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .section-card {
+        scroll-margin-top: 118px;
+      }
+      .table-scroll-wrap table,
+      .table-wrap table {
+        min-width: 520px;
+      }
+    }
+    @media screen and (max-width: 600px) {
+      html {
+        font-size: 16px;
+      }
+      .sidebar {
+        position: static;
+        padding: 10px 12px;
+      }
+      .section-card {
+        scroll-margin-top: 14px;
+        padding: 15px 14px;
+      }
+      .hero {
+        padding: 16px 15px;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px;
+        max-width: 100%;
+      }
+      .input-group input:not([type="checkbox"]):not([type="radio"]),
+      .input-group select {
+        width: 100%;
+        min-width: 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1145,7 +1256,8 @@
           </div>
         </div>
 
-        <table class="cmp-table" aria-label="Rate Control 與 Rhythm Control 臨床傾向比較">
+        <div class="table-scroll-wrap">
+<table class="cmp-table" aria-label="Rate Control 與 Rhythm Control 臨床傾向比較">
           <thead>
             <tr>
               <th style="width:22%;">臨床評估維度</th>
@@ -1176,6 +1288,7 @@
             </tr>
           </tbody>
         </table>
+</div>
 
         <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">門診快速分流檢核（勾選符合條件，預設全不勾，即時提示策略傾向）：</p>
         <div class="check-grid">
@@ -1229,7 +1342,8 @@
           </div>
         </div>
 
-        <table class="cmp-table" aria-label="台灣常見心房顫動導管消融技術比較">
+        <div class="table-scroll-wrap">
+<table class="cmp-table" aria-label="台灣常見心房顫動導管消融技術比較">
           <thead>
             <tr>
               <th style="width:22%;">消融方式</th>
@@ -1259,6 +1373,7 @@
             </tr>
           </tbody>
         </table>
+</div>
 
         <div class="callout-danger">
           <strong>消融術後抗凝鐵則（避免停藥中風）：</strong>無論採用 RFA、冷凍球囊或 PFA，<strong>術後至少須持續服用抗凝血劑 2 個月（2024 ESC Class I）／3 個月（2023 ACC/AHA Class I）</strong>；之後是否繼續長期抗凝，<strong>完全取決於原本的 CHA₂DS₂-VA 分數</strong>，切勿以「無症狀或轉回竇律」作為停用 OAC 之依據。
@@ -1372,7 +1487,8 @@
 
         <h3 style="margin:18px 0 6px; font-size:1.03rem; color:var(--primary);">四大 DOAC 劑量選擇與減量標準總表（NVAF 防中風適用）</h3>
         <p style="margin:0 0 6px; font-size:0.88rem; color:var(--muted);">臨床選藥與劑量核對總覽（注意：切勿無實證依據「不當低劑量 Off-label underdosing」，所有劑量一律以 <strong>Cockcroft-Gault CrCl</strong> 計算為準）。</p>
-        <table class="cmp-table" aria-label="四大 DOAC 劑量選擇與減量標準總表">
+        <div class="table-scroll-wrap">
+<table class="cmp-table" aria-label="四大 DOAC 劑量選擇與減量標準總表">
           <thead>
             <tr>
               <th style="width:18%;">藥名（機轉／腎排%）</th>
@@ -1413,10 +1529,12 @@
             </tr>
           </tbody>
         </table>
+</div>
 
         <h3 style="margin:18px 0 6px; font-size:1.03rem; color:var(--primary);">D. 腎功能不全（CKD / CrCl 分層）DOAC 劑量調整總表</h3>
         <p style="margin:0 0 6px; font-size:0.88rem; color:var(--muted);">腎功能追蹤頻率（2021 EHRA 實用公式）：<strong>抽血間隔月數 ≈ CrCl ÷ 10</strong>（例：CrCl 40 mL/min → 每 4 個月追蹤；CrCl ≥60 至少每年 1 次）。</p>
-        <table class="cmp-table" aria-label="腎功能不全 CKD 分層 DOAC 劑量調整總表">
+        <div class="table-scroll-wrap">
+<table class="cmp-table" aria-label="腎功能不全 CKD 分層 DOAC 劑量調整總表">
           <thead>
             <tr>
               <th style="width:17%;">CG CrCl (mL/min)</th>
@@ -1464,9 +1582,11 @@
             </tr>
           </tbody>
         </table>
+</div>
 
         <h3 style="margin:18px 0 6px; font-size:1.03rem; color:var(--primary);">E. 強效 P-gp（與 CYP3A4）藥物交互作用參考列表（2021 EHRA &amp; 台灣仿單）</h3>
-        <table class="cmp-table" aria-label="強效 P-gp 與 CYP3A4 藥物交互作用參考列表">
+        <div class="table-scroll-wrap">
+<table class="cmp-table" aria-label="強效 P-gp 與 CYP3A4 藥物交互作用參考列表">
           <thead>
             <tr>
               <th style="width:24%;">交互作用分類</th>
@@ -1497,6 +1617,7 @@
             </tr>
           </tbody>
         </table>
+</div>
 
         <h3 style="margin:18px 0 6px; font-size:1.03rem; color:var(--primary);">F. 台灣健保 DOAC 給付規範互動查詢（2.1.4.2–2.1.4.4 / 2.1.5 條文核對）</h3>
         <div class="calc-panel">
@@ -1557,7 +1678,8 @@
             </div>
 
             <p style="margin:8px 0 4px; font-weight:700; color:var(--primary); font-size:0.9rem;">1. 四大 DOAC 健保條文關鍵差異一覽表（年齡門檻 × CrCl 限制 × 每日粒數上限）</p>
-            <table class="cmp-table" aria-label="四大 DOAC 健保條文關鍵差異一覽表">
+            <div class="table-scroll-wrap">
+<table class="cmp-table" aria-label="四大 DOAC 健保條文關鍵差異一覽表">
               <thead>
                 <tr>
                   <th style="width:18%;">成分／健保條文</th>
@@ -1598,9 +1720,11 @@
                 </tr>
               </tbody>
             </table>
+</div>
 
             <p style="margin:12px 0 4px; font-weight:700; color:var(--primary); font-size:0.9rem;">2. AF 非藥物介入特材健保給付規定</p>
-            <table class="cmp-table" aria-label="AF 非藥物介入特材健保給付規定">
+            <div class="table-scroll-wrap">
+<table class="cmp-table" aria-label="AF 非藥物介入特材健保給付規定">
               <thead>
                 <tr>
                   <th style="width:24%;">處置項目</th>
@@ -1626,6 +1750,7 @@
                 </tr>
               </tbody>
             </table>
+</div>
             <p style="margin:8px 0 0; font-size:0.82rem; color:var(--muted);">註：實際健保處方與特殊材料申報規範，仍以衛生福利部中央健康保險署最新公告條文為準。</p>
           </div>
         </details>
@@ -1697,7 +1822,8 @@
           <span class="tag">Special Populations</span>
         </div>
 
-        <table class="cmp-table" aria-label="特殊族群 DOAC 選藥與臨床考量">
+        <div class="table-scroll-wrap">
+<table class="cmp-table" aria-label="特殊族群 DOAC 選藥與臨床考量">
           <thead>
             <tr>
               <th style="width:20%;">特殊族群</th>
@@ -1748,6 +1874,7 @@
             </tr>
           </tbody>
         </table>
+</div>
 
         <div class="callout-warn" style="margin-top:14px;">
           <strong>Lixiana (Edoxaban) 15 mg QD 適用族群專區（ELDERCARE-AF 試驗 × 台灣 TFDA 核准仿單）：</strong>
@@ -1768,7 +1895,8 @@
         </div>
         <p style="margin-top:0;">台灣目前最新全面性本土 AF 治療總指引為 <strong>2016 THRS/TSOC 指引</strong>，臨床實務上輔以 <strong>2025 THRS 心房顫動影像評估專家共識（TSOC 背書）</strong>、<strong>2021 APHRS 亞太中風預防共識</strong>、<strong>2026 <em>JACC: Asia</em> 歐亞差異共識</strong>以及<strong>台灣衛福部健保署／TFDA 核准規範</strong>。下表整理台灣與亞太實務與歐美最新指引的關鍵異同：</p>
 
-        <table class="cmp-table" aria-label="台灣與亞太臨床實務與歐美最新指引異同對照">
+        <div class="table-scroll-wrap">
+<table class="cmp-table" aria-label="台灣與亞太臨床實務與歐美最新指引異同對照">
           <thead>
             <tr>
               <th style="width:18%;">臨床面向</th>
@@ -1809,6 +1937,7 @@
             </tr>
           </tbody>
         </table>
+</div>
 
         <div class="callout-info" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
           <span><strong>門診決策完成：</strong>可列印完整版 A4 醫師臨床路徑速查手冊（不限 2 頁，完整收錄 DOAC 分層、P-gp、健保條文、特殊族群與台灣／亞太異同）留存或隨病歷追蹤，或切換至「病患 SDM 頁面」與病患共同勾選列印。</span>

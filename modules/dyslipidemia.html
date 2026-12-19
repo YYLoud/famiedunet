@@ -1079,6 +1079,117 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* iPad 與手機觸控與響應式強化 */
+    button, a, label, input, select {
+      touch-action: manipulation;
+    }
+    .sidebar {
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+    }
+    .sidebar-panel {
+      height: auto;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .table-wrap,
+    .table-scroll-wrap,
+    .epa-table-wrap,
+    .kdigo-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .table-scroll-wrap {
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    @media screen and (max-width: 860px) {
+      .sidebar {
+        max-height: none;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 8px 12px;
+      }
+      .sidebar-panel {
+        max-height: none;
+        overflow: visible;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .nav-list {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        padding-bottom: 2px;
+      }
+      .nav-list::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .sidebar-actions {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+      }
+      .sidebar-actions::-webkit-scrollbar {
+        display: none;
+      }
+      .btn-print,
+      .btn-home {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .section-card {
+        scroll-margin-top: 118px;
+      }
+      .table-scroll-wrap table,
+      .table-wrap table {
+        min-width: 520px;
+      }
+    }
+    @media screen and (max-width: 600px) {
+      html {
+        font-size: 16px;
+      }
+      .sidebar {
+        position: static;
+        padding: 10px 12px;
+      }
+      .section-card {
+        scroll-margin-top: 14px;
+        padding: 15px 14px;
+      }
+      .hero {
+        padding: 16px 15px;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px;
+        max-width: 100%;
+      }
+      .input-group input:not([type="checkbox"]):not([type="radio"]),
+      .input-group select {
+        width: 100%;
+        min-width: 0;
+      }
+    }
   </style>
 </head>
 <body>
