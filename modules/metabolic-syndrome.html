@@ -1184,7 +1184,7 @@
         </div>
 
         <nav class="nav-list" id="sideNav">
-          <a class="nav-link active" href="#sec1" data-section="sec1">① 認識與防治計畫</a>
+          <a class="nav-link active" href="#sec1" data-section="sec1"><span class="mode-general-inline">① 認識代謝症候群</span><span class="mode-pro-inline">① 認識與防治計畫</span></a>
           <a class="nav-link" href="#sec2" data-section="sec2">② 5 項指標互動檢核</a>
           <a class="nav-link" href="#sec3" data-section="sec3">③ 本土心血管風險計算</a>
           <a class="nav-link lifestyle-link" href="#sec4" data-section="sec4">④ ★ 非藥物治療總覽</a>
@@ -1208,7 +1208,7 @@
           <p class="hero-lead">代謝症候群不是一下子發生的絕症，而是身體給您的<strong>「健康黃燈」</strong>。通常和肚子脂肪比較多有關，讓血壓、血糖、血油一起偏高；若不理它，未來得到心臟病或中風的機會約變 <strong>2 倍</strong>、糖尿病約變 <strong>5 倍</strong>。好消息是：<strong>吃對、動對、加上必要的保護藥物，很多都能明顯進步甚至逆轉！</strong></p>
           <div class="hero-chips">
             <span class="hero-chip">5 項指標中 3 項就算</span>
-            <span class="hero-chip">診所／醫院／醫學中心都能加入計畫</span>
+            <span class="hero-chip">顧好三高也顧心腎</span>
             <span class="hero-chip">輸入健檢數字馬上判讀</span>
             <span class="hero-chip">飲食運動先做、該用藥不硬撐</span>
           </div>
@@ -1247,7 +1247,7 @@
       <!-- 章節 ① -->
       <article id="sec1" class="section-card">
         <div class="section-header">
-          <h2 class="section-title">① 認識代謝症候群、台灣防治計畫與護腎新觀念</h2>
+          <h2 class="section-title"><span class="mode-general-inline">① 認識代謝症候群與護腎新觀念</span><span class="mode-pro-inline">① 認識代謝症候群、台灣防治計畫與護腎新觀念</span></h2>
           <span class="tag mode-general-inline">一看就懂</span>
           <span class="tag mode-pro-inline">定義與政策</span>
         </div>
@@ -1271,7 +1271,7 @@
                 <tr>
                   <td><strong>1. 腰圍太粗</strong></td>
                   <td>男生 <strong>≥ 90 公分</strong>（約 35.5 吋）<br />女生 <strong>≥ 80 公分</strong>（約 31.5 吋）</td>
-                  <td>肚子大代表內臟油比較多；防治計畫也會參考體重過重</td>
+                  <td>肚子大代表內臟脂肪囤積較多，是代謝異常最早的訊號</td>
                 </tr>
                 <tr>
                   <td><strong>2. 血壓偏高</strong></td>
@@ -1295,15 +1295,6 @@
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <div class="callout">
-            <strong>🏥 好消息：台灣有「代謝症候群防治計畫」可以陪您一起顧健康</strong>
-            <ul class="clean-list" style="margin-top:6px; margin-bottom:0;">
-              <li><strong>誰可以參加？</strong>20–69 歲成人，健檢數字符合上面 5 項中的 3 項，或是血糖偏高（糖尿病前期）。</li>
-              <li><strong>要去哪裡看？</strong>不只家醫科診所，<strong>地區醫院、區域醫院和醫學中心</strong>都可以參加喔！（116/3/1 起需簽同意書，且不能和部分高血脂計畫重複參加。）</li>
-              <li><strong>拜託不要自己停藥！</strong>國健署計畫看的是抽血和量出來的實際數字，但已經在吃三高藥物的朋友，<strong>千萬不可以為了符合資格自己停藥</strong>，反而會讓血管受傷。</li>
-            </ul>
           </div>
 
           <div class="plain-grid">
@@ -1473,7 +1464,10 @@
             </div>
           </div>
 
-          <div style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:4px;">目前是否正在服用以下處方藥？（用於區分「臨床診斷」與「防治計畫收案」）</div>
+          <div style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:4px;">
+            <span class="mode-general-inline">目前是否正在服用以下處方藥？（有在服藥代表醫師已協助控制，也會計入評估）</span>
+            <span class="mode-pro-inline">目前是否正在服用以下處方藥？（用於區分「臨床診斷」與「防治計畫收案」）</span>
+          </div>
           <div class="med-check-row">
             <label class="inline-check"><input type="checkbox" id="medBp" /> 降血壓藥</label>
             <label class="inline-check"><input type="checkbox" id="medDm" /> 降血糖藥</label>
@@ -1484,7 +1478,7 @@
 
           <div class="result-panel" id="metsResultPanel" aria-live="polite">
             <div class="result-score" id="metsResultTitle">請輸入性別與健檢數值開始判讀</div>
-            <div id="metsResultDesc" style="font-size:0.88rem; color:var(--muted);">輸入後將即時顯示 5 項指標判定、BMI 換算，以及是否符合台灣國健署防治計畫收案條件。</div>
+            <div id="metsResultDesc" style="font-size:0.88rem; color:var(--muted);">輸入後將即時顯示 5 項指標判定與 BMI 換算。</div>
             <div class="criteria-chips" id="metsChips"></div>
           </div>
         </div>
@@ -2049,6 +2043,7 @@
     }
 
     function updateAll() {
+      const isProMode = document.body.dataset.mode === "pro";
       const sex = getSex();
       const age = getVal("inAge");
       const waist = getVal("inWaist");
@@ -2089,11 +2084,15 @@
         const progAbn = abn || (bmi !== null && bmi >= 27);
         if (abn) clinCount++;
         if (progAbn) labCount++;
-        chips.push(`<div class="chip-item ${progAbn ? "abn" : "pass"}">腰圍：${waist} cm ${abn ? "（異常）" : (progAbn ? "（BMI≥27 可納入計畫）" : "（正常）")}</div>`);
+        if (isProMode) {
+          chips.push(`<div class="chip-item ${progAbn ? "abn" : "pass"}">腰圍：${waist} cm ${abn ? "（異常）" : (progAbn ? "（BMI≥27 可納入計畫）" : "（正常）")}</div>`);
+        } else {
+          chips.push(`<div class="chip-item ${abn ? "abn" : "pass"}">腰圍：${waist} cm ${abn ? "（偏大）" : (progAbn ? "（正常，但 BMI≥27 屬肥胖）" : "（正常）")}</div>`);
+        }
       } else if (bmi !== null && bmi >= 27) {
         entered++;
         labCount++;
-        chips.push(`<div class="chip-item abn">BMI：${bmi.toFixed(1)}（≥27 防治計畫納入）</div>`);
+        chips.push(`<div class="chip-item abn">BMI：${bmi.toFixed(1)}${isProMode ? "（≥27 防治計畫納入）" : "（≥27 屬肥胖，建議減重）"}</div>`);
       } else {
         chips.push(`<div class="chip-item">腰圍：待填（需性別＋腰圍）</div>`);
       }
@@ -2158,23 +2157,33 @@
       if (entered === 0 && a1c === null) {
         panel.className = "result-panel";
         titleEl.textContent = "請輸入性別與健檢數值開始判讀";
-        descEl.textContent = "輸入後將即時顯示 5 項指標判定、BMI 換算，以及是否符合台灣國健署防治計畫收案條件。";
+        descEl.textContent = isProMode
+          ? "輸入後將即時顯示 5 項指標判定、BMI 換算，以及是否符合台灣國健署防治計畫收案條件。"
+          : "輸入後會馬上幫您看看 5 項指標中了幾項、算出 BMI，給您簡單好懂的建議。";
       } else {
         const isMets = clinCount >= 3;
         const progEligible = ageOk && (labCount >= 3 || preDm);
         panel.className = isMets ? "result-panel danger" : (clinCount >= 1 || preDm ? "result-panel warn" : "result-panel ok");
         titleEl.textContent = isMets
-          ? `符合代謝症候群臨床標準（${clinCount} / 5 項異常）`
-          : `目前未達臨床確診門檻（${clinCount} / 5 項異常）`;
+          ? (isProMode ? `符合代謝症候群臨床標準（${clinCount} / 5 項異常）` : `符合代謝症候群標準（${clinCount} / 5 項紅燈）`)
+          : (isProMode ? `目前未達臨床確診門檻（${clinCount} / 5 項異常）` : `目前未達代謝症候群門檻（${clinCount} / 5 項紅燈）`);
         let extra = [];
         if (bmi !== null) extra.push(`BMI <strong>${bmi.toFixed(1)} kg/m²</strong>`);
-        if (preDm) extra.push(`HbA1c <strong>${a1c}%（糖尿病前期）</strong>`);
-        if (progEligible) {
-          extra.push("<strong>符合國健署防治計畫檢驗收案條件</strong>（20–69 歲，診所／醫院／醫學中心皆可收案）");
-        } else if (isMets && labCount < 3) {
-          extra.push("實測檢驗異常 &lt; 3 項（因服藥控制中），<strong>切勿自行停藥</strong>，請由醫師評估其他照護方案");
-        } else if (!ageOk && (labCount >= 3 || preDm)) {
-          extra.push("年齡不在 20–69 歲計畫範圍，仍建議常規門診追蹤三高");
+        if (preDm) extra.push(isProMode ? `HbA1c <strong>${a1c}%（糖尿病前期）</strong>` : `糖化血色素 <strong>${a1c}%（偏高，屬糖尿病前期）</strong>`);
+        if (isProMode) {
+          if (progEligible) {
+            extra.push("<strong>符合國健署防治計畫檢驗收案條件</strong>（20–69 歲，診所／醫院／醫學中心皆可收案）");
+          } else if (isMets && labCount < 3) {
+            extra.push("實測檢驗異常 &lt; 3 項（因服藥控制中），<strong>切勿自行停藥</strong>，請由醫師評估其他照護方案");
+          } else if (!ageOk && (labCount >= 3 || preDm)) {
+            extra.push("年齡不在 20–69 歲計畫範圍，仍建議常規門診追蹤三高");
+          }
+        } else {
+          if (isMets || preDm) {
+            extra.push("建議攜帶健檢報告與家醫科醫師討論飲食、運動與追蹤方向（已有服藥者<strong>切勿自行停藥</strong>）");
+          } else {
+            extra.push("繼續保持好習慣，定期追蹤健檢與腰圍即可！");
+          }
         }
         descEl.innerHTML = extra.length ? extra.join("｜") : "請補齊其餘項目以完成完整判定。";
       }
@@ -2184,8 +2193,6 @@
       const twcTitle = document.getElementById("twcResultTitle");
       const twcDesc = document.getElementById("twcResultDesc");
       const twcBd = document.getElementById("twcBreakdown");
-
-      const isProMode = document.body.dataset.mode === "pro";
 
       if (age !== null && sex !== null && bmi !== null && sbp !== null && ldl !== null && hdl !== null) {
         if (age < 35) {
