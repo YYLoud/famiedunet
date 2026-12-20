@@ -219,11 +219,37 @@
       .print-sheet { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
     }
 
+    /* 雙版本切換：一般衛教版 (general) ／ 專業實證版 (pro) */
+    body[data-mode="general"] .mode-pro,
+    body[data-mode="general"] .mode-pro-inline { display: none !important; }
+    body[data-mode="pro"] .mode-general,
+    body[data-mode="pro"] .mode-general-inline { display: none !important; }
+    .sidebar-mode-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 10px; }
+    .mode-seg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1.25; cursor: pointer; touch-action: manipulation; transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+    .mode-seg-btn:hover { color: var(--primary-dark); background: rgba(255, 255, 255, 0.7); }
+    .mode-seg-btn.active { background: var(--primary); color: #FFFFFF; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18); }
+    .btn-mode-mobile { display: none; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 6px 12px; border-radius: 9px; border: 1.5px solid var(--primary); background: var(--primary-soft); color: var(--primary-dark); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; touch-action: manipulation; white-space: nowrap; flex-shrink: 0; }
+    .mode-switcher-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; background: #FFFFFF; border: 1.5px solid var(--primary); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .mode-switcher-info { font-size: 0.88rem; color: var(--text); line-height: 1.45; flex: 1; min-width: 220px; }
+    .mode-switcher-info strong { color: var(--primary-dark); }
+    .mode-seg-group { display: inline-grid; grid-template-columns: auto auto; gap: 4px; padding: 4px; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 10px; flex-shrink: 0; }
+    .mode-seg-group .mode-seg-btn { padding: 7px 13px; font-size: 0.84rem; white-space: nowrap; }
+    .plain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 12px 0; }
+    .plain-card { border: 1.5px solid #CBD5E1; border-top: 4px solid var(--primary); border-radius: 10px; background: #FFFFFF; padding: 12px 14px; }
+    .plain-card.green { border-top-color: var(--lifestyle); background: #F8FCFB; }
+    .plain-card strong { display: block; font-size: 0.96rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .plain-card.green strong { color: var(--lifestyle); }
+    .plain-card p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+    .analogy-box { border: 1.5px solid #99D5CD; border-left: 5px solid var(--lifestyle); background: var(--lifestyle-soft); border-radius: 0 10px 10px 0; padding: 12px 15px; margin: 12px 0; font-size: 0.92rem; }
+    .mode-switch-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; margin-top: 8px; border-radius: 9px; border: 1.5px solid var(--primary); background: var(--primary-soft); color: var(--primary-dark); font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+    .mode-switch-cta:hover { background: var(--primary); color: #FFFFFF; }
+
     @media screen and (max-width: 860px) {
       .layout-shell { flex-direction: column; padding: 0; gap: 0; }
       .sidebar { width: 100%; height: auto; max-height: none; padding: 8px 12px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 50; }
       .sidebar-panel { max-height: none; overflow: visible; flex-direction: column; align-items: stretch; padding: 0; border: 0; box-shadow: none; background: transparent; gap: 6px; }
-      .sidebar-brand { display: none; }
+      .sidebar-brand, .sidebar-mode-wrap { display: none; }
+      .btn-mode-mobile { display: inline-flex; }
       .nav-list, .sidebar-actions { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; gap: 6px; padding: 0; border: 0; }
       .nav-list::-webkit-scrollbar, .sidebar-actions::-webkit-scrollbar { display: none; }
       .nav-link { white-space: nowrap; flex-shrink: 0; padding: 6px 10px; font-size: 0.82rem; border-left: 0; border-bottom: 3px solid transparent; }
@@ -233,6 +259,9 @@
       .section-card { scroll-margin-top: 118px; }
       .series-bar { grid-template-columns: repeat(2, 1fr); }
       .table-scroll-wrap table { min-width: 520px; }
+      .mode-switcher-bar { flex-direction: column; align-items: stretch; }
+      .mode-seg-group { width: 100%; grid-template-columns: 1fr 1fr; }
+      .mode-seg-group .mode-seg-btn { white-space: normal; font-size: 0.8rem; padding: 7px 8px; }
     }
     @media screen and (max-width: 600px) {
       html { font-size: 16px; }
@@ -245,13 +274,18 @@
     }
   </style>
 </head>
-<body>
+<body data-mode="general">
   <div class="screen-only layout-shell">
     <aside class="sidebar" aria-label="章節導覽">
       <div class="sidebar-panel">
         <div class="sidebar-brand">
           <h2>代謝症候群運動</h2>
-          <span>實證 FITT-VP 運動處方</span>
+          <span class="mode-general-inline">病患好懂運動版</span>
+          <span class="mode-pro-inline">實證 FITT-VP 運動處方</span>
+        </div>
+        <div class="sidebar-mode-wrap" role="group" aria-label="閱讀版本切換">
+          <button type="button" class="mode-seg-btn active" data-mode-btn="general" aria-pressed="true">📖 一般衛教版</button>
+          <button type="button" class="mode-seg-btn" data-mode-btn="pro" aria-pressed="false">🩺 專業 EBM</button>
         </div>
         <nav class="nav-list" id="sideNav">
           <a class="nav-link active" href="#sec1" data-section="sec1">① 實證效益與動前安全</a>
@@ -262,6 +296,7 @@
           <a class="nav-link" href="#sec-refs" data-section="sec-refs">📚 實證文獻出處</a>
         </nav>
         <div class="sidebar-actions">
+          <button class="btn-mode-mobile" type="button" id="btnModeMobile">🩺 切換專業版</button>
           <button class="btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
           <a class="btn-home" href="metabolic-syndrome.html">← 代謝症候群總覽</a>
           <a class="btn-home" href="../index.html">← 返回衛教首頁</a>
@@ -271,16 +306,40 @@
 
     <main class="main-content">
       <section class="hero">
-        <span class="hero-badge">WHO 2020・ACSM 2022・STRRIDE RCT・2026 CKM 指引・2026 NMA</span>
-        <h1>代謝症候群實證運動指導：處方、單一首選與安全</h1>
-        <p class="hero-lead">規律運動即使在體重未明顯下降前，就能直接改善<strong>胰島素敏感度、內臟脂肪、血壓與三酸甘油酯</strong>。單次有氧運動的降血糖效益可維持 <strong>24–48 小時</strong>，善用「頻率與餐後時機」效果加倍。</p>
-        <div class="hero-chips">
-          <span class="hero-chip">有氧 150–300 分/週</span>
-          <span class="hero-chip">阻力訓練 ≥ 2 天/週</span>
-          <span class="hero-chip">不連續超過 2 天不動</span>
-          <span class="hero-chip">每坐 30 分起身走 2–3 分</span>
+        <div class="mode-general">
+          <span class="hero-badge">家醫科運動衛教｜不用上健身房・在家就能做</span>
+          <h1>代謝症候群怎麼動？快走＋居家肌力，簡單又有效</h1>
+          <p class="hero-lead">不用跑馬拉松，也不用花大錢上健身房！就算體重還沒掉很多，<strong>只要動起來就能幫身體「開通血糖通道」、減少內臟脂肪與降血壓</strong>。而且<strong>動一次，降血糖的好處能維持 1 到 2 天</strong>，選對時間動更省力！</p>
+          <div class="hero-chips">
+            <span class="hero-chip">快走為主：微喘能講話</span>
+            <span class="hero-chip">一週 2 天練點肌力</span>
+            <span class="hero-chip">不要連續超過 2 天不動</span>
+            <span class="hero-chip">坐 30 分起身走 2–3 分</span>
+          </div>
+        </div>
+        <div class="mode-pro">
+          <span class="hero-badge">WHO 2020・ACSM 2022・STRRIDE RCT・2026 CKM 指引・2026 NMA</span>
+          <h1>代謝症候群實證運動指導：處方、單一首選與安全</h1>
+          <p class="hero-lead">規律運動即使在體重未明顯下降前，就能直接改善<strong>胰島素敏感度、內臟脂肪、血壓與三酸甘油酯</strong>。單次有氧運動的降血糖效益可維持 <strong>24–48 小時</strong>，善用「頻率與餐後時機」效果加倍。</p>
+          <div class="hero-chips">
+            <span class="hero-chip">有氧 150–300 分/週</span>
+            <span class="hero-chip">阻力訓練 ≥ 2 天/週</span>
+            <span class="hero-chip">不連續超過 2 天不動</span>
+            <span class="hero-chip">每坐 30 分起身走 2–3 分</span>
+          </div>
         </div>
       </section>
+
+      <div class="mode-switcher-bar" role="region" aria-label="衛教版本切換列">
+        <div class="mode-switcher-info">
+          <span class="mode-general-inline">目前為 <strong>一般衛教版</strong>：白話說明與生活例子，適合診間直接給病患閱讀。</span>
+          <span class="mode-pro-inline">目前為 <strong>專業實證版 (EBM)</strong>：完整保留臨床指引級別、RCT 數據與 PubMed 文獻。</span>
+        </div>
+        <div class="mode-seg-group" role="group" aria-label="選擇閱讀版本">
+          <button type="button" class="mode-seg-btn active" data-mode-btn="general" aria-pressed="true">📖 一般衛教版（病患好懂）</button>
+          <button type="button" class="mode-seg-btn" data-mode-btn="pro" aria-pressed="false">🩺 專業實證版（醫師 EBM）</button>
+        </div>
+      </div>
 
       <nav class="series-bar" aria-label="代謝症候群系列頁面">
         <a class="series-link" href="metabolic-syndrome.html">① 總覽與風險計算<small>診斷・TwCCCC・藥物</small></a>
@@ -292,25 +351,49 @@
       <!-- 章節 ① -->
       <article id="sec1" class="section-card">
         <div class="section-header">
-          <h2 class="section-title">① 運動的多效實證效益與動前安全檢核</h2>
-          <span class="tag">實證總覽</span>
+          <h2 class="section-title">① 運動對身體有哪些好處？開始前要注意什麼？</h2>
+          <span class="tag mode-general-inline">簡單開始</span>
+          <span class="tag mode-pro-inline">實證總覽</span>
         </div>
-        <ul class="clean-list">
-          <li><strong>國際最高階建議（WHO 2020／2026 CKM）：</strong>每週至少 <strong>150–300 分鐘中等強度有氧</strong>（或 75–150 分鐘高強度）＋ <strong>≥ 2 天大肌群阻力訓練</strong>；若目標為減重維持，建議達 <strong>200–300 分鐘/週</strong>。<span class="ev-tag">PMID: 33239350, 42263157</span></li>
-          <li><strong>單靠運動能做到多少？</strong>STRRIDE-PD 試驗顯示，單純中等強度有氧即可達成「飲食＋運動合併處方」約 <strong>24%–50%</strong> 的代謝綜合改善，以及高達 <strong>64%</strong> 的降壓效益。<span class="ev-tag">PMID: 37520827</span></li>
-          <li><strong>48 小時胰島素法則與餐後時機：</strong>運動提升胰島素敏感度的效應約維持 <strong>24–48 小時</strong>，故間隔不應超過 2 天；且在<strong>餐後 1 小時內</strong>進行輕中度步行，壓低飯後血糖峰值的效果優於餐前。<span class="ev-tag">ACSM 2022</span></li>
-        </ul>
-        <div class="callout warn">
-          <strong>開始運動前的安全檢核：</strong>若近期有① 活動時胸悶痛、② 不明原因暈眩昏厥、③ 安靜血壓 ≥ <strong>180/110 mmHg</strong>、④ 未控制心律不整、或⑤ 增殖性視網膜病變／足部潰瘍，請先由醫師評估安全強度（糖尿病併發症細節請參閱 <a href="diabetes-exercise.html">糖尿病安全運動指導</a>）。
+        <div class="mode-general">
+          <div class="plain-grid">
+            <div class="plain-card green">
+              <strong>每週 150 分鐘快走＋2 天肌力</strong>
+              <p>例如每天走 30 分鐘、一週 5 天，再找 2 天在家做「坐椅站起、推牆壁」，就是最標準的護心顧糖配方。</p>
+            </div>
+            <div class="plain-card">
+              <strong>沒整段時間？拆成 10–15 分鐘也算！</strong>
+              <p>不必一次撐 30 分鐘！早晚各快走 15 分鐘，或是飯後散步 10 分鐘，累積起來一樣有效，對降血壓特別有幫助。</p>
+            </div>
+            <div class="plain-card">
+              <strong>把握「飯後走」＋「不連休超過 2 天」</strong>
+              <p>運動完幫助血糖變穩定的效果約可維持 1–2 天，所以寧可<strong>少動但常動</strong>；吃完飯 1 小時內去散步，血糖最不容易飆高。</p>
+            </div>
+          </div>
+          <div class="callout warn" style="margin-bottom:0;">
+            <strong>開始運動前的安全小檢查：</strong>如果最近有① 走路或活動會胸悶胸痛、② 不明原因頭暈昏倒、③ 平常血壓常常 ≥ <strong>180/110</strong>、④ 心跳亂跳還沒控制好、或⑤ 糖尿病眼睛出血／腳底有傷口，請先問醫師怎樣動最安全（糖尿病朋友可看 <a href="diabetes-exercise.html">糖尿病安全運動指導</a>）。
+          </div>
+        </div>
+        <div class="mode-pro">
+          <ul class="clean-list">
+            <li><strong>國際最高階建議（WHO 2020／2026 CKM）：</strong>每週至少 <strong>150–300 分鐘中等強度有氧</strong>（或 75–150 分鐘高強度）＋ <strong>≥ 2 天大肌群阻力訓練</strong>；若目標為減重維持，建議達 <strong>200–300 分鐘/週</strong>。<span class="ev-tag">PMID: 33239350, 42263157</span></li>
+            <li><strong>單靠運動能做到多少？</strong>STRRIDE-PD 試驗顯示，單純中等強度有氧即可達成「飲食＋運動合併處方」約 <strong>24%–50%</strong> 的代謝綜合改善，以及高達 <strong>64%</strong> 的降壓效益。<span class="ev-tag">PMID: 37520827</span></li>
+            <li><strong>48 小時胰島素法則與餐後時機：</strong>運動提升胰島素敏感度的效應約維持 <strong>24–48 小時</strong>，故間隔不應超過 2 天；且在<strong>餐後 1 小時內</strong>進行輕中度步行，壓低飯後血糖峰值的效果優於餐前。<span class="ev-tag">ACSM 2022</span></li>
+          </ul>
+          <div class="callout warn" style="margin-bottom:0;">
+            <strong>開始運動前的安全檢核：</strong>若近期有① 活動時胸悶痛、② 不明原因暈眩昏厥、③ 安靜血壓 ≥ <strong>180/110 mmHg</strong>、④ 未控制心律不整、或⑤ 增殖性視網膜病變／足部潰瘍，請先由醫師評估安全強度（糖尿病併發症細節請參閱 <a href="diabetes-exercise.html">糖尿病安全運動指導</a>）。
+          </div>
         </div>
       </article>
 
       <!-- 章節 ② -->
       <article id="sec2" class="section-card">
         <div class="section-header">
-          <h2 class="section-title">② 互動計算機：我的目標心率與 RPE 強度（含 β 阻斷劑切換）</h2>
-          <span class="tag">FITT-VP 計算</span>
+          <h2 class="section-title">② 互動計算機：我的目標心率與<span class="mode-general-inline">喘度</span><span class="mode-pro-inline"> RPE 強度</span>（含 β 阻斷劑切換）</h2>
+          <span class="tag mode-general-inline">抓對微喘感覺</span>
+          <span class="tag mode-pro-inline">FITT-VP 計算</span>
         </div>
+        <p class="mode-general">最簡單的方法其實是<strong>「講話測試」：微喘、流點汗，還可以講出完整句子（但不能唱歌）</strong>就是剛好的強度！如果想看心跳數字，也可以輸入年齡算看看：</p>
         <div class="calc-box">
           <div class="form-grid">
             <div class="input-group">
@@ -350,54 +433,99 @@
       <!-- 章節 ③ -->
       <article id="sec3" class="section-card">
         <div class="section-header">
-          <h2 class="section-title">③ 「如果只能選一項運動」實證決策與表型微調</h2>
-          <span class="tag">STRRIDE RCT + 2026 NMA</span>
+          <h2 class="section-title">③ 「如果只能選一項運動？」怎麼挑最划算？</h2>
+          <span class="tag mode-general-inline">懶人首選解答</span>
+          <span class="tag mode-pro-inline">STRRIDE RCT + 2026 NMA</span>
         </div>
 
-        <div class="decision-box">
-          <h3>★ 只能選 1 項運動時，權威實證怎麼選？</h3>
-          <ul class="clean-list" style="margin-bottom:6px;">
-            <li><strong>最佳單一模式：中等強度有氧運動（如快走、室內腳踏車、游泳）。</strong>STRRIDE-AT/RT 頭對頭 RCT 證實：單純阻力訓練未顯著改善代謝症候群綜合評分（z-score），而<strong>單純有氧顯著改善，且與有氧＋阻力合併組具統計相當性</strong>（合併組仍最能額外減脂與保肌）。<span class="ev-tag">PMID: 21741606</span></li>
-            <li><strong>最佳強度：中等強度（40–55% VO₂peak，微喘能說話）。</strong>STRRIDE I 與 10 年追蹤證實，中等強度改善代謝症候群評分<strong>優於同熱量消耗的高強度運動</strong>，並在 <strong>10 年後仍保有最強血壓、空腹胰島素與腰圍保護效應</strong>。<span class="ev-tag">PMID: 18082522, 31040797</span></li>
-            <li><strong>最佳頻率與時間：每天約 30 分鐘、每週 5 天（約 150 分鐘／相當快走 19 公里）</strong>，若沒整段時間可拆成每次 10–15 分鐘，切記<strong>不連續超過 2 天不動</strong>，優先安排於餐後 1 小時內。</li>
-          </ul>
+        <div class="mode-general">
+          <div class="decision-box">
+            <h3>★ 只能選 1 種運動？答案是：中等強度的「有氧運動」</h3>
+            <ul class="clean-list" style="margin-bottom:6px;">
+              <li><strong>做什麼最好？快走、室內腳踏車、游泳。</strong>研究發現只做舉重或肌力訓練，對整體代謝指標改善比較有限；<strong>單純快走或騎車就能帶來很明顯的改善</strong>（如果還能加一點肌力，減油保肌更完美）。</li>
+              <li><strong>要多用力？「微喘、能說完整句子」就好！</strong>不需要拚命跑到上氣不接下氣。研究追了 10 年，反而發現<strong>中等強度（微喘）</strong>對血壓、胰島素和腰圍的保護最持久。</li>
+              <li><strong>一次多久、幾天？每天約 30 分鐘、一週 5 天</strong>，沒時間可以拆成每次 10–15 分鐘，盡量<strong>飯後 1 小時內走</strong>，記得不要連續超過 2 天沒動。</li>
+            </ul>
+          </div>
+
+          <h3>想針對特定問題加強？可以這樣搭配</h3>
+          <div class="table-scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>最想改善的問題</th>
+                  <th>推薦搭配</th>
+                  <th>白話小提醒</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>想同時減腰圍、穩血糖、降膽固醇</strong></td>
+                  <td><strong>有氧＋肌力一起做</strong></td>
+                  <td>最全面的黃金組合，瘦下來也不容易掉肌肉</td>
+                </tr>
+                <tr>
+                  <td><strong>血油（三酸甘油酯）或舒張壓偏高</strong></td>
+                  <td><strong>短時間快慢交替（間歇運動）</strong></td>
+                  <td>省時有效，但<strong>要先確認心臟安全</strong>再慢慢試</td>
+                </tr>
+                <tr>
+                  <td><strong>收縮壓高、好膽固醇低、膝蓋怕痛或長輩</strong></td>
+                  <td><strong>太極、八段錦、固定式單車</strong></td>
+                  <td>不傷膝蓋又能練平衡防跌，非常適合銀髮族</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">※ 以上搭配只是加分參考，最重要的核心還是<strong>「規律快走＋每週 2 天肌力」</strong>。</p>
         </div>
 
-        <h3>進階微調：依主要異常指標選擇運動組合（2026 網絡統合分析，53 RCTs，n=2,948）<span class="ev-tag">PMID: 42495547</span></h3>
-        <div class="table-scroll-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>您的主要異常／目標</th>
-                <th>統合分析排序 #1 模式</th>
-                <th>臨床解讀與注意事項</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>腰圍、BMI、血糖、LDL-C 全面改善</strong></td>
-                <td><strong>有氧＋阻力合併（AT+RT）</strong></td>
-                <td>兼顧燃脂與維持肌肉量，是代謝症候群最完整的黃金組合</td>
-              </tr>
-              <tr>
-                <td><strong>三酸甘油酯（TG）、總膽固醇、舒張壓</strong></td>
-                <td><strong>低量高強度間歇（LV-HIIT）</strong></td>
-                <td>省時有效，但<strong>需經醫師確認無心血管禁忌</strong>且具備基礎體能後再嘗試</td>
-              </tr>
-              <tr>
-                <td><strong>體脂肪率偏高</strong></td>
-                <td><strong>高量高強度間歇（HV-HIIT）</strong></td>
-                <td>難度與關節負荷較高，建議循序漸進</td>
-              </tr>
-              <tr>
-                <td><strong>收縮壓偏高、HDL-C 偏低、高齡或關節退化</strong></td>
-                <td><strong>太極、八段錦等傳統身心運動</strong></td>
-                <td>低衝擊、兼顧平衡防跌與自律神經穩定，非常適合銀髮族</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="mode-pro">
+          <div class="decision-box">
+            <h3>★ 只能選 1 項運動時，權威實證怎麼選？</h3>
+            <ul class="clean-list" style="margin-bottom:6px;">
+              <li><strong>最佳單一模式：中等強度有氧運動（如快走、室內腳踏車、游泳）。</strong>STRRIDE-AT/RT 頭對頭 RCT 證實：單純阻力訓練未顯著改善代謝症候群綜合評分（z-score），而<strong>單純有氧顯著改善，且與有氧＋阻力合併組具統計相當性</strong>（合併組仍最能額外減脂與保肌）。<span class="ev-tag">PMID: 21741606</span></li>
+              <li><strong>最佳強度：中等強度（40–55% VO₂peak，微喘能說話）。</strong>STRRIDE I 與 10 年追蹤證實，中等強度改善代謝症候群評分<strong>優於同熱量消耗的高強度運動</strong>，並在 <strong>10 年後仍保有最強血壓、空腹胰島素與腰圍保護效應</strong>。<span class="ev-tag">PMID: 18082522, 31040797</span></li>
+              <li><strong>最佳頻率與時間：每天約 30 分鐘、每週 5 天（約 150 分鐘／相當快走 19 公里）</strong>，若沒整段時間可拆成每次 10–15 分鐘，切記<strong>不連續超過 2 天不動</strong>，優先安排於餐後 1 小時內。</li>
+            </ul>
+          </div>
+
+          <h3>進階微調：依主要異常指標選擇運動組合（2026 網絡統合分析，53 RCTs，n=2,948）<span class="ev-tag">PMID: 42495547</span></h3>
+          <div class="table-scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>您的主要異常／目標</th>
+                  <th>統合分析排序 #1 模式</th>
+                  <th>臨床解讀與注意事項</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>腰圍、BMI、血糖、LDL-C 全面改善</strong></td>
+                  <td><strong>有氧＋阻力合併（AT+RT）</strong></td>
+                  <td>兼顧燃脂與維持肌肉量，是代謝症候群最完整的黃金組合</td>
+                </tr>
+                <tr>
+                  <td><strong>三酸甘油酯（TG）、總膽固醇、舒張壓</strong></td>
+                  <td><strong>低量高強度間歇（LV-HIIT）</strong></td>
+                  <td>省時有效，但<strong>需經醫師確認無心血管禁忌</strong>且具備基礎體能後再嘗試</td>
+                </tr>
+                <tr>
+                  <td><strong>體脂肪率偏高</strong></td>
+                  <td><strong>高量高強度間歇（HV-HIIT）</strong></td>
+                  <td>難度與關節負荷較高，建議循序漸進</td>
+                </tr>
+                <tr>
+                  <td><strong>收縮壓偏高、HDL-C 偏低、高齡或關節退化</strong></td>
+                  <td><strong>太極、八段錦等傳統身心運動</strong></td>
+                  <td>低衝擊、兼顧平衡防跌與自律神經穩定，非常適合銀髮族</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">※ GRADE 實證確定性提醒：2026 NMA 證據等級多評為<strong>低至極低</strong>，適合用於個人化微調參考，不可取代「有氧＋阻力」之核心指引原則。</p>
         </div>
-        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">※ GRADE 實證確定性提醒：2026 NMA 證據等級多評為<strong>低至極低</strong>，適合用於個人化微調參考，不可取代「有氧＋阻力」之核心指引原則。</p>
       </article>
 
       <!-- 章節 ④ ★ 非藥物完整運動處方（固定翡翠綠） -->
@@ -407,7 +535,12 @@
           <span class="tag lifestyle">三層運動處方</span>
         </div>
 
-        <ul class="clean-list">
+        <ul class="clean-list mode-general">
+          <li><strong>第 1 層｜不要一直坐著：</strong>每坐 <strong>30 分鐘就起來走 2–3 分鐘</strong>（去倒水、上廁所、原地踏步），比光站著不動更能壓低飯後血糖！</li>
+          <li><strong>第 2 層｜中等強度有氧：</strong>每週累積 150–300 分鐘；<strong>膝蓋退化或體重較重</strong>的朋友，改用室內腳踏車、游泳或水中走路更不傷膝蓋。</li>
+          <li><strong>第 3 層｜居家簡單肌力（每週 2 天，錯開休息）：</strong>坐椅子站起來、推牆壁、拉彈力帶，每個動作做 8–12 下。記得<strong>「用力吐氣、放鬆吸氣，千萬不要憋氣」</strong>以免血壓衝高。</li>
+        </ul>
+        <ul class="clean-list mode-pro">
           <li><strong>第 1 層｜打斷久坐：</strong>每坐 <strong>30 分鐘起身輕走 2–3 分鐘</strong>（如倒水、走廊走動、踮腳伸展）。統合分析證實輕度步行顯著優於原地站立，能有效壓低飯後血糖與胰島素波動。<span class="ev-tag green">PMID: 35147898</span></li>
           <li><strong>第 2 層｜中等強度有氧：</strong>每週累積 150–300 分鐘（減重維持 200–300 分鐘）；<strong>膝蓋退化／體重較重者</strong>建議改採室內固定式腳踏車、游泳、水中步行或橢圓機。</li>
           <li><strong>第 3 層｜阻力／肌力訓練（≥ 2 天/週，非連續日）：</strong>涵蓋 8–10 個大肌群（椅上起立深蹲、推牆伏地挺身、彈力帶划船、臀橋、提踵），每組 8–12 下 × 1–3 組；<strong>發力吐氣、回放吸氣，切忌憋氣</strong>以防血壓驟升。</li>
@@ -471,7 +604,7 @@
           </label>
           <label class="goal-card">
             <input type="checkbox" id="egRpe" />
-            <div><strong>用 RPE／談話測試控強度</strong><span>微喘能說完整句子（4–6 分／10 分）。</span></div>
+            <div><strong><span class="mode-general-inline">用講話測試抓「微喘」強度</span><span class="mode-pro-inline">用 RPE／談話測試控強度</span></strong><span>微喘能說完整句子（4–6 分／10 分）。</span></div>
           </label>
         </div>
       </article>
@@ -490,7 +623,12 @@
             <li>關節劇烈刺痛或腫脹發熱。</li>
           </ul>
         </div>
-        <ul class="clean-list">
+        <ul class="clean-list mode-general">
+          <li><strong>有打胰島素或吃容易低血糖的糖尿病藥：</strong>運動中和運動後 <strong>1 天內</strong>都可能突然血糖偏低，出門運動記得口袋帶 <strong>3–4 顆方糖或一小瓶含糖飲料</strong>備用。</li>
+          <li><strong>有吃排糖護腎藥或利尿劑：</strong>流汗前後要多喝水，才不會脫水或站起來頭暈。</li>
+          <li><strong>有吃降血壓藥：</strong>運動結束不要馬上停下來或蹲下，<strong>慢走緩和 5–10 分鐘</strong>，避免血壓掉太快頭暈。</li>
+        </ul>
+        <ul class="clean-list mode-pro">
           <li><strong>使用胰島素或磺醯尿素類（Sulfonylurea）者：</strong>留意運動中與運動後 <strong>24 小時延遲性低血糖</strong>，隨身攜帶 15 g 快速吸收糖分（如 3–4 顆方糖或含糖飲料 120–150 mL）。</li>
           <li><strong>使用 SGLT2 抑制劑或利尿劑者：</strong>運動前後務必補充充足水分，避免脫水與姿勢性低血壓。</li>
           <li><strong>使用降血壓藥者：</strong>運動結束請做 <strong>5–10 分鐘慢走收操</strong>，避免驟停導致血壓快速掉落而頭暈。</li>
@@ -500,20 +638,27 @@
       <!-- 參考文獻 -->
       <section id="sec-refs" class="section-card" aria-label="實證文獻與指引出處">
         <div class="section-header">
-          <h2 class="section-title">📚 實證文獻與指引出處（References）</h2>
-          <span class="tag">PubMed 查證引用</span>
+          <h2 class="section-title">📚 實證文獻與指引出處<span class="mode-pro-inline">（References）</span></h2>
+          <span class="tag mode-general-inline">資料來源</span>
+          <span class="tag mode-pro-inline">PubMed 查證引用</span>
         </div>
-        <ol class="ref-list">
-          <li>Bull FC, Al-Ansari SS, Biddle S, et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. <em>Br J Sports Med</em>. 2020;54(24):1451-1462. PMID: 33239350.</li>
-          <li>Ndumele CE, et al. 2026 AHA/ACC/ADA/ASN Guideline for the Prevention, Detection, Evaluation, and Management of Cardiovascular-Kidney-Metabolic Syndrome. <em>Circulation</em>. 2026;154(4):e50-e158. doi:10.1161/CIR.0000000000001453. PMID: 42263157.</li>
-          <li>Kanaley JA, Colberg SR, Corcoran MH, et al. Exercise/Physical Activity in Individuals with Type 2 Diabetes: A Consensus Statement from the American College of Sports Medicine. <em>Med Sci Sports Exerc</em>. 2022;54(2):353-368. PMID: 35029593.</li>
-          <li>Buffey AJ, Herring MP, Langley CK, Donnelly AE, Carson BP. The Acute Effects of Interrupting Prolonged Sitting Time in Adults with Standing and Light-Intensity Walking on Biomarkers of Cardiometabolic Health in Adults: A Systematic Review and Meta-analysis. <em>Sports Med</em>. 2022;52(8):1765-1787. PMID: 35147898.</li>
-          <li>Bateman LA, Slentz CA, Willis LH, et al. Comparison of aerobic versus resistance exercise training effects on metabolic syndrome (from the Studies of a Targeted Risk Reduction Intervention Through Defined Exercise - STRRIDE-AT/RT). <em>Am J Cardiol</em>. 2011;108(6):838-844. PMID: 21741606.</li>
-          <li>Johnson JL, Slentz CA, Houmard JA, et al. Exercise training amount and intensity effects on metabolic syndrome (from Studies of a Targeted Risk Reduction Intervention through Defined Exercise). <em>Am J Cardiol</em>. 2007;100(12):1759-1766. PMID: 18082522.</li>
-          <li>Johnson JL, Slentz CA, Ross LM, Huffman KM, Kraus WE. Ten-Year Legacy Effects of Three Eight-Month Exercise Training Programs on Cardiometabolic Health Parameters. <em>Front Physiol</em>. 2019;10:452. PMID: 31040797.</li>
-          <li>Collins KA, Huffman KM, Wolever TMS, et al. Relative Contribution of Exercise and Diet to Metabolic Syndrome Improvements (STRRIDE-PD). <em>Front Physiol</em>. 2023;14:1199763. PMID: 37520827.</li>
-          <li>Shen X, Xue Y, Dong Y, et al. Comparative efficacy of various exercise therapies for metabolic syndrome: a systematic review and network meta-analysis. <em>iScience</em>. 2026;29(8):116801. PMID: 42495547.</li>
-        </ol>
+        <div class="mode-general">
+          <p style="margin-bottom:4px;">本運動指南依據<strong>世界衛生組織（WHO）</strong>、<strong>美國運動醫學會</strong>與多項大型代謝症候群運動研究整理而成。</p>
+          <button type="button" class="mode-switch-cta" data-mode-btn="pro">👉 切換至專業實證版查看完整醫學文獻（9 篇）</button>
+        </div>
+        <div class="mode-pro">
+          <ol class="ref-list">
+            <li>Bull FC, Al-Ansari SS, Biddle S, et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. <em>Br J Sports Med</em>. 2020;54(24):1451-1462. PMID: 33239350.</li>
+            <li>Ndumele CE, et al. 2026 AHA/ACC/ADA/ASN Guideline for the Prevention, Detection, Evaluation, and Management of Cardiovascular-Kidney-Metabolic Syndrome. <em>Circulation</em>. 2026;154(4):e50-e158. doi:10.1161/CIR.0000000000001453. PMID: 42263157.</li>
+            <li>Kanaley JA, Colberg SR, Corcoran MH, et al. Exercise/Physical Activity in Individuals with Type 2 Diabetes: A Consensus Statement from the American College of Sports Medicine. <em>Med Sci Sports Exerc</em>. 2022;54(2):353-368. PMID: 35029593.</li>
+            <li>Buffey AJ, Herring MP, Langley CK, Donnelly AE, Carson BP. The Acute Effects of Interrupting Prolonged Sitting Time in Adults with Standing and Light-Intensity Walking on Biomarkers of Cardiometabolic Health in Adults: A Systematic Review and Meta-analysis. <em>Sports Med</em>. 2022;52(8):1765-1787. PMID: 35147898.</li>
+            <li>Bateman LA, Slentz CA, Willis LH, et al. Comparison of aerobic versus resistance exercise training effects on metabolic syndrome (from the Studies of a Targeted Risk Reduction Intervention Through Defined Exercise - STRRIDE-AT/RT). <em>Am J Cardiol</em>. 2011;108(6):838-844. PMID: 21741606.</li>
+            <li>Johnson JL, Slentz CA, Houmard JA, et al. Exercise training amount and intensity effects on metabolic syndrome (from Studies of a Targeted Risk Reduction Intervention through Defined Exercise). <em>Am J Cardiol</em>. 2007;100(12):1759-1766. PMID: 18082522.</li>
+            <li>Johnson JL, Slentz CA, Ross LM, Huffman KM, Kraus WE. Ten-Year Legacy Effects of Three Eight-Month Exercise Training Programs on Cardiometabolic Health Parameters. <em>Front Physiol</em>. 2019;10:452. PMID: 31040797.</li>
+            <li>Collins KA, Huffman KM, Wolever TMS, et al. Relative Contribution of Exercise and Diet to Metabolic Syndrome Improvements (STRRIDE-PD). <em>Front Physiol</em>. 2023;14:1199763. PMID: 37520827.</li>
+            <li>Shen X, Xue Y, Dong Y, et al. Comparative efficacy of various exercise therapies for metabolic syndrome: a systematic review and network meta-analysis. <em>iScience</em>. 2026;29(8):116801. PMID: 42495547.</li>
+          </ol>
+        </div>
       </section>
 
       <footer class="site-footer">
@@ -743,13 +888,59 @@
       }, { passive: true });
     }
 
+    const MODE_STORAGE_KEY = "mets_edu_mode";
+
+    function setEduMode(mode, persist) {
+      const m = mode === "pro" ? "pro" : "general";
+      document.body.dataset.mode = m;
+      document.querySelectorAll("[data-mode-btn]").forEach((btn) => {
+        const isActive = btn.dataset.modeBtn === m;
+        btn.classList.toggle("active", isActive);
+        if (btn.hasAttribute("aria-pressed")) {
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        }
+      });
+      const mobileBtn = document.getElementById("btnModeMobile");
+      if (mobileBtn) {
+        mobileBtn.textContent = m === "pro" ? "📖 切換一般版" : "🩺 切換專業版";
+      }
+      if (persist) {
+        try { sessionStorage.setItem(MODE_STORAGE_KEY, m); } catch (e) {}
+      }
+      updateEx();
+    }
+
+    function initEduMode() {
+      let initial = "general";
+      try {
+        const qp = new URLSearchParams(window.location.search).get("mode");
+        if (qp === "pro" || qp === "general") {
+          initial = qp;
+          sessionStorage.setItem(MODE_STORAGE_KEY, qp);
+        } else {
+          const saved = sessionStorage.getItem(MODE_STORAGE_KEY);
+          if (saved === "pro" || saved === "general") initial = saved;
+        }
+      } catch (e) {}
+      document.querySelectorAll("[data-mode-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => setEduMode(btn.dataset.modeBtn, true));
+      });
+      const mobileBtn = document.getElementById("btnModeMobile");
+      if (mobileBtn) {
+        mobileBtn.addEventListener("click", () => {
+          setEduMode(document.body.dataset.mode === "pro" ? "general" : "pro", true);
+        });
+      }
+      setEduMode(initial, false);
+    }
+
     document.querySelectorAll("input, select").forEach((el) => {
       el.addEventListener("input", updateEx);
       el.addEventListener("change", updateEx);
     });
     document.getElementById("btnResetEx").addEventListener("click", resetEx);
 
-    updateEx();
+    initEduMode();
     initScrollSpy();
   </script>
 </body>

@@ -225,11 +225,37 @@
       .print-sheet { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
     }
 
+    /* 雙版本切換：一般衛教版 (general) ／ 專業實證版 (pro) */
+    body[data-mode="general"] .mode-pro,
+    body[data-mode="general"] .mode-pro-inline { display: none !important; }
+    body[data-mode="pro"] .mode-general,
+    body[data-mode="pro"] .mode-general-inline { display: none !important; }
+    .sidebar-mode-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 10px; }
+    .mode-seg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1.25; cursor: pointer; touch-action: manipulation; transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+    .mode-seg-btn:hover { color: var(--primary-dark); background: rgba(255, 255, 255, 0.7); }
+    .mode-seg-btn.active { background: var(--primary); color: #FFFFFF; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18); }
+    .btn-mode-mobile { display: none; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 6px 12px; border-radius: 9px; border: 1.5px solid var(--primary); background: var(--primary-soft); color: var(--primary-dark); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; touch-action: manipulation; white-space: nowrap; flex-shrink: 0; }
+    .mode-switcher-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; background: #FFFFFF; border: 1.5px solid var(--primary); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .mode-switcher-info { font-size: 0.88rem; color: var(--text); line-height: 1.45; flex: 1; min-width: 220px; }
+    .mode-switcher-info strong { color: var(--primary-dark); }
+    .mode-seg-group { display: inline-grid; grid-template-columns: auto auto; gap: 4px; padding: 4px; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 10px; flex-shrink: 0; }
+    .mode-seg-group .mode-seg-btn { padding: 7px 13px; font-size: 0.84rem; white-space: nowrap; }
+    .plain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 12px 0; }
+    .plain-card { border: 1.5px solid #CBD5E1; border-top: 4px solid var(--primary); border-radius: 10px; background: #FFFFFF; padding: 12px 14px; }
+    .plain-card.green { border-top-color: var(--lifestyle); background: #F8FCFB; }
+    .plain-card strong { display: block; font-size: 0.96rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .plain-card.green strong { color: var(--lifestyle); }
+    .plain-card p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+    .analogy-box { border: 1.5px solid #99D5CD; border-left: 5px solid var(--lifestyle); background: var(--lifestyle-soft); border-radius: 0 10px 10px 0; padding: 12px 15px; margin: 12px 0; font-size: 0.92rem; }
+    .mode-switch-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; margin-top: 8px; border-radius: 9px; border: 1.5px solid var(--primary); background: var(--primary-soft); color: var(--primary-dark); font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+    .mode-switch-cta:hover { background: var(--primary); color: #FFFFFF; }
+
     @media screen and (max-width: 860px) {
       .layout-shell { flex-direction: column; padding: 0; gap: 0; }
       .sidebar { width: 100%; height: auto; max-height: none; padding: 8px 12px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 50; }
       .sidebar-panel { max-height: none; overflow: visible; flex-direction: column; align-items: stretch; padding: 0; border: 0; box-shadow: none; background: transparent; gap: 6px; }
-      .sidebar-brand { display: none; }
+      .sidebar-brand, .sidebar-mode-wrap { display: none; }
+      .btn-mode-mobile { display: inline-flex; }
       .nav-list, .sidebar-actions { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; gap: 6px; padding: 0; border: 0; }
       .nav-list::-webkit-scrollbar, .sidebar-actions::-webkit-scrollbar { display: none; }
       .nav-link { white-space: nowrap; flex-shrink: 0; padding: 6px 10px; font-size: 0.82rem; border-left: 0; border-bottom: 3px solid transparent; }
@@ -239,6 +265,9 @@
       .section-card { scroll-margin-top: 118px; }
       .series-bar { grid-template-columns: repeat(2, 1fr); }
       .table-scroll-wrap table { min-width: 520px; }
+      .mode-switcher-bar { flex-direction: column; align-items: stretch; }
+      .mode-seg-group { width: 100%; grid-template-columns: 1fr 1fr; }
+      .mode-seg-group .mode-seg-btn { white-space: normal; font-size: 0.8rem; padding: 7px 8px; }
     }
     @media screen and (max-width: 600px) {
       html { font-size: 16px; }
@@ -251,13 +280,18 @@
     }
   </style>
 </head>
-<body>
+<body data-mode="general">
   <div class="screen-only layout-shell">
     <aside class="sidebar" aria-label="章節導覽">
       <div class="sidebar-panel">
         <div class="sidebar-brand">
           <h2>代謝症候群飲食</h2>
-          <span>營養專篇・實證飲食處方</span>
+          <span class="mode-general-inline">病患好懂飲食版</span>
+          <span class="mode-pro-inline">營養專篇・實證飲食處方</span>
+        </div>
+        <div class="sidebar-mode-wrap" role="group" aria-label="閱讀版本切換">
+          <button type="button" class="mode-seg-btn active" data-mode-btn="general" aria-pressed="true">📖 一般衛教版</button>
+          <button type="button" class="mode-seg-btn" data-mode-btn="pro" aria-pressed="false">🩺 專業 EBM</button>
         </div>
         <nav class="nav-list" id="sideNav">
           <a class="nav-link active" href="#sec1" data-section="sec1">① 實證核心目標</a>
@@ -268,6 +302,7 @@
           <a class="nav-link" href="#sec-refs" data-section="sec-refs">📚 實證文獻出處</a>
         </nav>
         <div class="sidebar-actions">
+          <button class="btn-mode-mobile" type="button" id="btnModeMobile">🩺 切換專業版</button>
           <button class="btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
           <a class="btn-home" href="metabolic-syndrome.html">← 代謝症候群總覽</a>
           <a class="btn-home" href="../index.html">← 返回衛教首頁</a>
@@ -277,16 +312,40 @@
 
     <main class="main-content">
       <section class="hero">
-        <span class="hero-badge">營養專篇｜DPP・PREDIMED・DASH4D・TEA・2024 TSOC・2026 CKM 指引</span>
-        <h1>代謝症候群實證飲食指導：台灣在地化餐盤實戰</h1>
-        <p class="hero-lead">沒有單一神奇菜單能一夜治癒代謝症候群。最高等級實證一致指向：<strong>「溫和熱量赤字」＋「台灣在地化地中海／得舒高纖原則」＋「能持續超過 1 年」</strong>，才是逆轉腰圍、三高與脂肪肝的關鍵。</p>
-        <div class="hero-chips">
-          <span class="hero-chip">減重 5–10%｜赤字 500–750 kcal</span>
-          <span class="hero-chip">膳食纖維 ≥ 25–30 g/日</span>
-          <span class="hero-chip">鈉 ≤ 2,400 mg/日</span>
-          <span class="hero-chip">白開水・無糖茶為主</span>
+        <div class="mode-general">
+          <span class="hero-badge">營養專篇｜不用挨餓・不用吃水煮餐</span>
+          <h1>代謝症候群怎麼吃？台灣外食族也做得到的餐盤攻略</h1>
+          <p class="hero-lead">不用天天只吃水煮雞胸肉！真正有效又不會半途而廢的吃法很簡單：<strong>「每餐先裝滿半盤菜」＋「少吃一點熱量」＋「飲料換白開水或無糖茶」</strong>。只要能<strong>持續做下去</strong>，腰圍、血糖、血油都會慢慢變漂亮。</p>
+          <div class="hero-chips">
+            <span class="hero-chip">每餐半盤菜（211 餐盤）</span>
+            <span class="hero-chip">目標瘦 5–10%</span>
+            <span class="hero-chip">少喝湯、不淋滷汁</span>
+            <span class="hero-chip">白開水・無糖茶優先</span>
+          </div>
+        </div>
+        <div class="mode-pro">
+          <span class="hero-badge">營養專篇｜DPP・PREDIMED・DASH4D・TEA・2024 TSOC・2026 CKM 指引</span>
+          <h1>代謝症候群實證飲食指導：台灣在地化餐盤實戰</h1>
+          <p class="hero-lead">沒有單一神奇菜單能一夜治癒代謝症候群。最高等級實證一致指向：<strong>「溫和熱量赤字」＋「台灣在地化地中海／得舒高纖原則」＋「能持續超過 1 年」</strong>，才是逆轉腰圍、三高與脂肪肝的關鍵。</p>
+          <div class="hero-chips">
+            <span class="hero-chip">減重 5–10%｜赤字 500–750 kcal</span>
+            <span class="hero-chip">膳食纖維 ≥ 25–30 g/日</span>
+            <span class="hero-chip">鈉 ≤ 2,400 mg/日</span>
+            <span class="hero-chip">白開水・無糖茶為主</span>
+          </div>
         </div>
       </section>
+
+      <div class="mode-switcher-bar" role="region" aria-label="衛教版本切換列">
+        <div class="mode-switcher-info">
+          <span class="mode-general-inline">目前為 <strong>一般衛教版</strong>：白話說明與生活例子，適合診間直接給病患閱讀。</span>
+          <span class="mode-pro-inline">目前為 <strong>專業實證版 (EBM)</strong>：完整保留臨床指引級別、RCT 數據與 PubMed 文獻。</span>
+        </div>
+        <div class="mode-seg-group" role="group" aria-label="選擇閱讀版本">
+          <button type="button" class="mode-seg-btn active" data-mode-btn="general" aria-pressed="true">📖 一般衛教版（病患好懂）</button>
+          <button type="button" class="mode-seg-btn" data-mode-btn="pro" aria-pressed="false">🩺 專業實證版（醫師 EBM）</button>
+        </div>
+      </div>
 
       <nav class="series-bar" aria-label="代謝症候群系列頁面">
         <a class="series-link" href="metabolic-syndrome.html">① 總覽與風險計算<small>診斷・TwCCCC・藥物</small></a>
@@ -298,41 +357,67 @@
       <!-- 章節 ① -->
       <article id="sec1" class="section-card">
         <div class="section-header">
-          <h2 class="section-title">① 為什麼飲食能逆轉代謝症候群？（實證機制與核心目標）</h2>
-          <span class="tag">EBM 實證依據</span>
+          <h2 class="section-title">① 為什麼「吃對」就能改善代謝症候群？</h2>
+          <span class="tag mode-general-inline">3 個核心觀念</span>
+          <span class="tag mode-pro-inline">EBM 實證依據</span>
         </div>
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-num">−41%</div>
-            <div class="kpi-label">新發代謝症候群風險（減重約 7%＋運動，優於 Metformin 的 17%）<span class="ev-tag">DPP RCT</span></div>
+        <div class="mode-general">
+          <div class="plain-grid">
+            <div class="plain-card green">
+              <strong>1. 瘦 5–10%，效果就很大</strong>
+              <p>例如 70 公斤的朋友，只要先瘦下 <strong>3.5 到 7 公斤</strong>，就能讓肚子裡的脂肪明顯減少，血糖、血壓和血油都會跟著往下走。</p>
+            </div>
+            <div class="plain-card">
+              <strong>2. 菜和好澱粉吃夠，比不吃飯重要</strong>
+              <p>不必完全戒掉澱粉！把白飯換成一半糙米、地瓜或燕麥，加上大量青菜和菇類，吃得飽、腸道好，血糖也更穩定。</p>
+            </div>
+            <div class="plain-card">
+              <strong>3. 「吃得久」才是真的贏</strong>
+              <p>太極端的減肥菜單通常撐不到半年就復胖。研究發現追到一年後，<strong>像地中海或台灣健康餐盤這樣自然好執行的吃法</strong>最能把效果留住。</p>
+            </div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-num">−30%</div>
-            <div class="kpi-label">地中海飲食降低主要心血管事件風險，並提升逆轉率<span class="ev-tag">PREDIMED</span></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-num">−11.1 mg/dL</div>
-            <div class="kpi-label">DASH4D 降低連續血糖均值（目標範圍時間 TIR +5.2%）<span class="ev-tag">Nat Med 2025</span></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-num">≥ 25–30 g</div>
-            <div class="kpi-label">每日膳食纖維目標，實證強度高於單看升糖指數 GI<span class="ev-tag">Lancet 2019</span></div>
-          </div>
+          <ul class="clean-list" style="margin-bottom:0;">
+            <li><strong>每天少吃一點點就好：</strong>每天少吃約 500 大卡（差不多少一杯全糖珍奶＋炸物點心），不挨餓、慢慢瘦最不容易復胖。</li>
+            <li><strong>挑對飲品進步最快：</strong>改喝白開水、無糖茶，往往 1–2 個月就能看到血油和體重變漂亮。</li>
+            <li><strong>蔬菜要多、鹽要少：</strong>青菜吃夠幫助排油穩糖，少喝滷汁和羹湯能直接幫血壓減壓。</li>
+          </ul>
         </div>
-        <ul class="clean-list">
-          <li><strong>熱量赤字優先（減重 5–10%）：</strong>2026 AHA/ACC/ADA/ASN CKM 指引建議過重／肥胖者每日製造 <strong>500–750 kcal</strong> 溫和熱量赤字，長期減少內臟脂肪與胰島素阻抗。<span class="ev-tag">PMID: 42263157</span></li>
-          <li><strong>碳水化合物「重品質而非極端斷醣」：</strong>《Lancet》統合分析證實（中等確定性），較高膳食纖維與未精製全穀攝取呈現明確劑量反應，能降低全因死亡、冠心病與糖尿病風險，並改善血脂與體重。<span class="ev-tag">PMID: 30638909</span></li>
-          <li><strong>依從度決定長期成敗：</strong>《BMJ》121 篇 RCT 網絡統合分析（n=21,942）指出，多數流行飲食在 6 個月都有效，但追蹤至 <strong>12 個月時，僅地中海飲食保留心血管風險因子改善效益</strong>，極端飲食往往因難以持續而失效。<span class="ev-tag">PMID: 32238384</span></li>
-        </ul>
+        <div class="mode-pro">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-num">−41%</div>
+              <div class="kpi-label">新發代謝症候群風險（減重約 7%＋運動，優於 Metformin 的 17%）<span class="ev-tag">DPP RCT</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num">−30%</div>
+              <div class="kpi-label">地中海飲食降低主要心血管事件風險，並提升逆轉率<span class="ev-tag">PREDIMED</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num">−11.1 mg/dL</div>
+              <div class="kpi-label">DASH4D 降低連續血糖均值（目標範圍時間 TIR +5.2%）<span class="ev-tag">Nat Med 2025</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num">≥ 25–30 g</div>
+              <div class="kpi-label">每日膳食纖維目標，實證強度高於單看升糖指數 GI<span class="ev-tag">Lancet 2019</span></div>
+            </div>
+          </div>
+          <ul class="clean-list">
+            <li><strong>熱量赤字優先（減重 5–10%）：</strong>2026 AHA/ACC/ADA/ASN CKM 指引建議過重／肥胖者每日製造 <strong>500–750 kcal</strong> 溫和熱量赤字，長期減少內臟脂肪與胰島素阻抗。<span class="ev-tag">PMID: 42263157</span></li>
+            <li><strong>碳水化合物「重品質而非極端斷醣」：</strong>《Lancet》統合分析證實（中等確定性），較高膳食纖維與未精製全穀攝取呈現明確劑量反應，能降低全因死亡、冠心病與糖尿病風險，並改善血脂與體重。<span class="ev-tag">PMID: 30638909</span></li>
+            <li><strong>依從度決定長期成敗：</strong>《BMJ》121 篇 RCT 網絡統合分析（n=21,942）指出，多數流行飲食在 6 個月都有效，但追蹤至 <strong>12 個月時，僅地中海飲食保留心血管風險因子改善效益</strong>，極端飲食往往因難以持續而失效。<span class="ev-tag">PMID: 32238384</span></li>
+          </ul>
+        </div>
       </article>
 
       <!-- 章節 ② -->
       <article id="sec2" class="section-card">
         <div class="section-header">
           <h2 class="section-title">② 互動試算：每日減脂熱量、蛋白質與 211 餐盤建議</h2>
-          <span class="tag">Mifflin-St Jeor 公式</span>
+          <span class="tag mode-general-inline">輸入馬上幫您算</span>
+          <span class="tag mode-pro-inline">Mifflin-St Jeor 公式</span>
         </div>
-        <p>輸入基本身體資料，系統會估算基礎代謝率（BMR）、每日總消耗熱量（TDEE）與建議的 <strong>211 餐盤／我的餐盤</strong>實踐方向（預設空白，即時連動 A4 列印單）：</p>
+        <p class="mode-general">填入基本資料，系統會幫您估算每天大概適合吃多少熱量、蛋白質和幾碗飯，搭配 <strong>211 餐盤</strong>更好抓份量（會同步印在衛教單上）：</p>
+        <p class="mode-pro">輸入基本身體資料，系統會估算基礎代謝率（BMR）、每日總消耗熱量（TDEE）與建議的 <strong>211 餐盤／我的餐盤</strong>實踐方向（預設空白，即時連動 A4 列印單）：</p>
 
         <div class="calc-box">
           <div class="form-grid">
@@ -389,48 +474,73 @@
       <!-- 章節 ③ -->
       <article id="sec3" class="section-card">
         <div class="section-header">
-          <h2 class="section-title">③ 四大實證飲食模式比較（效果量與出處對照）</h2>
-          <span class="tag">臨床指引比對</span>
+          <h2 class="section-title">③ 4 種公認健康的吃法，哪一種最適合我？</h2>
+          <span class="tag mode-general-inline">挑順手的最重要</span>
+          <span class="tag mode-pro-inline">臨床指引比對</span>
         </div>
-        <div class="table-scroll-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th style="width:18%;">飲食模式</th>
-                <th style="width:27%;">核心食物原則</th>
-                <th style="width:33%;">實證效果量（研究設計）</th>
-                <th style="width:22%;">權威來源</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>地中海飲食</strong><br /><small>Mediterranean</small></td>
-                <td>特級初榨橄欖油／苦茶油、蔬菜水果、全穀、豆類、堅果、每週 ≥2 次魚類；少紅肉與加工品</td>
-                <td>主要 CV 事件降低約 <strong>30%</strong>；即便未強制限卡仍顯著提升代謝症候群<strong>逆轉率</strong>；12 個月唯一維持改善效益之飲食</td>
-                <td>PREDIMED RCT<br /><small>PMID: 29897866, 25316904</small><br />BMJ 2020 NMA<br /><small>PMID: 32238384</small></td>
-              </tr>
-              <tr>
-                <td><strong>得舒飲食</strong><br /><small>DASH / DASH4D</small></td>
-                <td>高蔬果全穀、低脂乳品、白肉與豆堅果；嚴格限制飽和脂肪、含糖飲與<strong>鈉（≤ 2,400 mg，積極朝 1,500–2,000 mg）</strong></td>
-                <td>• 限卡 DASH（MetS）：SBP <strong>−11～12</strong>、TG −14～18、FPG −8～15、HDL +7～10<br />• 2025 DASH4D（T2D）：再降 SBP <strong>−4.6 mmHg</strong>（主要靠減鈉）、CGM 均血糖 <strong>−11.1 mg/dL</strong>、TIR +5.2%</td>
-                <td>Azadbakht 2005 RCT<br /><small>PMID: 16306540</small><br />Pilla 2025 &amp; Fang 2025<br /><small>PMID: 40489102, 40764427</small></td>
-              </tr>
-              <tr>
-                <td><strong>台灣健康飲食</strong><br /><small>TEA 模式</small></td>
-                <td>在地植物性食材、全穀雜糧、黃豆製品、魚貝類、清蒸水煮；<strong>白開水／無糖茶為主要飲品</strong>，適量黑咖啡（&lt;3 杯/日）</td>
-                <td><strong>2024 TSOC 指引：</strong>白開水／無糖茶列為 <strong>Class I</strong>、無糖茶 &gt;3 次/週與適量咖啡列為 <strong>Class IIa</strong>，更貼近台灣外食文化與長期依從度</td>
-                <td>Pan WH 2022<br /><small>PMID: 35807954</small><br />2024 TSOC 指引<br /><small>PMID: 39308649</small></td>
-              </tr>
-              <tr>
-                <td><strong>211 餐盤／我的餐盤</strong><br /><small>視覺化份量</small></td>
-                <td>每餐餐盤比例：<strong>1/2 非澱粉蔬菜（2 份）</strong>、<strong>1/4 豆魚蛋肉蛋白質（1 份）</strong>、<strong>1/4 全穀雜糧（1 份）</strong></td>
-                <td>免計算繁複熱量，高齡者與外食族最容易立即執行，幫助自然達標 <strong>≥ 25 g 膳食纖維</strong>與控卡</td>
-                <td>衛福部國健署《每日飲食指南手冊》／《我的餐盤》</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="mode-general">
+          <p>不需要死背名詞！下面 4 種吃法都是醫師與營養師公認有效的方式，<strong>選自己最容易做到的那一種開始就好</strong>：</p>
+          <div class="plain-grid">
+            <div class="plain-card green">
+              <strong>🍽️ 211 餐盤（新手最推薦）</strong>
+              <p>免秤重、免算卡路里！每個便當或餐盤分 4 格：<strong>2 格裝青菜</strong>、<strong>1 格裝豆魚蛋肉</strong>、<strong>1 格裝糙米或地瓜</strong>，外食族馬上能用。</p>
+            </div>
+            <div class="plain-card">
+              <strong>🇹🇼 台灣在地健康吃法</strong>
+              <p>多吃當季蔬菜、豆腐毛豆、魚和全穀，盡量選清蒸水煮少油炸；<strong>平常喝白開水或無糖茶</strong>，咖啡每天不超過 3 杯。</p>
+            </div>
+            <div class="plain-card">
+              <strong>🫒 地中海吃法（護心首選）</strong>
+              <p>用<strong>橄欖油或苦茶油</strong>炒菜，多吃蔬果、豆類、堅果，<strong>每週吃 2 次以上的魚</strong>，少吃紅肉、香腸培根和炸物，研究追一年效果最穩。</p>
+            </div>
+            <div class="plain-card">
+              <strong>🧂 得舒少鹽吃法（降血壓首選）</strong>
+              <p>蔬果全穀吃夠、選低脂乳品和白肉，重點是<strong>「少鹽」</strong>（每天少喝湯、醬料沾著吃），對血壓和血糖偏高很有幫助。</p>
+            </div>
+          </div>
+          <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0;">※ <strong>腎臟病第 3–5 期</strong>的朋友想調整飲食（特別是蔬菜水果和蛋白質），請先問醫師與營養師，避免鉀或蛋白質過多。</p>
         </div>
-        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0;">※ 亦完全對齊 <strong>AHA 2021 飲食科學指引 10 大原則</strong>（平衡熱量、多蔬果全穀、健康蛋白質來源、非熱帶植物油、少超加工食品、少添加糖與鹽、節制或避免酒精；<code>PMID: 34724806</code>）。</p>
+        <div class="mode-pro">
+          <div class="table-scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">飲食模式</th>
+                  <th style="width:27%;">核心食物原則</th>
+                  <th style="width:33%;">實證效果量（研究設計）</th>
+                  <th style="width:22%;">權威來源</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>地中海飲食</strong><br /><small>Mediterranean</small></td>
+                  <td>特級初榨橄欖油／苦茶油、蔬菜水果、全穀、豆類、堅果、每週 ≥2 次魚類；少紅肉與加工品</td>
+                  <td>主要 CV 事件降低約 <strong>30%</strong>；即便未強制限卡仍顯著提升代謝症候群<strong>逆轉率</strong>；12 個月唯一維持改善效益之飲食</td>
+                  <td>PREDIMED RCT<br /><small>PMID: 29897866, 25316904</small><br />BMJ 2020 NMA<br /><small>PMID: 32238384</small></td>
+                </tr>
+                <tr>
+                  <td><strong>得舒飲食</strong><br /><small>DASH / DASH4D</small></td>
+                  <td>高蔬果全穀、低脂乳品、白肉與豆堅果；嚴格限制飽和脂肪、含糖飲與<strong>鈉（≤ 2,400 mg，積極朝 1,500–2,000 mg）</strong></td>
+                  <td>• 限卡 DASH（MetS）：SBP <strong>−11～12</strong>、TG −14～18、FPG −8～15、HDL +7～10<br />• 2025 DASH4D（T2D）：再降 SBP <strong>−4.6 mmHg</strong>（主要靠減鈉）、CGM 均血糖 <strong>−11.1 mg/dL</strong>、TIR +5.2%</td>
+                  <td>Azadbakht 2005 RCT<br /><small>PMID: 16306540</small><br />Pilla 2025 &amp; Fang 2025<br /><small>PMID: 40489102, 40764427</small></td>
+                </tr>
+                <tr>
+                  <td><strong>台灣健康飲食</strong><br /><small>TEA 模式</small></td>
+                  <td>在地植物性食材、全穀雜糧、黃豆製品、魚貝類、清蒸水煮；<strong>白開水／無糖茶為主要飲品</strong>，適量黑咖啡（&lt;3 杯/日）</td>
+                  <td><strong>2024 TSOC 指引：</strong>白開水／無糖茶列為 <strong>Class I</strong>、無糖茶 &gt;3 次/週與適量咖啡列為 <strong>Class IIa</strong>，更貼近台灣外食文化與長期依從度</td>
+                  <td>Pan WH 2022<br /><small>PMID: 35807954</small><br />2024 TSOC 指引<br /><small>PMID: 39308649</small></td>
+                </tr>
+                <tr>
+                  <td><strong>211 餐盤／我的餐盤</strong><br /><small>視覺化份量</small></td>
+                  <td>每餐餐盤比例：<strong>1/2 非澱粉蔬菜（2 份）</strong>、<strong>1/4 豆魚蛋肉蛋白質（1 份）</strong>、<strong>1/4 全穀雜糧（1 份）</strong></td>
+                  <td>免計算繁複熱量，高齡者與外食族最容易立即執行，幫助自然達標 <strong>≥ 25 g 膳食纖維</strong>與控卡</td>
+                  <td>衛福部國健署《每日飲食指南手冊》／《我的餐盤》</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0;">※ 亦完全對齊 <strong>AHA 2021 飲食科學指引 10 大原則</strong>（平衡熱量、多蔬果全穀、健康蛋白質來源、非熱帶植物油、少超加工食品、少添加糖與鹽、節制或避免酒精；<code>PMID: 34724806</code>）。</p>
+        </div>
       </article>
 
       <!-- 章節 ④ ★ 非藥物實戰（固定翡翠綠） -->
@@ -501,7 +611,7 @@
         <div class="goal-grid">
           <label class="goal-card">
             <input type="checkbox" id="dgDrink" />
-            <div><strong>戒含糖飲改喝水／無糖茶</strong><span>減少果糖與額外熱量（2024 TSOC Class I）。</span></div>
+            <div><strong>戒含糖飲改喝水／無糖茶</strong><span class="mode-general-inline">減少果糖與多餘熱量，最快見效。</span><span class="mode-pro-inline">減少果糖與額外熱量（2024 TSOC Class I）。</span></div>
           </label>
           <label class="goal-card">
             <input type="checkbox" id="dgPlate" />
@@ -513,7 +623,7 @@
           </label>
           <label class="goal-card">
             <input type="checkbox" id="dgSodium" />
-            <div><strong>減鈉：不淋滷汁、不喝湯底</strong><span>每日鈉 ≤ 2,400 mg（約 6 g 鹽以下）。</span></div>
+            <div><strong>減鈉：不淋滷汁、不喝湯底</strong><span class="mode-general-inline">每天鹽量不到 1 小茶匙（6 公克以下）。</span><span class="mode-pro-inline">每日鈉 ≤ 2,400 mg（約 6 g 鹽以下）。</span></div>
           </label>
           <label class="goal-card">
             <input type="checkbox" id="dgOil" />
@@ -529,64 +639,101 @@
       <!-- 章節 ⑤ -->
       <article id="sec5" class="section-card">
         <div class="section-header">
-          <h2 class="section-title">⑤ 實證迷思破解與特殊族群安全提醒</h2>
-          <span class="tag">去偽存真</span>
+          <h2 class="section-title">⑤ 常見飲食迷思破解與安全提醒</h2>
+          <span class="tag mode-general-inline">破除網路謠言</span>
+          <span class="tag mode-pro-inline">去偽存真</span>
         </div>
-        <div class="table-scroll-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th style="width:28%;">常見飲食說法</th>
-                <th style="width:72%;">實證醫學解答與建議</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>「16:8 斷食減脂效果一定比較強？」</strong></td>
-                <td><strong>不一定！</strong>《NEJM》2022 隨機對照試驗（n=139，追蹤 12 個月）證實：在<strong>相同熱量限制</strong>下，16:8 限時進食與每日一般限卡相比，體重（−8.0 vs −6.3 kg，<em>p</em> = 0.11）、腰圍、體脂、血壓與血糖血脂<strong>皆無統計顯著額外優勢</strong>。它只是幫助部分人少吃宵夜的工具，核心仍是總熱量赤字與飲食品質。<span class="ev-tag">PMID: 35443107</span></td>
-              </tr>
-              <tr>
-                <td><strong>「生酮飲食／完全不吃澱粉最快？」</strong></td>
-                <td>短期體重下降快（部分為水分流失），但長期依從度低（BMJ 2020 NMA）；且高飽和脂肪容易推升壞膽固醇 LDL-C，甚至增加腸胃道不適與腎臟負擔。建議改為<strong>「控量＋未精製全穀」</strong>。</td>
-              </tr>
-              <tr>
-                <td><strong>「三高的人完全不能吃水果？」</strong></td>
-                <td>可以吃！建議每日 <strong>2 份（每份約拳頭大）低升糖原型水果</strong>（如芭樂、大番茄、蘋果、奇異果），與正餐錯開或適量餐後吃；真正要避免的是<strong>果汁與果乾</strong>。</td>
-              </tr>
-              <tr>
-                <td><strong>「無糖氣泡飲／代糖可以無限暢飲？」</strong></td>
-                <td>比含糖飲料好，適合當戒糖過渡，但仍建議以<strong>白開水、無糖茶</strong>為長期主力（2024 TSOC Class I）。</td>
-              </tr>
-            </tbody>
-          </table>
+
+        <div class="mode-general">
+          <div class="plain-grid">
+            <div class="plain-card">
+              <strong>❓ 16:8 斷食瘦比較快嗎？</strong>
+              <p><strong>不一定！</strong>研究發現只要「一天吃進去的總熱量一樣」，16:8 斷食和一般三餐控量相比，體重、腰圍和血糖改善<strong>沒有明顯差別</strong>。它只是幫愛吃宵夜的人少吃一餐的工具，真正關鍵還是吃對東西。</p>
+            </div>
+            <div class="plain-card">
+              <strong>❓ 完全不吃澱粉／生酮最快？</strong>
+              <p>一開始掉體重很快，但很多是水分，而且很難撐久；吃進太多肥肉油膩反而容易讓<strong>壞膽固醇變高</strong>。建議改為<strong>「飯減半＋換糙米地瓜」</strong>最穩。</p>
+            </div>
+            <div class="plain-card">
+              <strong>❓ 三高的人完全不能吃水果？</strong>
+              <p><strong>可以吃！</strong>每天 <strong>2 份</strong>（每份約自己拳頭大），選芭樂、大番茄、蘋果、奇異果，記得「用嚼的」不要打成果汁，也不吃果乾。</p>
+            </div>
+            <div class="plain-card">
+              <strong>❓ 無糖氣泡飲／代糖能喝到飽嗎？</strong>
+              <p>比含糖飲料好，適合當戒掉手搖飲的過渡期幫手；但長期還是建議以<strong>白開水、無糖茶</strong>當主角最好。</p>
+            </div>
+          </div>
+          <div class="callout danger" style="margin-bottom:0;">
+            <strong>⚠️ 特殊用藥與腎臟病安全提醒：</strong><br />
+            ① 有打<strong>胰島素</strong>或吃特定容易低血糖的降血糖藥，<strong>不要自己試 16:8 斷食或突然不吃飯</strong>，以免半夜或白天低血糖危險。<br />
+            ② <strong>腎臟病第 3–5 期</strong>的朋友想增加青菜水果或調整蛋白質，請先跟醫師確認抽血報告（詳見 <a href="ckd-nutrition.html">腎臟病營養專篇</a>）。
+          </div>
         </div>
-        <div class="callout danger" style="margin-bottom:0;">
-          <strong>特殊用藥與疾病安全提醒：</strong>① 服用<strong>胰島素或磺醯尿素類（Sulfonylurea）</strong>降血糖藥者，不可擅自執行 16:8 斷食或大幅減碳水，以防嚴重低血糖；② <strong>CKD 第 3–5 期</strong>患者執行減鈉／蔬果增加時，需由醫師監測血鉀與調整蛋白質（參閱 <a href="ckd-nutrition.html">腎臟病營養專篇</a>）。
+
+        <div class="mode-pro">
+          <div class="table-scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:28%;">常見飲食說法</th>
+                  <th style="width:72%;">實證醫學解答與建議</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>「16:8 斷食減脂效果一定比較強？」</strong></td>
+                  <td><strong>不一定！</strong>《NEJM》2022 隨機對照試驗（n=139，追蹤 12 個月）證實：在<strong>相同熱量限制</strong>下，16:8 限時進食與每日一般限卡相比，體重（−8.0 vs −6.3 kg，<em>p</em> = 0.11）、腰圍、體脂、血壓與血糖血脂<strong>皆無統計顯著額外優勢</strong>。它只是幫助部分人少吃宵夜的工具，核心仍是總熱量赤字與飲食品質。<span class="ev-tag">PMID: 35443107</span></td>
+                </tr>
+                <tr>
+                  <td><strong>「生酮飲食／完全不吃澱粉最快？」</strong></td>
+                  <td>短期體重下降快（部分為水分流失），但長期依從度低（BMJ 2020 NMA）；且高飽和脂肪容易推升壞膽固醇 LDL-C，甚至增加腸胃道不適與腎臟負擔。建議改為<strong>「控量＋未精製全穀」</strong>。</td>
+                </tr>
+                <tr>
+                  <td><strong>「三高的人完全不能吃水果？」</strong></td>
+                  <td>可以吃！建議每日 <strong>2 份（每份約拳頭大）低升糖原型水果</strong>（如芭樂、大番茄、蘋果、奇異果），與正餐錯開或適量餐後吃；真正要避免的是<strong>果汁與果乾</strong>。</td>
+                </tr>
+                <tr>
+                  <td><strong>「無糖氣泡飲／代糖可以無限暢飲？」</strong></td>
+                  <td>比含糖飲料好，適合當戒糖過渡，但仍建議以<strong>白開水、無糖茶</strong>為長期主力（2024 TSOC Class I）。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout danger" style="margin-bottom:0;">
+            <strong>特殊用藥與疾病安全提醒：</strong>① 服用<strong>胰島素或磺醯尿素類（Sulfonylurea）</strong>降血糖藥者，不可擅自執行 16:8 斷食或大幅減碳水，以防嚴重低血糖；② <strong>CKD 第 3–5 期</strong>患者執行減鈉／蔬果增加時，需由醫師監測血鉀與調整蛋白質（參閱 <a href="ckd-nutrition.html">腎臟病營養專篇</a>）。
+          </div>
         </div>
       </article>
 
       <!-- 參考文獻 -->
       <section id="sec-refs" class="section-card" aria-label="實證文獻與指引出處">
         <div class="section-header">
-          <h2 class="section-title">📚 實證文獻與指引出處（References）</h2>
-          <span class="tag">PubMed 與官方指引查證</span>
+          <h2 class="section-title">📚 實證文獻與指引出處<span class="mode-pro-inline">（References）</span></h2>
+          <span class="tag mode-general-inline">資料來源</span>
+          <span class="tag mode-pro-inline">PubMed 與官方指引查證</span>
         </div>
-        <ol class="ref-list">
-          <li>Orchard TJ, Temprosa M, Goldberg R, et al. The effect of metformin and intensive lifestyle intervention on the metabolic syndrome: the Diabetes Prevention Program randomized trial. <em>Ann Intern Med</em>. 2005;142(8):611-619. PMID: 15838067.</li>
-          <li>Ndumele CE, et al. 2026 AHA/ACC/ADA/ASN Guideline for the Prevention, Detection, Evaluation, and Management of Cardiovascular-Kidney-Metabolic Syndrome. <em>Circulation</em>. 2026;154(4):e50-e158. doi:10.1161/CIR.0000000000001453. PMID: 42263157.</li>
-          <li>Estruch R, Ros E, Salas-Salvadó J, et al. Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts (PREDIMED). <em>N Engl J Med</em>. 2018;378(25):e34. doi:10.1056/NEJMoa1800389. PMID: 29897866.</li>
-          <li>Babio N, Toledo E, Estruch R, et al. Mediterranean diets and metabolic syndrome status in the PREDIMED randomized trial. <em>CMAJ</em>. 2014;186(17):E649-E657. PMID: 25316904.</li>
-          <li>Ge L, Sadeghirad B, Ball GDC, et al. Comparison of dietary macronutrient patterns of 14 popular named dietary programmes for weight and cardiovascular risk factor reduction in adults: systematic review and network meta-analysis of randomised trials. <em>BMJ</em>. 2020;369:m696. PMID: 32238384.</li>
-          <li>Azadbakht L, Mirmiran P, Esmaillzadeh A, Azizi T, Azizi F. Beneficial effects of a Dietary Approaches to Stop Hypertension eating plan on features of the metabolic syndrome. <em>Diabetes Care</em>. 2005;28(12):2823-2831. PMID: 16306540.</li>
-          <li>Pilla SJ, Yeh HC, Mitchell CM, et al. Dietary Patterns, Sodium Reduction, and Blood Pressure in Type 2 Diabetes: The DASH4D Randomized Clinical Trial. <em>JAMA Intern Med</em>. 2025;185(8):937-946. PMID: 40489102.</li>
-          <li>Fang M, Wang D, Rebholz CM, et al. DASH4D diet for glycemic control and glucose variability in type 2 diabetes: a randomized crossover trial. <em>Nat Med</em>. 2025;31(10):3309-3316. doi:10.1038/s41591-025-03823-3. PMID: 40764427.</li>
-          <li>Pan WH, Wu SY, Yeh NH, Hung SY. Healthy Taiwanese Eating Approach (TEA) toward Total Wellbeing and Healthy Longevity. <em>Nutrients</em>. 2022;14(13):2774. doi:10.3390/nu14132774. PMID: 35807954.</li>
-          <li>Chao TH, et al. 2024 Guidelines of the Taiwan Society of Cardiology on the Primary Prevention of Atherosclerotic Cardiovascular Disease - Part I. <em>Acta Cardiol Sin</em>. 2024;40(5):479-543. PMID: 39308649.</li>
-          <li>Reynolds A, Mann J, Cummings J, Winter N, Mete E, Te Morenga L. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. <em>Lancet</em>. 2019;393(10170):434-445. doi:10.1016/S0140-6736(18)31809-9. PMID: 30638909.</li>
-          <li>Lichtenstein AH, Appel LJ, Vadiveloo M, et al. 2021 Dietary Guidance to Improve Cardiovascular Health: A Scientific Statement From the American Heart Association. <em>Circulation</em>. 2021;144(23):e472-e487. PMID: 34724806.</li>
-          <li>Liu D, Huang Y, Huang C, et al. Calorie Restriction with or without Time-Restricted Eating in Weight Loss. <em>N Engl J Med</em>. 2022;386(16):1495-1504. PMID: 35443107.</li>
-          <li>衛生福利部國民健康署. 《每日飲食指南手冊》、《我的餐盤》均衡飲食圖像及口訣、《國人膳食營養素參考攝取量》第八版.（國內官方指引）</li>
-        </ol>
+        <div class="mode-general">
+          <p style="margin-bottom:4px;">本飲食指南依據<strong>衛福部國健署《我的餐盤》與《每日飲食指南》</strong>、<strong>台灣心臟學會</strong>及國際大型營養研究（地中海飲食、得舒飲食等）整理而成。</p>
+          <button type="button" class="mode-switch-cta" data-mode-btn="pro">👉 切換至專業實證版查看完整醫學文獻（14 篇）</button>
+        </div>
+        <div class="mode-pro">
+          <ol class="ref-list">
+            <li>Orchard TJ, Temprosa M, Goldberg R, et al. The effect of metformin and intensive lifestyle intervention on the metabolic syndrome: the Diabetes Prevention Program randomized trial. <em>Ann Intern Med</em>. 2005;142(8):611-619. PMID: 15838067.</li>
+            <li>Ndumele CE, et al. 2026 AHA/ACC/ADA/ASN Guideline for the Prevention, Detection, Evaluation, and Management of Cardiovascular-Kidney-Metabolic Syndrome. <em>Circulation</em>. 2026;154(4):e50-e158. doi:10.1161/CIR.0000000000001453. PMID: 42263157.</li>
+            <li>Estruch R, Ros E, Salas-Salvadó J, et al. Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts (PREDIMED). <em>N Engl J Med</em>. 2018;378(25):e34. doi:10.1056/NEJMoa1800389. PMID: 29897866.</li>
+            <li>Babio N, Toledo E, Estruch R, et al. Mediterranean diets and metabolic syndrome status in the PREDIMED randomized trial. <em>CMAJ</em>. 2014;186(17):E649-E657. PMID: 25316904.</li>
+            <li>Ge L, Sadeghirad B, Ball GDC, et al. Comparison of dietary macronutrient patterns of 14 popular named dietary programmes for weight and cardiovascular risk factor reduction in adults: systematic review and network meta-analysis of randomised trials. <em>BMJ</em>. 2020;369:m696. PMID: 32238384.</li>
+            <li>Azadbakht L, Mirmiran P, Esmaillzadeh A, Azizi T, Azizi F. Beneficial effects of a Dietary Approaches to Stop Hypertension eating plan on features of the metabolic syndrome. <em>Diabetes Care</em>. 2005;28(12):2823-2831. PMID: 16306540.</li>
+            <li>Pilla SJ, Yeh HC, Mitchell CM, et al. Dietary Patterns, Sodium Reduction, and Blood Pressure in Type 2 Diabetes: The DASH4D Randomized Clinical Trial. <em>JAMA Intern Med</em>. 2025;185(8):937-946. PMID: 40489102.</li>
+            <li>Fang M, Wang D, Rebholz CM, et al. DASH4D diet for glycemic control and glucose variability in type 2 diabetes: a randomized crossover trial. <em>Nat Med</em>. 2025;31(10):3309-3316. doi:10.1038/s41591-025-03823-3. PMID: 40764427.</li>
+            <li>Pan WH, Wu SY, Yeh NH, Hung SY. Healthy Taiwanese Eating Approach (TEA) toward Total Wellbeing and Healthy Longevity. <em>Nutrients</em>. 2022;14(13):2774. doi:10.3390/nu14132774. PMID: 35807954.</li>
+            <li>Chao TH, et al. 2024 Guidelines of the Taiwan Society of Cardiology on the Primary Prevention of Atherosclerotic Cardiovascular Disease - Part I. <em>Acta Cardiol Sin</em>. 2024;40(5):479-543. PMID: 39308649.</li>
+            <li>Reynolds A, Mann J, Cummings J, Winter N, Mete E, Te Morenga L. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. <em>Lancet</em>. 2019;393(10170):434-445. doi:10.1016/S0140-6736(18)31809-9. PMID: 30638909.</li>
+            <li>Lichtenstein AH, Appel LJ, Vadiveloo M, et al. 2021 Dietary Guidance to Improve Cardiovascular Health: A Scientific Statement From the American Heart Association. <em>Circulation</em>. 2021;144(23):e472-e487. PMID: 34724806.</li>
+            <li>Liu D, Huang Y, Huang C, et al. Calorie Restriction with or without Time-Restricted Eating in Weight Loss. <em>N Engl J Med</em>. 2022;386(16):1495-1504. PMID: 35443107.</li>
+            <li>衛生福利部國民健康署. 《每日飲食指南手冊》、《我的餐盤》均衡飲食圖像及口訣、《國人膳食營養素參考攝取量》第八版.（國內官方指引）</li>
+          </ol>
+        </div>
       </section>
 
       <footer class="site-footer">
@@ -802,13 +949,59 @@
       }, { passive: true });
     }
 
+    const MODE_STORAGE_KEY = "mets_edu_mode";
+
+    function setEduMode(mode, persist) {
+      const m = mode === "pro" ? "pro" : "general";
+      document.body.dataset.mode = m;
+      document.querySelectorAll("[data-mode-btn]").forEach((btn) => {
+        const isActive = btn.dataset.modeBtn === m;
+        btn.classList.toggle("active", isActive);
+        if (btn.hasAttribute("aria-pressed")) {
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        }
+      });
+      const mobileBtn = document.getElementById("btnModeMobile");
+      if (mobileBtn) {
+        mobileBtn.textContent = m === "pro" ? "📖 切換一般版" : "🩺 切換專業版";
+      }
+      if (persist) {
+        try { sessionStorage.setItem(MODE_STORAGE_KEY, m); } catch (e) {}
+      }
+      updateDiet();
+    }
+
+    function initEduMode() {
+      let initial = "general";
+      try {
+        const qp = new URLSearchParams(window.location.search).get("mode");
+        if (qp === "pro" || qp === "general") {
+          initial = qp;
+          sessionStorage.setItem(MODE_STORAGE_KEY, qp);
+        } else {
+          const saved = sessionStorage.getItem(MODE_STORAGE_KEY);
+          if (saved === "pro" || saved === "general") initial = saved;
+        }
+      } catch (e) {}
+      document.querySelectorAll("[data-mode-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => setEduMode(btn.dataset.modeBtn, true));
+      });
+      const mobileBtn = document.getElementById("btnModeMobile");
+      if (mobileBtn) {
+        mobileBtn.addEventListener("click", () => {
+          setEduMode(document.body.dataset.mode === "pro" ? "general" : "pro", true);
+        });
+      }
+      setEduMode(initial, false);
+    }
+
     document.querySelectorAll("input, select").forEach((el) => {
       el.addEventListener("input", updateDiet);
       el.addEventListener("change", updateDiet);
     });
     document.getElementById("btnResetDiet").addEventListener("click", resetDiet);
 
-    updateDiet();
+    initEduMode();
     initScrollSpy();
   </script>
 </body>

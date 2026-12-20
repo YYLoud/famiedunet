@@ -936,6 +936,161 @@
     }
 
     /* =========================================================
+       雙版本切換：一般衛教版 (general) ／ 專業實證版 (pro)
+       ========================================================= */
+    body[data-mode="general"] .mode-pro,
+    body[data-mode="general"] .mode-pro-inline { display: none !important; }
+    body[data-mode="pro"] .mode-general,
+    body[data-mode="pro"] .mode-general-inline { display: none !important; }
+
+    .sidebar-mode-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+    }
+
+    .mode-seg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 6px 8px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mode-seg-btn:hover { color: var(--primary-dark); background: rgba(255, 255, 255, 0.7); }
+    .mode-seg-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+    }
+
+    .btn-mode-mobile {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mode-switcher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-switcher-info {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.45;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .mode-switcher-info strong { color: var(--primary-dark); }
+
+    .mode-seg-group {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      gap: 4px;
+      padding: 4px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .mode-seg-group .mode-seg-btn {
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .plain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .plain-card {
+      border: 1.5px solid #CBD5E1;
+      border-top: 4px solid var(--primary);
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 12px 14px;
+    }
+
+    .plain-card.green { border-top-color: var(--lifestyle); background: #F8FCFB; }
+    .plain-card strong { display: block; font-size: 0.96rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .plain-card.green strong { color: var(--lifestyle); }
+    .plain-card p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+
+    .analogy-box {
+      border: 1.5px solid #99D5CD;
+      border-left: 5px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    .mode-switch-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      margin-top: 8px;
+      border-radius: 9px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .mode-switch-cta:hover { background: var(--primary); color: #FFFFFF; }
+
+    /* =========================================================
        iPad 與手機響應式 (@media screen)
        ========================================================= */
     @media screen and (max-width: 860px) {
@@ -962,7 +1117,8 @@
         background: transparent;
         gap: 6px;
       }
-      .sidebar-brand { display: none; }
+      .sidebar-brand, .sidebar-mode-wrap { display: none; }
+      .btn-mode-mobile { display: inline-flex; }
       .nav-list, .sidebar-actions {
         flex-direction: row;
         flex-wrap: nowrap;
@@ -992,6 +1148,9 @@
       .section-card { scroll-margin-top: 118px; }
       .series-bar { grid-template-columns: repeat(2, 1fr); }
       .table-scroll-wrap table { min-width: 520px; }
+      .mode-switcher-bar { flex-direction: column; align-items: stretch; }
+      .mode-seg-group { width: 100%; grid-template-columns: 1fr 1fr; }
+      .mode-seg-group .mode-seg-btn { white-space: normal; font-size: 0.8rem; padding: 7px 8px; }
     }
 
     @media screen and (max-width: 600px) {
@@ -1006,7 +1165,7 @@
     }
   </style>
 </head>
-<body>
+<body data-mode="general">
   <!-- =========================================================
        視圖一：診間即時衛教介面 (@media screen)
        ========================================================= -->
@@ -1015,7 +1174,13 @@
       <div class="sidebar-panel">
         <div class="sidebar-brand">
           <h2>代謝症候群總覽</h2>
-          <span>台灣國健署・2024 TSOC・2026 CKM</span>
+          <span class="mode-general-inline">病患好懂衛教版</span>
+          <span class="mode-pro-inline">台灣國健署・2024 TSOC・2026 CKM</span>
+        </div>
+
+        <div class="sidebar-mode-wrap" role="group" aria-label="閱讀版本切換">
+          <button type="button" class="mode-seg-btn active" data-mode-btn="general" aria-pressed="true">📖 一般衛教版</button>
+          <button type="button" class="mode-seg-btn" data-mode-btn="pro" aria-pressed="false">🩺 專業 EBM</button>
         </div>
 
         <nav class="nav-list" id="sideNav">
@@ -1028,6 +1193,7 @@
         </nav>
 
         <div class="sidebar-actions">
+          <button class="btn-mode-mobile" type="button" id="btnModeMobile">🩺 切換專業版</button>
           <button class="btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
           <a class="btn-home" href="../index.html">← 返回衛教首頁</a>
         </div>
@@ -1036,16 +1202,40 @@
 
     <main class="main-content">
       <section class="hero">
-        <span class="hero-badge">衛福部國健署 116 年防治計畫・2024 TSOC 初級預防指引・2026 CKM 指引</span>
-        <h1>代謝症候群總覽、本土心血管風險評估與藥物照護</h1>
-        <p class="hero-lead">代謝症候群不是單一疾病，而是<strong>「胰島素阻抗＋內臟脂肪」</strong>導致的危險群聚警訊，未來發生心血管疾病風險約增 <strong>2 倍</strong>、第二型糖尿病風險約增 <strong>5 倍</strong>。早期透過實證生活處方與必要藥物，多數指標都能有效逆轉。</p>
-        <div class="hero-chips">
-          <span class="hero-chip">5 項符合 ≥ 3 項即確診</span>
-          <span class="hero-chip">含醫學中心／診所皆可收案</span>
-          <span class="hero-chip">內建台灣 TwCCCC 10 年算分</span>
-          <span class="hero-chip">銜接 CKM 心腎代謝篩檢</span>
+        <div class="mode-general">
+          <span class="hero-badge">家醫科病患衛教｜簡單看懂・馬上能做</span>
+          <h1>認識代謝症候群：身體亮黃燈了，怎麼把它拉回綠燈？</h1>
+          <p class="hero-lead">代謝症候群不是一下子發生的絕症，而是身體給您的<strong>「健康黃燈」</strong>。通常和肚子脂肪比較多有關，讓血壓、血糖、血油一起偏高；若不理它，未來得到心臟病或中風的機會約變 <strong>2 倍</strong>、糖尿病約變 <strong>5 倍</strong>。好消息是：<strong>吃對、動對、加上必要的保護藥物，很多都能明顯進步甚至逆轉！</strong></p>
+          <div class="hero-chips">
+            <span class="hero-chip">5 項指標中 3 項就算</span>
+            <span class="hero-chip">診所／醫院／醫學中心都能加入計畫</span>
+            <span class="hero-chip">輸入健檢數字馬上判讀</span>
+            <span class="hero-chip">飲食運動先做、該用藥不硬撐</span>
+          </div>
+        </div>
+        <div class="mode-pro">
+          <span class="hero-badge">衛福部國健署 116 年防治計畫・2024 TSOC 初級預防指引・2026 CKM 指引</span>
+          <h1>代謝症候群總覽、本土心血管風險評估與藥物照護</h1>
+          <p class="hero-lead">代謝症候群不是單一疾病，而是<strong>「胰島素阻抗＋內臟脂肪」</strong>導致的危險群聚警訊，未來發生心血管疾病風險約增 <strong>2 倍</strong>、第二型糖尿病風險約增 <strong>5 倍</strong>。早期透過實證生活處方與必要藥物，多數指標都能有效逆轉。</p>
+          <div class="hero-chips">
+            <span class="hero-chip">5 項符合 ≥ 3 項即確診</span>
+            <span class="hero-chip">含醫學中心／診所皆可收案</span>
+            <span class="hero-chip">內建台灣 TwCCCC 10 年算分</span>
+            <span class="hero-chip">銜接 CKM 心腎代謝篩檢</span>
+          </div>
         </div>
       </section>
+
+      <div class="mode-switcher-bar" role="region" aria-label="衛教版本切換列">
+        <div class="mode-switcher-info">
+          <span class="mode-general-inline">目前為 <strong>一般衛教版</strong>：白話說明與生活例子，適合診間直接給病患閱讀。</span>
+          <span class="mode-pro-inline">目前為 <strong>專業實證版 (EBM)</strong>：完整保留臨床指引級別、RCT 數據與 PubMed 文獻。</span>
+        </div>
+        <div class="mode-seg-group" role="group" aria-label="選擇閱讀版本">
+          <button type="button" class="mode-seg-btn active" data-mode-btn="general" aria-pressed="true">📖 一般衛教版（病患好懂）</button>
+          <button type="button" class="mode-seg-btn" data-mode-btn="pro" aria-pressed="false">🩺 專業實證版（醫師 EBM）</button>
+        </div>
+      </div>
 
       <nav class="series-bar" aria-label="代謝症候群系列頁面">
         <a class="series-link current" href="metabolic-syndrome.html">① 總覽與風險計算<small>本頁：診斷・TwCCCC・藥物</small></a>
@@ -1057,98 +1247,168 @@
       <!-- 章節 ① -->
       <article id="sec1" class="section-card">
         <div class="section-header">
-          <h2 class="section-title">① 認識代謝症候群、台灣防治計畫與 CKM 新視野</h2>
-          <span class="tag">定義與政策</span>
-        </div>
-        <p>當腹部內臟脂肪堆積過多，會誘發慢性發炎與胰島素阻抗，同時推升<strong>血壓、血糖、三酸甘油酯</strong>並拉低<strong>好膽固醇（HDL-C）</strong>。符合台灣衛生福利部國民健康署以下 5 項指標中的 <strong>3 項以上</strong>，即屬代謝症候群：</p>
-
-        <div class="table-scroll-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>指標項目</th>
-                <th>異常標準（符合 1 項即計分）</th>
-                <th>臨床與防治計畫判讀提醒</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. 腹部肥胖</strong></td>
-                <td>腰圍：<strong>男性 ≥ 90 cm</strong>／<strong>女性 ≥ 80 cm</strong></td>
-                <td>國健署防治計畫收案亦納入 <strong>BMI ≥ 27 kg/m²</strong></td>
-              </tr>
-              <tr>
-                <td><strong>2. 血壓偏高</strong></td>
-                <td>收縮壓 ≥ 130 mmHg 或 舒張壓 ≥ 85 mmHg</td>
-                <td>臨床診斷含已服降血壓藥者；防治計畫看檢驗數值</td>
-              </tr>
-              <tr>
-                <td><strong>3. 空腹血糖偏高</strong></td>
-                <td>空腹血糖 <strong>≥ 100 mg/dL</strong></td>
-                <td>臨床診斷含已服降糖藥者；計畫另納 HbA1c 5.7%–6.4%</td>
-              </tr>
-              <tr>
-                <td><strong>4. 空腹三酸甘油酯</strong></td>
-                <td><strong>TG ≥ 150 mg/dL</strong></td>
-                <td>臨床診斷含已服降 TG 藥者（需留意空腹抽血）</td>
-              </tr>
-              <tr>
-                <td><strong>5. 好膽固醇偏低</strong></td>
-                <td>HDL-C：<strong>男性 &lt; 40 mg/dL</strong>／<strong>女性 &lt; 50 mg/dL</strong></td>
-                <td>高 TG 常伴隨低 HDL-C，反映胰島素阻抗</td>
-              </tr>
-            </tbody>
-          </table>
+          <h2 class="section-title">① 認識代謝症候群、台灣防治計畫與護腎新觀念</h2>
+          <span class="tag mode-general-inline">一看就懂</span>
+          <span class="tag mode-pro-inline">定義與政策</span>
         </div>
 
-        <div class="callout">
-          <strong>台灣《代謝症候群防治計畫》就醫須知（116 年版，116/1/1 生效）</strong><span class="ev-tag">衛授國字第1150661018A號</span>
-          <ul class="clean-list" style="margin-top:6px; margin-bottom:0;">
-            <li><strong>收案對象：</strong>20–69 歲成人，<strong>檢驗數值</strong>符合上述 ≥ 3 項，或糖尿病前期（HbA1c 5.7%–6.4%）。</li>
-            <li><strong>醫學中心也有參與嗎？有！</strong>自 114/9/1 啟動醫院試辦、115/1/1 正式化起，凡提供成人預防保健服務之健保特約<strong>診所、地區醫院、區域醫院與醫學中心</strong>皆可申請收案（116 年診所上限 900 人、醫院上限 1,200 人；116/3/1 起需簽署書面參與同意書；不得與「高血脂醫療給付改善方案」重複收案）。</li>
-            <li><strong>重要用藥提醒：</strong>臨床醫學診斷會把「正在服藥控制三高」計入項目，但國健署計畫自 114 年起改依<strong>實測檢驗數值</strong>收案——<strong>絕對不可為了符合收案資格而自行停藥</strong>。</li>
-          </ul>
+        <div class="mode-general">
+          <div class="analogy-box">
+            <strong>💡 用一個生活比喻就懂：肚子裡的「油庫」滿了</strong><br />
+            可以把腰腹部的內臟脂肪想成身體的「備用油庫」。當吃進去的多於消耗掉的，油庫塞滿就會開始「漏油發炎」，讓身體對胰島素變遲鈍——接著<strong>血壓變高、血糖變高、血油（三酸甘油酯）變高，幫忙清血管的好膽固醇變少</strong>。這 5 項檢查只要有 <strong>3 項超標</strong>，就是「代謝症候群」。
+          </div>
+
+          <div class="table-scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>檢查項目</th>
+                  <th>超標紅燈標準（中 1 項算 1 分）</th>
+                  <th>白話小提醒</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. 腰圍太粗</strong></td>
+                  <td>男生 <strong>≥ 90 公分</strong>（約 35.5 吋）<br />女生 <strong>≥ 80 公分</strong>（約 31.5 吋）</td>
+                  <td>肚子大代表內臟油比較多；防治計畫也會參考體重過重</td>
+                </tr>
+                <tr>
+                  <td><strong>2. 血壓偏高</strong></td>
+                  <td>收縮壓 ≥ 130 或 舒張壓 ≥ 85</td>
+                  <td>正在吃降血壓藥控制的人，醫師評估也會算進去</td>
+                </tr>
+                <tr>
+                  <td><strong>3. 空腹血糖偏高</strong></td>
+                  <td>空腹血糖 <strong>≥ 100</strong></td>
+                  <td>吃降血糖藥者也算；糖化血色素 5.7%–6.4% 屬於前期提醒</td>
+                </tr>
+                <tr>
+                  <td><strong>4. 血油（三酸甘油酯）高</strong></td>
+                  <td>空腹三酸甘油酯 <strong>≥ 150</strong></td>
+                  <td>愛喝含糖飲料、吃太多澱粉或喝酒，這項最容易飆高</td>
+                </tr>
+                <tr>
+                  <td><strong>5. 好膽固醇太低</strong></td>
+                  <td>男生 <strong>&lt; 40</strong>／女生 <strong>&lt; 50</strong></td>
+                  <td>它是血管裡的「清道夫」，太少就比較不容易把壞油脂清掉</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>🏥 好消息：台灣有「代謝症候群防治計畫」可以陪您一起顧健康</strong>
+            <ul class="clean-list" style="margin-top:6px; margin-bottom:0;">
+              <li><strong>誰可以參加？</strong>20–69 歲成人，健檢數字符合上面 5 項中的 3 項，或是血糖偏高（糖尿病前期）。</li>
+              <li><strong>要去哪裡看？</strong>不只家醫科診所，<strong>地區醫院、區域醫院和醫學中心</strong>都可以參加喔！（116/3/1 起需簽同意書，且不能和部分高血脂計畫重複參加。）</li>
+              <li><strong>拜託不要自己停藥！</strong>國健署計畫看的是抽血和量出來的實際數字，但已經在吃三高藥物的朋友，<strong>千萬不可以為了符合資格自己停藥</strong>，反而會讓血管受傷。</li>
+            </ul>
+          </div>
+
+          <div class="plain-grid">
+            <div class="plain-card green">
+              <strong>🫀 顧三高，也要順便看「腎功能與尿蛋白」</strong>
+              <p>心臟、腎臟和代謝問題常常是綁在一起的。下次抽血驗尿時，可以主動請醫師幫您一起看「腎絲球過濾率（腎功能分數）」和「尿液蛋白」，越早發現越容易保護好。</p>
+            </div>
+            <div class="plain-card">
+              <strong>🌱 現在發現，其實是最好的時機</strong>
+              <p>代謝症候群不是定局。只要把體重、腰圍、飲食和運動調整回來，很多人的血糖、血油和血壓都會跟著變漂亮，甚至可以退出紅燈區！</p>
+            </div>
+          </div>
         </div>
 
-        <h3>延伸視野：2026 CKM 心腎代謝症候群分期（未來整合方向）<span class="ev-tag">2026 AHA/ACC/ADA/ASN</span></h3>
-        <p>國際最新指引將代謝風險、腎臟病與心血管疾病視為同一條連續病程（CKM Syndrome）。建議代謝症候群患者主動追蹤 <strong>eGFR（腎絲球過濾率）與 UACR（尿液白蛋白肌酸酐比值）</strong>，及早攔截心腎併發症：</p>
-        <div class="table-scroll-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>CKM 分期</th>
-                <th>臨床特徵</th>
-                <th>核心管理重點</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Stage 0</strong></td>
-                <td>體重、血壓、血糖、血脂、腎功能皆正常</td>
-                <td>健康飲食、規律運動、維持理想腰圍</td>
-              </tr>
-              <tr>
-                <td><strong>Stage 1</strong></td>
-                <td>過重／肥胖、腹部脂肪過多或糖尿病前期</td>
-                <td>減重 ≥ 5%、生活處方、預防進展</td>
-              </tr>
-              <tr class="highlight-row">
-                <td><strong>Stage 2（本頁核心）</strong></td>
-                <td><strong>代謝症候群</strong>、高血壓、高 TG、第二型糖尿病、中低風險 CKD</td>
-                <td>生活處方＋篩檢 <strong>eGFR／UACR</strong>＋必要時啟動護心腎藥物</td>
-              </tr>
-              <tr>
-                <td><strong>Stage 3</strong></td>
-                <td>亞臨床心血管疾病（冠脈鈣化高分／NT-proBNP 偏高）或極高風險 CKD</td>
-                <td>強化三高控制、評估預防性心血管藥物</td>
-              </tr>
-              <tr>
-                <td><strong>Stage 4</strong></td>
-                <td>已確診臨床 CVD（心肌梗塞、中風、心衰竭、周邊動脈病）</td>
-                <td>積極次級預防與多專科整合照護</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="mode-pro">
+          <p>當腹部內臟脂肪堆積過多，會誘發慢性發炎與胰島素阻抗，同時推升<strong>血壓、血糖、三酸甘油酯</strong>並拉低<strong>好膽固醇（HDL-C）</strong>。符合台灣衛生福利部國民健康署以下 5 項指標中的 <strong>3 項以上</strong>，即屬代謝症候群：</p>
+
+          <div class="table-scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>指標項目</th>
+                  <th>異常標準（符合 1 項即計分）</th>
+                  <th>臨床與防治計畫判讀提醒</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. 腹部肥胖</strong></td>
+                  <td>腰圍：<strong>男性 ≥ 90 cm</strong>／<strong>女性 ≥ 80 cm</strong></td>
+                  <td>國健署防治計畫收案亦納入 <strong>BMI ≥ 27 kg/m²</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>2. 血壓偏高</strong></td>
+                  <td>收縮壓 ≥ 130 mmHg 或 舒張壓 ≥ 85 mmHg</td>
+                  <td>臨床診斷含已服降血壓藥者；防治計畫看檢驗數值</td>
+                </tr>
+                <tr>
+                  <td><strong>3. 空腹血糖偏高</strong></td>
+                  <td>空腹血糖 <strong>≥ 100 mg/dL</strong></td>
+                  <td>臨床診斷含已服降糖藥者；計畫另納 HbA1c 5.7%–6.4%</td>
+                </tr>
+                <tr>
+                  <td><strong>4. 空腹三酸甘油酯</strong></td>
+                  <td><strong>TG ≥ 150 mg/dL</strong></td>
+                  <td>臨床診斷含已服降 TG 藥者（需留意空腹抽血）</td>
+                </tr>
+                <tr>
+                  <td><strong>5. 好膽固醇偏低</strong></td>
+                  <td>HDL-C：<strong>男性 &lt; 40 mg/dL</strong>／<strong>女性 &lt; 50 mg/dL</strong></td>
+                  <td>高 TG 常伴隨低 HDL-C，反映胰島素阻抗</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>台灣《代謝症候群防治計畫》就醫須知（116 年版，116/1/1 生效）</strong><span class="ev-tag">衛授國字第1150661018A號</span>
+            <ul class="clean-list" style="margin-top:6px; margin-bottom:0;">
+              <li><strong>收案對象：</strong>20–69 歲成人，<strong>檢驗數值</strong>符合上述 ≥ 3 項，或糖尿病前期（HbA1c 5.7%–6.4%）。</li>
+              <li><strong>醫學中心也有參與嗎？有！</strong>自 114/9/1 啟動醫院試辦、115/1/1 正式化起，凡提供成人預防保健服務之健保特約<strong>診所、地區醫院、區域醫院與醫學中心</strong>皆可申請收案（116 年診所上限 900 人、醫院上限 1,200 人；116/3/1 起需簽署書面參與同意書；不得與「高血脂醫療給付改善方案」重複收案）。</li>
+              <li><strong>重要用藥提醒：</strong>臨床醫學診斷會把「正在服藥控制三高」計入項目，但國健署計畫自 114 年起改依<strong>實測檢驗數值</strong>收案——<strong>絕對不可為了符合收案資格而自行停藥</strong>。</li>
+            </ul>
+          </div>
+
+          <h3>延伸視野：2026 CKM 心腎代謝症候群分期（未來整合方向）<span class="ev-tag">2026 AHA/ACC/ADA/ASN</span></h3>
+          <p>國際最新指引將代謝風險、腎臟病與心血管疾病視為同一條連續病程（CKM Syndrome）。建議代謝症候群患者主動追蹤 <strong>eGFR（腎絲球過濾率）與 UACR（尿液白蛋白肌酸酐比值）</strong>，及早攔截心腎併發症：</p>
+          <div class="table-scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>CKM 分期</th>
+                  <th>臨床特徵</th>
+                  <th>核心管理重點</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Stage 0</strong></td>
+                  <td>體重、血壓、血糖、血脂、腎功能皆正常</td>
+                  <td>健康飲食、規律運動、維持理想腰圍</td>
+                </tr>
+                <tr>
+                  <td><strong>Stage 1</strong></td>
+                  <td>過重／肥胖、腹部脂肪過多或糖尿病前期</td>
+                  <td>減重 ≥ 5%、生活處方、預防進展</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>Stage 2（本頁核心）</strong></td>
+                  <td><strong>代謝症候群</strong>、高血壓、高 TG、第二型糖尿病、中低風險 CKD</td>
+                  <td>生活處方＋篩檢 <strong>eGFR／UACR</strong>＋必要時啟動護心腎藥物</td>
+                </tr>
+                <tr>
+                  <td><strong>Stage 3</strong></td>
+                  <td>亞臨床心血管疾病（冠脈鈣化高分／NT-proBNP 偏高）或極高風險 CKD</td>
+                  <td>強化三高控制、評估預防性心血管藥物</td>
+                </tr>
+                <tr>
+                  <td><strong>Stage 4</strong></td>
+                  <td>已確診臨床 CVD（心肌梗塞、中風、心衰竭、周邊動脈病）</td>
+                  <td>積極次級預防與多專科整合照護</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </article>
 
@@ -1156,9 +1416,11 @@
       <article id="sec2" class="section-card">
         <div class="section-header">
           <h2 class="section-title">② 互動檢核：我有代謝症候群嗎？（5 項指標判讀）</h2>
-          <span class="tag">即時連動列印單</span>
+          <span class="tag mode-general-inline">輸入數字馬上算</span>
+          <span class="tag mode-pro-inline">即時連動列印單</span>
         </div>
-        <p>請輸入最近一次健康檢查或門診數值（初始皆空白，輸入後自動計算並同步至 A4 列印衛教單）：</p>
+        <p class="mode-general">拿起您最近的健檢報告，把數字填進下面格子（不用全部填滿也能先看），系統會自動幫您看看中了幾項，也會同步到列印單上喔：</p>
+        <p class="mode-pro">請輸入最近一次健康檢查或門診數值（初始皆空白，輸入後自動計算並同步至 A4 列印衛教單）：</p>
 
         <div class="calc-box">
           <div class="form-grid">
@@ -1232,17 +1494,28 @@
       <article id="sec3" class="section-card">
         <div class="section-header">
           <h2 class="section-title">③ 台灣本土 10 年心血管風險計算機（雙軌設計）</h2>
-          <span class="tag">2024 TSOC Table 4</span>
+          <span class="tag mode-general-inline">看懂未來風險</span>
+          <span class="tag mode-pro-inline">2024 TSOC Table 4</span>
         </div>
-        <p>歐美風險公式（如 Framingham）在東亞族群常高估風險。本頁採用<strong>台灣本土金山社區心血管世代（TwCCCC）</strong>建立、並獲《2024 台灣心臟學會 ASCVD 初級預防指引 Table 4》收錄的點數算分模型（離線 100% 精準運算）：<span class="ev-tag">PMID: 39308649</span></p>
 
-        <div class="callout warn">
-          <strong>適用對象提醒：</strong>TwCCCC 專為<strong>「初級預防」</strong>成人（35 歲以上、尚未發生冠心病／中風、亦未確診糖尿病或慢性腎臟病者）設計。若已有心肌梗塞、中風、糖尿病或 CKD，請直接依高／極高風險與醫師討論血脂目標（參閱 <a href="dyslipidemia.html">高血脂衛教</a>）。
+        <div class="mode-general">
+          <p>用歐美人的算分公式來算台灣人常常不太準。這個工具用的是<strong>台灣自己的社區長期追蹤資料</strong>，只要填幾個健檢數字，就能估算未來 10 年內發生心臟病（冠心病）的機率。例如「5%」，意思是 <strong>100 位跟您條件差不多的台灣人中，未來 10 年大約有 5 位可能會發生</strong>。</p>
+          <div class="callout warn">
+            <strong>誰適合用？</strong>適合 <strong>35 歲以上、還沒發生過心肌梗塞或中風，也沒有糖尿病或慢性腎臟病</strong>的朋友。如果您已經有這些疾病，請直接跟醫師討論更積極的保護目標（可參考 <a href="dyslipidemia.html">高血脂衛教</a>）。
+          </div>
+        </div>
+
+        <div class="mode-pro">
+          <p>歐美風險公式（如 Framingham）在東亞族群常高估風險。本頁採用<strong>台灣本土金山社區心血管世代（TwCCCC）</strong>建立、並獲《2024 台灣心臟學會 ASCVD 初級預防指引 Table 4》收錄的點數算分模型（離線 100% 精準運算）：<span class="ev-tag">PMID: 39308649</span></p>
+          <div class="callout warn">
+            <strong>適用對象提醒：</strong>TwCCCC 專為<strong>「初級預防」</strong>成人（35 歲以上、尚未發生冠心病／中風、亦未確診糖尿病或慢性腎臟病者）設計。若已有心肌梗塞、中風、糖尿病或 CKD，請直接依高／極高風險與醫師討論血脂目標（參閱 <a href="dyslipidemia.html">高血脂衛教</a>）。
+          </div>
         </div>
 
         <div class="calc-box">
           <div style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
-            <strong>軌道一：內建 TwCCCC 10 年冠心病風險計算器</strong>（已自動帶入第 ② 章的年齡、性別、BMI、收縮壓、HDL-C，只需再補填 <strong>LDL-C</strong> 即可計算；亦可直接於下方修改）：
+            <span class="mode-general-inline"><strong>方法一：直接算出 10 年心臟病風險</strong>（會自動帶入上面填過的年齡、性別、身高體重、血壓、好膽固醇，您只要再補填<strong>「壞膽固醇 LDL」</strong>就可以了）：</span>
+            <span class="mode-pro-inline"><strong>軌道一：內建 TwCCCC 10 年冠心病風險計算器</strong>（已自動帶入第 ② 章的年齡、性別、BMI、收縮壓、HDL-C，只需再補填 <strong>LDL-C</strong> 即可計算；亦可直接於下方修改）：</span>
           </div>
           <div class="form-grid">
             <div class="input-group">
@@ -1262,49 +1535,93 @@
           </div>
         </div>
 
-        <div class="callout" style="margin-top:14px;">
-          <strong>軌道二：衛福部國健署「科學算病館（原慢性疾病風險評估平台 CDRC）」</strong><span class="ev-tag">PMID: 35162342</span>
-          <p style="margin:6px 0 6px;">若您介於 <strong>35–70 歲</strong>，想一次評估 <strong>5 大慢性病（冠心病、腦中風、高血壓、糖尿病、不良心血管事件 MACE）</strong>10 年風險，建議搭配使用國健署官方平台（因官方論文未公開基準置中常數，本頁不自行回推，確保臨床數據零誤差）：<span class="ev-tag">PMID: 40724180</span></p>
-          <p style="margin:0;">官方網址：<strong><code>cdrc.hpa.gov.tw</code></strong>（可直接填入健檢報告或連結健康存摺試算）</p>
+        <div class="mode-general">
+          <div class="callout" style="margin-top:14px;">
+            <strong>方法二：想一次看 5 種慢性病風險？可到國健署「科學算病館」</strong>
+            <p style="margin:6px 0 6px;">如果您介於 <strong>35–70 歲</strong>，想知道未來 10 年得到<strong>冠心病、腦中風、高血壓、糖尿病、心血管事件</strong>的風險，可以到政府免費網站試算，還能直接帶入健康存摺的資料喔！</p>
+            <p style="margin:0;">官方網址：<strong><code>cdrc.hpa.gov.tw</code></strong></p>
+          </div>
+
+          <div class="table-scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>算出來的風險</th>
+                  <th>白話意思（100 人中約有幾位）</th>
+                  <th>建議怎麼做</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>低風險（1–14 分）</strong></td>
+                  <td>10 年內不到 3 位（&lt; 3%）</td>
+                  <td>維持健康飲食運動，壞膽固醇目標通常 &lt; 130 或 &lt; 160</td>
+                </tr>
+                <tr>
+                  <td><strong>稍微偏高（15–17 分）</strong></td>
+                  <td>10 年內約 3–6 位（3%–7%）</td>
+                  <td>開始認真減腰圍與控飲食，壞膽固醇目標 &lt; 130</td>
+                </tr>
+                <tr>
+                  <td><strong>中度風險（18–19 分）</strong></td>
+                  <td>10 年內約 7–10 位（&gt; 7%–10%）</td>
+                  <td>和醫師討論是否需要加強控制或吃保護藥，目標 &lt; 115</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>高風險（20–24 分）</strong></td>
+                  <td>10 年內超過 10 位（&gt; 10%）</td>
+                  <td>要積極跟醫師合作護心，壞膽固醇目標通常 &lt; 100</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="table-scroll-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>TwCCCC 總分</th>
-                <th>10 年冠心病風險</th>
-                <th>2024 TSOC 風險分級</th>
-                <th>初級預防 LDL-C 目標參考</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1–14 分</td>
-                <td>&lt; 3%（最低 0.1%～2.5%）</td>
-                <td>低風險（Low）</td>
-                <td>&lt; 130 或 &lt; 160 mg/dL（視風險因子數）</td>
-              </tr>
-              <tr>
-                <td>15–17 分</td>
-                <td>3%–7%（3.3%～5.8%）</td>
-                <td>邊緣風險（Borderline）</td>
-                <td>&lt; 130 mg/dL</td>
-              </tr>
-              <tr>
-                <td>18–19 分</td>
-                <td>&gt; 7%–10%（7.6%～9.9%）</td>
-                <td>中度風險（Intermediate）</td>
-                <td>&lt; 115 mg/dL</td>
-              </tr>
-              <tr class="highlight-row">
-                <td>20–24 分</td>
-                <td>&gt; 10%（12.9%～34.9%）</td>
-                <td>高風險（High）</td>
-                <td>&lt; 100 mg/dL</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="mode-pro">
+          <div class="callout" style="margin-top:14px;">
+            <strong>軌道二：衛福部國健署「科學算病館（原慢性疾病風險評估平台 CDRC）」</strong><span class="ev-tag">PMID: 35162342</span>
+            <p style="margin:6px 0 6px;">若您介於 <strong>35–70 歲</strong>，想一次評估 <strong>5 大慢性病（冠心病、腦中風、高血壓、糖尿病、不良心血管事件 MACE）</strong>10 年風險，建議搭配使用國健署官方平台（因官方論文未公開基準置中常數，本頁不自行回推，確保臨床數據零誤差）：<span class="ev-tag">PMID: 40724180</span></p>
+            <p style="margin:0;">官方網址：<strong><code>cdrc.hpa.gov.tw</code></strong>（可直接填入健檢報告或連結健康存摺試算）</p>
+          </div>
+
+          <div class="table-scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>TwCCCC 總分</th>
+                  <th>10 年冠心病風險</th>
+                  <th>2024 TSOC 風險分級</th>
+                  <th>初級預防 LDL-C 目標參考</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1–14 分</td>
+                  <td>&lt; 3%（最低 0.1%～2.5%）</td>
+                  <td>低風險（Low）</td>
+                  <td>&lt; 130 或 &lt; 160 mg/dL（視風險因子數）</td>
+                </tr>
+                <tr>
+                  <td>15–17 分</td>
+                  <td>3%–7%（3.3%～5.8%）</td>
+                  <td>邊緣風險（Borderline）</td>
+                  <td>&lt; 130 mg/dL</td>
+                </tr>
+                <tr>
+                  <td>18–19 分</td>
+                  <td>&gt; 7%–10%（7.6%～9.9%）</td>
+                  <td>中度風險（Intermediate）</td>
+                  <td>&lt; 115 mg/dL</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>20–24 分</td>
+                  <td>&gt; 10%（12.9%～34.9%）</td>
+                  <td>高風險（High）</td>
+                  <td>&lt; 100 mg/dL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </article>
 
@@ -1312,51 +1629,59 @@
       <article id="sec4" class="section-card lifestyle-focus">
         <div class="section-header">
           <h2 class="section-title">④ ★ 非藥物治療核心：生活處方與優先目標</h2>
-          <span class="tag lifestyle">第一線核心處方</span>
+          <span class="tag lifestyle mode-general-inline">不用吃藥的第一步</span>
+          <span class="tag lifestyle mode-pro-inline">第一線核心處方</span>
         </div>
-        <p>大型隨機對照試驗（DPP）證實：<strong>減重約 7% 搭配規律運動</strong>，可讓新發代謝症候群風險降低 <strong>41%</strong>（優於 Metformin 的 17%，<em>p</em> &lt; 0.001）。<span class="ev-tag green">DPP RCT</span> 請與醫師討論並勾選未來 3 個月想優先落實的 2–3 項行動（勾選後即時同步至 A4 列印單）：</p>
+        <p class="mode-general">大型研究證實：<strong>只要慢慢瘦下體重的 5–10%（例如 70 公斤瘦 3.5–7 公斤）再搭配規律快走，改善代謝症候群的效果甚至比單吃藥物還強！</strong>不用一次全部做到，先跟醫師挑出未來 3 個月最願意試試看的 2–3 項打勾（會自動印在衛教單上）：</p>
+        <p class="mode-pro">大型隨機對照試驗（DPP）證實：<strong>減重約 7% 搭配規律運動</strong>，可讓新發代謝症候群風險降低 <strong>41%</strong>（優於 Metformin 的 17%，<em>p</em> &lt; 0.001）。<span class="ev-tag green">DPP RCT</span> 請與醫師討論並勾選未來 3 個月想優先落實的 2–3 項行動（勾選後即時同步至 A4 列印單）：</p>
 
         <div class="goal-grid">
           <label class="goal-card">
             <input type="checkbox" id="goalWt" />
             <div>
               <strong>1. 溫和減重 5–10%</strong>
-              <span>每日製造 500–750 kcal 熱量赤字，優先減少內臟脂肪與腰圍。（2026 CKM 指引）</span>
+              <span class="mode-general-inline">每天少吃一點熱量，先幫肚子消油減腰圍，不用挨餓喔。</span>
+              <span class="mode-pro-inline">每日製造 500–750 kcal 熱量赤字，優先減少內臟脂肪與腰圍。（2026 CKM 指引）</span>
             </div>
           </label>
           <label class="goal-card">
             <input type="checkbox" id="goalDiet" />
             <div>
-              <strong>2. 地中海／得舒／TEA 飲食</strong>
-              <span>全穀豆魚蔬果、好油、每日鈉 ≤ 2,400 mg、戒含糖飲與手搖飲。（PREDIMED／DASH4D）</span>
+              <strong>2. 吃對好飲食・戒含糖飲</strong>
+              <span class="mode-general-inline">多吃青菜、豆魚和糙米，煮菜少鹽、改喝白開水或無糖茶。</span>
+              <span class="mode-pro-inline">全穀豆魚蔬果、好油、每日鈉 ≤ 2,400 mg、戒含糖飲與手搖飲。（PREDIMED／DASH4D）</span>
             </div>
           </label>
           <label class="goal-card">
             <input type="checkbox" id="goalEx" />
             <div>
-              <strong>3. 每週 ≥ 150 分有氧＋2 天肌力</strong>
-              <span>中等強度快走為主、不連續超過 2 天不動；每坐 30 分鐘起身走 2–3 分鐘。（WHO／ACSM）</span>
+              <strong>3. 每週快走 150 分＋2 天肌力</strong>
+              <span class="mode-general-inline">微喘能講話就好，別連休超過 2 天；坐半小時就起身走走。</span>
+              <span class="mode-pro-inline">中等強度快走為主、不連續超過 2 天不動；每坐 30 分鐘起身走 2–3 分鐘。（WHO／ACSM）</span>
             </div>
           </label>
           <label class="goal-card">
             <input type="checkbox" id="goalSmoke" />
             <div>
-              <strong>4. 戒菸與限制飲酒</strong>
-              <span>菸品直接加速動脈硬化並拉低 HDL-C；酒精升高血壓與 TG。</span>
+              <strong>4. 戒菸與少喝酒</strong>
+              <span class="mode-general-inline">抽菸會傷血管又減少血管清道夫，喝酒容易讓血壓和血油飆高。</span>
+              <span class="mode-pro-inline">菸品直接加速動脈硬化並拉低 HDL-C；酒精升高血壓與 TG。</span>
             </div>
           </label>
           <label class="goal-card">
             <input type="checkbox" id="goalSleep" />
             <div>
-              <strong>5. 規律睡眠 7–8 小時與壓力管理</strong>
-              <span>打呼嚴重或白天嗜睡需篩檢睡眠呼吸中止症（OSA）。</span>
+              <strong>5. 睡飽 7–8 小時與放鬆</strong>
+              <span class="mode-general-inline">睡覺會很大聲打呼或白天常愛睏，記得告訴醫師檢查一下。</span>
+              <span class="mode-pro-inline">打呼嚴重或白天嗜睡需篩檢睡眠呼吸中止症（OSA）。</span>
             </div>
           </label>
           <label class="goal-card">
             <input type="checkbox" id="goalTrack" />
             <div>
-              <strong>6. 居家監測與定期抽血</strong>
-              <span>722 量血壓、每月量腰圍；每 3–6 個月追蹤血糖、血脂與腎功能（eGFR／UACR）。</span>
+              <strong>6. 定期量測與抽血護腎</strong>
+              <span class="mode-general-inline">在家量血壓、每月量腰圍；每 3–6 個月驗血糖、血脂和腎功能。</span>
+              <span class="mode-pro-inline">722 量血壓、每月量腰圍；每 3–6 個月追蹤血糖、血脂與腎功能（eGFR／UACR）。</span>
             </div>
           </label>
         </div>
@@ -1365,19 +1690,23 @@
         <div class="link-grid">
           <a class="mod-card green-card" href="metabolic-syndrome-diet.html">
             <strong>🥗 詳細飲食指導 →</strong>
-            <span>熱量與 211 試算、地中海／DASH4D／TEA 實證、外食替換與 16:8 迷思破解</span>
+            <span class="mode-general-inline">怎麼算每天吃多少、211 餐盤、外食怎麼點、水果與斷食常見問題</span>
+            <span class="mode-pro-inline">熱量與 211 試算、地中海／DASH4D／TEA 實證、外食替換與 16:8 迷思破解</span>
           </a>
           <a class="mod-card green-card" href="metabolic-syndrome-exercise.html">
             <strong>🏃 詳細運動處方 →</strong>
-            <span>目標心率與 β 阻斷劑 RPE 換算、只能選 1 項運動怎麼挑、7 天追蹤表</span>
+            <span class="mode-general-inline">只能選 1 種運動怎麼挑、微喘怎麼抓、居家肌力與 7 天打卡表</span>
+            <span class="mode-pro-inline">目標心率與 β 阻斷劑 RPE 換算、只能選 1 項運動怎麼挑、7 天追蹤表</span>
           </a>
           <a class="mod-card" href="metabolic-syndrome-supplements.html">
             <strong>🌿 保健食品實證指南 →</strong>
-            <span>小綠人辨識、10 大成分紅綠燈、紅麴／魚油風險與用藥交互作用檢查</span>
+            <span class="mode-general-inline">怎麼看小綠人、哪些值得買、紅麴魚油注意事項、與吃藥有沒有衝突</span>
+            <span class="mode-pro-inline">小綠人辨識、10 大成分紅綠燈、紅麴／魚油風險與用藥交互作用檢查</span>
           </a>
           <a class="mod-card" href="smoking-cessation.html">
             <strong>🚭 戒菸攻略衛教 →</strong>
-            <span>二代戒菸藥物、NRT 劑型選擇與提升成功率 4D 策略</span>
+            <span class="mode-general-inline">政府補助戒菸藥物怎麼選、菸癮來時怎麼度過</span>
+            <span class="mode-pro-inline">二代戒菸藥物、NRT 劑型選擇與提升成功率 4D 策略</span>
           </a>
         </div>
       </article>
@@ -1386,51 +1715,105 @@
       <article id="sec5" class="section-card">
         <div class="section-header">
           <h2 class="section-title">⑤ 藥物治療策略、分病衛教串連與紅旗警訊</h2>
-          <span class="tag">藥物與安全</span>
-        </div>
-        <p><strong>重要觀念：代謝症候群沒有單一「特效丸」。</strong>若生活處方執行 3–6 個月後仍未達標，或本身屬於高心血管風險／CKM 進階分期，醫師會針對個別異常與心腎保護啟動實證處方藥：</p>
-
-        <div class="table-scroll-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>治療目標</th>
-                <th>常見實證藥物類別</th>
-                <th>關鍵用藥安全／延伸閱讀</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>血壓控制</strong></td>
-                <td>ACEi／ARB、CCB、Thiazide-like 利尿劑</td>
-                <td>不可自行停藥；建議定期追蹤腎功能與電解質 → <a href="hypertension.html">高血壓衛教</a></td>
-              </tr>
-              <tr>
-                <td><strong>血脂與降低 ASCVD 風險</strong></td>
-                <td>Statin（核心第一線）、Ezetimibe；高 TG 族群評估純 EPA（Icosapent ethyl）／Fibrate</td>
-                <td>若肌肉痠痛勿擅停，應回診評估換藥或非 Statin 選項 → <a href="dyslipidemia.html">高血脂衛教</a>・<a href="dyslipidemia-meds-sdm.html">進階藥物 SDM</a></td>
-              </tr>
-              <tr>
-                <td><strong>血糖與心腎器官保護</strong></td>
-                <td>Metformin（ADA 2026 高風險預防：25–59 歲且 BMI ≥ 35、FPG ≥ 110、HbA1c ≥ 6.0% 或 GDM 史）；合併 CKM 第 2–4 期／CKD／心衰竭者優先考量 SGLT2i、GLP-1 RA（特定族群評估 Finerenone）</td>
-                <td>純 MetS 用 Metformin 屬仿單外／自費，長期須追 <strong>B12</strong>、eGFR &lt; 30 禁用；SGLT2i 留意生病日暫停 → <a href="diabetes.html">糖尿病衛教</a>・<a href="ckd-meds-sdm.html">護腎藥物 SDM</a></td>
-              </tr>
-              <tr>
-                <td><strong>減重與內臟脂肪</strong></td>
-                <td>GLP-1／GIP 腸泌素（Tirzepatide：SURMOUNT-1 三年糖尿病風險降 <strong>93%</strong>；Semaglutide：SELECT 無糖尿病 CVD 患者 MACE 降 <strong>20%</strong>），多為自費</td>
-                <td>須搭配蛋白質與阻力訓練防肌少 → <a href="obesity-sdm.html">肥胖藥物 SDM</a>・<a href="glp1-guide.html">GLP-1 指南</a></td>
-              </tr>
-              <tr>
-                <td><strong>代謝相關脂肪肝</strong></td>
-                <td>優先減重 5–10% 與控制共病；定期追蹤 FIB-4 與超音波</td>
-                <td>避免酒精與含糖飲 → <a href="masld.html">脂肪肝 (MASLD) 衛教</a></td>
-              </tr>
-            </tbody>
-          </table>
+          <span class="tag mode-general-inline">保護血管的幫手</span>
+          <span class="tag mode-pro-inline">藥物與安全</span>
         </div>
 
-        <div class="callout" style="margin-top:12px;">
-          <strong>💊 處方藥 vs 保健食品怎麼分？</strong>若想比較 <strong>Metformin、GLP-1、SGLT2i、Statin</strong> 與常見保健品（魚油、小檗鹼、紅麴等）的實證差異與交互作用，請見延伸專篇 → <a href="metabolic-syndrome-supplements.html">保健食品與處方藥物指引對照</a>。
+        <div class="mode-general">
+          <div class="analogy-box">
+            <strong>☂️ 吃藥不是失敗，而是幫血管「撐保護傘」</strong><br />
+            代謝症候群沒有一顆「吃下去就全好」的神藥。如果飲食和運動認真做了 3–6 個月還是沒達標，或本身心臟、腎臟風險比較高，醫師會幫您搭配最適合的保護藥物，降低中風、心肌梗塞或洗腎的機會。
+          </div>
+
+          <div class="table-scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>想保護什麼？</th>
+                  <th>醫師常用的保護藥（白話介紹）</th>
+                  <th>安全提醒／延伸閱讀</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>血壓控制</strong></td>
+                  <td>各種降血壓處方藥（幫血管放鬆、減輕心臟負擔）</td>
+                  <td>血壓正常也<strong>不可自己停藥</strong>，要定期追蹤腎功能和電解質 → <a href="hypertension.html">高血壓衛教</a></td>
+                </tr>
+                <tr>
+                  <td><strong>膽固醇與保護心血管</strong></td>
+                  <td>降膽固醇主力藥（史他汀類）或搭配減少吸收的口服藥；血油很高時醫師會另外評估</td>
+                  <td>如果覺得肌肉異常痠痛，不要自己停藥，回診告訴醫師評估換藥 → <a href="dyslipidemia.html">高血脂衛教</a>・<a href="dyslipidemia-meds-sdm.html">進階藥物 SDM</a></td>
+                </tr>
+                <tr>
+                  <td><strong>血糖與保護心臟、腎臟</strong></td>
+                  <td>控糖基礎藥（Metformin，符合高風險條件且尚未確診糖尿病者，醫師有時會評估預防使用）；合併腎臟病、心衰竭或高風險者，常會加上能排糖護心腎的處方藥</td>
+                  <td>單純代謝症候群用 Metformin 在台灣屬自費／仿單外；長期吃記得追蹤<strong>維生素 B12</strong>、腎功能太差不可吃。發燒拉肚子脫水時有些護腎藥要先問醫師暫停 → <a href="diabetes.html">糖尿病衛教</a>・<a href="ckd-meds-sdm.html">護腎藥物 SDM</a></td>
+                </tr>
+                <tr>
+                  <td><strong>減重與消減內臟脂肪</strong></td>
+                  <td>腸泌素針劑（俗稱瘦瘦針，台灣多為自費），研究顯示能明顯減重並降低未來糖尿病與心臟病風險</td>
+                  <td>打針期間要<strong>吃夠蛋白質＋做肌力運動</strong>，才不會瘦到肌肉 → <a href="obesity-sdm.html">肥胖藥物 SDM</a>・<a href="glp1-guide.html">GLP-1 指南</a></td>
+                </tr>
+                <tr>
+                  <td><strong>脂肪肝</strong></td>
+                  <td>目前最重要的是減重 5–10%、控好三高，定期追蹤肝臟檢查與超音波</td>
+                  <td>少喝酒、少喝手搖含糖飲料最護肝 → <a href="masld.html">脂肪肝 (MASLD) 衛教</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout" style="margin-top:12px;">
+            <strong>💊 保健食品可以取代醫師開的藥嗎？</strong>不行喔！想看魚油、紅麴、小檗鹼和處方藥差在哪裡、會不會衝突，請看這裡 → <a href="metabolic-syndrome-supplements.html">保健食品與處方藥物白話對照</a>。
+          </div>
+        </div>
+
+        <div class="mode-pro">
+          <p><strong>重要觀念：代謝症候群沒有單一「特效丸」。</strong>若生活處方執行 3–6 個月後仍未達標，或本身屬於高心血管風險／CKM 進階分期，醫師會針對個別異常與心腎保護啟動實證處方藥：</p>
+
+          <div class="table-scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>治療目標</th>
+                  <th>常見實證藥物類別</th>
+                  <th>關鍵用藥安全／延伸閱讀</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>血壓控制</strong></td>
+                  <td>ACEi／ARB、CCB、Thiazide-like 利尿劑</td>
+                  <td>不可自行停藥；建議定期追蹤腎功能與電解質 → <a href="hypertension.html">高血壓衛教</a></td>
+                </tr>
+                <tr>
+                  <td><strong>血脂與降低 ASCVD 風險</strong></td>
+                  <td>Statin（核心第一線）、Ezetimibe；高 TG 族群評估純 EPA（Icosapent ethyl）／Fibrate</td>
+                  <td>若肌肉痠痛勿擅停，應回診評估換藥或非 Statin 選項 → <a href="dyslipidemia.html">高血脂衛教</a>・<a href="dyslipidemia-meds-sdm.html">進階藥物 SDM</a></td>
+                </tr>
+                <tr>
+                  <td><strong>血糖與心腎器官保護</strong></td>
+                  <td>Metformin（ADA 2026 高風險預防：25–59 歲且 BMI ≥ 35、FPG ≥ 110、HbA1c ≥ 6.0% 或 GDM 史）；合併 CKM 第 2–4 期／CKD／心衰竭者優先考量 SGLT2i、GLP-1 RA（特定族群評估 Finerenone）</td>
+                  <td>純 MetS 用 Metformin 屬仿單外／自費，長期須追 <strong>B12</strong>、eGFR &lt; 30 禁用；SGLT2i 留意生病日暫停 → <a href="diabetes.html">糖尿病衛教</a>・<a href="ckd-meds-sdm.html">護腎藥物 SDM</a></td>
+                </tr>
+                <tr>
+                  <td><strong>減重與內臟脂肪</strong></td>
+                  <td>GLP-1／GIP 腸泌素（Tirzepatide：SURMOUNT-1 三年糖尿病風險降 <strong>93%</strong>；Semaglutide：SELECT 無糖尿病 CVD 患者 MACE 降 <strong>20%</strong>），多為自費</td>
+                  <td>須搭配蛋白質與阻力訓練防肌少 → <a href="obesity-sdm.html">肥胖藥物 SDM</a>・<a href="glp1-guide.html">GLP-1 指南</a></td>
+                </tr>
+                <tr>
+                  <td><strong>代謝相關脂肪肝</strong></td>
+                  <td>優先減重 5–10% 與控制共病；定期追蹤 FIB-4 與超音波</td>
+                  <td>避免酒精與含糖飲 → <a href="masld.html">脂肪肝 (MASLD) 衛教</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout" style="margin-top:12px;">
+            <strong>💊 處方藥 vs 保健食品怎麼分？</strong>若想比較 <strong>Metformin、GLP-1、SGLT2i、Statin</strong> 與常見保健品（魚油、小檗鹼、紅麴等）的實證差異與交互作用，請見延伸專篇 → <a href="metabolic-syndrome-supplements.html">保健食品與處方藥物指引對照</a>。
+          </div>
         </div>
 
         <div class="callout danger">
@@ -1448,23 +1831,30 @@
       <!-- 參考文獻 -->
       <section id="sec-refs" class="section-card" aria-label="實證文獻與指引出處">
         <div class="section-header">
-          <h2 class="section-title">📚 實證文獻與指引出處（References）</h2>
-          <span class="tag">PubMed 與官方指引查證</span>
+          <h2 class="section-title">📚 實證文獻與指引出處<span class="mode-pro-inline">（References）</span></h2>
+          <span class="tag mode-general-inline">資料來源</span>
+          <span class="tag mode-pro-inline">PubMed 與官方指引查證</span>
         </div>
-        <ol class="ref-list">
-          <li>衛生福利部國民健康署. 116 年全民健康保險代謝症候群防治計畫（115 年 11 月 5 日衛授國字第 1150661018A 號公告，116 年 1 月 1 日生效）及《醫院推動代謝症候群防治試辦計畫》正式化規範.（國內官方公告）</li>
-          <li>Chao TH, et al. 2024 Guidelines of the Taiwan Society of Cardiology on the Primary Prevention of Atherosclerotic Cardiovascular Disease - Part I. <em>Acta Cardiol Sin</em>. 2024;40(5):479-543. PMID: 39308649.</li>
-          <li>Chien KL, Hsu HC, Su TC, Chang WT, Chen PC, Sung FC, et al. Constructing a point-based prediction model for the risk of coronary artery disease in a Chinese community: a report from a cohort study in Taiwan. <em>Int J Cardiol</em>. 2012;157(2):263-268. doi:10.1016/j.ijcard.2012.03.017.</li>
-          <li>Chang HY, Fang HL, Huang CY, et al. Developing and Validating Risk Scores for Predicting Major Cardiovascular Events Using Population Surveys Linked with Electronic Health Insurance Records. <em>Int J Environ Res Public Health</em>. 2022;19(3):1319. doi:10.3390/ijerph19031319. PMID: 35162342.</li>
-          <li>衛生福利部國民健康署. 科學算病館（原慢性疾病風險評估平台 CDRC）：<code>cdrc.hpa.gov.tw</code>（註：論文未公開基準置中常數，參閱 <em>Int J Environ Res Public Health</em>. 2025 method comment, PMID: 40724180）。</li>
-          <li>Ndumele CE, et al. 2026 AHA/ACC/ADA/ASN Guideline for the Prevention, Detection, Evaluation, and Management of Cardiovascular-Kidney-Metabolic Syndrome. <em>Circulation</em>. 2026;154(4):e50-e158. doi:10.1161/CIR.0000000000001453. PMID: 42263157.</li>
-          <li>Orchard TJ, Temprosa M, Goldberg R, et al. The effect of metformin and intensive lifestyle intervention on the metabolic syndrome: the Diabetes Prevention Program randomized trial. <em>Ann Intern Med</em>. 2005;142(8):611-619. PMID: 15838067.</li>
-          <li>American Diabetes Association Professional Practice Committee. 3. Prevention or Delay of Diabetes and Associated Comorbidities: Standards of Care in Diabetes—2026. <em>Diabetes Care</em>. 2026;49(Suppl 1):S50. PMID: 41358891. (PMC12690170).</li>
-          <li>Rosenzweig JL, Bakris GL, Berglund LF, et al. Primary Prevention of ASCVD and T2DM in Patients at Metabolic Risk: An Endocrine Society Clinical Practice Guideline. <em>J Clin Endocrinol Metab</em>. 2019;104(9):3939-3985. doi:10.1210/jc.2019-01338. PMID: 31365087.</li>
-          <li>Jastreboff AM, et al. Tirzepatide for Obesity Treatment and Diabetes Prevention (SURMOUNT-1 3-Year Extension). <em>N Engl J Med</em>. 2025. PMID: 39536238.</li>
-          <li>Lincoff AM, et al. Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes (SELECT). <em>N Engl J Med</em>. 2023. doi:10.1056/NEJMoa2307563. PMID: 37952131.</li>
-          <li>衛生福利部中央健康保險署. 《全民健康保險藥物給付項目及支付標準》第 5.1 節降血糖藥物給付規定暨 TFDA 藥品仿單（Metformin 僅核准第 2 型糖尿病，eGFR &lt; 30 禁用）.（國內官方規範）</li>
-        </ol>
+        <div class="mode-general">
+          <p style="margin-bottom:4px;">本衛教單內容依據<strong>衛福部國民健康署</strong>、<strong>健保署</strong>、<strong>台灣心臟學會</strong>與國際糖尿病、心血管及腎臟權威指引編寫，並配合台灣臨床習慣整理成好懂版本。</p>
+          <button type="button" class="mode-switch-cta" data-mode-btn="pro">👉 切換至專業實證版查看完整醫學文獻（12 篇）</button>
+        </div>
+        <div class="mode-pro">
+          <ol class="ref-list">
+            <li>衛生福利部國民健康署. 116 年全民健康保險代謝症候群防治計畫（115 年 11 月 5 日衛授國字第 1150661018A 號公告，116 年 1 月 1 日生效）及《醫院推動代謝症候群防治試辦計畫》正式化規範.（國內官方公告）</li>
+            <li>Chao TH, et al. 2024 Guidelines of the Taiwan Society of Cardiology on the Primary Prevention of Atherosclerotic Cardiovascular Disease - Part I. <em>Acta Cardiol Sin</em>. 2024;40(5):479-543. PMID: 39308649.</li>
+            <li>Chien KL, Hsu HC, Su TC, Chang WT, Chen PC, Sung FC, et al. Constructing a point-based prediction model for the risk of coronary artery disease in a Chinese community: a report from a cohort study in Taiwan. <em>Int J Cardiol</em>. 2012;157(2):263-268. doi:10.1016/j.ijcard.2012.03.017.</li>
+            <li>Chang HY, Fang HL, Huang CY, et al. Developing and Validating Risk Scores for Predicting Major Cardiovascular Events Using Population Surveys Linked with Electronic Health Insurance Records. <em>Int J Environ Res Public Health</em>. 2022;19(3):1319. doi:10.3390/ijerph19031319. PMID: 35162342.</li>
+            <li>衛生福利部國民健康署. 科學算病館（原慢性疾病風險評估平台 CDRC）：<code>cdrc.hpa.gov.tw</code>（註：論文未公開基準置中常數，參閱 <em>Int J Environ Res Public Health</em>. 2025 method comment, PMID: 40724180）。</li>
+            <li>Ndumele CE, et al. 2026 AHA/ACC/ADA/ASN Guideline for the Prevention, Detection, Evaluation, and Management of Cardiovascular-Kidney-Metabolic Syndrome. <em>Circulation</em>. 2026;154(4):e50-e158. doi:10.1161/CIR.0000000000001453. PMID: 42263157.</li>
+            <li>Orchard TJ, Temprosa M, Goldberg R, et al. The effect of metformin and intensive lifestyle intervention on the metabolic syndrome: the Diabetes Prevention Program randomized trial. <em>Ann Intern Med</em>. 2005;142(8):611-619. PMID: 15838067.</li>
+            <li>American Diabetes Association Professional Practice Committee. 3. Prevention or Delay of Diabetes and Associated Comorbidities: Standards of Care in Diabetes—2026. <em>Diabetes Care</em>. 2026;49(Suppl 1):S50. PMID: 41358891. (PMC12690170).</li>
+            <li>Rosenzweig JL, Bakris GL, Berglund LF, et al. Primary Prevention of ASCVD and T2DM in Patients at Metabolic Risk: An Endocrine Society Clinical Practice Guideline. <em>J Clin Endocrinol Metab</em>. 2019;104(9):3939-3985. doi:10.1210/jc.2019-01338. PMID: 31365087.</li>
+            <li>Jastreboff AM, et al. Tirzepatide for Obesity Treatment and Diabetes Prevention (SURMOUNT-1 3-Year Extension). <em>N Engl J Med</em>. 2025. PMID: 39536238.</li>
+            <li>Lincoff AM, et al. Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes (SELECT). <em>N Engl J Med</em>. 2023. doi:10.1056/NEJMoa2307563. PMID: 37952131.</li>
+            <li>衛生福利部中央健康保險署. 《全民健康保險藥物給付項目及支付標準》第 5.1 節降血糖藥物給付規定暨 TFDA 藥品仿單（Metformin 僅核准第 2 型糖尿病，eGFR &lt; 30 禁用）.（國內官方規範）</li>
+          </ol>
+        </div>
       </section>
 
       <footer class="site-footer">
@@ -1795,21 +2185,29 @@
       const twcDesc = document.getElementById("twcResultDesc");
       const twcBd = document.getElementById("twcBreakdown");
 
+      const isProMode = document.body.dataset.mode === "pro";
+
       if (age !== null && sex !== null && bmi !== null && sbp !== null && ldl !== null && hdl !== null) {
         if (age < 35) {
           twcPanel.className = "result-panel warn";
           twcTitle.textContent = "年齡未滿 35 歲，TwCCCC 模型不適用";
-          twcDesc.textContent = "此風險模型係針對 35 歲以上台灣成人建立；年輕族群建議專注於控制腰圍、血壓、血糖與生活處方。";
+          twcDesc.textContent = isProMode
+            ? "此風險模型係針對 35 歲以上台灣成人建立；年輕族群建議專注於控制腰圍、血壓、血糖與生活處方。"
+            : "這個計算方式是給 35 歲以上的人用的；年輕朋友只要先把腰圍、血壓、血糖和飲食運動顧好就很棒囉！";
           twcBd.innerHTML = "";
           document.getElementById("ps-twc-badge").textContent = "不適用 (<35歲)";
           document.getElementById("ps-twc-summary").innerHTML = "年齡未滿 35 歲，TwCCCC 初級預防模型不適用；請著重生活型態與血壓／血糖控制。";
         } else {
           const r = calcTwcccc(age, sex, bmi, sbp, ldl, hdl);
           twcPanel.className = `result-panel ${r.cls}`;
-          twcTitle.textContent = `總分 ${r.total} 分｜10 年冠心病風險約 ${r.risk.toFixed(1)}%（${r.tier}）`;
-          twcDesc.innerHTML = `2024 TSOC 初級預防建議 LDL-C 目標：<strong>${r.target}</strong>` +
-            (r.total <= 3 ? "（註：總分 ≤3 分皆估約 0.1%）" : (r.total >= 24 ? "（註：總分 ≥24 分估約 ≥34.9%）" : "")) +
-            "。若已確診 CVD／糖尿病／CKD，須改採高風險以上目標。";
+          twcTitle.textContent = isProMode
+            ? `總分 ${r.total} 分｜10 年冠心病風險約 ${r.risk.toFixed(1)}%（${r.tier}）`
+            : `總分 ${r.total} 分｜10 年心臟病風險約 ${r.risk.toFixed(1)}%（${r.tier}）`;
+          twcDesc.innerHTML = (isProMode
+            ? `2024 TSOC 初級預防建議 LDL-C 目標：<strong>${r.target}</strong>` +
+              (r.total <= 3 ? "（註：總分 ≤3 分皆估約 0.1%）" : (r.total >= 24 ? "（註：總分 ≥24 分估約 ≥34.9%）" : "")) +
+              "。若已確診 CVD／糖尿病／CKD，須改採高風險以上目標。"
+            : `意思是 100 位跟您條件相近的人中，未來 10 年約有 <strong>${r.risk.toFixed(1)} 位</strong>可能發生心臟病。建議壞膽固醇目標：<strong>${r.target}</strong>。若已經有心血管疾病、糖尿病或腎臟病，目標要更嚴格，請直接問醫師喔！`);
           twcBd.innerHTML = [
             `<div class="bd-cell">年齡：<strong>+${r.agePts}</strong> 分</div>`,
             `<div class="bd-cell">性別：<strong>+${r.sexPts}</strong> 分</div>`,
@@ -1825,7 +2223,9 @@
       } else {
         twcPanel.className = "result-panel";
         twcTitle.textContent = "待補齊 6 項資料：年齡、性別、BMI、收縮壓、LDL-C、HDL-C";
-        twcDesc.textContent = "完成後顯示台灣族群 10 年冠心病風險百分比、2024 TSOC 風險分級與建議 LDL-C 控制目標。";
+        twcDesc.textContent = isProMode
+          ? "完成後顯示台灣族群 10 年冠心病風險百分比、2024 TSOC 風險分級與建議 LDL-C 控制目標。"
+          : "填滿這 6 項後，馬上告訴您未來 10 年心臟病的估計機率與壞膽固醇目標！";
         twcBd.innerHTML = "";
         document.getElementById("ps-twc-badge").textContent = "總分：___ 分";
         document.getElementById("ps-twc-summary").innerHTML =
@@ -1888,13 +2288,59 @@
       }, { passive: true });
     }
 
+    const MODE_STORAGE_KEY = "mets_edu_mode";
+
+    function setEduMode(mode, persist) {
+      const m = mode === "pro" ? "pro" : "general";
+      document.body.dataset.mode = m;
+      document.querySelectorAll("[data-mode-btn]").forEach((btn) => {
+        const isActive = btn.dataset.modeBtn === m;
+        btn.classList.toggle("active", isActive);
+        if (btn.hasAttribute("aria-pressed")) {
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        }
+      });
+      const mobileBtn = document.getElementById("btnModeMobile");
+      if (mobileBtn) {
+        mobileBtn.textContent = m === "pro" ? "📖 切換一般版" : "🩺 切換專業版";
+      }
+      if (persist) {
+        try { sessionStorage.setItem(MODE_STORAGE_KEY, m); } catch (e) {}
+      }
+      updateAll();
+    }
+
+    function initEduMode() {
+      let initial = "general";
+      try {
+        const qp = new URLSearchParams(window.location.search).get("mode");
+        if (qp === "pro" || qp === "general") {
+          initial = qp;
+          sessionStorage.setItem(MODE_STORAGE_KEY, qp);
+        } else {
+          const saved = sessionStorage.getItem(MODE_STORAGE_KEY);
+          if (saved === "pro" || saved === "general") initial = saved;
+        }
+      } catch (e) {}
+      document.querySelectorAll("[data-mode-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => setEduMode(btn.dataset.modeBtn, true));
+      });
+      const mobileBtn = document.getElementById("btnModeMobile");
+      if (mobileBtn) {
+        mobileBtn.addEventListener("click", () => {
+          setEduMode(document.body.dataset.mode === "pro" ? "general" : "pro", true);
+        });
+      }
+      setEduMode(initial, false);
+    }
+
     document.querySelectorAll("input, select").forEach((el) => {
       el.addEventListener("input", updateAll);
       el.addEventListener("change", updateAll);
     });
     document.getElementById("btnResetMets").addEventListener("click", resetAll);
 
-    updateAll();
+    initEduMode();
     initScrollSpy();
   </script>
 </body>
