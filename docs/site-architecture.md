@@ -41,7 +41,11 @@ index.html                              —— 首頁（家醫科臨床分組快
 ├── modules/obesity-sdm.html            —— 肥胖藥物治療共享決策 (SDM)           [已完成]
 ├── modules/obesity-clinic-intake.html  —— 體重管理門診初診評估單               [已完成]
 ├── modules/glp1-guide.html             —— GLP-1 腸泌素藥物衛教指南             [已完成]
-└── modules/glp1-efficacy.html          —— GLP-1 減重效果與劑量階梯指南         [已完成]
+├── modules/glp1-efficacy.html          —— GLP-1 減重效果與劑量階梯指南         [已完成]
+├── modules/metabolic-syndrome.html     —— 代謝症候群總覽與台灣風險計算         [已完成]
+├── modules/metabolic-syndrome-diet.html —— 代謝症候群實證飲食指導              [已完成]
+├── modules/metabolic-syndrome-exercise.html —— 代謝症候群實證運動指導          [已完成]
+└── modules/metabolic-syndrome-supplements.html —— 代謝症候群實證保健食品指南   [已完成]
 ```
 
 ### 首頁臨床分組與批次列印中心架構（`index.html` & `print-hub.html`）
@@ -89,6 +93,10 @@ index.html                              —— 首頁（家醫科臨床分組快
 | **Phase 3** | 體重管理與肥胖 | 疾病衛教 | **體重管理門診初診評估單** | 2026 台灣成人肥胖臨床照護指引 | 5A 去污名問診、16 項 ORCD 與 ROS、致胖藥物核對、STOP-Bang / FIB-4 計算機、雙用途空白或數位列印 |
 | **Phase 3** | 體重管理與肥胖 | 疾病衛教 | **GLP-1 腸泌素藥物衛教指南** | 2026 台灣指引暨 TFDA 仿單 | 台灣 5 款腸泌素注射步驟（排氣・5/6 秒收針）、保存漏打規則、GI 緩解、護肌防肌少、NAION 護眼與避孕術前警訊 |
 | **Phase 3** | 體重管理與肥胖 | 疾病衛教 | **GLP-1 減重效果與劑量階梯** | 2026 指引暨 SURMOUNT/STEP 實證 | 非糖尿病 vs 糖友實證減重試算、每 4 週階梯調藥、七至八分飽與 30 mL/kg 補水、有氧 250–300 分＋阻力處方 |
+| **Phase 5** | 內分泌與代謝 | 疾病衛教 | **代謝症候群總覽與風險評估** | 國健署 116 年計畫／2024 TSOC Table 4／2026 CKM | 5 項指標判讀、內建 TwCCCC 10 年冠心病算分＋科學算病館導引、醫學中心納管與 CKM 分期預告、藥物與紅旗警訊 |
+| **Phase 5** | 內分泌與代謝 | 營養專篇 | **代謝症候群實證飲食指導** | DPP／PREDIMED／DASH4D／TEA／2024 TSOC／NEJM 2022 | Mifflin-St Jeor 熱量與 211 試算、四大實證飲食比較、食物紅綠燈與外食替換、16:8 斷食迷思破解與 PubMed 出處 |
+| **Phase 5** | 內分泌與代謝 | 疾病衛教 | **代謝症候群實證運動指導** | WHO 2020／ACSM 2022／STRRIDE／2026 iScience NMA | FITT-VP 心率與 β 阻斷劑 RPE 換算、單一首選有氧決策、48 小時法則、每 30 分鐘打斷久坐與 7 天追蹤表 |
+| **Phase 5** | 內分泌與代謝 | 營養專篇 | **代謝症候群實證保健食品指南** | NIH／ADA 2026／EFSA 2025／ILEP／TFDA 小綠人 | 小綠人雙軌辨識、10 大成分實證紅綠燈、紅麴／魚油／納豆風險、交互作用自檢器與原型食物替代 |
 
 ---
 

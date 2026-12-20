@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>代謝症候群實證保健食品指南｜家醫科病患衛教</title>
+  <style>
+    :root {
+      --primary: #075985;
+      --primary-dark: #0C4A6E;
+      --primary-soft: #E0F2FE;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(12, 74, 110, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 18px; }
+    body {
+      margin: 0; padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text); background: var(--bg);
+      line-height: 1.72; letter-spacing: 0.02em; text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a, label, input, select { touch-action: manipulation; }
+
+    .layout-shell { max-width: 1120px; margin: 0 auto; display: flex; align-items: flex-start; gap: 20px; padding: 0 14px; }
+    .sidebar { width: 230px; flex-shrink: 0; position: sticky; top: 0; height: auto; max-height: 100vh; max-height: 100dvh; padding: 18px 0; }
+    .sidebar-panel {
+      background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: var(--radius); padding: 14px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+      max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+    }
+    .sidebar-brand { border-bottom: 1px solid #E5E7EB; padding-bottom: 10px; }
+    .sidebar-brand h2 { margin: 0 0 2px; font-size: 1.05rem; color: var(--primary); line-height: 1.3; }
+    .sidebar-brand span { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .nav-list { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .nav-link {
+      display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px;
+      border-radius: 9px; border-left: 4px solid transparent; font-size: 0.88rem; font-weight: 600;
+      color: var(--muted); text-decoration: none; line-height: 1.35;
+    }
+    .nav-link:hover { background: var(--primary-soft); color: var(--primary); }
+    .nav-link.active { background: var(--primary-soft); color: var(--primary-dark); border-left-color: var(--primary); font-weight: 700; }
+    .nav-link.lifestyle-link { color: var(--lifestyle); }
+    .nav-link.lifestyle-link:hover, .nav-link.lifestyle-link.active { background: var(--lifestyle-soft); color: var(--lifestyle); border-left-color: var(--lifestyle); }
+
+    .sidebar-actions { border-top: 1px solid #E5E7EB; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .btn-print {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px;
+      padding: 10px 12px; border-radius: 9px; border: 1px solid var(--primary); background: var(--primary);
+      color: #FFFFFF; font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .btn-print:hover { background: var(--primary-dark); }
+    .btn-home {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px;
+      padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); background: #FFFFFF;
+      color: var(--primary); font-size: 0.85rem; font-weight: 700; text-decoration: none; font-family: inherit;
+    }
+    .btn-home:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+    .main-content { flex: 1; min-width: 0; padding: 18px 0 42px; }
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--lifestyle) 100%);
+      color: #FFFFFF; border-radius: 14px; padding: 22px 24px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.55rem; line-height: 1.3; }
+    .hero-lead { margin: 0 0 14px; font-size: 0.95rem; color: rgba(255, 255, 255, 0.94); }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-chip { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 8px; padding: 6px 11px; font-size: 0.82rem; font-weight: 600; }
+
+    .series-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+    .series-link {
+      display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: 10px 12px;
+      border-radius: 10px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: var(--primary-dark);
+      text-decoration: none; font-size: 0.82rem; font-weight: 700; line-height: 1.35;
+    }
+    .series-link small { font-weight: 500; color: var(--muted); font-size: 0.72rem; }
+    .series-link:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .series-link.current { background: var(--primary); border-color: var(--primary-dark); color: #FFFFFF; }
+    .series-link.current small { color: rgba(255, 255, 255, 0.88); }
+
+    .section-card {
+      background: var(--card); border-radius: var(--radius); border: 1px solid #E5E7EB;
+      padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 16px;
+    }
+    .section-card.lifestyle-focus { border: 2px solid var(--lifestyle-accent); background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px); }
+    .section-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px; padding-bottom: 9px; border-bottom: 2px solid var(--primary-soft);
+    }
+    .lifestyle-focus .section-header { border-bottom-color: rgba(42, 157, 143, 0.35); }
+    .section-title { margin: 0; font-size: 1.2rem; color: var(--primary); line-height: 1.35; }
+    .lifestyle-focus .section-title { color: var(--lifestyle); }
+    .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: var(--primary-soft); color: var(--primary-dark); white-space: nowrap; }
+    .tag.lifestyle { background: var(--lifestyle); color: #FFFFFF; }
+    .ev-tag {
+      display: inline-block; padding: 1px 7px; margin-left: 4px; border-radius: 5px;
+      background: #F1F5F9; border: 1px solid #CBD5E1; color: var(--primary-dark);
+      font-size: 0.72rem; font-weight: 700; vertical-align: middle; white-space: nowrap;
+    }
+
+    h3 { margin: 16px 0 8px; font-size: 1.02rem; color: var(--primary-dark); }
+    .lifestyle-focus h3 { color: var(--lifestyle); }
+    p { margin: 0 0 10px; }
+    ul.clean-list { margin: 0 0 12px; padding-left: 22px; }
+    ul.clean-list li { margin-bottom: 6px; }
+
+    .callout { border-left: 5px solid var(--primary); background: var(--primary-soft); padding: 12px 14px; border-radius: 0 10px 10px 0; margin: 12px 0; font-size: 0.92rem; }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+    .callout.lifestyle { border-left-color: var(--lifestyle); background: var(--lifestyle-soft); }
+
+    .table-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; border-radius: 10px; border: 1px solid #CBD5E1; margin: 10px 0 14px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; line-height: 1.48; background: #FFFFFF; }
+    table.data-table th, table.data-table td { border-bottom: 1px solid #E2E8F0; padding: 9px 10px; text-align: left; vertical-align: top; }
+    table.data-table th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; border-bottom: 2px solid var(--primary); }
+    table.data-table tr:last-child td { border-bottom: 0; }
+
+    .dot-green { display: inline-block; padding: 2px 7px; border-radius: 999px; background: var(--ok-soft); color: #14532D; font-weight: 800; font-size: 0.76rem; white-space: nowrap; }
+    .dot-yellow { display: inline-block; padding: 2px 7px; border-radius: 999px; background: var(--warn-soft); color: #92400E; font-weight: 800; font-size: 0.76rem; white-space: nowrap; }
+    .dot-red { display: inline-block; padding: 2px 7px; border-radius: 999px; background: var(--danger-soft); color: #7F1D1D; font-weight: 800; font-size: 0.76rem; white-space: nowrap; }
+
+    .calc-box { border: 1.5px solid #CBD5E1; border-radius: 12px; background: #F8FAFC; padding: 16px; margin: 12px 0; }
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 9px; margin-bottom: 12px; }
+    .cond-card {
+      display: flex; align-items: flex-start; gap: 8px; min-height: 46px; padding: 10px 12px;
+      border: 1.5px solid #CBD5E1; border-radius: 9px; background: #FFFFFF; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+    }
+    .cond-card:has(input:checked) { border: 2px solid var(--danger); background: #FEF2F2; color: #7F1D1D; }
+    .cond-card input[type="checkbox"] { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--danger); flex-shrink: 0; }
+    .btn-reset {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 14px;
+      border-radius: 8px; border: 1.5px solid var(--border); background: #FFFFFF; color: var(--muted);
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .result-panel { border-radius: 10px; border: 2px solid var(--primary); background: #FFFFFF; padding: 14px 16px; margin-top: 10px; font-size: 0.88rem; }
+    .result-panel.danger { border-color: var(--danger); background: #FEF2F2; }
+    .result-score { font-size: 1.12rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; }
+    .result-panel.danger .result-score { color: var(--danger); }
+
+    .goal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 12px 0; }
+    .goal-card {
+      display: flex; align-items: flex-start; gap: 10px; min-height: 48px; padding: 12px;
+      border-radius: 10px; border: 1.5px solid #99D5CD; background: #FFFFFF; cursor: pointer;
+    }
+    .goal-card:has(input:checked) { border: 2px solid var(--lifestyle); background: var(--lifestyle-soft); }
+    .goal-card input[type="checkbox"] { width: 21px; height: 21px; margin-top: 3px; accent-color: var(--lifestyle); flex-shrink: 0; }
+    .goal-card strong { display: block; color: var(--lifestyle); font-size: 0.92rem; }
+    .goal-card span { display: block; font-size: 0.81rem; color: var(--muted); line-height: 1.45; }
+
+    .ref-list { margin: 6px 0 0; padding-left: 22px; font-size: 0.8rem; line-height: 1.55; color: var(--muted); }
+    .ref-list li { margin-bottom: 5px; }
+    .site-footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding-top: 6px; }
+
+    /* Print sheet (2-page A4) */
+    .print-sheet { display: none; background: #FFFFFF; color: #000000; text-align: left; }
+    .ps-page-1 { break-after: page; page-break-after: always; }
+    .ps-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5pt solid var(--primary); padding-bottom: 6pt; margin-bottom: 9pt; gap: 10pt; }
+    .ps-title { margin: 0 0 2pt; font-size: 19pt; font-weight: 800; color: var(--primary); line-height: 1.22; }
+    .ps-sub { font-size: 10pt; color: #1F2937; }
+    .ps-page-2-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2pt solid var(--primary); padding-bottom: 4pt; margin-bottom: 9pt; font-size: 13pt; font-weight: 800; color: var(--primary); }
+    .ps-page-num { font-size: 10.5pt; font-weight: 700; color: #111827; }
+    .ps-block { border: 1.2pt solid #6B7280; border-radius: 6pt; padding: 8pt 10pt; margin-bottom: 8.5pt; break-inside: avoid; page-break-inside: avoid; }
+    .ps-block.ps-lifestyle { border: 2pt solid #1F7A6E; background: #F8FCFB; }
+    .ps-block.ps-danger { border: 2pt solid #B91C1C; background: #FEF2F2; }
+    .ps-block-title { margin: 0 0 6pt; font-size: 14pt; font-weight: 800; color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 6pt; }
+    .ps-block.ps-lifestyle .ps-block-title { color: #1F7A6E; }
+    .ps-block.ps-danger .ps-block-title { color: #B91C1C; }
+    .ps-badge { font-size: 9.5pt; padding: 1pt 5pt; border-radius: 4pt; background: #FFFFFF; color: #000000; border: 1.4pt solid #000000; font-weight: 800; white-space: nowrap; }
+    .ps-table { width: 100%; border-collapse: collapse; font-size: 10.5pt; line-height: 1.38; }
+    .ps-table th, .ps-table td { border: 1pt solid #374151; padding: 3.5pt 5pt; text-align: left; vertical-align: top; }
+    .ps-table th { background: var(--primary-soft); color: #000000; font-weight: 700; }
+    .ps-s-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6pt; }
+    .ps-s-item { border: 1.2pt solid #94A3B8; border-radius: 5pt; padding: 6pt 8pt; background: #FFFFFF; font-size: 11.2pt; line-height: 1.42; }
+    .ps-s-item.ps-priority { border: 2.2pt solid #000000; background: #E9F7F4; font-weight: 700; }
+    .ps-list { margin: 0; padding-left: 16pt; font-size: 11.5pt; line-height: 1.46; }
+    .ps-list li { margin-bottom: 3pt; }
+    .ps-footer { font-size: 9pt; line-height: 1.4; color: #1F2937; border-top: 1pt solid #94A3B8; padding-top: 5pt; margin-top: 8pt; }
+
+    @page { size: A4 portrait; margin: 15mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { background: #FFFFFF !important; color: #000000 !important; margin: 0 !important; padding: 0 !important; font-size: 13pt !important; line-height: 1.48 !important; }
+      .screen-only { display: none !important; }
+      .print-sheet { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    }
+
+    @media screen and (max-width: 860px) {
+      .layout-shell { flex-direction: column; padding: 0; gap: 0; }
+      .sidebar { width: 100%; height: auto; max-height: none; padding: 8px 12px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 50; }
+      .sidebar-panel { max-height: none; overflow: visible; flex-direction: column; align-items: stretch; padding: 0; border: 0; box-shadow: none; background: transparent; gap: 6px; }
+      .sidebar-brand { display: none; }
+      .nav-list, .sidebar-actions { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; gap: 6px; padding: 0; border: 0; }
+      .nav-list::-webkit-scrollbar, .sidebar-actions::-webkit-scrollbar { display: none; }
+      .nav-link { white-space: nowrap; flex-shrink: 0; padding: 6px 10px; font-size: 0.82rem; border-left: 0; border-bottom: 3px solid transparent; }
+      .nav-link.active, .nav-link.lifestyle-link.active { border-left-color: transparent; border-bottom-color: currentColor; }
+      .btn-print, .btn-home { width: auto; white-space: nowrap; flex-shrink: 0; padding: 6px 12px; font-size: 0.82rem; }
+      .main-content { padding: 14px 12px 36px; width: 100%; }
+      .section-card { scroll-margin-top: 118px; }
+      .series-bar { grid-template-columns: repeat(2, 1fr); }
+      .table-scroll-wrap table { min-width: 560px; }
+    }
+    @media screen and (max-width: 600px) {
+      html { font-size: 16px; }
+      .sidebar { position: static; padding: 10px 12px; }
+      .section-card { scroll-margin-top: 14px; padding: 15px 14px; }
+      .hero { padding: 16px 15px; }
+      .hero h1 { font-size: 1.3rem; }
+      .series-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>代謝保健食品指南</h2>
+          <span>營養專篇・實證與安全把關</span>
+        </div>
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec1" data-section="sec1">① 實證定位與小綠人</a>
+          <a class="nav-link" href="#sec2" data-section="sec2">② 10 大成分紅綠燈</a>
+          <a class="nav-link" href="#sec3" data-section="sec3">③ 互動交互作用檢查</a>
+          <a class="nav-link lifestyle-link" href="#sec4" data-section="sec4">④ ★ 食物優先與 5 問</a>
+          <a class="nav-link" href="#sec5" data-section="sec5">⑤ 不良反應紅旗警訊</a>
+          <a class="nav-link" href="#sec-refs" data-section="sec-refs">📚 實證文獻出處</a>
+        </nav>
+        <div class="sidebar-actions">
+          <button class="btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn-home" href="metabolic-syndrome.html">← 代謝症候群總覽</a>
+          <a class="btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">營養專篇｜NIH NCCIH・ADA 2026・EFSA 2025・台灣 TFDA 小綠人</span>
+        <h1>代謝症候群實證保健食品指南：有效嗎？安全嗎？</h1>
+        <p class="hero-lead">國際權威機構（NIH、ADA、ESC/EAS）一致結論：<strong>目前沒有任何單一保健食品能取代飲食、運動或處方藥來「治癒」代謝症候群</strong>。買對成分之前，更要先避開無效花費與藥物交互作用風險。</p>
+        <div class="hero-chips">
+          <span class="hero-chip">健康食品 ≠ 藥品</span>
+          <span class="hero-chip">辨識 TFDA 小綠人雙軌</span>
+          <span class="hero-chip">紅麴含 Lovastatin 同構物</span>
+          <span class="hero-chip">交互作用即時自檢</span>
+        </div>
+      </section>
+
+      <nav class="series-bar" aria-label="代謝症候群系列頁面">
+        <a class="series-link" href="metabolic-syndrome.html">① 總覽與風險計算<small>診斷・TwCCCC・藥物</small></a>
+        <a class="series-link" href="metabolic-syndrome-diet.html">② 實證飲食指導<small>地中海・DASH4D・TEA</small></a>
+        <a class="series-link" href="metabolic-syndrome-exercise.html">③ 實證運動處方<small>單一首選・FITT・久坐</small></a>
+        <a class="series-link current" href="metabolic-syndrome-supplements.html">④ 保健食品指南<small>本頁：小綠人・紅綠燈・交互</small></a>
+      </nav>
+
+      <!-- 章節 ① -->
+      <article id="sec1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 先看實證結論與台灣 TFDA「小綠人」辨識</h2>
+          <span class="tag">法規與立場</span>
+        </div>
+        <div class="callout warn">
+          <strong>三大權威共識：</strong>美國 NIH NCCIH/ODS、ADA 2026 糖尿病照護標準與 ESC/EAS 血脂指引皆明確指出，<strong>不建議常規使用保健食品取代生活型態介入或實證處方藥</strong>。只有少數成分在「低風險、輕度異常、尚未達用藥標準」或「抽血證實缺乏」時，可作為<strong>輔助選項</strong>。
+        </div>
+        <h3>在台灣怎麼分辨「一般食品」與「健字號小綠人」？</h3>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>分類</th><th>台灣食藥署（TFDA）審查方式</th><th>可以怎麼看？</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>一般保健品／食品</strong></td>
+                <td>無小綠人標章，無須通過功效實驗審查</td>
+                <td><strong>依法不得宣稱保健功效</strong>，宣稱「降三高、治癒」皆屬違規</td>
+              </tr>
+              <tr>
+                <td><strong>小綠人第一軌（個案審查）</strong></td>
+                <td>須提交安全與科學功效實驗報告（如調節血脂、調節血糖、不易形成體脂肪）</td>
+                <td>功效需依核准劑量與條件，<strong>不等同藥品療效</strong>，仍須核對藥物交互作用</td>
+              </tr>
+              <tr>
+                <td><strong>小綠人第二軌（規格標準）</strong></td>
+                <td>目前僅限<strong>魚油</strong>與<strong>紅麴</strong>兩類，符合公告規格標準即可申請</td>
+                <td><strong>特別注意：</strong>紅麴含 Monacolin K（等同 Lovastatin），即使有標章也<strong>不可與 Statin 併用</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 章節 ② -->
+      <article id="sec2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 10 大常見代謝保健食品「實證紅綠燈」總表</h2>
+          <span class="tag">2024–2026 系統回顧</span>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:11%;">燈號</th>
+                <th style="width:20%;">成分／補充品</th>
+                <th style="width:35%;">實證效果與限制</th>
+                <th style="width:34%;">安全性、禁忌與交互作用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="dot-green">🟢 輔助</span></td>
+                <td><strong>水溶性膳食纖維</strong><br /><small>洋車前子 / 燕麥 β-葡聚糖</small></td>
+                <td>約降 LDL-C <strong>5–10%</strong>、減緩飯後血糖峰值；安全性高（ILEP 共識）</td>
+                <td>須配<strong>足量溫水</strong>防噎；會干擾藥物吸收，請與處方藥<strong>間隔 ≥ 2 小時</strong></td>
+              </tr>
+              <tr>
+                <td><span class="dot-green">🟢 輔助</span></td>
+                <td><strong>植物固醇</strong><br /><small>Phytosterols 1.5–2 g/日</small></td>
+                <td>2025 系統回顧顯示降 LDL-C <strong>7–10%</strong>、部分降低 TG；但<strong>無心血管硬結局 RCT</strong></td>
+                <td>罕見遺傳性植物固醇血症禁用；可能輕微降低脂溶性維生素吸收</td>
+              </tr>
+              <tr>
+                <td><span class="dot-yellow">🟡 有條件</span></td>
+                <td><strong>深海魚油</strong><br /><small>Omega-3 (EPA+DHA)</small></td>
+                <td>&gt;2,000 mg/日 ≥8 週可降 TG 15–30%；<strong>混合型 DHA 產品可能微升 LDL-C</strong>。心血管硬結局保護僅證實於<strong>處方級純 EPA（Vascepa）</strong></td>
+                <td>&gt;3 g/日留意<strong>出血與心房顫動風險</strong>；與抗凝血／抗血小板藥併用須告知醫師（詳見 <a href="dyslipidemia.html">高血脂衛教</a>）</td>
+              </tr>
+              <tr>
+                <td><span class="dot-yellow">🟡 有條件</span></td>
+                <td><strong>小檗鹼（黃連素）</strong><br /><small>Berberine</small></td>
+                <td>2025 統合分析顯著改善 TG、空腹血糖、腰圍與 LDL-C；但<strong>缺乏長期大型硬結局與安全性試驗</strong></td>
+                <td>常見腹瀉／腸胃不適；抑制 CYP450/P-gp 影響<strong>降糖藥、部分 Statin、免疫抑制劑</strong>；<strong>孕婦、哺乳、蠶豆症禁用</strong></td>
+              </tr>
+              <tr>
+                <td><span class="dot-yellow">🟡 缺才補</span></td>
+                <td><strong>鎂（Magnesium）</strong></td>
+                <td>2026 劑量反應統合分析（n=5,226）：改善輕微且臨床意義不確定，主要適合<strong>攝取不足或缺乏者</strong></td>
+                <td><strong>慢性腎臟病（CKD，eGFR &lt; 60）禁用高劑量補鎂</strong>，防高鎂血症；高劑量易腹瀉</td>
+              </tr>
+              <tr>
+                <td><span class="dot-yellow">🟡 缺才補</span></td>
+                <td><strong>維生素 D</strong></td>
+                <td>2026 臨床研究與回顧顯示：<strong>僅抽血證實缺乏時補充</strong>有輕微助益；不缺乏者常規高劑量無明顯預防效益</td>
+                <td>過量恐致高血鈣與腎結石；勿自行超劑量長期服用</td>
+              </tr>
+              <tr>
+                <td><span class="dot-yellow">🟡 有限</span></td>
+                <td><strong>益生菌</strong><br /><small>Probiotics / Synbiotics</small></td>
+                <td>2024 成人 MetS 統合分析（11 RCTs）：對 BMI、LDL、空腹血糖僅有<strong>輕微統計改善</strong>，對血壓無顯著效果；菌株異質性極高</td>
+                <td>一般族群安全度高，但<strong>重度免疫低下者</strong>須謹慎評估感染風險</td>
+              </tr>
+              <tr>
+                <td><span class="dot-yellow">🟡 有限</span></td>
+                <td><strong>綠茶萃取（EGCG）</strong></td>
+                <td>對代謝指標與減重效益極微小；不如直接飲用日常無糖綠茶</td>
+                <td><strong>高劑量濃縮膠囊曾報告肝毒性</strong>（EFSA 警戒 ≥ 800 mg EGCG/日；日常泡茶安全）</td>
+              </tr>
+              <tr>
+                <td><span class="dot-red">🔴 高風險</span></td>
+                <td><strong>紅麴</strong><br /><small>Red Yeast Rice</small></td>
+                <td>Monacolin K 化學結構<strong>等同處方藥 Lovastatin</strong>，各品牌含量落差可達 60 倍以上</td>
+                <td><strong>EFSA 2025：&lt;3 mg/日仍無法確立安全</strong>；恐含橘黴素／2024 日本小林<strong>軟毛青黴酸腎毒性</strong>事件；<strong>服 Statin、孕婦、肝腎病絕對禁用</strong></td>
+              </tr>
+              <tr>
+                <td><span class="dot-red">🔴 不建議</span></td>
+                <td><strong>納豆激酶</strong><br /><small>Nattokinase</small></td>
+                <td>2025 回顧顯示人體 RCT 證據薄弱，對低風險者未減緩動脈硬化進展</td>
+                <td>具纖溶作用，<strong>絕對不可取代抗凝血／抗血小板藥</strong>，併用增出血風險，<strong>術前須停用</strong></td>
+              </tr>
+              <tr>
+                <td><span class="dot-red">🔴 不建議</span></td>
+                <td><strong>苦瓜胜肽・肉桂・鉻</strong></td>
+                <td>2025 苦瓜統合分析顯示短期血糖指標略降，但研究異質性與品質受限；ADA 2026 仍不建議常規取代治療</td>
+                <td>桂皮（Cassia）含香豆素過量傷肝；併用降糖藥須防低血糖</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 章節 ③ -->
+      <article id="sec3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 互動檢核：我的用藥／身體狀況與保健品交互作用</h2>
+          <span class="tag">即時安全篩檢</span>
+        </div>
+        <p>請勾選目前符合的條件（預設全未勾選），即時檢視哪些成分應<strong>避免或特別留意</strong>（同步至 A4 列印單）：</p>
+        <div class="calc-box">
+          <div class="check-grid">
+            <label class="cond-card"><input type="checkbox" id="cStatin" /> 正在服用 Statin（降膽固醇藥）</label>
+            <label class="cond-card"><input type="checkbox" id="cAnticoag" /> 服用抗凝血／抗血小板藥（Warfarin／DOAC／Aspirin）</label>
+            <label class="cond-card"><input type="checkbox" id="cDmMed" /> 正在服用降血糖藥（胰島素／Sulfonylurea 等）</label>
+            <label class="cond-card"><input type="checkbox" id="cCkdLiver" /> 慢性腎臟病（eGFR &lt; 60）或肝功能異常</label>
+            <label class="cond-card"><input type="checkbox" id="cPregOp" /> 懷孕／哺乳／蠶豆症（G6PD）／近期手術內視鏡</label>
+            <label class="cond-card"><input type="checkbox" id="cAf" /> 心房顫動（AF）病史</label>
+          </div>
+          <button type="button" class="btn-reset" id="btnResetSupp">↺ 清除所有勾選</button>
+          <div class="result-panel" id="suppResultPanel" aria-live="polite">
+            <div class="result-score" id="suppResultTitle">目前未勾選任何特殊用藥或疾病狀況</div>
+            <div id="suppResultBody">即使沒有上述狀況，仍建議先以飲食與運動為主，購買前確認成分與每日上限，並告知您的主治醫師。</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 章節 ④ ★ 食物優先與溝通清單（固定翡翠綠） -->
+      <article id="sec4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 回到根本：食物來源優先於瓶罐＋診間 5 問核對</h2>
+          <span class="tag lifestyle">省錢・安全・有效</span>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead><tr><th>想補充的目標</th><th>更安全、高 CP 值的天然原型食物</th><th>對應實證專篇</th></tr></thead>
+            <tbody>
+              <tr><td>Omega-3（EPA+DHA）</td><td>每週 <strong>2 次深海魚</strong>（鯖魚、秋刀魚、鮭魚）</td><td><a href="metabolic-syndrome-diet.html">實證飲食指導</a></td></tr>
+              <tr><td>水溶性纖維／β-葡聚糖</td><td>燕麥片、糙米、黑木耳、秋葵、毛豆、芭樂</td><td><a href="metabolic-syndrome-diet.html">實證飲食指導</a></td></tr>
+              <tr><td>植物固醇</td><td>無調味堅果、黃豆製品、全穀類、優質植物油</td><td><a href="metabolic-syndrome-diet.html">實證飲食指導</a></td></tr>
+              <tr><td>綠茶兒茶素</td><td>每日 1–3 杯<strong>現泡無糖綠茶</strong>（遠離高濃度膠囊）</td><td>2024 TSOC Class IIa</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>看診攜帶與 5 大核對清單（勾選後同步 A4 列印單）</h3>
+        <div class="goal-grid">
+          <label class="goal-card">
+            <input type="checkbox" id="sgBring" />
+            <div><strong>1. 帶原瓶／成分標示回診</strong><span>拍照或帶完整成分表，讓醫師與藥師確認劑量。</span></div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="sgDup" />
+            <div><strong>2. 檢查有無重複藥理</strong><span>例如紅麴＋Statin、納豆激酶＋抗凝血藥。</span></div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="sgDose" />
+            <div><strong>3. 確認每日安全上限與間隔</strong><span>如纖維與藥隔 ≥2 小時、EGCG &lt;800 mg/日。</span></div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="sgLab" />
+            <div><strong>4. 定期追蹤肝腎／血脂血糖</strong><span>服用輔助品前後應抽血驗證是否真的有效。</span></div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="sgStop" />
+            <div><strong>5. 3 個月無效即果斷停買</strong><span>把預算投入好食材、運動裝備與正規健檢追蹤。</span></div>
+          </label>
+        </div>
+      </article>
+
+      <!-- 章節 ⑤ -->
+      <article id="sec5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 疑似保健品不良反應紅旗警訊（立即停用並就醫）</h2>
+          <span class="tag">安全守門</span>
+        </div>
+        <div class="callout danger" style="margin-bottom:0;">
+          <ul class="clean-list" style="margin-bottom:0;">
+            <li><strong>橫紋肌溶解警訊（紅麴／併用 Statin）：</strong>不明原因肌肉劇痛無力、<strong>茶色或深褐色尿液</strong>。</li>
+            <li><strong>肝損傷警訊（高劑量綠茶萃取／紅麴／桂皮肉桂）：</strong>皮膚或眼白發黃（黃疸）、深黃茶色尿、右上腹悶痛、極度疲倦。</li>
+            <li><strong>出血警訊（納豆激酶／高劑量魚油併用抗凝血藥）：</strong>異常大片瘀青、流鼻血或牙齦出血不止、解黑便或血尿。</li>
+            <li><strong>腎損傷警訊（受汙染紅麴／CKD 誤補鎂）：</strong>下肢水腫、泡沫尿、尿量驟減、噁心昏睡。</li>
+            <li><strong>低血糖警訊（苦瓜／小檗鹼併用降糖藥）：</strong>冒冷汗、手抖、心悸、頭暈意識不清。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 參考文獻 -->
+      <section id="sec-refs" class="section-card" aria-label="實證文獻與指引出處">
+        <div class="section-header">
+          <h2 class="section-title">📚 實證文獻與指引出處（References）</h2>
+          <span class="tag">PubMed 與官方機構查證</span>
+        </div>
+        <ol class="ref-list">
+          <li>衛生福利部食品藥物管理署（TFDA）. 《健康食品管理法》第一軌／第二軌規格標準審查（魚油、紅麴）及相關安全警訊.（國內官方規範）</li>
+          <li>Cicero AFG, Colletti A, Bajraktari G, et al. Lipid lowering nutraceuticals in clinical practice: position paper from an International Lipid Expert Panel (ILEP). <em>Arch Med Sci</em>. 2017;13(5):965-1005. doi:10.5114/aoms.2017.64712. (PMC5575230).</li>
+          <li>EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA). Scientific Opinion on additional scientific data related to the safety of monacolins from red yeast rice. <em>EFSA J</em>. 2025. doi:10.2903/j.efsa.2025.9276. PMID: 40027377. (PMC11868785).</li>
+          <li>Impact of phytosterol supplementation on metabolic syndrome factors: a systematic review of randomized controlled trials. <em>Diabetol Metab Syndr</em>. 2025. doi:10.1186/s13098-025-01887-2. PMID: 40826142. (PMC12360013).</li>
+          <li>Marine-Based Omega-3 Fatty Acids and Metabolic Syndrome: A Systematic Review and Meta-Analysis. 2025. PMID: 41156531. (PMC12567179).</li>
+          <li>Efficacy and safety of berberine on the components of metabolic syndrome: systematic review and meta-analysis. <em>Front Pharmacol</em>. 2025. PMID: 40740996. (PMC12307485).</li>
+          <li>Mohammadi S, Palermo A, Ojani P, et al. Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis. <em>Nutrients</em>. 2026;18(15):2435. doi:10.3390/nu18152435. PMID: 42588058. (PMC13468553).</li>
+          <li>Vitamin D supplementation and selected metabolic parameters in obese patients with T2DM. 2026. PMID: 41613955. (PMC12847046).</li>
+          <li>Effect of supplementation with probiotics or synbiotics on cardiovascular risk factors in patients with metabolic syndrome: a systematic review and meta-analysis of randomized clinical trials. <em>Front Endocrinol (Lausanne)</em>. 2024;14:1282699. doi:10.3389/fendo.2023.1282699. PMID: 38260154.</li>
+          <li>Mkhize SAL, Phoswa WN, Ngubane PS, Mokgalaboni K. Efficacy of Momordica charantia in glycaemic control and insulin resistance among patients with prediabetes and type 2 diabetes: A GRADE-adherent meta-analysis. <em>Metabol Open</em>. 2025;28:100407. doi:10.1016/j.metop.2025.100407. PMID: 41280283. (PMC12630335).</li>
+          <li>Navigating the Effects of Anti-Atherosclerotic Supplements and Nutraceuticals (incl. Nattokinase &amp; Bleeding Risk). 2025. PMID: 41155474. (PMC12564107).</li>
+          <li>NIH National Center for Complementary and Integrative Health (NCCIH) / Office of Dietary Supplements (ODS) &amp; ADA Standards of Care in Diabetes (Nutritional Supplements Position).</li>
+        </ol>
+      </section>
+
+      <footer class="site-footer">
+        家醫科通用版衛教資料｜僅供醫療衛教參考，任何保健食品皆不可擅自取代醫師處方藥物。
+      </footer>
+    </main>
+  </div>
+
+  <!-- A4 2 頁列印衛教單 -->
+  <section class="print-sheet" aria-label="A4 代謝症候群保健食品實證衛教單">
+    <div class="ps-page-1">
+      <div class="ps-header">
+        <div>
+          <h1 class="ps-title">代謝症候群保健食品實證單</h1>
+          <div class="ps-sub">NIH・ADA・EFSA 2025・TFDA 小綠人｜第 1 頁：實證紅綠燈速查表</div>
+        </div>
+        <div class="ps-sub">日期：____ / ____ / ____</div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>① 核心原則：保健食品 ≠ 藥品</span></div>
+        <ul class="ps-list">
+          <li><strong>無單一保健品可取代飲食、運動與處方藥。</strong>健康食品小綠人（第一軌個案／第二軌僅魚油、紅麴）不等同藥效，仍需核對交互作用。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>② 常見成分實證紅綠燈速查</span></div>
+        <table class="ps-table">
+          <thead><tr><th style="width:14%;">燈號</th><th style="width:22%;">成分</th><th style="width:32%;">實證效果重點</th><th style="width:32%;">安全／禁忌提醒</th></tr></thead>
+          <tbody>
+            <tr><td><strong>🟢 輔助</strong></td><td>水溶性纖維</td><td>降 LDL 5–10%、緩飯後血糖</td><td>配足水、與藥物間隔 ≥ 2 小時</td></tr>
+            <tr><td><strong>🟢 輔助</strong></td><td>植物固醇 (1.5–2g)</td><td>降 LDL 7–10%；無硬結局 RCT</td><td>罕見植物固醇血症禁用</td></tr>
+            <tr><td><strong>🟡 條件</strong></td><td>深海魚油 (EPA+DHA)</td><td>&gt;2g 降 TG；硬結局僅純 EPA</td><td>&gt;3g 留意出血與心房顫動風險</td></tr>
+            <tr><td><strong>🟡 條件</strong></td><td>小檗鹼 (黃連素)</td><td>降 TG/血糖/LDL；缺長期數據</td><td>影響多藥；孕婦/哺乳/蠶豆症禁用</td></tr>
+            <tr><td><strong>🟡 缺才補</strong></td><td>鎂／維生素 D</td><td>僅抽血缺乏時有輕微助益</td><td>CKD 禁高劑量鎂；勿超量補維 D</td></tr>
+            <tr><td><strong>🟡 有限</strong></td><td>益生菌／綠茶萃取</td><td>效益極輕微；菌株差異大</td><td>高濃度 EGCG 膠囊防肝毒</td></tr>
+            <tr><td><strong>🔴 風險</strong></td><td><strong>紅麴</strong></td><td>Monacolin K＝Lovastatin</td><td>EFSA 2025 未能證安全；禁配 Statin</td></tr>
+            <tr><td><strong>🔴 不建議</strong></td><td><strong>納豆激酶</strong></td><td>人體實證薄弱</td><td>禁取代抗凝血藥、術前停用</td></tr>
+            <tr><td><strong>🔴 不建議</strong></td><td>苦瓜/肉桂/鉻</td><td>證據不一致</td><td>桂皮傷肝；併用降糖藥防低血糖</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>③ 原型食物優先於瓶罐</span></div>
+        <div style="font-size:11.2pt; line-height:1.46;">
+          • <strong>每週 2 次深海魚</strong>（鯖魚、秋刀魚、鮭魚）　• <strong>燕麥、黑木耳、豆類、芭樂</strong>（水溶性纖維）<br />
+          • <strong>無調味堅果與豆製品</strong>（植物固醇）　• <strong>日常無糖綠茶 1–3 杯</strong>（比高劑量膠囊安全）。
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>代謝症候群保健食品實證單（個人交互作用檢核與紅旗）</span>
+        <span class="ps-page-num">第 2 頁 / 共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>④ 個人用藥／狀況交互作用檢核結果</span><span class="ps-badge" id="ps-s-badge">未勾選風險條件</span></div>
+        <div style="font-size:11.2pt; line-height:1.48;" id="ps-s-summary">
+          勾選條件：□ Statin　□ 抗凝血/抗血小板　□ 降糖藥　□ 腎/肝異常　□ 孕/哺乳/蠶豆症/手術　□ 心房顫動<br />
+          提醒：買任何保健品前，請帶完整成分標示與醫師／藥師確認。
+        </div>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title"><span>⑤ ★ 看診攜帶與 5 大安全核對清單</span><span class="ps-badge">聰明用錢</span></div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-sg-bring">☐ <strong>帶原瓶／成分標示回診</strong><br />讓醫師與藥師確認實際成分與劑量。</div>
+          <div class="ps-s-item" id="ps-sg-dup">☐ <strong>檢查有無重複藥理</strong><br />防紅麴＋Statin、納豆＋抗凝血藥。</div>
+          <div class="ps-s-item" id="ps-sg-dose">☐ <strong>確認劑量上限與間隔</strong><br />纖維與藥隔 ≥ 2 小時。</div>
+          <div class="ps-s-item" id="ps-sg-lab">☐ <strong>追蹤肝腎／血脂血糖</strong><br />以抽血客觀驗證是否有效。</div>
+          <div class="ps-s-item" id="ps-sg-stop">☐ <strong>3 個月無效即停買</strong><br />預算回歸原型食物、運動與健檢。</div>
+        </div>
+      </div>
+
+      <div class="ps-block ps-danger">
+        <div class="ps-block-title"><span>⑥ 🚨 立即停用保健品並就醫的紅旗警訊</span></div>
+        <ul class="ps-list">
+          <li>不明原因肌肉劇痛無力、<strong>茶色尿液</strong>（疑橫紋肌溶解）。</li>
+          <li>眼白／皮膚發黃、深黃尿、右上腹痛、極度疲倦（疑肝損傷）。</li>
+          <li>大片瘀青、流血不止、黑便或血尿（疑出血傾向）。</li>
+          <li>水腫、泡沫尿、尿量驟減（疑腎損傷）；冒冷汗手抖心悸（疑低血糖）。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>⑦ 我目前正在吃的保健品紀錄（回診請填寫）</span></div>
+        <div style="border-bottom:1pt dashed #6B7280; height:26pt;"></div>
+        <div style="border-bottom:1pt dashed #6B7280; height:26pt;"></div>
+        <div style="border-bottom:1pt dashed #6B7280; height:26pt;"></div>
+      </div>
+
+      <div class="ps-footer">
+        <strong>主要實證出處：</strong>TFDA《健康食品管理法》；ILEP（PMC5575230）；EFSA 2025 RYR（PMID: 40027377）；Phytosterols（PMID: 40826142）；Omega-3（PMID: 41156531）；Berberine（PMID: 40740996）；Mg（PMID: 42588058）；Vit D（PMID: 41613955）；Probiotics（PMID: 38260154）；Bitter melon（PMID: 41280283）；Nattokinase（PMID: 41155474）。通用版衛教單。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function updateSupp() {
+      const cStatin = document.getElementById("cStatin").checked;
+      const cAnticoag = document.getElementById("cAnticoag").checked;
+      const cDmMed = document.getElementById("cDmMed").checked;
+      const cCkdLiver = document.getElementById("cCkdLiver").checked;
+      const cPregOp = document.getElementById("cPregOp").checked;
+      const cAf = document.getElementById("cAf").checked;
+
+      const avoid = [];
+      const caution = [];
+
+      if (cStatin) {
+        avoid.push("紅麴（含 Lovastatin 同構物，重複用藥恐橫紋肌溶解／傷肝）");
+        caution.push("小檗鹼（可能干擾部分 Statin 代謝，須由醫師確認）");
+      }
+      if (cAnticoag) {
+        avoid.push("納豆激酶（疊加抗凝血／抗血小板效果，增嚴重出血風險）");
+        caution.push("高劑量魚油（> 2–3 g/日可能增加出血傾向）");
+      }
+      if (cDmMed) {
+        caution.push("小檗鹼、苦瓜胜肽、肉桂（併用降糖藥恐增加低血糖風險）");
+      }
+      if (cCkdLiver) {
+        avoid.push("紅麴（肝腎毒性／橘黴素或汙染風險）、高劑量綠茶萃取膠囊 EGCG（肝毒性）、桂皮肉桂（香豆素傷肝）");
+        avoid.push("高劑量鎂補充劑（CKD eGFR < 60 恐致高鎂血症）");
+      }
+      if (cPregOp) {
+        avoid.push("紅麴、小檗鹼（孕婦／哺乳／蠶豆症禁用）、納豆激酶與高劑量魚油（術前／內視鏡前須評估停用）");
+      }
+      if (cAf) {
+        caution.push("高劑量魚油 Omega-3（> 1–4 g/日研究顯示可能微幅增加心房顫動復發風險，務必由心臟科／家醫科評估）");
+      }
+
+      const panel = document.getElementById("suppResultPanel");
+      const titleEl = document.getElementById("suppResultTitle");
+      const bodyEl = document.getElementById("suppResultBody");
+      const anyChecked = cStatin || cAnticoag || cDmMed || cCkdLiver || cPregOp || cAf;
+
+      if (!anyChecked) {
+        panel.className = "result-panel";
+        titleEl.textContent = "目前未勾選任何特殊用藥或疾病狀況";
+        bodyEl.innerHTML = "即使沒有上述狀況，仍建議先以飲食與運動為主，購買前確認成分與每日上限，並告知您的主治醫師。";
+        document.getElementById("ps-s-badge").textContent = "未勾選風險條件";
+        document.getElementById("ps-s-summary").innerHTML =
+          "勾選條件：□ Statin　□ 抗凝血/抗血小板　□ 降糖藥　□ 腎/肝異常　□ 孕/哺乳/蠶豆症/手術　□ 心房顫動<br />提醒：買任何保健品前，請帶完整成分標示與醫師／藥師確認。";
+      } else {
+        panel.className = avoid.length ? "result-panel danger" : "result-panel";
+        titleEl.textContent = avoid.length ? "⚠ 偵測到高風險交互作用／禁用成分" : "提醒：有須由醫師評估之注意事項";
+        let html = "";
+        if (avoid.length) {
+          html += `<p style="margin:0 0 6px;"><strong>🚫 建議避免：</strong>${avoid.join("；")}。</p>`;
+        }
+        if (caution.length) {
+          html += `<p style="margin:0;"><strong>⚠ 須評估／間隔：</strong>${caution.join("；")}。</p>`;
+        }
+        html += `<p style="margin:6px 0 0; font-size:0.82rem; color:#374151;">註：若補充水溶性纖維，請與所有處方藥間隔 ≥ 2 小時並搭配足量水分。</p>`;
+        bodyEl.innerHTML = html;
+
+        document.getElementById("ps-s-badge").textContent = avoid.length ? "⚠ 含建議避免項目" : "須由醫師評估";
+        document.getElementById("ps-s-summary").innerHTML =
+          `條件：${cStatin ? "☑" : "□"} Statin　${cAnticoag ? "☑" : "□"} 抗凝血　${cDmMed ? "☑" : "□"} 降糖藥　${cCkdLiver ? "☑" : "□"} 腎/肝異常　${cPregOp ? "☑" : "□"} 孕/哺乳/蠶豆症/手術　${cAf ? "☑" : "□"} 心房顫動<br />` +
+          (avoid.length ? `<strong>避免：</strong>${avoid.join("；")}。<br />` : "") +
+          (caution.length ? `<strong>留意：</strong>${caution.join("；")}。` : "");
+      }
+
+      const checks = [
+        ["sgBring", "ps-sg-bring", "帶原瓶／成分標示回診", "讓醫師與藥師確認實際成分與劑量。"],
+        ["sgDup", "ps-sg-dup", "檢查有無重複藥理", "防紅麴＋Statin、納豆＋抗凝血藥。"],
+        ["sgDose", "ps-sg-dose", "確認劑量上限與間隔", "纖維與藥隔 ≥ 2 小時。"],
+        ["sgLab", "ps-sg-lab", "追蹤肝腎／血脂血糖", "以抽血客觀驗證是否有效。"],
+        ["sgStop", "ps-sg-stop", "3 個月無效即停買", "預算回歸原型食物、運動與健檢。"]
+      ];
+      checks.forEach(([chk, ps, t, d]) => {
+        const c = document.getElementById(chk).checked;
+        const el = document.getElementById(ps);
+        el.classList.toggle("ps-priority", c);
+        el.innerHTML = `${c ? "☑" : "☐"} <strong>${t}</strong><br />${d}`;
+      });
+    }
+
+    function resetSupp() {
+      ["cStatin", "cAnticoag", "cDmMed", "cCkdLiver", "cPregOp", "cAf"].forEach((id) => {
+        document.getElementById(id).checked = false;
+      });
+      updateSupp();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links).map((l) => document.getElementById(l.dataset.section)).filter(Boolean);
+      const setActive = (id) => links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+        sections.forEach((sec) => observer.observe(sec));
+      }
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    document.querySelectorAll("input").forEach((el) => {
+      el.addEventListener("change", updateSupp);
+    });
+    document.getElementById("btnResetSupp").addEventListener("click", resetSupp);
+
+    updateSupp();
+    initScrollSpy();
+  </script>
+</body>
+</html>

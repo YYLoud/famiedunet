@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>代謝症候群總覽與台灣心血管風險評估｜家醫科病患衛教</title>
+  <style>
+    :root {
+      --primary: #075985;
+      --primary-dark: #0C4A6E;
+      --primary-soft: #E0F2FE;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(12, 74, 110, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 18px; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a, label, input, select { touch-action: manipulation; }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .sidebar-brand span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      line-height: 1.35;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link { color: var(--lifestyle); }
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 2px 6px rgba(7, 89, 133, 0.25);
+    }
+
+    .btn-print:hover { background: var(--primary-dark); }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      font-family: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      line-height: 1.3;
+    }
+
+    .hero-lead {
+      margin: 0 0 14px;
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .series-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .series-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.35;
+      box-shadow: 0 1px 4px rgba(12, 74, 110, 0.05);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .series-link small {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .series-link:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .series-link.current {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #FFFFFF;
+    }
+
+    .series-link.current small {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.35);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--primary);
+      line-height: 1.35;
+    }
+
+    .lifestyle-focus .section-title { color: var(--lifestyle); }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .tag.lifestyle { background: var(--lifestyle); color: #FFFFFF; }
+
+    .ev-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      margin-left: 4px;
+      border-radius: 5px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .ev-tag.green {
+      background: var(--lifestyle-soft);
+      border-color: var(--lifestyle-accent);
+      color: var(--lifestyle);
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .lifestyle-focus h3 { color: var(--lifestyle); }
+    p { margin: 0 0 10px; }
+    ul.clean-list { margin: 0 0 12px; padding-left: 22px; }
+    ul.clean-list li { margin-bottom: 6px; }
+
+    /* Callouts */
+    .callout {
+      border-left: 5px solid var(--primary);
+      background: var(--primary-soft);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .callout.ok {
+      border-left-color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .callout.lifestyle {
+      border-left-color: var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    /* Tables */
+    .table-scroll-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      margin: 10px 0 14px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      background: #FFFFFF;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border-bottom: 1px solid #E2E8F0;
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    table.data-table tr:last-child td { border-bottom: 0; }
+    table.data-table tr.highlight-row td {
+      background: #F0F9FF;
+      font-weight: 600;
+    }
+
+    /* Forms & Interactive Evaluators */
+    .calc-box {
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      background: #F8FAFC;
+      padding: 16px;
+      margin: 12px 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .input-group input[type="number"],
+    .input-group select {
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+
+    .input-group input[type="number"]:focus,
+    .input-group select:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .radio-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .radio-pill input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .med-check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0 12px;
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .inline-check input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .btn-reset {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-reset:hover { background: #E2E8F0; color: var(--text); }
+
+    .result-panel {
+      border-radius: 10px;
+      border: 2px solid var(--primary);
+      background: #FFFFFF;
+      padding: 14px 16px;
+      margin-top: 10px;
+    }
+
+    .result-panel.warn { border-color: var(--warn); background: #FFFBEB; }
+    .result-panel.danger { border-color: var(--danger); background: #FEF2F2; }
+    .result-panel.ok { border-color: var(--ok); background: #F0FDF4; }
+
+    .result-score {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .result-panel.danger .result-score { color: var(--danger); }
+    .result-panel.warn .result-score { color: var(--warn); }
+    .result-panel.ok .result-score { color: var(--ok); }
+
+    .criteria-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip-item {
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      background: #F8FAFC;
+      line-height: 1.4;
+    }
+
+    .chip-item.abn {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #7F1D1D;
+      font-weight: 700;
+    }
+
+    .chip-item.pass {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: #14532D;
+      font-weight: 600;
+    }
+
+    /* Checkable Lifestyle Cards */
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px solid #99D5CD;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .goal-card:has(input:checked) {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      margin-top: 3px;
+      accent-color: var(--lifestyle);
+      flex-shrink: 0;
+    }
+
+    .goal-card strong { display: block; color: var(--lifestyle); font-size: 0.94rem; }
+    .goal-card span { display: block; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+
+    /* Companion Module Cards */
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mod-card {
+      display: block;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .mod-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .mod-card strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .mod-card span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .mod-card.green-card:hover {
+      border-color: var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .mod-card.green-card strong { color: var(--lifestyle); }
+
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .bd-cell {
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 5px 8px;
+      background: #F8FAFC;
+      font-size: 0.78rem;
+    }
+
+    .bd-cell strong { color: var(--primary-dark); }
+
+    .ref-list {
+      margin: 6px 0 0;
+      padding-left: 22px;
+      font-size: 0.82rem;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .ref-list li { margin-bottom: 6px; }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 6pt;
+      margin-bottom: 9pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 2pt;
+      font-size: 19pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+
+    .ps-sub { font-size: 10pt; color: #1F2937; }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 4pt;
+      margin-bottom: 9pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num { font-size: 10.5pt; font-weight: 700; color: #111827; }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 6pt 9pt;
+      margin-bottom: 6pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block.ps-danger {
+      border: 2pt solid #B91C1C;
+      background: #FEF2F2;
+    }
+
+    .ps-block-title {
+      margin: 0 0 4pt;
+      font-size: 12.8pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title { color: #1F7A6E; }
+    .ps-block.ps-danger .ps-block-title { color: #B91C1C; }
+
+    .ps-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4.5pt;
+      font-size: 10.5pt;
+      line-height: 1.32;
+    }
+
+    .ps-kv-cell {
+      border: 1pt solid #94A3B8;
+      border-radius: 4pt;
+      padding: 3.5pt 6pt;
+      background: #FFFFFF;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4.5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 4.5pt 7pt;
+      background: #FFFFFF;
+      font-size: 10.6pt;
+      line-height: 1.36;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+      font-weight: 700;
+    }
+
+    .ps-badge {
+      font-size: 9pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.4pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 15pt;
+      font-size: 10.8pt;
+      line-height: 1.4;
+    }
+
+    .ps-list li { margin-bottom: 2pt; }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.2pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 3pt 4pt;
+      text-align: center;
+      height: 23pt;
+      white-space: nowrap;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 20pt;
+      white-space: normal;
+      line-height: 1.25;
+    }
+
+    .ps-footer {
+      font-size: 8.8pt;
+      line-height: 1.35;
+      color: #1F2937;
+      border-top: 1pt solid #94A3B8;
+      padding-top: 4pt;
+      margin-top: 5pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.5 !important;
+      }
+
+      .screen-only { display: none !important; }
+      .print-sheet { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    }
+
+    /* =========================================================
+       iPad 與手機響應式 (@media screen)
+       ========================================================= */
+    @media screen and (max-width: 860px) {
+      .layout-shell { flex-direction: column; padding: 0; gap: 0; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        max-height: none;
+        overflow: visible;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 6px;
+      }
+      .sidebar-brand { display: none; }
+      .nav-list, .sidebar-actions {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 6px;
+        padding: 0;
+        border: 0;
+      }
+      .nav-list::-webkit-scrollbar, .sidebar-actions::-webkit-scrollbar { display: none; }
+      .nav-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 10px;
+        font-size: 0.82rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active, .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .btn-print, .btn-home { width: auto; white-space: nowrap; flex-shrink: 0; padding: 6px 12px; font-size: 0.82rem; }
+      .main-content { padding: 14px 12px 36px; width: 100%; }
+      .section-card { scroll-margin-top: 118px; }
+      .series-bar { grid-template-columns: repeat(2, 1fr); }
+      .table-scroll-wrap table { min-width: 520px; }
+    }
+
+    @media screen and (max-width: 600px) {
+      html { font-size: 16px; }
+      .sidebar { position: static; padding: 10px 12px; }
+      .section-card { scroll-margin-top: 14px; padding: 15px 14px; }
+      .hero { padding: 16px 15px; }
+      .hero h1 { font-size: 1.3rem; }
+      .series-bar { grid-template-columns: 1fr; }
+      input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; max-width: 100%; }
+      .input-group input:not([type="checkbox"]):not([type="radio"]), .input-group select { width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>代謝症候群總覽</h2>
+          <span>台灣國健署・2024 TSOC・2026 CKM</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec1" data-section="sec1">① 認識與防治計畫</a>
+          <a class="nav-link" href="#sec2" data-section="sec2">② 5 項指標互動檢核</a>
+          <a class="nav-link" href="#sec3" data-section="sec3">③ 本土心血管風險計算</a>
+          <a class="nav-link lifestyle-link" href="#sec4" data-section="sec4">④ ★ 非藥物治療總覽</a>
+          <a class="nav-link" href="#sec5" data-section="sec5">⑤ 藥物治療與警訊</a>
+          <a class="nav-link" href="#sec-refs" data-section="sec-refs">📚 實證文獻出處</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">衛福部國健署 116 年防治計畫・2024 TSOC 初級預防指引・2026 CKM 指引</span>
+        <h1>代謝症候群總覽、本土心血管風險評估與藥物照護</h1>
+        <p class="hero-lead">代謝症候群不是單一疾病，而是<strong>「胰島素阻抗＋內臟脂肪」</strong>導致的危險群聚警訊，未來發生心血管疾病風險約增 <strong>2 倍</strong>、第二型糖尿病風險約增 <strong>5 倍</strong>。早期透過實證生活處方與必要藥物，多數指標都能有效逆轉。</p>
+        <div class="hero-chips">
+          <span class="hero-chip">5 項符合 ≥ 3 項即確診</span>
+          <span class="hero-chip">含醫學中心／診所皆可收案</span>
+          <span class="hero-chip">內建台灣 TwCCCC 10 年算分</span>
+          <span class="hero-chip">銜接 CKM 心腎代謝篩檢</span>
+        </div>
+      </section>
+
+      <nav class="series-bar" aria-label="代謝症候群系列頁面">
+        <a class="series-link current" href="metabolic-syndrome.html">① 總覽與風險計算<small>本頁：診斷・TwCCCC・藥物</small></a>
+        <a class="series-link" href="metabolic-syndrome-diet.html">② 實證飲食指導<small>地中海・DASH4D・TEA</small></a>
+        <a class="series-link" href="metabolic-syndrome-exercise.html">③ 實證運動處方<small>單一首選・FITT・久坐</small></a>
+        <a class="series-link" href="metabolic-syndrome-supplements.html">④ 保健食品指南<small>小綠人・實證紅綠燈・交互</small></a>
+      </nav>
+
+      <!-- 章節 ① -->
+      <article id="sec1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 認識代謝症候群、台灣防治計畫與 CKM 新視野</h2>
+          <span class="tag">定義與政策</span>
+        </div>
+        <p>當腹部內臟脂肪堆積過多，會誘發慢性發炎與胰島素阻抗，同時推升<strong>血壓、血糖、三酸甘油酯</strong>並拉低<strong>好膽固醇（HDL-C）</strong>。符合台灣衛生福利部國民健康署以下 5 項指標中的 <strong>3 項以上</strong>，即屬代謝症候群：</p>
+
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>指標項目</th>
+                <th>異常標準（符合 1 項即計分）</th>
+                <th>臨床與防治計畫判讀提醒</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 腹部肥胖</strong></td>
+                <td>腰圍：<strong>男性 ≥ 90 cm</strong>／<strong>女性 ≥ 80 cm</strong></td>
+                <td>國健署防治計畫收案亦納入 <strong>BMI ≥ 27 kg/m²</strong></td>
+              </tr>
+              <tr>
+                <td><strong>2. 血壓偏高</strong></td>
+                <td>收縮壓 ≥ 130 mmHg 或 舒張壓 ≥ 85 mmHg</td>
+                <td>臨床診斷含已服降血壓藥者；防治計畫看檢驗數值</td>
+              </tr>
+              <tr>
+                <td><strong>3. 空腹血糖偏高</strong></td>
+                <td>空腹血糖 <strong>≥ 100 mg/dL</strong></td>
+                <td>臨床診斷含已服降糖藥者；計畫另納 HbA1c 5.7%–6.4%</td>
+              </tr>
+              <tr>
+                <td><strong>4. 空腹三酸甘油酯</strong></td>
+                <td><strong>TG ≥ 150 mg/dL</strong></td>
+                <td>臨床診斷含已服降 TG 藥者（需留意空腹抽血）</td>
+              </tr>
+              <tr>
+                <td><strong>5. 好膽固醇偏低</strong></td>
+                <td>HDL-C：<strong>男性 &lt; 40 mg/dL</strong>／<strong>女性 &lt; 50 mg/dL</strong></td>
+                <td>高 TG 常伴隨低 HDL-C，反映胰島素阻抗</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>台灣《代謝症候群防治計畫》就醫須知（116 年版，116/1/1 生效）</strong><span class="ev-tag">衛授國字第1150661018A號</span>
+          <ul class="clean-list" style="margin-top:6px; margin-bottom:0;">
+            <li><strong>收案對象：</strong>20–69 歲成人，<strong>檢驗數值</strong>符合上述 ≥ 3 項，或糖尿病前期（HbA1c 5.7%–6.4%）。</li>
+            <li><strong>醫學中心也有參與嗎？有！</strong>自 114/9/1 啟動醫院試辦、115/1/1 正式化起，凡提供成人預防保健服務之健保特約<strong>診所、地區醫院、區域醫院與醫學中心</strong>皆可申請收案（116 年診所上限 900 人、醫院上限 1,200 人；116/3/1 起需簽署書面參與同意書；不得與「高血脂醫療給付改善方案」重複收案）。</li>
+            <li><strong>重要用藥提醒：</strong>臨床醫學診斷會把「正在服藥控制三高」計入項目，但國健署計畫自 114 年起改依<strong>實測檢驗數值</strong>收案——<strong>絕對不可為了符合收案資格而自行停藥</strong>。</li>
+          </ul>
+        </div>
+
+        <h3>延伸視野：2026 CKM 心腎代謝症候群分期（未來整合方向）<span class="ev-tag">2026 AHA/ACC/ADA/ASN</span></h3>
+        <p>國際最新指引將代謝風險、腎臟病與心血管疾病視為同一條連續病程（CKM Syndrome）。建議代謝症候群患者主動追蹤 <strong>eGFR（腎絲球過濾率）與 UACR（尿液白蛋白肌酸酐比值）</strong>，及早攔截心腎併發症：</p>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>CKM 分期</th>
+                <th>臨床特徵</th>
+                <th>核心管理重點</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Stage 0</strong></td>
+                <td>體重、血壓、血糖、血脂、腎功能皆正常</td>
+                <td>健康飲食、規律運動、維持理想腰圍</td>
+              </tr>
+              <tr>
+                <td><strong>Stage 1</strong></td>
+                <td>過重／肥胖、腹部脂肪過多或糖尿病前期</td>
+                <td>減重 ≥ 5%、生活處方、預防進展</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Stage 2（本頁核心）</strong></td>
+                <td><strong>代謝症候群</strong>、高血壓、高 TG、第二型糖尿病、中低風險 CKD</td>
+                <td>生活處方＋篩檢 <strong>eGFR／UACR</strong>＋必要時啟動護心腎藥物</td>
+              </tr>
+              <tr>
+                <td><strong>Stage 3</strong></td>
+                <td>亞臨床心血管疾病（冠脈鈣化高分／NT-proBNP 偏高）或極高風險 CKD</td>
+                <td>強化三高控制、評估預防性心血管藥物</td>
+              </tr>
+              <tr>
+                <td><strong>Stage 4</strong></td>
+                <td>已確診臨床 CVD（心肌梗塞、中風、心衰竭、周邊動脈病）</td>
+                <td>積極次級預防與多專科整合照護</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 章節 ② -->
+      <article id="sec2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 互動檢核：我有代謝症候群嗎？（5 項指標判讀）</h2>
+          <span class="tag">即時連動列印單</span>
+        </div>
+        <p>請輸入最近一次健康檢查或門診數值（初始皆空白，輸入後自動計算並同步至 A4 列印衛教單）：</p>
+
+        <div class="calc-box">
+          <div class="form-grid">
+            <div class="input-group">
+              <label>生理性別（影響腰圍、HDL-C 與風險算分）</label>
+              <div class="radio-row">
+                <label class="radio-pill"><input type="radio" name="sex" id="sexM" value="M" /> 男性</label>
+                <label class="radio-pill"><input type="radio" name="sex" id="sexF" value="F" /> 女性</label>
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="inAge">年齡（歲，風險計算適用 35 歲以上）</label>
+              <input type="number" id="inAge" min="18" max="110" step="1" placeholder="例如：52" inputmode="numeric" />
+            </div>
+            <div class="input-group">
+              <label for="inWaist">腰圍（cm）</label>
+              <input type="number" id="inWaist" min="40" max="200" step="0.1" placeholder="男≥90／女≥80" inputmode="decimal" />
+            </div>
+            <div class="input-group">
+              <label for="inHeight">身高（cm，選填以算 BMI）</label>
+              <input type="number" id="inHeight" min="100" max="230" step="0.1" placeholder="例如：168" inputmode="decimal" />
+            </div>
+            <div class="input-group">
+              <label for="inWeight">體重（kg，選填以算 BMI）</label>
+              <input type="number" id="inWeight" min="25" max="250" step="0.1" placeholder="例如：74" inputmode="decimal" />
+            </div>
+            <div class="input-group">
+              <label for="inSbp">收縮壓 SBP（mmHg）</label>
+              <input type="number" id="inSbp" min="60" max="260" step="1" placeholder="異常≥130" inputmode="numeric" />
+            </div>
+            <div class="input-group">
+              <label for="inDbp">舒張壓 DBP（mmHg）</label>
+              <input type="number" id="inDbp" min="30" max="160" step="1" placeholder="異常≥85" inputmode="numeric" />
+            </div>
+            <div class="input-group">
+              <label for="inFpg">空腹血糖 FPG（mg/dL）</label>
+              <input type="number" id="inFpg" min="40" max="500" step="1" placeholder="異常≥100" inputmode="numeric" />
+            </div>
+            <div class="input-group">
+              <label for="inA1c">糖化血色素 HbA1c（%，選填）</label>
+              <input type="number" id="inA1c" min="3.5" max="18" step="0.1" placeholder="前期 5.7–6.4" inputmode="decimal" />
+            </div>
+            <div class="input-group">
+              <label for="inTg">空腹三酸甘油酯 TG（mg/dL）</label>
+              <input type="number" id="inTg" min="20" max="3000" step="1" placeholder="異常≥150" inputmode="numeric" />
+            </div>
+            <div class="input-group">
+              <label for="inHdl">好膽固醇 HDL-C（mg/dL）</label>
+              <input type="number" id="inHdl" min="10" max="150" step="1" placeholder="男<40／女<50" inputmode="numeric" />
+            </div>
+          </div>
+
+          <div style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:4px;">目前是否正在服用以下處方藥？（用於區分「臨床診斷」與「防治計畫收案」）</div>
+          <div class="med-check-row">
+            <label class="inline-check"><input type="checkbox" id="medBp" /> 降血壓藥</label>
+            <label class="inline-check"><input type="checkbox" id="medDm" /> 降血糖藥</label>
+            <label class="inline-check"><input type="checkbox" id="medTg" /> 降三酸甘油酯藥</label>
+          </div>
+
+          <button type="button" class="btn-reset" id="btnResetMets">↺ 清除全部數值</button>
+
+          <div class="result-panel" id="metsResultPanel" aria-live="polite">
+            <div class="result-score" id="metsResultTitle">請輸入性別與健檢數值開始判讀</div>
+            <div id="metsResultDesc" style="font-size:0.88rem; color:var(--muted);">輸入後將即時顯示 5 項指標判定、BMI 換算，以及是否符合台灣國健署防治計畫收案條件。</div>
+            <div class="criteria-chips" id="metsChips"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 章節 ③ -->
+      <article id="sec3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 台灣本土 10 年心血管風險計算機（雙軌設計）</h2>
+          <span class="tag">2024 TSOC Table 4</span>
+        </div>
+        <p>歐美風險公式（如 Framingham）在東亞族群常高估風險。本頁採用<strong>台灣本土金山社區心血管世代（TwCCCC）</strong>建立、並獲《2024 台灣心臟學會 ASCVD 初級預防指引 Table 4》收錄的點數算分模型（離線 100% 精準運算）：<span class="ev-tag">PMID: 39308649</span></p>
+
+        <div class="callout warn">
+          <strong>適用對象提醒：</strong>TwCCCC 專為<strong>「初級預防」</strong>成人（35 歲以上、尚未發生冠心病／中風、亦未確診糖尿病或慢性腎臟病者）設計。若已有心肌梗塞、中風、糖尿病或 CKD，請直接依高／極高風險與醫師討論血脂目標（參閱 <a href="dyslipidemia.html">高血脂衛教</a>）。
+        </div>
+
+        <div class="calc-box">
+          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
+            <strong>軌道一：內建 TwCCCC 10 年冠心病風險計算器</strong>（已自動帶入第 ② 章的年齡、性別、BMI、收縮壓、HDL-C，只需再補填 <strong>LDL-C</strong> 即可計算；亦可直接於下方修改）：
+          </div>
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="inLdl">低密度膽固醇 LDL-C（mg/dL）</label>
+              <input type="number" id="inLdl" min="20" max="400" step="1" placeholder="例如：135" inputmode="numeric" />
+            </div>
+            <div class="input-group">
+              <label for="inBmiOverride">BMI（kg/m²，未填身高體重可手填）</label>
+              <input type="number" id="inBmiOverride" min="12" max="65" step="0.1" placeholder="由身高體重自動計算" inputmode="decimal" />
+            </div>
+          </div>
+
+          <div class="result-panel" id="twcResultPanel" aria-live="polite">
+            <div class="result-score" id="twcResultTitle">待補齊 6 項資料：年齡、性別、BMI、收縮壓、LDL-C、HDL-C</div>
+            <div id="twcResultDesc" style="font-size:0.88rem; color:var(--muted);">完成後顯示台灣族群 10 年冠心病風險百分比、2024 TSOC 風險分級與建議 LDL-C 控制目標。</div>
+            <div class="score-breakdown" id="twcBreakdown"></div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:14px;">
+          <strong>軌道二：衛福部國健署「科學算病館（原慢性疾病風險評估平台 CDRC）」</strong><span class="ev-tag">PMID: 35162342</span>
+          <p style="margin:6px 0 6px;">若您介於 <strong>35–70 歲</strong>，想一次評估 <strong>5 大慢性病（冠心病、腦中風、高血壓、糖尿病、不良心血管事件 MACE）</strong>10 年風險，建議搭配使用國健署官方平台（因官方論文未公開基準置中常數，本頁不自行回推，確保臨床數據零誤差）：<span class="ev-tag">PMID: 40724180</span></p>
+          <p style="margin:0;">官方網址：<strong><code>cdrc.hpa.gov.tw</code></strong>（可直接填入健檢報告或連結健康存摺試算）</p>
+        </div>
+
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>TwCCCC 總分</th>
+                <th>10 年冠心病風險</th>
+                <th>2024 TSOC 風險分級</th>
+                <th>初級預防 LDL-C 目標參考</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1–14 分</td>
+                <td>&lt; 3%（最低 0.1%～2.5%）</td>
+                <td>低風險（Low）</td>
+                <td>&lt; 130 或 &lt; 160 mg/dL（視風險因子數）</td>
+              </tr>
+              <tr>
+                <td>15–17 分</td>
+                <td>3%–7%（3.3%～5.8%）</td>
+                <td>邊緣風險（Borderline）</td>
+                <td>&lt; 130 mg/dL</td>
+              </tr>
+              <tr>
+                <td>18–19 分</td>
+                <td>&gt; 7%–10%（7.6%～9.9%）</td>
+                <td>中度風險（Intermediate）</td>
+                <td>&lt; 115 mg/dL</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>20–24 分</td>
+                <td>&gt; 10%（12.9%～34.9%）</td>
+                <td>高風險（High）</td>
+                <td>&lt; 100 mg/dL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 章節 ④ ★ 非藥物治療（固定翡翠綠） -->
+      <article id="sec4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 非藥物治療核心：生活處方與優先目標</h2>
+          <span class="tag lifestyle">第一線核心處方</span>
+        </div>
+        <p>大型隨機對照試驗（DPP）證實：<strong>減重約 7% 搭配規律運動</strong>，可讓新發代謝症候群風險降低 <strong>41%</strong>（優於 Metformin 的 17%，<em>p</em> &lt; 0.001）。<span class="ev-tag green">DPP RCT</span> 請與醫師討論並勾選未來 3 個月想優先落實的 2–3 項行動（勾選後即時同步至 A4 列印單）：</p>
+
+        <div class="goal-grid">
+          <label class="goal-card">
+            <input type="checkbox" id="goalWt" />
+            <div>
+              <strong>1. 溫和減重 5–10%</strong>
+              <span>每日製造 500–750 kcal 熱量赤字，優先減少內臟脂肪與腰圍。（2026 CKM 指引）</span>
+            </div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="goalDiet" />
+            <div>
+              <strong>2. 地中海／得舒／TEA 飲食</strong>
+              <span>全穀豆魚蔬果、好油、每日鈉 ≤ 2,400 mg、戒含糖飲與手搖飲。（PREDIMED／DASH4D）</span>
+            </div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="goalEx" />
+            <div>
+              <strong>3. 每週 ≥ 150 分有氧＋2 天肌力</strong>
+              <span>中等強度快走為主、不連續超過 2 天不動；每坐 30 分鐘起身走 2–3 分鐘。（WHO／ACSM）</span>
+            </div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="goalSmoke" />
+            <div>
+              <strong>4. 戒菸與限制飲酒</strong>
+              <span>菸品直接加速動脈硬化並拉低 HDL-C；酒精升高血壓與 TG。</span>
+            </div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="goalSleep" />
+            <div>
+              <strong>5. 規律睡眠 7–8 小時與壓力管理</strong>
+              <span>打呼嚴重或白天嗜睡需篩檢睡眠呼吸中止症（OSA）。</span>
+            </div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="goalTrack" />
+            <div>
+              <strong>6. 居家監測與定期抽血</strong>
+              <span>722 量血壓、每月量腰圍；每 3–6 個月追蹤血糖、血脂與腎功能（eGFR／UACR）。</span>
+            </div>
+          </label>
+        </div>
+
+        <h3>深入實戰專篇（點擊前往詳細衛教）</h3>
+        <div class="link-grid">
+          <a class="mod-card green-card" href="metabolic-syndrome-diet.html">
+            <strong>🥗 詳細飲食指導 →</strong>
+            <span>熱量與 211 試算、地中海／DASH4D／TEA 實證、外食替換與 16:8 迷思破解</span>
+          </a>
+          <a class="mod-card green-card" href="metabolic-syndrome-exercise.html">
+            <strong>🏃 詳細運動處方 →</strong>
+            <span>目標心率與 β 阻斷劑 RPE 換算、只能選 1 項運動怎麼挑、7 天追蹤表</span>
+          </a>
+          <a class="mod-card" href="metabolic-syndrome-supplements.html">
+            <strong>🌿 保健食品實證指南 →</strong>
+            <span>小綠人辨識、10 大成分紅綠燈、紅麴／魚油風險與用藥交互作用檢查</span>
+          </a>
+          <a class="mod-card" href="smoking-cessation.html">
+            <strong>🚭 戒菸攻略衛教 →</strong>
+            <span>二代戒菸藥物、NRT 劑型選擇與提升成功率 4D 策略</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 章節 ⑤ -->
+      <article id="sec5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 藥物治療策略、分病衛教串連與紅旗警訊</h2>
+          <span class="tag">藥物與安全</span>
+        </div>
+        <p><strong>重要觀念：代謝症候群沒有單一「特效丸」。</strong>若生活處方執行 3–6 個月後仍未達標，或本身屬於高心血管風險／CKM 進階分期，醫師會針對個別異常與心腎保護啟動實證處方藥：</p>
+
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>治療目標</th>
+                <th>常見實證藥物類別</th>
+                <th>關鍵用藥安全／延伸閱讀</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>血壓控制</strong></td>
+                <td>ACEi／ARB、CCB、Thiazide-like 利尿劑</td>
+                <td>不可自行停藥；建議定期追蹤腎功能與電解質 → <a href="hypertension.html">高血壓衛教</a></td>
+              </tr>
+              <tr>
+                <td><strong>血脂與降低 ASCVD 風險</strong></td>
+                <td>Statin（核心第一線）、Ezetimibe；高 TG 族群評估純 EPA（Icosapent ethyl）／Fibrate</td>
+                <td>若肌肉痠痛勿擅停，應回診評估換藥或非 Statin 選項 → <a href="dyslipidemia.html">高血脂衛教</a>・<a href="dyslipidemia-meds-sdm.html">進階藥物 SDM</a></td>
+              </tr>
+              <tr>
+                <td><strong>血糖與心腎器官保護</strong></td>
+                <td>Metformin；合併高風險／CKD／心衰竭者優先考量 SGLT2i、GLP-1 RA</td>
+                <td>注意低血糖與急性生病日（Sick-day）暫停規則 → <a href="diabetes.html">糖尿病衛教</a>・<a href="ckd-meds-sdm.html">護腎藥物 SDM</a></td>
+              </tr>
+              <tr>
+                <td><strong>減重與內臟脂肪</strong></td>
+                <td>GLP-1／GIP 腸泌素（如 Semaglutide、Tirzepatide）等（多為自費，依仿單與指引）</td>
+                <td>須搭配蛋白質與阻力訓練防肌少 → <a href="obesity-sdm.html">肥胖藥物 SDM</a>・<a href="glp1-guide.html">GLP-1 指南</a></td>
+              </tr>
+              <tr>
+                <td><strong>代謝相關脂肪肝</strong></td>
+                <td>優先減重 5–10% 與控制共病；定期追蹤 FIB-4 與超音波</td>
+                <td>避免酒精與含糖飲 → <a href="masld.html">脂肪肝 (MASLD) 衛教</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout danger">
+          <strong>🚨 緊急就醫紅旗警訊（出現以下任一症狀請立即就醫或撥打 119）：</strong>
+          <ul class="clean-list" style="margin-top:6px; margin-bottom:0;">
+            <li>胸悶、胸痛壓迫感、疼痛延伸至左臂／下巴、冒冷汗（疑似急性冠心症）。</li>
+            <li>單側手腳無力或麻木、口齒不清、嘴角歪斜、視力突然模糊（疑似腦中風）。</li>
+            <li>血壓 <strong>≥ 180/120 mmHg</strong> 合併劇烈頭痛、呼吸喘、胸痛或意識改變。</li>
+            <li>嚴重口渴多尿、噁心嘔吐、極度虛弱或異常快速消瘦（急性高血糖急症）。</li>
+            <li>下肢明顯水腫、尿液泡沫持久不散或尿量驟減（腎功能惡化警訊）。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 參考文獻 -->
+      <section id="sec-refs" class="section-card" aria-label="實證文獻與指引出處">
+        <div class="section-header">
+          <h2 class="section-title">📚 實證文獻與指引出處（References）</h2>
+          <span class="tag">PubMed 與官方指引查證</span>
+        </div>
+        <ol class="ref-list">
+          <li>衛生福利部國民健康署. 116 年全民健康保險代謝症候群防治計畫（115 年 11 月 5 日衛授國字第 1150661018A 號公告，116 年 1 月 1 日生效）及《醫院推動代謝症候群防治試辦計畫》正式化規範.（國內官方公告）</li>
+          <li>Chao TH, et al. 2024 Guidelines of the Taiwan Society of Cardiology on the Primary Prevention of Atherosclerotic Cardiovascular Disease - Part I. <em>Acta Cardiol Sin</em>. 2024;40(5):479-543. PMID: 39308649.</li>
+          <li>Chien KL, Hsu HC, Su TC, Chang WT, Chen PC, Sung FC, et al. Constructing a point-based prediction model for the risk of coronary artery disease in a Chinese community: a report from a cohort study in Taiwan. <em>Int J Cardiol</em>. 2012;157(2):263-268. doi:10.1016/j.ijcard.2012.03.017.</li>
+          <li>Chang HY, Fang HL, Huang CY, et al. Developing and Validating Risk Scores for Predicting Major Cardiovascular Events Using Population Surveys Linked with Electronic Health Insurance Records. <em>Int J Environ Res Public Health</em>. 2022;19(3):1319. doi:10.3390/ijerph19031319. PMID: 35162342.</li>
+          <li>衛生福利部國民健康署. 科學算病館（原慢性疾病風險評估平台 CDRC）：<code>cdrc.hpa.gov.tw</code>（註：論文未公開基準置中常數，參閱 <em>Int J Environ Res Public Health</em>. 2025 method comment, PMID: 40724180）。</li>
+          <li>Ndumele CE, et al. 2026 AHA/ACC/ADA/ASN Guideline for the Prevention, Detection, Evaluation, and Management of Cardiovascular-Kidney-Metabolic Syndrome. <em>Circulation</em>. 2026;154(4):e50-e158. doi:10.1161/CIR.0000000000001453. PMID: 42263157.</li>
+          <li>Orchard TJ, Temprosa M, Goldberg R, et al. The effect of metformin and intensive lifestyle intervention on the metabolic syndrome: the Diabetes Prevention Program randomized trial. <em>Ann Intern Med</em>. 2005;142(8):611-619. PMID: 15838067.</li>
+        </ol>
+      </section>
+
+      <footer class="site-footer">
+        家醫科通用版衛教資料｜僅供醫療衛教參考，個別診斷、風險分層與處方用藥請遵照醫師指示。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患重點列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="A4 代謝症候群衛教重點列印單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <div class="ps-header">
+        <div>
+          <h1 class="ps-title">代謝症候群重點衛教單</h1>
+          <div class="ps-sub">5 項符合 ≥ 3 項即確診｜第 1 頁：個人評估、台灣 10 年冠心病風險與生活處方</div>
+        </div>
+        <div class="ps-sub">日期：____ / ____ / ____</div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>① 個人代謝症候群 5 項指標紀錄</span><span class="ps-badge" id="ps-mets-badge">結果：___ / 5 項異常</span></div>
+        <div class="ps-kv-grid">
+          <div class="ps-kv-cell"><strong>性別／年齡：</strong><span id="ps-sex-age">____ / ____ 歲</span></div>
+          <div class="ps-kv-cell"><strong>腰圍 (男≥90/女≥80)：</strong><span id="ps-waist">____ cm</span></div>
+          <div class="ps-kv-cell"><strong>BMI (≥27 收案)：</strong><span id="ps-bmi">____ kg/m²</span></div>
+          <div class="ps-kv-cell"><strong>血壓 (≥130/85)：</strong><span id="ps-bp">___ / ___ mmHg</span></div>
+          <div class="ps-kv-cell"><strong>空腹血糖 (≥100)：</strong><span id="ps-fpg">____ mg/dL</span></div>
+          <div class="ps-kv-cell"><strong>HbA1c (5.7–6.4%)：</strong><span id="ps-a1c">____ %</span></div>
+          <div class="ps-kv-cell"><strong>TG (≥150)：</strong><span id="ps-tg">____ mg/dL</span></div>
+          <div class="ps-kv-cell"><strong>HDL (男&lt;40/女&lt;50)：</strong><span id="ps-hdl">____ mg/dL</span></div>
+          <div class="ps-kv-cell"><strong>LDL-C：</strong><span id="ps-ldl">____ mg/dL</span></div>
+        </div>
+        <div style="font-size:10.5pt; margin-top:5pt;" id="ps-mets-note">服藥狀況：□ 降壓藥　□ 降糖藥　□ 降 TG 藥（<strong>切勿為符合防治計畫自行停藥</strong>）</div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>② 台灣 TwCCCC 10 年冠心病風險評估</span><span class="ps-badge" id="ps-twc-badge">總分：___ 分</span></div>
+        <div style="font-size:12pt; line-height:1.48;" id="ps-twc-summary">
+          10 年冠心病風險：<strong>____ %</strong>｜分級：<strong>________</strong>｜建議 LDL-C 目標：<strong>&lt; ____ mg/dL</strong>
+        </div>
+        <div style="font-size:10pt; color:#374151; margin-top:3pt;">
+          ※ 初級預防適用（無既往 CVD／糖尿病／CKD）。5 大慢性病（中風／高血壓／糖尿病等）可另上國健署「科學算病館」<strong>cdrc.hpa.gov.tw</strong> 試算。
+        </div>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title"><span>③ ★ 本階段優先生活處方目標（勾選 2–3 項）</span><span class="ps-badge">第一線核心</span></div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-goal-wt">☐ <strong>溫和減重 5–10%</strong><br />每日少 500–750 kcal（DPP：新發風險 −41%）。</div>
+          <div class="ps-s-item" id="ps-goal-diet">☐ <strong>地中海／得舒／TEA 飲食</strong><br />全穀蔬果豆魚好油、鈉 ≤ 2,400 mg、戒含糖飲。</div>
+          <div class="ps-s-item" id="ps-goal-ex">☐ <strong>有氧 ≥150 分＋肌力 ≥2 天</strong><br />快走為主、不連停 &gt;2 天；每坐 30 分起身走 2 分。</div>
+          <div class="ps-s-item" id="ps-goal-smoke">☐ <strong>戒菸與限酒</strong><br />菸品降低好膽固醇，酒精升高血壓與 TG。</div>
+          <div class="ps-s-item" id="ps-goal-sleep">☐ <strong>睡足 7–8 小時與減壓</strong><br />打呼明顯或白天嗜睡，告知醫師評估睡眠中止症。</div>
+          <div class="ps-s-item" id="ps-goal-track">☐ <strong>定期監測與腎臟篩檢</strong><br />722 量血壓、月量腰圍，定期抽 eGFR／UACR。</div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>④ 台灣防治計畫與就醫須知</span></div>
+        <ul class="ps-list">
+          <li><strong>收案機構：</strong>健保特約<strong>診所、地區醫院、區域醫院及醫學中心</strong>（須有成健服務）皆可參與。</li>
+          <li><strong>資格與規定：</strong>20–69 歲，檢驗值符合 ≥3 項或 HbA1c 5.7–6.4%；116/3/1 起需簽書面同意書。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>代謝症候群重點衛教單（藥物安全・紅旗警訊・追蹤表）</span>
+        <span class="ps-page-num">第 2 頁 / 共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>⑤ 常見藥物治療方向（無單一特效丸，依異常個別治療）</span></div>
+        <ul class="ps-list">
+          <li><strong>降血壓：</strong>ACEi/ARB、CCB、利尿劑 → 控制目標通常 &lt; 130/80 mmHg。</li>
+          <li><strong>降血脂：</strong>Statin（第一線）、Ezetimibe；高 TG 族群由醫師評估純 EPA／Fibrate。</li>
+          <li><strong>控血糖與護心腎：</strong>Metformin，高風險／CKD／心衰竭者評估 SGLT2i、GLP-1 RA。</li>
+          <li><strong>體重與脂肪肝：</strong>減重 5–10% 為核心；腸泌素藥物須搭配蛋白質與阻力訓練防肌少。</li>
+          <li><strong>切記：</strong>任何處方藥勿自行減量或改以保健食品（尤其紅麴）取代。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block ps-danger">
+        <div class="ps-block-title"><span>⑥ 🚨 緊急就醫紅旗警訊（立即就醫或撥打 119）</span></div>
+        <ul class="ps-list">
+          <li>胸悶、胸痛壓迫、延伸左臂／下巴或冒冷汗（疑似心肌梗塞）。</li>
+          <li>突然單側無力麻木、口齒不清、嘴角歪斜、視力模糊（疑似中風）。</li>
+          <li>血壓 <strong>≥ 180/120 mmHg</strong> 併劇烈頭痛、胸痛或呼吸困難。</li>
+          <li>嚴重口渴多尿、噁心嘔吐、下肢明顯水腫、泡沫尿或尿量驟減。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>⑦ 居家追蹤紀錄表（回診請攜帶）</span></div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">回診／日期</th>
+              <th style="width:18%;">體重／腰圍</th>
+              <th style="width:20%;">平均血壓 (mmHg)</th>
+              <th style="width:22%;">血糖 / HbA1c / LDL / TG</th>
+              <th style="width:22%;">eGFR / UACR / 備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>____/____</td><td>___ kg / ___ cm</td><td>____ / ____</td><td></td><td></td></tr>
+            <tr><td>____/____</td><td>___ kg / ___ cm</td><td>____ / ____</td><td></td><td></td></tr>
+            <tr><td>____/____</td><td>___ kg / ___ cm</td><td>____ / ____</td><td></td><td></td></tr>
+            <tr><td>____/____</td><td>___ kg / ___ cm</td><td>____ / ____</td><td></td><td></td></tr>
+            <tr><td>____/____</td><td>___ kg / ___ cm</td><td>____ / ____</td><td></td><td></td></tr>
+            <tr><td>____/____</td><td>___ kg / ___ cm</td><td>____ / ____</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>⑧ 下次回診想問醫師的問題</span></div>
+        <div style="border-bottom:1pt dashed #6B7280; height:24pt;"></div>
+        <div style="border-bottom:1pt dashed #6B7280; height:24pt;"></div>
+        <div style="border-bottom:1pt dashed #6B7280; height:24pt;"></div>
+      </div>
+
+      <div class="ps-footer">
+        <strong>主要實證指引與出處：</strong>衛福部國健署《116 年代謝症候群防治計畫》（衛授國字第1150661018A號）；2024 TSOC ASCVD 初級預防指引 Table 4（Chao TH et al., PMID: 39308649；Chien KL et al., <em>Int J Cardiol</em> 2012）；國健署科學算病館 CDRC（Chang HY et al., PMID: 35162342）；2026 AHA/ACC/ADA/ASN CKM 指引（PMID: 42263157）；DPP RCT（PMID: 15838067）。通用版衛教單，個別治療請遵照醫師指示。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const TWCCCC_RISK = {
+      3: 0.1, 4: 0.1, 5: 0.2, 6: 0.3, 7: 0.3, 8: 0.5, 9: 0.6, 10: 0.8,
+      11: 1.1, 12: 1.4, 13: 1.9, 14: 2.5, 15: 3.3, 16: 4.4, 17: 5.8,
+      18: 7.6, 19: 9.9, 20: 12.9, 21: 16.8, 22: 21.6, 23: 27.6, 24: 34.9
+    };
+
+    function getVal(id) {
+      const v = document.getElementById(id).value.trim();
+      return v === "" ? null : parseFloat(v);
+    }
+
+    function getSex() {
+      if (document.getElementById("sexM").checked) return "M";
+      if (document.getElementById("sexF").checked) return "F";
+      return null;
+    }
+
+    function calcTwcccc(age, sex, bmi, sbp, ldl, hdl) {
+      let agePts = 0;
+      if (age >= 75) agePts = 8;
+      else if (age >= 70) agePts = 7;
+      else if (age >= 65) agePts = 6;
+      else if (age >= 60) agePts = 5;
+      else if (age >= 55) agePts = 4;
+      else if (age >= 50) agePts = 3;
+      else if (age >= 45) agePts = 2;
+      else if (age >= 40) agePts = 1;
+      else agePts = 0;
+
+      const sexPts = sex === "M" ? 3 : 0;
+      const bmiPts = bmi >= 26 ? 2 : (bmi >= 22 ? 1 : 0);
+      const sbpPts = sbp >= 160 ? 4 : (sbp >= 150 ? 3 : (sbp >= 130 ? 2 : (sbp >= 110 ? 1 : 0)));
+      const ldlPts = ldl >= 150 ? 2 : (ldl >= 90 ? 1 : 0);
+      const hdlPts = hdl >= 80 ? 0 : (hdl >= 70 ? 1 : (hdl >= 60 ? 2 : (hdl >= 40 ? 3 : (hdl >= 30 ? 4 : 5))));
+
+      const total = agePts + sexPts + bmiPts + sbpPts + ldlPts + hdlPts;
+      const lookupKey = total <= 3 ? 3 : (total >= 24 ? 24 : total);
+      const risk = TWCCCC_RISK[lookupKey];
+
+      let tier = "低風險（Low）";
+      let target = "< 130 或 < 160 mg/dL";
+      let cls = "ok";
+      if (total >= 20) {
+        tier = "高風險（High）";
+        target = "< 100 mg/dL";
+        cls = "danger";
+      } else if (total >= 18) {
+        tier = "中度風險（Intermediate）";
+        target = "< 115 mg/dL";
+        cls = "warn";
+      } else if (total >= 15) {
+        tier = "邊緣風險（Borderline）";
+        target = "< 130 mg/dL";
+        cls = "warn";
+      }
+
+      return { agePts, sexPts, bmiPts, sbpPts, ldlPts, hdlPts, total, risk, tier, target, cls };
+    }
+
+    function updateAll() {
+      const sex = getSex();
+      const age = getVal("inAge");
+      const waist = getVal("inWaist");
+      const height = getVal("inHeight");
+      const weight = getVal("inWeight");
+      const sbp = getVal("inSbp");
+      const dbp = getVal("inDbp");
+      const fpg = getVal("inFpg");
+      const a1c = getVal("inA1c");
+      const tg = getVal("inTg");
+      const hdl = getVal("inHdl");
+      const ldl = getVal("inLdl");
+      const bmiOverride = getVal("inBmiOverride");
+
+      const medBp = document.getElementById("medBp").checked;
+      const medDm = document.getElementById("medDm").checked;
+      const medTg = document.getElementById("medTg").checked;
+
+      let bmi = null;
+      if (height !== null && weight !== null && height > 0) {
+        bmi = weight / Math.pow(height / 100, 2);
+        document.getElementById("inBmiOverride").placeholder = "自動換算：" + bmi.toFixed(1);
+      } else {
+        document.getElementById("inBmiOverride").placeholder = "由身高體重自動計算";
+        if (bmiOverride !== null) bmi = bmiOverride;
+      }
+
+      // 1. Evaluate 5 MetS criteria (clinical vs lab-only for HPA program)
+      let clinCount = 0;
+      let labCount = 0;
+      let entered = 0;
+      const chips = [];
+
+      // Waist / Obesity
+      if (waist !== null && sex !== null) {
+        entered++;
+        const abn = (sex === "M" && waist >= 90) || (sex === "F" && waist >= 80);
+        const progAbn = abn || (bmi !== null && bmi >= 27);
+        if (abn) clinCount++;
+        if (progAbn) labCount++;
+        chips.push(`<div class="chip-item ${progAbn ? "abn" : "pass"}">腰圍：${waist} cm ${abn ? "（異常）" : (progAbn ? "（BMI≥27 可納入計畫）" : "（正常）")}</div>`);
+      } else if (bmi !== null && bmi >= 27) {
+        entered++;
+        labCount++;
+        chips.push(`<div class="chip-item abn">BMI：${bmi.toFixed(1)}（≥27 防治計畫納入）</div>`);
+      } else {
+        chips.push(`<div class="chip-item">腰圍：待填（需性別＋腰圍）</div>`);
+      }
+
+      // BP
+      if (sbp !== null || dbp !== null || medBp) {
+        entered++;
+        const labAbn = (sbp !== null && sbp >= 130) || (dbp !== null && dbp >= 85);
+        const clinAbn = labAbn || medBp;
+        if (labAbn) labCount++;
+        if (clinAbn) clinCount++;
+        const txt = (sbp !== null || dbp !== null) ? `${sbp ?? "—"}/${dbp ?? "—"}` : "服降壓藥";
+        chips.push(`<div class="chip-item ${clinAbn ? "abn" : "pass"}">血壓：${txt} ${clinAbn ? (labAbn ? "（異常）" : "（服藥計臨床異常）") : "（正常）"}</div>`);
+      } else {
+        chips.push(`<div class="chip-item">血壓：待填</div>`);
+      }
+
+      // FPG
+      if (fpg !== null || medDm) {
+        entered++;
+        const labAbn = fpg !== null && fpg >= 100;
+        const clinAbn = labAbn || medDm;
+        if (labAbn) labCount++;
+        if (clinAbn) clinCount++;
+        const txt = fpg !== null ? `${fpg} mg/dL` : "服降糖藥";
+        chips.push(`<div class="chip-item ${clinAbn ? "abn" : "pass"}">空腹血糖：${txt} ${clinAbn ? (labAbn ? "（異常）" : "（服藥計臨床異常）") : "（正常）"}</div>`);
+      } else {
+        chips.push(`<div class="chip-item">空腹血糖：待填</div>`);
+      }
+
+      // TG
+      if (tg !== null || medTg) {
+        entered++;
+        const labAbn = tg !== null && tg >= 150;
+        const clinAbn = labAbn || medTg;
+        if (labAbn) labCount++;
+        if (clinAbn) clinCount++;
+        const txt = tg !== null ? `${tg} mg/dL` : "服降 TG 藥";
+        chips.push(`<div class="chip-item ${clinAbn ? "abn" : "pass"}">TG：${txt} ${clinAbn ? (labAbn ? "（異常）" : "（服藥計臨床異常）") : "（正常）"}</div>`);
+      } else {
+        chips.push(`<div class="chip-item">TG：待填</div>`);
+      }
+
+      // HDL
+      if (hdl !== null && sex !== null) {
+        entered++;
+        const abn = (sex === "M" && hdl < 40) || (sex === "F" && hdl < 50);
+        if (abn) { clinCount++; labCount++; }
+        chips.push(`<div class="chip-item ${abn ? "abn" : "pass"}">HDL-C：${hdl} mg/dL ${abn ? "（偏低異常）" : "（正常）"}</div>`);
+      } else {
+        chips.push(`<div class="chip-item">HDL-C：待填（需性別＋數值）</div>`);
+      }
+
+      const panel = document.getElementById("metsResultPanel");
+      const titleEl = document.getElementById("metsResultTitle");
+      const descEl = document.getElementById("metsResultDesc");
+      document.getElementById("metsChips").innerHTML = chips.join("");
+
+      const preDm = a1c !== null && a1c >= 5.7 && a1c <= 6.4;
+      const ageOk = age === null || (age >= 20 && age <= 69);
+
+      if (entered === 0 && a1c === null) {
+        panel.className = "result-panel";
+        titleEl.textContent = "請輸入性別與健檢數值開始判讀";
+        descEl.textContent = "輸入後將即時顯示 5 項指標判定、BMI 換算，以及是否符合台灣國健署防治計畫收案條件。";
+      } else {
+        const isMets = clinCount >= 3;
+        const progEligible = ageOk && (labCount >= 3 || preDm);
+        panel.className = isMets ? "result-panel danger" : (clinCount >= 1 || preDm ? "result-panel warn" : "result-panel ok");
+        titleEl.textContent = isMets
+          ? `符合代謝症候群臨床標準（${clinCount} / 5 項異常）`
+          : `目前未達臨床確診門檻（${clinCount} / 5 項異常）`;
+        let extra = [];
+        if (bmi !== null) extra.push(`BMI <strong>${bmi.toFixed(1)} kg/m²</strong>`);
+        if (preDm) extra.push(`HbA1c <strong>${a1c}%（糖尿病前期）</strong>`);
+        if (progEligible) {
+          extra.push("<strong>符合國健署防治計畫檢驗收案條件</strong>（20–69 歲，診所／醫院／醫學中心皆可收案）");
+        } else if (isMets && labCount < 3) {
+          extra.push("實測檢驗異常 &lt; 3 項（因服藥控制中），<strong>切勿自行停藥</strong>，請由醫師評估其他照護方案");
+        } else if (!ageOk && (labCount >= 3 || preDm)) {
+          extra.push("年齡不在 20–69 歲計畫範圍，仍建議常規門診追蹤三高");
+        }
+        descEl.innerHTML = extra.length ? extra.join("｜") : "請補齊其餘項目以完成完整判定。";
+      }
+
+      // 2. TwCCCC calculation
+      const twcPanel = document.getElementById("twcResultPanel");
+      const twcTitle = document.getElementById("twcResultTitle");
+      const twcDesc = document.getElementById("twcResultDesc");
+      const twcBd = document.getElementById("twcBreakdown");
+
+      if (age !== null && sex !== null && bmi !== null && sbp !== null && ldl !== null && hdl !== null) {
+        if (age < 35) {
+          twcPanel.className = "result-panel warn";
+          twcTitle.textContent = "年齡未滿 35 歲，TwCCCC 模型不適用";
+          twcDesc.textContent = "此風險模型係針對 35 歲以上台灣成人建立；年輕族群建議專注於控制腰圍、血壓、血糖與生活處方。";
+          twcBd.innerHTML = "";
+          document.getElementById("ps-twc-badge").textContent = "不適用 (<35歲)";
+          document.getElementById("ps-twc-summary").innerHTML = "年齡未滿 35 歲，TwCCCC 初級預防模型不適用；請著重生活型態與血壓／血糖控制。";
+        } else {
+          const r = calcTwcccc(age, sex, bmi, sbp, ldl, hdl);
+          twcPanel.className = `result-panel ${r.cls}`;
+          twcTitle.textContent = `總分 ${r.total} 分｜10 年冠心病風險約 ${r.risk.toFixed(1)}%（${r.tier}）`;
+          twcDesc.innerHTML = `2024 TSOC 初級預防建議 LDL-C 目標：<strong>${r.target}</strong>` +
+            (r.total <= 3 ? "（註：總分 ≤3 分皆估約 0.1%）" : (r.total >= 24 ? "（註：總分 ≥24 分估約 ≥34.9%）" : "")) +
+            "。若已確診 CVD／糖尿病／CKD，須改採高風險以上目標。";
+          twcBd.innerHTML = [
+            `<div class="bd-cell">年齡：<strong>+${r.agePts}</strong> 分</div>`,
+            `<div class="bd-cell">性別：<strong>+${r.sexPts}</strong> 分</div>`,
+            `<div class="bd-cell">BMI (${bmi.toFixed(1)})：<strong>+${r.bmiPts}</strong> 分</div>`,
+            `<div class="bd-cell">SBP (${sbp})：<strong>+${r.sbpPts}</strong> 分</div>`,
+            `<div class="bd-cell">LDL (${ldl})：<strong>+${r.ldlPts}</strong> 分</div>`,
+            `<div class="bd-cell">HDL (${hdl})：<strong>+${r.hdlPts}</strong> 分</div>`
+          ].join("");
+          document.getElementById("ps-twc-badge").textContent = `總分：${r.total} 分`;
+          document.getElementById("ps-twc-summary").innerHTML =
+            `10 年冠心病風險：<strong>${r.risk.toFixed(1)}%</strong>｜分級：<strong>${r.tier}</strong>｜建議 LDL-C 目標：<strong>${r.target}</strong>`;
+        }
+      } else {
+        twcPanel.className = "result-panel";
+        twcTitle.textContent = "待補齊 6 項資料：年齡、性別、BMI、收縮壓、LDL-C、HDL-C";
+        twcDesc.textContent = "完成後顯示台灣族群 10 年冠心病風險百分比、2024 TSOC 風險分級與建議 LDL-C 控制目標。";
+        twcBd.innerHTML = "";
+        document.getElementById("ps-twc-badge").textContent = "總分：___ 分";
+        document.getElementById("ps-twc-summary").innerHTML =
+          `10 年冠心病風險：<strong>____ %</strong>｜分級：<strong>________</strong>｜建議 LDL-C 目標：<strong>&lt; ____ mg/dL</strong>`;
+      }
+
+      // 3. Sync print sheet values
+      document.getElementById("ps-mets-badge").textContent = entered > 0 ? `結果：${clinCount} / 5 項異常` : "結果：___ / 5 項異常";
+      document.getElementById("ps-sex-age").textContent = `${sex === "M" ? "男" : (sex === "F" ? "女" : "____")} / ${age ?? "____"} 歲`;
+      document.getElementById("ps-waist").textContent = waist !== null ? `${waist} cm` : "____ cm";
+      document.getElementById("ps-bmi").textContent = bmi !== null ? `${bmi.toFixed(1)} kg/m²` : "____ kg/m²";
+      document.getElementById("ps-bp").textContent = `${sbp ?? "___"} / ${dbp ?? "___"} mmHg`;
+      document.getElementById("ps-fpg").textContent = fpg !== null ? `${fpg} mg/dL` : "____ mg/dL";
+      document.getElementById("ps-a1c").textContent = a1c !== null ? `${a1c} %` : "____ %";
+      document.getElementById("ps-tg").textContent = tg !== null ? `${tg} mg/dL` : "____ mg/dL";
+      document.getElementById("ps-hdl").textContent = hdl !== null ? `${hdl} mg/dL` : "____ mg/dL";
+      document.getElementById("ps-ldl").textContent = ldl !== null ? `${ldl} mg/dL` : "____ mg/dL";
+      document.getElementById("ps-mets-note").innerHTML =
+        `服藥狀況：${medBp ? "☑" : "□"} 降壓藥　${medDm ? "☑" : "□"} 降糖藥　${medTg ? "☑" : "□"} 降 TG 藥（<strong>切勿為符合防治計畫自行停藥</strong>）`;
+
+      // Sync lifestyle goals
+      const goalMap = [
+        ["goalWt", "ps-goal-wt", "溫和減重 5–10%", "每日少 500–750 kcal（DPP：新發風險 −41%）。"],
+        ["goalDiet", "ps-goal-diet", "地中海／得舒／TEA 飲食", "全穀蔬果豆魚好油、鈉 ≤ 2,400 mg、戒含糖飲。"],
+        ["goalEx", "ps-goal-ex", "有氧 ≥150 分＋肌力 ≥2 天", "快走為主、不連停 >2 天；每坐 30 分起身走 2 分。"],
+        ["goalSmoke", "ps-goal-smoke", "戒菸與限酒", "菸品降低好膽固醇，酒精升高血壓與 TG。"],
+        ["goalSleep", "ps-goal-sleep", "睡足 7–8 小時與減壓", "打呼明顯或白天嗜睡，告知醫師評估睡眠中止症。"],
+        ["goalTrack", "ps-goal-track", "定期監測與腎臟篩檢", "722 量血壓、月量腰圍，定期抽 eGFR／UACR。"]
+      ];
+      goalMap.forEach(([chkId, psId, title, desc]) => {
+        const checked = document.getElementById(chkId).checked;
+        const el = document.getElementById(psId);
+        el.classList.toggle("ps-priority", checked);
+        el.innerHTML = `${checked ? "☑" : "☐"} <strong>${title}</strong><br />${desc}`;
+      });
+    }
+
+    function resetAll() {
+      ["inAge", "inWaist", "inHeight", "inWeight", "inSbp", "inDbp", "inFpg", "inA1c", "inTg", "inHdl", "inLdl", "inBmiOverride"]
+        .forEach((id) => { document.getElementById(id).value = ""; });
+      ["sexM", "sexF", "medBp", "medDm", "medTg"].forEach((id) => { document.getElementById(id).checked = false; });
+      updateAll();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links).map((l) => document.getElementById(l.dataset.section)).filter(Boolean);
+      const setActive = (id) => links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+        sections.forEach((sec) => observer.observe(sec));
+      }
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    document.querySelectorAll("input, select").forEach((el) => {
+      el.addEventListener("input", updateAll);
+      el.addEventListener("change", updateAll);
+    });
+    document.getElementById("btnResetMets").addEventListener("click", resetAll);
+
+    updateAll();
+    initScrollSpy();
+  </script>
+</body>
+</html>

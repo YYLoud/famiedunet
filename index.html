@@ -551,7 +551,7 @@
             oninput="applyFilters()"
           />
         </div>
-        <div class="result-meta" id="resultCount">顯示 29 / 29 個主題</div>
+        <div class="result-meta" id="resultCount">顯示 33 / 33 個主題</div>
       </div>
 
       <div class="filter-rows">
@@ -578,7 +578,7 @@
   <script>
     const CLINICAL_GROUPS = [
       { id: "全部", title: "全部臨床群組", sub: "" },
-      { id: "metabolic", title: "🩺 三高與心血管代謝", sub: "高血壓、高血脂與降血脂 SDM、心房顫動 SDM、痛風、糖尿病、控糖營養、運動與 CGM" },
+      { id: "metabolic", title: "🩺 三高與心血管代謝", sub: "代謝症候群（總覽／飲食／運動／保健品）、高血壓、高血脂與降血脂 SDM、心房顫動 SDM、痛風、糖尿病、控糖營養、運動與 CGM" },
       { id: "obesity", title: "⚖️ 體重管理與肥胖照護", sub: "2026 台灣成人肥胖指引：非藥物減重、藥物 SDM、門診初診評估與 GLP-1 腸泌素實證指南" },
       { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃", sub: "慢性腎臟病總覽、分期營養、護腎藥物 SDM、脂肪肝、大腸鏡清腸與無痛內視鏡 SDM" },
       { id: "bone", title: "🦴 骨關節與高齡照護", sub: "骨質疏鬆與骨密度缺乏 SDM、肌少症診療與增肌處方" },
@@ -780,6 +780,74 @@
         themeDark: "#251F75",
         themeSoft: "#EEF2FF",
         href: "modules/diabetes-exercise.html"
+      },
+      {
+        id: "metabolic-syndrome",
+        group: "metabolic",
+        title: "代謝症候群總覽與風險評估",
+        shortAbbr: "MetS / CKM",
+        abbr: "Metabolic Syndrome TwCCCC CDRC CKM",
+        category: "內分泌與代謝",
+        type: "疾病衛教",
+        guideline: "國健署 116 年計畫 / 2024 TSOC / 2026 CKM",
+        lifestyle: "5 項指標判讀、台灣 TwCCCC 10 年冠心病算分、科學算病館導引、醫學中心收案與藥物照護。",
+        keywords: ["代謝症候群", "MetS", "腰圍", "心血管風險計算機", "TwCCCC", "科學算病館", "CDRC", "CKM", "防治計畫", "醫學中心", "藥物", "eGFR", "UACR"],
+        status: "live",
+        themeColor: "#075985",
+        themeDark: "#0C4A6E",
+        themeSoft: "#E0F2FE",
+        href: "modules/metabolic-syndrome.html"
+      },
+      {
+        id: "metabolic-syndrome-diet",
+        group: "metabolic",
+        title: "代謝症候群實證飲食指導",
+        shortAbbr: "MetS 飲食",
+        abbr: "Metabolic Syndrome Diet DASH4D Mediterranean TEA",
+        category: "內分泌與代謝",
+        type: "營養專篇",
+        guideline: "PREDIMED / DASH4D / 2024 TSOC / 2026 CKM",
+        lifestyle: "熱量與 211 試算、地中海／得舒／台灣健康飲食 TEA 實證比較、外食替換與 16:8 迷思破解。",
+        keywords: ["代謝症候群飲食", "地中海", "得舒", "DASH4D", "台灣健康飲食", "TEA", "211餐盤", "168斷食", "16:8", "膳食纖維", "減鈉", "外食"],
+        status: "live",
+        themeColor: "#075985",
+        themeDark: "#0C4A6E",
+        themeSoft: "#E0F2FE",
+        href: "modules/metabolic-syndrome-diet.html"
+      },
+      {
+        id: "metabolic-syndrome-exercise",
+        group: "metabolic",
+        title: "代謝症候群實證運動指導",
+        shortAbbr: "MetS 運動",
+        abbr: "Metabolic Syndrome Exercise FITT STRRIDE",
+        category: "內分泌與代謝",
+        type: "疾病衛教",
+        guideline: "WHO 2020 / ACSM 2022 / STRRIDE / 2026 NMA",
+        lifestyle: "目標心率與 β 阻斷劑 RPE 換算、單一運動首選、48 小時法則、打斷久坐與 7 天課表。",
+        keywords: ["代謝症候群運動", "有氧", "阻力", "肌力", "FITT", "STRRIDE", "48小時", "久坐", "心率", "RPE", "β阻斷劑", "太極", "八段錦"],
+        status: "live",
+        themeColor: "#075985",
+        themeDark: "#0C4A6E",
+        themeSoft: "#E0F2FE",
+        href: "modules/metabolic-syndrome-exercise.html"
+      },
+      {
+        id: "metabolic-syndrome-supplements",
+        group: "metabolic",
+        title: "代謝症候群實證保健食品指南",
+        shortAbbr: "MetS 保健品",
+        abbr: "Metabolic Syndrome Supplements TFDA EFSA",
+        category: "內分泌與代謝",
+        type: "營養專篇",
+        guideline: "NIH / ADA 2026 / EFSA 2025 / TFDA 小綠人",
+        lifestyle: "小綠人雙軌辨識、10 大成分實證紅綠燈、紅麴／魚油風險評估與用藥交互作用檢查器。",
+        keywords: ["保健食品", "小綠人", "健康食品", "魚油", "EPA", "植物固醇", "水溶性纖維", "洋車前子", "小檗鹼", "黃連素", "紅麴", "納豆激酶", "苦瓜", "肉桂", "鎂", "維生素D", "益生菌", "交互作用"],
+        status: "live",
+        themeColor: "#075985",
+        themeDark: "#0C4A6E",
+        themeSoft: "#E0F2FE",
+        href: "modules/metabolic-syndrome-supplements.html"
       },
       {
         id: "ckd",

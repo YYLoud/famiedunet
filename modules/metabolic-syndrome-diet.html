@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>代謝症候群實證飲食指導｜家醫科病患衛教</title>
+  <style>
+    :root {
+      --primary: #075985;
+      --primary-dark: #0C4A6E;
+      --primary-soft: #E0F2FE;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(12, 74, 110, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 18px; }
+    body {
+      margin: 0; padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text); background: var(--bg);
+      line-height: 1.72; letter-spacing: 0.02em; text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a, label, input, select { touch-action: manipulation; }
+
+    .layout-shell { max-width: 1120px; margin: 0 auto; display: flex; align-items: flex-start; gap: 20px; padding: 0 14px; }
+    .sidebar { width: 230px; flex-shrink: 0; position: sticky; top: 0; height: auto; max-height: 100vh; max-height: 100dvh; padding: 18px 0; }
+    .sidebar-panel {
+      background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: var(--radius); padding: 14px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+      max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+    }
+    .sidebar-brand { border-bottom: 1px solid #E5E7EB; padding-bottom: 10px; }
+    .sidebar-brand h2 { margin: 0 0 2px; font-size: 1.05rem; color: var(--primary); line-height: 1.3; }
+    .sidebar-brand span { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .nav-list { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .nav-link {
+      display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px;
+      border-radius: 9px; border-left: 4px solid transparent; font-size: 0.88rem; font-weight: 600;
+      color: var(--muted); text-decoration: none; line-height: 1.35; transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover { background: var(--primary-soft); color: var(--primary); }
+    .nav-link.active { background: var(--primary-soft); color: var(--primary-dark); border-left-color: var(--primary); font-weight: 700; }
+    .nav-link.lifestyle-link { color: var(--lifestyle); }
+    .nav-link.lifestyle-link:hover, .nav-link.lifestyle-link.active { background: var(--lifestyle-soft); color: var(--lifestyle); border-left-color: var(--lifestyle); }
+
+    .sidebar-actions { border-top: 1px solid #E5E7EB; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .btn-print {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px;
+      padding: 10px 12px; border-radius: 9px; border: 1px solid var(--primary); background: var(--primary);
+      color: #FFFFFF; font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      box-shadow: 0 2px 6px rgba(7, 89, 133, 0.25);
+    }
+    .btn-print:hover { background: var(--primary-dark); }
+    .btn-home {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px;
+      padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); background: #FFFFFF;
+      color: var(--primary); font-size: 0.85rem; font-weight: 700; text-decoration: none; font-family: inherit;
+    }
+    .btn-home:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+    .main-content { flex: 1; min-width: 0; padding: 18px 0 42px; }
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--lifestyle) 100%);
+      color: #FFFFFF; border-radius: 14px; padding: 22px 24px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.55rem; line-height: 1.3; }
+    .hero-lead { margin: 0 0 14px; font-size: 0.95rem; color: rgba(255, 255, 255, 0.94); }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-chip { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 8px; padding: 6px 11px; font-size: 0.82rem; font-weight: 600; }
+
+    .series-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+    .series-link {
+      display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: 10px 12px;
+      border-radius: 10px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: var(--primary-dark);
+      text-decoration: none; font-size: 0.82rem; font-weight: 700; line-height: 1.35;
+    }
+    .series-link small { font-weight: 500; color: var(--muted); font-size: 0.72rem; }
+    .series-link:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .series-link.current { background: var(--primary); border-color: var(--primary-dark); color: #FFFFFF; }
+    .series-link.current small { color: rgba(255, 255, 255, 0.88); }
+
+    .section-card {
+      background: var(--card); border-radius: var(--radius); border: 1px solid #E5E7EB;
+      padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 16px;
+    }
+    .section-card.lifestyle-focus { border: 2px solid var(--lifestyle-accent); background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px); }
+    .section-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px; padding-bottom: 9px; border-bottom: 2px solid var(--primary-soft);
+    }
+    .lifestyle-focus .section-header { border-bottom-color: rgba(42, 157, 143, 0.35); }
+    .section-title { margin: 0; font-size: 1.2rem; color: var(--primary); line-height: 1.35; }
+    .lifestyle-focus .section-title { color: var(--lifestyle); }
+    .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: var(--primary-soft); color: var(--primary-dark); white-space: nowrap; }
+    .tag.lifestyle { background: var(--lifestyle); color: #FFFFFF; }
+    .ev-tag {
+      display: inline-block; padding: 1px 7px; margin-left: 4px; border-radius: 5px;
+      background: #F1F5F9; border: 1px solid #CBD5E1; color: var(--primary-dark);
+      font-size: 0.72rem; font-weight: 700; vertical-align: middle; white-space: nowrap;
+    }
+    .ev-tag.green { background: var(--lifestyle-soft); border-color: var(--lifestyle-accent); color: var(--lifestyle); }
+
+    h3 { margin: 16px 0 8px; font-size: 1.02rem; color: var(--primary-dark); }
+    .lifestyle-focus h3 { color: var(--lifestyle); }
+    p { margin: 0 0 10px; }
+    ul.clean-list { margin: 0 0 12px; padding-left: 22px; }
+    ul.clean-list li { margin-bottom: 6px; }
+
+    .callout { border-left: 5px solid var(--primary); background: var(--primary-soft); padding: 12px 14px; border-radius: 0 10px 10px 0; margin: 12px 0; font-size: 0.92rem; }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+    .callout.lifestyle { border-left-color: var(--lifestyle); background: var(--lifestyle-soft); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0; }
+    .kpi-card { border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 12px; background: #F8FAFC; }
+    .kpi-num { font-size: 1.3rem; font-weight: 800; color: var(--primary); line-height: 1.2; margin-bottom: 4px; }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+    .table-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; border-radius: 10px; border: 1px solid #CBD5E1; margin: 10px 0 14px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; line-height: 1.5; background: #FFFFFF; }
+    table.data-table th, table.data-table td { border-bottom: 1px solid #E2E8F0; padding: 9px 11px; text-align: left; vertical-align: top; }
+    table.data-table th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; border-bottom: 2px solid var(--primary); }
+    table.data-table tr:last-child td { border-bottom: 0; }
+    .lifestyle-focus table.data-table th { background: var(--lifestyle-soft); color: var(--lifestyle); border-bottom-color: var(--lifestyle); }
+
+    .dot-green { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--ok-soft); color: #14532D; font-weight: 800; font-size: 0.78rem; white-space: nowrap; }
+    .dot-yellow { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--warn-soft); color: #92400E; font-weight: 800; font-size: 0.78rem; white-space: nowrap; }
+    .dot-red { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--danger-soft); color: #7F1D1D; font-weight: 800; font-size: 0.78rem; white-space: nowrap; }
+
+    .calc-box { border: 1.5px solid #CBD5E1; border-radius: 12px; background: #F8FAFC; padding: 16px; margin: 12px 0; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .input-group { display: flex; flex-direction: column; gap: 4px; }
+    .input-group label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .input-group input[type="number"], .input-group select {
+      min-height: 44px; padding: 8px 11px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: #FFFFFF; color: var(--text); font-size: 0.96rem; font-family: inherit;
+    }
+    .radio-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .radio-pill {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 14px;
+      border-radius: 8px; border: 1.5px solid var(--border); background: #FFFFFF; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .radio-pill input[type="radio"] { width: 18px; height: 18px; accent-color: var(--primary); }
+    .btn-reset {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 14px;
+      border-radius: 8px; border: 1.5px solid var(--border); background: #FFFFFF; color: var(--muted);
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .btn-reset:hover { background: #E2E8F0; color: var(--text); }
+
+    .result-panel { border-radius: 10px; border: 2px solid var(--primary); background: #FFFFFF; padding: 14px 16px; margin-top: 10px; }
+    .result-score { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; }
+    .result-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+    .metric-box { border: 1px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; background: #F0F9FF; font-size: 0.82rem; }
+    .metric-box strong { display: block; font-size: 1rem; color: var(--primary-dark); }
+
+    .trap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+    .trap-card { border: 1.5px solid #FCA5A5; border-radius: 10px; background: #FEF2F2; padding: 11px 13px; font-size: 0.86rem; }
+    .trap-card strong { display: block; color: #991B1B; margin-bottom: 3px; }
+
+    .goal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 12px 0; }
+    .goal-card {
+      display: flex; align-items: flex-start; gap: 10px; min-height: 48px; padding: 12px;
+      border-radius: 10px; border: 1.5px solid #99D5CD; background: #FFFFFF; cursor: pointer;
+    }
+    .goal-card:has(input:checked) { border: 2px solid var(--lifestyle); background: var(--lifestyle-soft); }
+    .goal-card input[type="checkbox"] { width: 21px; height: 21px; margin-top: 3px; accent-color: var(--lifestyle); flex-shrink: 0; }
+    .goal-card strong { display: block; color: var(--lifestyle); font-size: 0.92rem; }
+    .goal-card span { display: block; font-size: 0.81rem; color: var(--muted); line-height: 1.45; }
+
+    .ref-list { margin: 6px 0 0; padding-left: 22px; font-size: 0.8rem; line-height: 1.55; color: var(--muted); }
+    .ref-list li { margin-bottom: 5px; }
+    .site-footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding-top: 6px; }
+
+    /* Print sheet (2-page A4) */
+    .print-sheet { display: none; background: #FFFFFF; color: #000000; text-align: left; }
+    .ps-page-1 { break-after: page; page-break-after: always; }
+    .ps-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5pt solid var(--primary); padding-bottom: 6pt; margin-bottom: 9pt; gap: 10pt; }
+    .ps-title { margin: 0 0 2pt; font-size: 19pt; font-weight: 800; color: var(--primary); line-height: 1.22; }
+    .ps-sub { font-size: 10pt; color: #1F2937; }
+    .ps-page-2-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2pt solid var(--primary); padding-bottom: 4pt; margin-bottom: 9pt; font-size: 13pt; font-weight: 800; color: var(--primary); }
+    .ps-page-num { font-size: 10.5pt; font-weight: 700; color: #111827; }
+    .ps-block { border: 1.2pt solid #6B7280; border-radius: 6pt; padding: 6.5pt 9pt; margin-bottom: 6.5pt; break-inside: avoid; page-break-inside: avoid; }
+    .ps-block.ps-lifestyle { border: 2pt solid #1F7A6E; background: #F8FCFB; }
+    .ps-block-title { margin: 0 0 4.5pt; font-size: 13pt; font-weight: 800; color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 6pt; }
+    .ps-block.ps-lifestyle .ps-block-title { color: #1F7A6E; }
+    .ps-badge { font-size: 9pt; padding: 1pt 5pt; border-radius: 4pt; background: #FFFFFF; color: #000000; border: 1.4pt solid #000000; font-weight: 800; white-space: nowrap; }
+    .ps-kv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5pt; font-size: 10.8pt; }
+    .ps-kv-cell { border: 1pt solid #94A3B8; border-radius: 4pt; padding: 4pt 6pt; background: #FFFFFF; }
+    .ps-s-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5pt; }
+    .ps-s-item { border: 1.2pt solid #94A3B8; border-radius: 5pt; padding: 5pt 7pt; background: #FFFFFF; font-size: 10.8pt; line-height: 1.38; }
+    .ps-s-item.ps-priority { border: 2.2pt solid #000000; background: #E9F7F4; font-weight: 700; }
+    .ps-list { margin: 0; padding-left: 15pt; font-size: 11pt; line-height: 1.42; }
+    .ps-list li { margin-bottom: 2pt; }
+    .ps-table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+    .ps-table th, .ps-table td { border: 1pt solid #374151; padding: 3pt 5pt; text-align: left; }
+    .ps-table th { background: var(--primary-soft); color: #000000; font-weight: 700; }
+    .ps-footer { font-size: 8.8pt; line-height: 1.36; color: #1F2937; border-top: 1pt solid #94A3B8; padding-top: 4pt; margin-top: 6pt; }
+
+    @page { size: A4 portrait; margin: 15mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { background: #FFFFFF !important; color: #000000 !important; margin: 0 !important; padding: 0 !important; font-size: 13pt !important; line-height: 1.5 !important; }
+      .screen-only { display: none !important; }
+      .print-sheet { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    }
+
+    @media screen and (max-width: 860px) {
+      .layout-shell { flex-direction: column; padding: 0; gap: 0; }
+      .sidebar { width: 100%; height: auto; max-height: none; padding: 8px 12px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 50; }
+      .sidebar-panel { max-height: none; overflow: visible; flex-direction: column; align-items: stretch; padding: 0; border: 0; box-shadow: none; background: transparent; gap: 6px; }
+      .sidebar-brand { display: none; }
+      .nav-list, .sidebar-actions { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; gap: 6px; padding: 0; border: 0; }
+      .nav-list::-webkit-scrollbar, .sidebar-actions::-webkit-scrollbar { display: none; }
+      .nav-link { white-space: nowrap; flex-shrink: 0; padding: 6px 10px; font-size: 0.82rem; border-left: 0; border-bottom: 3px solid transparent; }
+      .nav-link.active, .nav-link.lifestyle-link.active { border-left-color: transparent; border-bottom-color: currentColor; }
+      .btn-print, .btn-home { width: auto; white-space: nowrap; flex-shrink: 0; padding: 6px 12px; font-size: 0.82rem; }
+      .main-content { padding: 14px 12px 36px; width: 100%; }
+      .section-card { scroll-margin-top: 118px; }
+      .series-bar { grid-template-columns: repeat(2, 1fr); }
+      .table-scroll-wrap table { min-width: 520px; }
+    }
+    @media screen and (max-width: 600px) {
+      html { font-size: 16px; }
+      .sidebar { position: static; padding: 10px 12px; }
+      .section-card { scroll-margin-top: 14px; padding: 15px 14px; }
+      .hero { padding: 16px 15px; }
+      .hero h1 { font-size: 1.3rem; }
+      .series-bar { grid-template-columns: 1fr; }
+      input:not([type="checkbox"]):not([type="radio"]), select { font-size: 16px; max-width: 100%; width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>代謝症候群飲食</h2>
+          <span>營養專篇・實證飲食處方</span>
+        </div>
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec1" data-section="sec1">① 實證核心目標</a>
+          <a class="nav-link" href="#sec2" data-section="sec2">② 熱量與 211 試算</a>
+          <a class="nav-link" href="#sec3" data-section="sec3">③ 四大實證飲食比較</a>
+          <a class="nav-link lifestyle-link" href="#sec4" data-section="sec4">④ ★ 紅綠燈與外食實戰</a>
+          <a class="nav-link" href="#sec5" data-section="sec5">⑤ 迷思破解與安全提醒</a>
+          <a class="nav-link" href="#sec-refs" data-section="sec-refs">📚 實證文獻出處</a>
+        </nav>
+        <div class="sidebar-actions">
+          <button class="btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn-home" href="metabolic-syndrome.html">← 代謝症候群總覽</a>
+          <a class="btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">營養專篇｜DPP・PREDIMED・DASH4D・TEA・2024 TSOC・2026 CKM 指引</span>
+        <h1>代謝症候群實證飲食指導：台灣在地化餐盤實戰</h1>
+        <p class="hero-lead">沒有單一神奇菜單能一夜治癒代謝症候群。最高等級實證一致指向：<strong>「溫和熱量赤字」＋「台灣在地化地中海／得舒高纖原則」＋「能持續超過 1 年」</strong>，才是逆轉腰圍、三高與脂肪肝的關鍵。</p>
+        <div class="hero-chips">
+          <span class="hero-chip">減重 5–10%｜赤字 500–750 kcal</span>
+          <span class="hero-chip">膳食纖維 ≥ 25–30 g/日</span>
+          <span class="hero-chip">鈉 ≤ 2,400 mg/日</span>
+          <span class="hero-chip">白開水・無糖茶為主</span>
+        </div>
+      </section>
+
+      <nav class="series-bar" aria-label="代謝症候群系列頁面">
+        <a class="series-link" href="metabolic-syndrome.html">① 總覽與風險計算<small>診斷・TwCCCC・藥物</small></a>
+        <a class="series-link current" href="metabolic-syndrome-diet.html">② 實證飲食指導<small>本頁：地中海・DASH4D・TEA</small></a>
+        <a class="series-link" href="metabolic-syndrome-exercise.html">③ 實證運動處方<small>單一首選・FITT・久坐</small></a>
+        <a class="series-link" href="metabolic-syndrome-supplements.html">④ 保健食品指南<small>小綠人・實證紅綠燈・交互</small></a>
+      </nav>
+
+      <!-- 章節 ① -->
+      <article id="sec1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 為什麼飲食能逆轉代謝症候群？（實證機制與核心目標）</h2>
+          <span class="tag">EBM 實證依據</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-num">−41%</div>
+            <div class="kpi-label">新發代謝症候群風險（減重約 7%＋運動，優於 Metformin 的 17%）<span class="ev-tag">DPP RCT</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">−30%</div>
+            <div class="kpi-label">地中海飲食降低主要心血管事件風險，並提升逆轉率<span class="ev-tag">PREDIMED</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">−11.1 mg/dL</div>
+            <div class="kpi-label">DASH4D 降低連續血糖均值（目標範圍時間 TIR +5.2%）<span class="ev-tag">Nat Med 2025</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">≥ 25–30 g</div>
+            <div class="kpi-label">每日膳食纖維目標，實證強度高於單看升糖指數 GI<span class="ev-tag">Lancet 2019</span></div>
+          </div>
+        </div>
+        <ul class="clean-list">
+          <li><strong>熱量赤字優先（減重 5–10%）：</strong>2026 AHA/ACC/ADA/ASN CKM 指引建議過重／肥胖者每日製造 <strong>500–750 kcal</strong> 溫和熱量赤字，長期減少內臟脂肪與胰島素阻抗。<span class="ev-tag">PMID: 42263157</span></li>
+          <li><strong>碳水化合物「重品質而非極端斷醣」：</strong>《Lancet》統合分析證實（中等確定性），較高膳食纖維與未精製全穀攝取呈現明確劑量反應，能降低全因死亡、冠心病與糖尿病風險，並改善血脂與體重。<span class="ev-tag">PMID: 30638909</span></li>
+          <li><strong>依從度決定長期成敗：</strong>《BMJ》121 篇 RCT 網絡統合分析（n=21,942）指出，多數流行飲食在 6 個月都有效，但追蹤至 <strong>12 個月時，僅地中海飲食保留心血管風險因子改善效益</strong>，極端飲食往往因難以持續而失效。<span class="ev-tag">PMID: 32238384</span></li>
+        </ul>
+      </article>
+
+      <!-- 章節 ② -->
+      <article id="sec2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 互動試算：每日減脂熱量、蛋白質與 211 餐盤建議</h2>
+          <span class="tag">Mifflin-St Jeor 公式</span>
+        </div>
+        <p>輸入基本身體資料，系統會估算基礎代謝率（BMR）、每日總消耗熱量（TDEE）與建議的 <strong>211 餐盤／我的餐盤</strong>實踐方向（預設空白，即時連動 A4 列印單）：</p>
+
+        <div class="calc-box">
+          <div class="form-grid">
+            <div class="input-group">
+              <label>生理性別</label>
+              <div class="radio-row">
+                <label class="radio-pill"><input type="radio" name="dSex" id="dSexM" value="M" /> 男性</label>
+                <label class="radio-pill"><input type="radio" name="dSex" id="dSexF" value="F" /> 女性</label>
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="dAge">年齡（歲）</label>
+              <input type="number" id="dAge" min="18" max="110" step="1" placeholder="例如：52" inputmode="numeric" />
+            </div>
+            <div class="input-group">
+              <label for="dHeight">身高（cm）</label>
+              <input type="number" id="dHeight" min="120" max="220" step="0.1" placeholder="例如：168" inputmode="decimal" />
+            </div>
+            <div class="input-group">
+              <label for="dWeight">體重（kg）</label>
+              <input type="number" id="dWeight" min="30" max="250" step="0.1" placeholder="例如：76" inputmode="decimal" />
+            </div>
+            <div class="input-group">
+              <label for="dAct">日常活動量</label>
+              <select id="dAct">
+                <option value="">請選擇活動量</option>
+                <option value="1.2">久坐（辦公室為主、少運動）</option>
+                <option value="1.375">輕度（每週輕中度運動 1–3 天）</option>
+                <option value="1.55">中度（每週規律運動 3–5 天）</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="dGoal">營養目標</label>
+              <select id="dGoal">
+                <option value="">請選擇目標</option>
+                <option value="loss">減脂減重（每日 −500 kcal）</option>
+                <option value="maint">維持體重與改善代謝指標</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn-reset" id="btnResetDiet">↺ 清除試算欄位</button>
+
+          <div class="result-panel" id="dietResultPanel" aria-live="polite">
+            <div class="result-score" id="dietResultTitle">請填寫性別、年齡、身高、體重、活動量與目標</div>
+            <div id="dietResultDesc" style="font-size:0.86rem; color:var(--muted);">系統將自動試算建議熱量（安全下限：女 ≥ 1,200 kcal、男 ≥ 1,500 kcal）、蛋白質、膳食纖維與每日鈉上限。</div>
+            <div class="result-metrics" id="dietMetrics"></div>
+          </div>
+        </div>
+        <div class="callout warn" style="margin-bottom:0;">
+          <strong>蛋白質與腎臟病提醒：</strong>一般成人減重期建議每日蛋白質約 <strong>1.0–1.2 g/kg（以理想或調整體重計）</strong>以保護肌肉；但若已有<strong>慢性腎臟病（CKD 第 3–5 期，eGFR &lt; 60）</strong>，切勿自行採高蛋白或高鉀得舒飲食，請參閱 <a href="ckd-nutrition.html">慢性腎臟病分期營養專篇</a> 並諮詢醫師／營養師。
+        </div>
+      </article>
+
+      <!-- 章節 ③ -->
+      <article id="sec3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 四大實證飲食模式比較（效果量與出處對照）</h2>
+          <span class="tag">臨床指引比對</span>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">飲食模式</th>
+                <th style="width:27%;">核心食物原則</th>
+                <th style="width:33%;">實證效果量（研究設計）</th>
+                <th style="width:22%;">權威來源</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>地中海飲食</strong><br /><small>Mediterranean</small></td>
+                <td>特級初榨橄欖油／苦茶油、蔬菜水果、全穀、豆類、堅果、每週 ≥2 次魚類；少紅肉與加工品</td>
+                <td>主要 CV 事件降低約 <strong>30%</strong>；即便未強制限卡仍顯著提升代謝症候群<strong>逆轉率</strong>；12 個月唯一維持改善效益之飲食</td>
+                <td>PREDIMED RCT<br /><small>PMID: 29897866, 25316904</small><br />BMJ 2020 NMA<br /><small>PMID: 32238384</small></td>
+              </tr>
+              <tr>
+                <td><strong>得舒飲食</strong><br /><small>DASH / DASH4D</small></td>
+                <td>高蔬果全穀、低脂乳品、白肉與豆堅果；嚴格限制飽和脂肪、含糖飲與<strong>鈉（≤ 2,400 mg，積極朝 1,500–2,000 mg）</strong></td>
+                <td>• 限卡 DASH（MetS）：SBP <strong>−11～12</strong>、TG −14～18、FPG −8～15、HDL +7～10<br />• 2025 DASH4D（T2D）：再降 SBP <strong>−4.6 mmHg</strong>（主要靠減鈉）、CGM 均血糖 <strong>−11.1 mg/dL</strong>、TIR +5.2%</td>
+                <td>Azadbakht 2005 RCT<br /><small>PMID: 16306540</small><br />Pilla 2025 &amp; Fang 2025<br /><small>PMID: 40489102, 40764427</small></td>
+              </tr>
+              <tr>
+                <td><strong>台灣健康飲食</strong><br /><small>TEA 模式</small></td>
+                <td>在地植物性食材、全穀雜糧、黃豆製品、魚貝類、清蒸水煮；<strong>白開水／無糖茶為主要飲品</strong>，適量黑咖啡（&lt;3 杯/日）</td>
+                <td><strong>2024 TSOC 指引：</strong>白開水／無糖茶列為 <strong>Class I</strong>、無糖茶 &gt;3 次/週與適量咖啡列為 <strong>Class IIa</strong>，更貼近台灣外食文化與長期依從度</td>
+                <td>Pan WH 2022<br /><small>PMID: 35807954</small><br />2024 TSOC 指引<br /><small>PMID: 39308649</small></td>
+              </tr>
+              <tr>
+                <td><strong>211 餐盤／我的餐盤</strong><br /><small>視覺化份量</small></td>
+                <td>每餐餐盤比例：<strong>1/2 非澱粉蔬菜（2 份）</strong>、<strong>1/4 豆魚蛋肉蛋白質（1 份）</strong>、<strong>1/4 全穀雜糧（1 份）</strong></td>
+                <td>免計算繁複熱量，高齡者與外食族最容易立即執行，幫助自然達標 <strong>≥ 25 g 膳食纖維</strong>與控卡</td>
+                <td>衛福部國健署《每日飲食指南手冊》／《我的餐盤》</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0;">※ 亦完全對齊 <strong>AHA 2021 飲食科學指引 10 大原則</strong>（平衡熱量、多蔬果全穀、健康蛋白質來源、非熱帶植物油、少超加工食品、少添加糖與鹽、節制或避免酒精；<code>PMID: 34724806</code>）。</p>
+      </article>
+
+      <!-- 章節 ④ ★ 非藥物實戰（固定翡翠綠） -->
+      <article id="sec4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 實戰執行：4 大代謝地雷、食物紅綠燈與台灣外食攻略</h2>
+          <span class="tag lifestyle">高依從度外食方案</span>
+        </div>
+
+        <h3>先避開 4 大代謝地雷</h3>
+        <div class="trap-grid">
+          <div class="trap-card"><strong>1. 含糖飲與手搖飲</strong>果糖經肝臟代謝，直接飆升三酸甘油酯、內臟脂肪與尿酸；建議改喝白開水、無糖茶。</div>
+          <div class="trap-card"><strong>2. 精緻澱粉與隱藏澱粉</strong>白飯過量、白吐司、糕點、玉米／南瓜／芋頭被誤當蔬菜吃，容易推高飯後血糖。</div>
+          <div class="trap-card"><strong>3. 飽和／反式脂肪與加工肉</strong>肥肉、五花、炸物、奶油、香腸培根會推升 LDL-C 與血管發炎（建議以植物油與魚豆取代）。</div>
+          <div class="trap-card"><strong>4. 高鈉醬料與勾芡湯底</strong>滷汁、羹湯、拉麵湯、沙茶醬動輒含鈉 1,000–2,000 mg；<strong>少喝湯、醬料分開放</strong>是減鈉捷徑。</div>
+        </div>
+
+        <h3>台灣常見食物紅綠燈</h3>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>食物類別</th>
+                <th><span class="dot-green">綠燈・優先選</span></th>
+                <th><span class="dot-yellow">黃燈・適量控量</span></th>
+                <th><span class="dot-red">紅燈・盡量少碰</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>主食澱粉</strong></td>
+                <td>糙米、紫米混白飯、地瓜、燕麥、南瓜（算澱粉）</td>
+                <td>白飯減半、全麥吐司、乾意麵（去醬減半）</td>
+                <td>炒飯、炒麵、燴飯、鐵板麵、菠蘿麵包、甜糕點</td>
+              </tr>
+              <tr>
+                <td><strong>蛋白質</strong></td>
+                <td>毛豆、無糖豆漿、板豆腐、鯖魚、鮭魚、去皮雞肉、雞蛋</td>
+                <td>瘦豬／瘦牛、去骨鴨胸、一般豆干（留意滷汁鈉）</td>
+                <td>炸排骨、控肉、香腸、貢丸、培根、熱狗、百頁豆腐</td>
+              </tr>
+              <tr>
+                <td><strong>蔬菜／水果</strong></td>
+                <td>深綠葉菜、菇類、海帶、花椰菜、芭樂／番茄／蘋果（2 份/日）</td>
+                <td>玉米筍以外之甜玉米、芒果／荔枝／香蕉（控 1 份）</td>
+                <td>勾芡羹菜、沙拉醬生菜、<strong>果汁／手搖果茶／果乾</strong></td>
+              </tr>
+              <tr>
+                <td><strong>油脂／飲品</strong></td>
+                <td>苦茶油、橄欖油、芥花油、無調味堅果（1 小把/日）、白開水、無糖茶</td>
+                <td>適量黑咖啡（&lt;3 杯/日）、無糖低脂鮮奶</td>
+                <td>含糖手搖飲、三合一咖啡、炸油、奶油、酒精飲品</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>台灣外食 5 大情境替換口訣</h3>
+        <ul class="clean-list">
+          <li><strong>自助餐／便當：</strong>飯減半（可選糙米／五穀）＋ <strong>3 樣非澱粉青菜</strong>（避開勾芡）＋ 滷／烤／清蒸魚雞豆取代炸排骨，白飯不淋滷汁。</li>
+          <li><strong>便利商店：</strong>無糖高纖豆漿 ＋ 茶葉蛋／舒肥雞胸 ＋ 生菜沙拉（和風醬減半）＋ 蒸地瓜（1 小條）或御飯糰 1 個。</li>
+          <li><strong>麵攤／小吃：</strong>選清湯麵（湯喝不到 1/3）或乾麵請店家少醬 ＋ 燙青菜不淋肉燥 ＋ 滷蛋／板豆腐／嘴邊肉取代貢丸與大腸。</li>
+          <li><strong>早餐店：</strong>無糖豆漿／美式咖啡 ＋ 蔬菜蛋餅或鮪魚／里肌全麥吐司（請不加美乃滋）取代鐵板麵、燒餅油條與奶茶。</li>
+          <li><strong>進食順序小技巧：</strong>先喝水與吃青菜 → 再吃豆魚蛋肉 → 最後吃澱粉（<em>註：進食順序研究多屬短期血糖曲線改善，屬於輔助加分，真正核心仍是總熱量與纖維品質</em>）。</li>
+        </ul>
+
+        <h3>勾選您本週願意落實的 2–3 項飲食行動（即時連動 A4 列印單）</h3>
+        <div class="goal-grid">
+          <label class="goal-card">
+            <input type="checkbox" id="dgDrink" />
+            <div><strong>戒含糖飲改喝水／無糖茶</strong><span>減少果糖與額外熱量（2024 TSOC Class I）。</span></div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="dgPlate" />
+            <div><strong>每天至少 2 餐落實 211 餐盤</strong><span>每餐先裝滿半盤蔬菜，飯量控制在 1/4 盤。</span></div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="dgGrain" />
+            <div><strong>一半主食改未精製全穀雜糧</strong><span>糙米、地瓜、燕麥取代白飯與精緻麵包。</span></div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="dgSodium" />
+            <div><strong>減鈉：不淋滷汁、不喝湯底</strong><span>每日鈉 ≤ 2,400 mg（約 6 g 鹽以下）。</span></div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="dgOil" />
+            <div><strong>烹調用好油＋每週 ≥ 2 次深海魚</strong><span>橄欖／苦茶油、毛豆豆腐、鯖魚鮭魚取代加工肉。</span></div>
+          </label>
+          <label class="goal-card">
+            <input type="checkbox" id="dgSnack" />
+            <div><strong>水果每天 2 份原型、不喝果汁</strong><span>點心改無調味堅果 1 小把或無糖優格。</span></div>
+          </label>
+        </div>
+      </article>
+
+      <!-- 章節 ⑤ -->
+      <article id="sec5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 實證迷思破解與特殊族群安全提醒</h2>
+          <span class="tag">去偽存真</span>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:28%;">常見飲食說法</th>
+                <th style="width:72%;">實證醫學解答與建議</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>「16:8 斷食減脂效果一定比較強？」</strong></td>
+                <td><strong>不一定！</strong>《NEJM》2022 隨機對照試驗（n=139，追蹤 12 個月）證實：在<strong>相同熱量限制</strong>下，16:8 限時進食與每日一般限卡相比，體重（−8.0 vs −6.3 kg，<em>p</em> = 0.11）、腰圍、體脂、血壓與血糖血脂<strong>皆無統計顯著額外優勢</strong>。它只是幫助部分人少吃宵夜的工具，核心仍是總熱量赤字與飲食品質。<span class="ev-tag">PMID: 35443107</span></td>
+              </tr>
+              <tr>
+                <td><strong>「生酮飲食／完全不吃澱粉最快？」</strong></td>
+                <td>短期體重下降快（部分為水分流失），但長期依從度低（BMJ 2020 NMA）；且高飽和脂肪容易推升壞膽固醇 LDL-C，甚至增加腸胃道不適與腎臟負擔。建議改為<strong>「控量＋未精製全穀」</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>「三高的人完全不能吃水果？」</strong></td>
+                <td>可以吃！建議每日 <strong>2 份（每份約拳頭大）低升糖原型水果</strong>（如芭樂、大番茄、蘋果、奇異果），與正餐錯開或適量餐後吃；真正要避免的是<strong>果汁與果乾</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>「無糖氣泡飲／代糖可以無限暢飲？」</strong></td>
+                <td>比含糖飲料好，適合當戒糖過渡，但仍建議以<strong>白開水、無糖茶</strong>為長期主力（2024 TSOC Class I）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout danger" style="margin-bottom:0;">
+          <strong>特殊用藥與疾病安全提醒：</strong>① 服用<strong>胰島素或磺醯尿素類（Sulfonylurea）</strong>降血糖藥者，不可擅自執行 16:8 斷食或大幅減碳水，以防嚴重低血糖；② <strong>CKD 第 3–5 期</strong>患者執行減鈉／蔬果增加時，需由醫師監測血鉀與調整蛋白質（參閱 <a href="ckd-nutrition.html">腎臟病營養專篇</a>）。
+        </div>
+      </article>
+
+      <!-- 參考文獻 -->
+      <section id="sec-refs" class="section-card" aria-label="實證文獻與指引出處">
+        <div class="section-header">
+          <h2 class="section-title">📚 實證文獻與指引出處（References）</h2>
+          <span class="tag">PubMed 與官方指引查證</span>
+        </div>
+        <ol class="ref-list">
+          <li>Orchard TJ, Temprosa M, Goldberg R, et al. The effect of metformin and intensive lifestyle intervention on the metabolic syndrome: the Diabetes Prevention Program randomized trial. <em>Ann Intern Med</em>. 2005;142(8):611-619. PMID: 15838067.</li>
+          <li>Ndumele CE, et al. 2026 AHA/ACC/ADA/ASN Guideline for the Prevention, Detection, Evaluation, and Management of Cardiovascular-Kidney-Metabolic Syndrome. <em>Circulation</em>. 2026;154(4):e50-e158. doi:10.1161/CIR.0000000000001453. PMID: 42263157.</li>
+          <li>Estruch R, Ros E, Salas-Salvadó J, et al. Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts (PREDIMED). <em>N Engl J Med</em>. 2018;378(25):e34. doi:10.1056/NEJMoa1800389. PMID: 29897866.</li>
+          <li>Babio N, Toledo E, Estruch R, et al. Mediterranean diets and metabolic syndrome status in the PREDIMED randomized trial. <em>CMAJ</em>. 2014;186(17):E649-E657. PMID: 25316904.</li>
+          <li>Ge L, Sadeghirad B, Ball GDC, et al. Comparison of dietary macronutrient patterns of 14 popular named dietary programmes for weight and cardiovascular risk factor reduction in adults: systematic review and network meta-analysis of randomised trials. <em>BMJ</em>. 2020;369:m696. PMID: 32238384.</li>
+          <li>Azadbakht L, Mirmiran P, Esmaillzadeh A, Azizi T, Azizi F. Beneficial effects of a Dietary Approaches to Stop Hypertension eating plan on features of the metabolic syndrome. <em>Diabetes Care</em>. 2005;28(12):2823-2831. PMID: 16306540.</li>
+          <li>Pilla SJ, Yeh HC, Mitchell CM, et al. Dietary Patterns, Sodium Reduction, and Blood Pressure in Type 2 Diabetes: The DASH4D Randomized Clinical Trial. <em>JAMA Intern Med</em>. 2025;185(8):937-946. PMID: 40489102.</li>
+          <li>Fang M, Wang D, Rebholz CM, et al. DASH4D diet for glycemic control and glucose variability in type 2 diabetes: a randomized crossover trial. <em>Nat Med</em>. 2025;31(10):3309-3316. doi:10.1038/s41591-025-03823-3. PMID: 40764427.</li>
+          <li>Pan WH, Wu SY, Yeh NH, Hung SY. Healthy Taiwanese Eating Approach (TEA) toward Total Wellbeing and Healthy Longevity. <em>Nutrients</em>. 2022;14(13):2774. doi:10.3390/nu14132774. PMID: 35807954.</li>
+          <li>Chao TH, et al. 2024 Guidelines of the Taiwan Society of Cardiology on the Primary Prevention of Atherosclerotic Cardiovascular Disease - Part I. <em>Acta Cardiol Sin</em>. 2024;40(5):479-543. PMID: 39308649.</li>
+          <li>Reynolds A, Mann J, Cummings J, Winter N, Mete E, Te Morenga L. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. <em>Lancet</em>. 2019;393(10170):434-445. doi:10.1016/S0140-6736(18)31809-9. PMID: 30638909.</li>
+          <li>Lichtenstein AH, Appel LJ, Vadiveloo M, et al. 2021 Dietary Guidance to Improve Cardiovascular Health: A Scientific Statement From the American Heart Association. <em>Circulation</em>. 2021;144(23):e472-e487. PMID: 34724806.</li>
+          <li>Liu D, Huang Y, Huang C, et al. Calorie Restriction with or without Time-Restricted Eating in Weight Loss. <em>N Engl J Med</em>. 2022;386(16):1495-1504. PMID: 35443107.</li>
+          <li>衛生福利部國民健康署. 《每日飲食指南手冊》、《我的餐盤》均衡飲食圖像及口訣、《國人膳食營養素參考攝取量》第八版.（國內官方指引）</li>
+        </ol>
+      </section>
+
+      <footer class="site-footer">
+        家醫科通用版衛教資料｜僅供醫療衛教參考，腎臟病或特殊用藥族群之飲食調整請遵照醫師與營養師指示。
+      </footer>
+    </main>
+  </div>
+
+  <!-- A4 2 頁列印衛教單 -->
+  <section class="print-sheet" aria-label="A4 代謝症候群實證飲食衛教單">
+    <div class="ps-page-1">
+      <div class="ps-header">
+        <div>
+          <h1 class="ps-title">代謝症候群實證飲食衛教單</h1>
+          <div class="ps-sub">台灣在地化地中海／得舒／TEA 原則｜第 1 頁：個人熱量試算與本週飲食行動</div>
+        </div>
+        <div class="ps-sub">日期：____ / ____ / ____</div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>① 個人每日營養目標試算</span><span class="ps-badge" id="ps-d-goal">目標：尚未試算</span></div>
+        <div class="ps-kv-grid">
+          <div class="ps-kv-cell"><strong>基本資料：</strong><span id="ps-d-profile">____ / ____ 歲</span></div>
+          <div class="ps-kv-cell"><strong>建議熱量：</strong><span id="ps-d-kcal">____ kcal/日</span></div>
+          <div class="ps-kv-cell"><strong>蛋白質參考：</strong><span id="ps-d-prot">____ g/日</span></div>
+          <div class="ps-kv-cell"><strong>膳食纖維：</strong>≥ 25–30 g/日</div>
+          <div class="ps-kv-cell"><strong>每日鈉上限：</strong>≤ 2,400 mg</div>
+          <div class="ps-kv-cell"><strong>飲品主力：</strong>白開水・無糖茶</div>
+        </div>
+        <div style="font-size:10pt; color:#374151; margin-top:4pt;">※ 腎臟病（CKD 3–5 期）勿自行採高蛋白或高鉀得舒飲食；目標減重 5–10%（赤字 500–750 kcal/日，DPP 新發風險 −41%）。</div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>② 每餐「211 餐盤」比例速查</span><span class="ps-badge">高齡友善</span></div>
+        <table class="ps-table">
+          <thead><tr><th>餐盤比例</th><th>食物類別</th><th>優先選擇舉例</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1/2 盤（2 份）</strong></td><td>非澱粉蔬菜</td><td>深綠葉菜、菇類、海帶、花椰菜（避開勾芡）</td></tr>
+            <tr><td><strong>1/4 盤（1 份）</strong></td><td>優質蛋白質</td><td>毛豆、無糖豆漿、豆腐、鯖魚、鮭魚、去皮雞、蛋</td></tr>
+            <tr><td><strong>1/4 盤（1 份）</strong></td><td>全穀雜糧</td><td>糙米、地瓜、燕麥、南瓜（少白飯／麵包／糕點）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title"><span>③ ★ 本週優先落實飲食行動（勾選 2–3 項）</span><span class="ps-badge">核心處方</span></div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-dg-drink">☐ <strong>戒含糖飲改喝水／無糖茶</strong><br />減少果糖升高 TG、內臟脂肪與尿酸。</div>
+          <div class="ps-s-item" id="ps-dg-plate">☐ <strong>每天 ≥ 2 餐 211 餐盤</strong><br />先裝滿半盤蔬菜，飯量控制在 1/4 盤。</div>
+          <div class="ps-s-item" id="ps-dg-grain">☐ <strong>一半主食改全穀雜糧</strong><br />糙米、地瓜、燕麥取代白飯與精緻澱粉。</div>
+          <div class="ps-s-item" id="ps-dg-sodium">☐ <strong>減鈉：不淋滷汁、不喝湯底</strong><br />每日鈉 ≤ 2,400 mg（高血壓/糖尿病可更低）。</div>
+          <div class="ps-s-item" id="ps-dg-oil">☐ <strong>好油＋每週 ≥ 2 次深海魚</strong><br />橄欖／苦茶油、豆類魚肉取代加工紅肉。</div>
+          <div class="ps-s-item" id="ps-dg-snack">☐ <strong>水果 2 份原型、不喝果汁</strong><br />點心改無調味堅果 1 小把或無糖優格。</div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>④ 飲食實證 3 大重點（不用追極端偏方）</span></div>
+        <ul class="ps-list">
+          <li><strong>地中海飲食：</strong>12 個月唯一保留心血管改善效益（PREDIMED −30%、BMJ 2020 NMA）。</li>
+          <li><strong>得舒／DASH4D＋減鈉：</strong>高血壓併糖尿病者仍可額外降 SBP −4.6 mmHg、均血糖 −11.1 mg/dL。</li>
+          <li><strong>16:8 斷食真相：</strong>等熱量下 12 個月無額外優勢（NEJM 2022）；能<strong>長期持續</strong>才是關鍵。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>代謝症候群實證飲食衛教單（外食攻略・紅綠燈・迷思）</span>
+        <span class="ps-page-num">第 2 頁 / 共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>⑤ 台灣外食快速替換攻略</span></div>
+        <ul class="ps-list">
+          <li><strong>自助餐／便當：</strong>飯減半＋3 樣非澱粉青菜＋滷／烤魚雞豆（不炸、不淋滷汁）。</li>
+          <li><strong>便利商店：</strong>無糖豆漿＋茶葉蛋／舒肥雞＋沙拉（醬減半）＋蒸地瓜 1 小條。</li>
+          <li><strong>麵攤／小吃：</strong>清湯麵湯喝不到 1/3＋燙青菜不淋肉燥＋豆干／滷蛋取代貢丸。</li>
+          <li><strong>早餐店：</strong>無糖豆漿／黑咖啡＋蔬菜蛋餅或里肌全麥吐司（免美乃滋）。</li>
+          <li><strong>先避開 4 地雷：</strong>① 手搖含糖飲 ② 精緻／隱藏澱粉 ③ 油炸加工肉 ④ 高鈉勾芡湯醬。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>⑥ 食物紅綠燈速查</span></div>
+        <table class="ps-table">
+          <thead><tr><th style="width:16%;">類別</th><th style="width:30%;">綠燈（優先）</th><th style="width:27%;">黃燈（限量）</th><th style="width:27%;">紅燈（少碰）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>澱粉</strong></td><td>糙米、地瓜、燕麥、南瓜</td><td>白飯減半、全麥吐司</td><td>炒飯麵、燴飯、糕點</td></tr>
+            <tr><td><strong>蛋白質</strong></td><td>毛豆、豆漿、豆腐、鯖鮭魚、雞蛋</td><td>瘦豬牛、滷豆干</td><td>炸排骨、控肉、香腸培根</td></tr>
+            <tr><td><strong>蔬果</strong></td><td>深綠菜、菇、芭樂／番茄（2份）</td><td>甜玉米、高甜水果控量</td><td>勾芡菜、果汁、果乾</td></tr>
+            <tr><td><strong>油／飲</strong></td><td>苦茶／橄欖油、堅果、水、無糖茶</td><td>黑咖啡（&lt;3杯）、低脂乳</td><td>含糖飲、炸油、酒精</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>⑦ 常見迷思與安全提醒</span></div>
+        <ul class="ps-list">
+          <li><strong>水果不是不能吃：</strong>每日 2 份拳頭大低 GI 原型水果可吃；避免果汁與果乾。</li>
+          <li><strong>服降血糖藥者（胰島素／Sulfonylurea）：</strong>不可擅自長時間斷食，以免低血糖。</li>
+          <li><strong>CKD 第 3–5 期：</strong>不可自行採高鉀或高蛋白菜單，請先確認檢驗值並與醫師討論。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>⑧ 一週飲食紀錄與疑問（回診討論用）</span></div>
+        <div style="border-bottom:1pt dashed #6B7280; height:26pt;"></div>
+        <div style="border-bottom:1pt dashed #6B7280; height:26pt;"></div>
+        <div style="border-bottom:1pt dashed #6B7280; height:26pt;"></div>
+        <div style="border-bottom:1pt dashed #6B7280; height:26pt;"></div>
+      </div>
+
+      <div class="ps-footer">
+        <strong>主要實證出處：</strong>DPP（PMID: 15838067）；PREDIMED（PMID: 29897866, 25316904）；BMJ 121-RCT NMA（PMID: 32238384）；DASH/DASH4D（PMID: 16306540, 40489102, 40764427）；台灣 TEA 與 2024 TSOC（PMID: 35807954, 39308649）；Lancet 碳水品質（PMID: 30638909）；AHA 2021（PMID: 34724806）；NEJM 16:8 TRE（PMID: 35443107）；2026 CKM（PMID: 42263157）；國健署《每日飲食指南手冊》。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function numVal(id) {
+      const v = document.getElementById(id).value.trim();
+      return v === "" ? null : parseFloat(v);
+    }
+
+    function updateDiet() {
+      const sex = document.getElementById("dSexM").checked ? "M" : (document.getElementById("dSexF").checked ? "F" : null);
+      const age = numVal("dAge");
+      const h = numVal("dHeight");
+      const w = numVal("dWeight");
+      const act = document.getElementById("dAct").value;
+      const goal = document.getElementById("dGoal").value;
+
+      const titleEl = document.getElementById("dietResultTitle");
+      const descEl = document.getElementById("dietResultDesc");
+      const metricsEl = document.getElementById("dietMetrics");
+
+      if (sex && age !== null && h !== null && w !== null && act && goal) {
+        const bmr = 10 * w + 6.25 * h - 5 * age + (sex === "M" ? 5 : -161);
+        const tdee = bmr * parseFloat(act);
+        const rawTarget = goal === "loss" ? tdee - 500 : tdee;
+        const floor = sex === "M" ? 1500 : 1200;
+        const target = Math.max(Math.round(rawTarget / 50) * 50, floor);
+        const capped = rawTarget < floor;
+        const ibw = 22 * Math.pow(h / 100, 2);
+        const refW = w > ibw * 1.25 ? ibw + 0.25 * (w - ibw) : w;
+        const pLow = Math.round(refW * 1.0);
+        const pHigh = Math.round(refW * 1.2);
+        const grainBowls = target <= 1400 ? "1.5–2 碗" : (target <= 1800 ? "2.5–3 碗" : "3–3.5 碗");
+
+        titleEl.textContent = `建議每日目標：約 ${target.toLocaleString()} kcal（${goal === "loss" ? "減脂 −500 kcal" : "維持體重"}）`;
+        descEl.innerHTML = (capped ? `<strong>安全提醒：</strong>已套用安全下限（${sex === "M" ? "男性 1,500" : "女性 1,200"} kcal），避免極低熱量造成肌少或營養不足。` : "以 Mifflin-St Jeor 公式估算，實務執行請配合 211 餐盤與每 2–4 週體重變化微調。") +
+          ` 每日建議全穀雜糧約 <strong>${grainBowls}</strong>（熟飯計算，優先未精製）。`;
+        metricsEl.innerHTML = [
+          `<div class="metric-box"><strong>${Math.round(bmr)} kcal</strong>基礎代謝 BMR</div>`,
+          `<div class="metric-box"><strong>${Math.round(tdee)} kcal</strong>預估每日消耗 TDEE</div>`,
+          `<div class="metric-box"><strong>${pLow}–${pHigh} g/日</strong>蛋白質建議（非 CKD）</div>`,
+          `<div class="metric-box"><strong>≥ 25–30 g/日</strong>膳食纖維目標</div>`
+        ].join("");
+
+        document.getElementById("ps-d-goal").textContent = goal === "loss" ? "目標：溫和減脂" : "目標：維持改善";
+        document.getElementById("ps-d-profile").textContent = `${sex === "M" ? "男" : "女"} / ${age} 歲 / ${h}cm / ${w}kg`;
+        document.getElementById("ps-d-kcal").textContent = `約 ${target.toLocaleString()} kcal/日`;
+        document.getElementById("ps-d-prot").textContent = `${pLow}–${pHigh} g/日（非CKD）`;
+      } else {
+        titleEl.textContent = "請填寫性別、年齡、身高、體重、活動量與目標";
+        descEl.textContent = "系統將自動試算建議熱量（安全下限：女 ≥ 1,200 kcal、男 ≥ 1,500 kcal）、蛋白質、膳食纖維與每日鈉上限。";
+        metricsEl.innerHTML = "";
+        document.getElementById("ps-d-goal").textContent = "目標：尚未試算";
+        document.getElementById("ps-d-profile").textContent = "____ / ____ 歲";
+        document.getElementById("ps-d-kcal").textContent = "____ kcal/日";
+        document.getElementById("ps-d-prot").textContent = "____ g/日";
+      }
+
+      const goals = [
+        ["dgDrink", "ps-dg-drink", "戒含糖飲改喝水／無糖茶", "減少果糖升高 TG、內臟脂肪與尿酸。"],
+        ["dgPlate", "ps-dg-plate", "每天 ≥ 2 餐 211 餐盤", "先裝滿半盤蔬菜，飯量控制在 1/4 盤。"],
+        ["dgGrain", "ps-dg-grain", "一半主食改全穀雜糧", "糙米、地瓜、燕麥取代白飯與精緻澱粉。"],
+        ["dgSodium", "ps-dg-sodium", "減鈉：不淋滷汁、不喝湯底", "每日鈉 ≤ 2,400 mg（高血壓/糖尿病可更低）。"],
+        ["dgOil", "ps-dg-oil", "好油＋每週 ≥ 2 次深海魚", "橄欖／苦茶油、豆類魚肉取代加工紅肉。"],
+        ["dgSnack", "ps-dg-snack", "水果 2 份原型、不喝果汁", "點心改無調味堅果 1 小把或無糖優格。"]
+      ];
+      goals.forEach(([chk, ps, t, d]) => {
+        const c = document.getElementById(chk).checked;
+        const el = document.getElementById(ps);
+        el.classList.toggle("ps-priority", c);
+        el.innerHTML = `${c ? "☑" : "☐"} <strong>${t}</strong><br />${d}`;
+      });
+    }
+
+    function resetDiet() {
+      ["dAge", "dHeight", "dWeight"].forEach((id) => { document.getElementById(id).value = ""; });
+      ["dAct", "dGoal"].forEach((id) => { document.getElementById(id).value = ""; });
+      ["dSexM", "dSexF"].forEach((id) => { document.getElementById(id).checked = false; });
+      updateDiet();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links).map((l) => document.getElementById(l.dataset.section)).filter(Boolean);
+      const setActive = (id) => links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+        sections.forEach((sec) => observer.observe(sec));
+      }
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    document.querySelectorAll("input, select").forEach((el) => {
+      el.addEventListener("input", updateDiet);
+      el.addEventListener("change", updateDiet);
+    });
+    document.getElementById("btnResetDiet").addEventListener("click", resetDiet);
+
+    updateDiet();
+    initScrollSpy();
+  </script>
+</body>
+</html>
