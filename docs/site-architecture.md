@@ -98,6 +98,13 @@ index.html                              —— 首頁（家醫科臨床分組快
 | **Phase 5** | 內分泌與代謝 | 疾病衛教 | **代謝症候群實證運動指導** | WHO 2020／ACSM 2022／STRRIDE／2026 iScience NMA | FITT-VP 心率與 β 阻斷劑 RPE 換算、單一首選有氧決策、48 小時法則、每 30 分鐘打斷久坐與 7 天追蹤表 |
 | **Phase 5** | 內分泌與代謝 | 營養專篇 | **代謝症候群實證保健食品指南** | NIH／ADA 2026／EFSA 2025／ILEP／TFDA 小綠人 | 小綠人雙軌辨識、10 大成分實證紅綠燈、紅麴／魚油／納豆風險、交互作用自檢器與原型食物替代 |
 
+### 後續擴充規劃（Phase 6：CKM 心腎代謝症候群）
+
+完整藍圖、預計模組設計、跨頁互連與前置查證事項請見 [ckm-roadmap.md](ckm-roadmap.md)。規劃重點包含：
+- `modules/ckm-syndrome.html`（`疾病衛教`）：Stage 0–4 互動分期器（整合腰圍／三高／`eGFR` + `UACR` 熱力圖／CVD）與台灣風險評估銜接。
+- `modules/ckm-meds-sdm.html`（`醫病共享決策 SDM`）：SGLT2i、GLP-1 RA、Finerenone、RASi 與降脂於心腎保護之健保／自費比較與價值澄清。
+- `modules/ckm-screening-pathway.html`（選配，醫師／個管師端）：CKM 篩檢與追蹤頻率速查（含 FIB-4、NT-proBNP 篩檢時機）。
+
 ---
 
 ## 2. 視覺、導覽與列印設計系統（Design System）
