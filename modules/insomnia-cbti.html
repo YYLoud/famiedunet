@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>睡眠障礙與失眠認知行為治療 (CBT-I)｜家醫科病患衛教</title>
+  <style>
+    /* =========================================================
+       共用 Design Tokens（靜謐夜藍紫 + 第 ④ 章固定翡翠綠）
+       ========================================================= */
+    :root {
+      --primary: #2E3A6B;
+      --primary-dark: #1D254A;
+      --primary-soft: #EEF1FA;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(46, 58, 107, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: auto;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .btn-lifestyle:hover {
+      background: #176258;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 2px 6px rgba(46, 58, 107, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      font-family: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       右側主內容區與共用元件
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.3;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .sub-heading {
+      margin: 18px 0 8px;
+      font-size: 1.04rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lifestyle-focus .sub-heading {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .info-card {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card.accent {
+      background: var(--primary-soft);
+      border-color: #B8C4E0;
+      border-top: 4px solid var(--primary);
+    }
+
+    .info-card.lifestyle-card {
+      background: var(--lifestyle-soft);
+      border-color: #99E2D8;
+      border-left: 5px solid var(--lifestyle);
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+    }
+
+    .info-card.lifestyle-card h3 {
+      color: var(--lifestyle);
+    }
+
+    .info-card p,
+    .info-card ul {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .info-card ul {
+      padding-left: 19px;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #B8C4E0;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin: 12px 0;
+    }
+
+    .callout-lifestyle {
+      background: var(--lifestyle-soft);
+      border: 1px solid #99E2D8;
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin: 12px 0;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #FCD34D;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin: 12px 0;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #FCA5A5;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin: 12px 0;
+    }
+
+    /* 互動計算區 */
+    .calc-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #B8C4E0;
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .calc-panel-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+      margin: 0 0 10px;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 170px;
+      flex: 1;
+    }
+
+    .input-group label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .input-group input[type="number"],
+    .input-group input[type="time"] {
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(46, 58, 107, 0.14);
+    }
+
+    .inline-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .inline-check.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .inline-check input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .result-box {
+      background: #FFFFFF;
+      border: 1.5px solid #B8C4E0;
+      border-left: 5px solid var(--primary);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .result-box.ok {
+      border-color: #86EFAC;
+      border-left-color: var(--ok);
+      background: #F0FDF4;
+    }
+
+    .result-box.warn {
+      border-color: #FCD34D;
+      border-left-color: var(--warn);
+      background: #FFFBEB;
+    }
+
+    .result-box.danger {
+      border-color: #FCA5A5;
+      border-left-color: var(--danger);
+      background: #FEF2F2;
+    }
+
+    /* 10 大睡眠迷思互動檢核卡 */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .myth-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .myth-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .myth-card:hover {
+      background: #F8FAFC;
+      border-color: var(--primary);
+    }
+
+    .myth-card.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(46, 58, 107, 0.12);
+    }
+
+    .myth-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .myth-q {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--danger);
+      margin-bottom: 3px;
+      line-height: 1.4;
+    }
+
+    .myth-a {
+      font-size: 0.86rem;
+      color: var(--text);
+      line-height: 1.52;
+    }
+
+    .myth-a strong {
+      color: var(--primary-dark);
+    }
+
+    /* 刺激控制三招式 */
+    .step-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 2px solid var(--primary);
+      border-radius: 11px;
+      padding: 13px 14px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    /* 表格 */
+    .table-wrap,
+    .table-scroll-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #FFFFFF;
+    }
+
+    .data-table th,
+    .data-table td {
+      border: 1px solid #CBD5E1;
+      padding: 9px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #FAFBFD;
+    }
+
+    /* 放鬆訓練分頁 */
+    .relax-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .relax-tab {
+      flex: 1;
+      min-width: 165px;
+      min-height: 46px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #99E2D8;
+      background: #FFFFFF;
+      color: var(--lifestyle);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .relax-tab:hover {
+      background: var(--lifestyle-soft);
+    }
+
+    .relax-tab.active {
+      background: var(--lifestyle);
+      border-color: var(--lifestyle);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(31, 122, 110, 0.25);
+    }
+
+    .relax-pane {
+      display: none;
+      background: #FFFFFF;
+      border: 1.5px solid #B6E3DC;
+      border-radius: 11px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .relax-pane.active {
+      display: block;
+    }
+
+    /* 純靜態腹式呼吸節奏引導器 */
+    .pacer-box {
+      background: var(--lifestyle-soft);
+      border: 1.5px solid #80CFC3;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .pacer-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 144px;
+      margin: 6px 0 8px;
+    }
+
+    .pacer-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #5EC2B4 0%, #1F7A6E 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(31, 122, 110, 0.28);
+      transform: scale(1);
+      transition: transform 1s ease-in-out;
+    }
+
+    .pacer-circle.inhale {
+      transform: scale(1.52);
+      transition: transform 4s ease-in-out;
+    }
+
+    .pacer-circle.exhale {
+      transform: scale(0.92);
+      transition: transform 6s ease-in-out;
+    }
+
+    .pacer-circle.prep {
+      transform: scale(0.88);
+      transition: transform 3s ease-in-out;
+    }
+
+    .pacer-text {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--lifestyle);
+      margin-bottom: 4px;
+      min-height: 1.6em;
+    }
+
+    .pacer-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .pacer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* PMR 14 動作列表 */
+    .pmr-group {
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      background: #FAFBFD;
+    }
+
+    .pmr-group h4 {
+      margin: 0 0 6px;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+    }
+
+    .pmr-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.88rem;
+    }
+
+    .pmr-list li {
+      margin-bottom: 4px;
+    }
+
+    /* 處方目標勾選卡（第 ④ 章翡翠綠） */
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 0 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 60px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #99E2D8;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .goal-card:hover {
+      background: #F2FBF9;
+    }
+
+    .goal-card.selected {
+      background: var(--lifestyle-soft);
+      border: 2px solid var(--lifestyle);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--lifestyle);
+      line-height: 1.38;
+      margin-bottom: 2px;
+    }
+
+    .goal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* 自我暗示示範語句 */
+    .script-card {
+      background: #F2FBF9;
+      border: 1px dashed var(--lifestyle-accent);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+    }
+
+    .script-card ol {
+      margin: 4px 0 0;
+      padding-left: 20px;
+    }
+
+    .script-card li {
+      margin-bottom: 4px;
+    }
+
+    /* 簡易資料來源 */
+    .sources-box {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sources-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+    }
+
+    .sources-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 4 頁居家實作手冊 (@media print, 2 張雙面 A4)
+       全部規則以 .ps- / .print-sheet 命名以利 print-hub 作用域隔離
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1,
+    .ps-page-2,
+    .ps-page-3 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 7pt;
+      gap: 8pt;
+    }
+
+    .ps-title {
+      margin: 0 0 1.5pt;
+      font-size: 17.5pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+
+    .ps-sub {
+      font-size: 9.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.4pt solid var(--primary);
+      border-radius: 5pt;
+      padding: 3.5pt 7pt;
+      font-size: 9.2pt;
+      line-height: 1.35;
+      background: var(--primary-soft);
+      color: #000000;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .ps-page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 4pt;
+      margin-bottom: 9pt;
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      background: #F3F4F6;
+      border: 1pt solid #6B7280;
+      border-radius: 5pt;
+      padding: 4.5pt 8pt;
+      margin-bottom: 7pt;
+      font-size: 9.8pt;
+      line-height: 1.38;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 6pt 8pt;
+      margin-bottom: 6pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 4pt;
+      font-size: 12.2pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5pt;
+      margin-bottom: 3pt;
+    }
+
+    .ps-mini-box {
+      border: 1pt solid #94A3B8;
+      border-radius: 4pt;
+      padding: 4.5pt 6.5pt;
+      background: #FFFFFF;
+      font-size: 9.6pt;
+      line-height: 1.35;
+    }
+
+    .ps-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7pt;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+      line-height: 1.36;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 0.9pt solid #4B5563;
+      padding: 3.5pt 5pt;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 800;
+    }
+
+    .ps-myth-table td {
+      padding: 2.3pt 4.5pt;
+      font-size: 9.4pt;
+      line-height: 1.29;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5pt;
+    }
+
+    .ps-s-item {
+      border: 1.1pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 4.5pt 7pt;
+      background: #FFFFFF;
+      font-size: 9.5pt;
+      line-height: 1.32;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4pt;
+      font-weight: 800;
+      margin-bottom: 2pt;
+    }
+
+    .ps-badge {
+      font-size: 8.8pt;
+      padding: 1pt 5pt;
+      border-radius: 3pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.4pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 16pt;
+      font-size: 10.5pt;
+      line-height: 1.48;
+    }
+
+    .ps-list li {
+      margin-bottom: 3pt;
+    }
+
+    .ps-relax-sub {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: #1F7A6E;
+      margin: 0 0 4pt;
+    }
+
+    .ps-pmr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6pt;
+      font-size: 9.8pt;
+      line-height: 1.42;
+    }
+
+    .ps-pmr-col {
+      border: 0.9pt solid #94A3B8;
+      border-radius: 4pt;
+      padding: 5pt 6pt;
+      background: #FFFFFF;
+    }
+
+    .ps-pmr-col ol {
+      margin: 3pt 0 0;
+      padding-left: 15pt;
+    }
+
+    .ps-pmr-col li {
+      margin-bottom: 2pt;
+    }
+
+    .ps-danger-box {
+      border: 2pt solid #B91C1C;
+      background: #FEF2F2;
+      border-radius: 6pt;
+      padding: 7pt 9pt;
+      margin-bottom: 9pt;
+      font-size: 10.5pt;
+      line-height: 1.48;
+      color: #000000;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.8pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 3.5pt 4pt;
+      text-align: center;
+      height: 30pt;
+      vertical-align: middle;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 26pt;
+      line-height: 1.25;
+    }
+
+    .ps-note-line {
+      border: 1pt solid #374151;
+      border-radius: 4pt;
+      padding: 5pt 8pt;
+      min-height: 46pt;
+      margin-top: 7pt;
+      font-size: 10pt;
+      color: #111827;
+    }
+
+    .ps-sources {
+      border-top: 1.2pt solid #6B7280;
+      padding-top: 6pt;
+      margin-top: 8pt;
+      font-size: 9.2pt;
+      line-height: 1.45;
+      color: #1F2937;
+    }
+
+    .ps-footer {
+      text-align: center;
+      font-size: 9pt;
+      color: #374151;
+      margin-top: 7pt;
+      padding-top: 5pt;
+      border-top: 0.8pt dashed #94A3B8;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    /* iPad 與手機觸控與響應式強化 */
+    button, a, label, input, select {
+      touch-action: manipulation;
+    }
+
+    @media screen and (max-width: 960px) {
+      .grid-3,
+      .step-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      .sidebar-panel {
+        max-height: none;
+        overflow: visible;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 6px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 4px;
+        padding-bottom: 2px;
+      }
+      .nav-list::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 5px 10px;
+        font-size: 0.82rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 6px;
+      }
+      .sidebar-actions::-webkit-scrollbar {
+        display: none;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 12px;
+        font-size: 0.84rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .section-card {
+        scroll-margin-top: 118px;
+      }
+      .table-wrap table,
+      .table-scroll-wrap table {
+        min-width: 520px;
+      }
+      .myth-grid,
+      .goal-grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      html {
+        font-size: 16px;
+      }
+      .sidebar {
+        position: static;
+        padding: 10px 12px;
+      }
+      .section-card {
+        scroll-margin-top: 14px;
+        padding: 15px 14px;
+      }
+      .hero {
+        padding: 16px 15px;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px;
+        max-width: 100%;
+      }
+      .input-group input:not([type="checkbox"]):not([type="radio"]) {
+        width: 100%;
+        min-width: 0;
+      }
+      .relax-tab {
+        min-width: 0;
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間即時衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>失眠 CBT-I</h2>
+          <span>ACP / AASM 第一線建議</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec-1" data-section="sec-1">① 三大系統與自評</a>
+          <a class="nav-link" href="#sec-2" data-section="sec-2">② 破迷思與矛盾意向</a>
+          <a class="nav-link" href="#sec-3" data-section="sec-3">③ 刺激控制與 24h 作息</a>
+          <a class="nav-link lifestyle-link" href="#sec-4" data-section="sec-4">④ ★ 三大放鬆與處方</a>
+          <a class="nav-link" href="#sec-5" data-section="sec-5">⑤ 用藥安全與警訊</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 實作手冊</button>
+          <a class="btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">ACP / AASM 成人慢性失眠第一線建議｜失眠認知行為治療 (CBT-I)</span>
+        <h1>睡眠障礙與失眠認知行為治療 (CBT-I)</h1>
+        <div class="hero-kpi">
+          <span class="kpi-pill">🏆 慢性失眠第一線非藥物療法</span>
+          <span class="kpi-pill">🧠 調整三大睡眠系統（恆定・時鐘・清醒）</span>
+          <span class="kpi-pill">🛏️ 刺激控制口訣：離離・靜鬆・累上床</span>
+          <span class="kpi-pill">🌿 24 小時作息＋三大實證放鬆訓練</span>
+        </div>
+      </section>
+
+      <!-- ① 認識失眠三大系統與睡眠效率自評 -->
+      <article id="sec-1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 認識失眠三大系統與睡眠效率自評</h2>
+          <span class="tag">找出睡不好的原因</span>
+        </div>
+
+        <p>睡眠不是靠「咬牙努力」就能達成的任務。臨床上，<strong>影響睡眠與清醒的「三巨頭」</strong>必須彼此配合，才能睡得快、睡得穩又睡得深：</p>
+
+        <div class="grid-3">
+          <div class="info-card accent">
+            <h3>1. 恆定系統（想睡驅力）</h3>
+            <p>就像身體的電池：白天清醒與活動越久，累積的睡意越強。<strong>白天躺床、午睡超過 30 分鐘、下午太晚喝咖啡</strong>都會偷走晚上的睡意。</p>
+          </div>
+          <div class="info-card accent">
+            <h3>2. 生理時鐘（穩定節律）</h3>
+            <p>負責告訴身體「何時該醒、何時該睡」，主要靠<strong>早晨陽光與褪黑激素</strong>校準。週末大幅補眠、睡前滑手機藍光或傍晚戶外強光會讓時鐘往後延。</p>
+          </div>
+          <div class="info-card accent">
+            <h3>3. 清醒系統（過度激發）</h3>
+            <p>就像關不掉的風扇：即使身體已經很累、作息也很規律，若睡前<strong>焦慮、擔心明天精神不好</strong>，大腦過度亢奮（Hyperarousal），就會「想睡卻睡不著」。</p>
+          </div>
+        </div>
+
+        <div class="callout-info">
+          <strong>💡 為什麼 CBT-I 是慢性失眠的第一線治療？</strong><br />
+          美國內科醫師學會 (ACP) 與美國睡眠醫學學會 (AASM) 建議：成人慢性失眠應優先接受<strong>失眠認知行為治療 (CBT-I)</strong>。它不靠藥物硬把大腦敲暈，而是從「破除迷思 → 重建床與睡眠連結 → 調整 24 小時作息 → 放鬆降溫清醒系統」四管齊下，療效更長久穩定，也能協助與醫師討論逐步減少安眠藥。
+        </div>
+
+        <div class="calc-panel" aria-label="簡易睡眠效率與困擾自評器">
+          <div class="calc-panel-title">🧮 簡易睡眠效率 (SE) 與困擾自評器（同步至 A4 實作手冊第 1 頁）</div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="tibInput">平均每晚躺在床上的總時數（小時）</label>
+              <input id="tibInput" type="number" min="1" max="24" step="0.5" placeholder="例如 8.5（含未睡著時間）" oninput="evaluateSleep()" />
+            </div>
+            <div class="input-group">
+              <label for="tstInput">估計實際睡著的總時數（小時）</label>
+              <input id="tstInput" type="number" min="0.5" max="24" step="0.5" placeholder="例如 6" oninput="evaluateSleep()" />
+            </div>
+            <button type="button" class="btn btn-sm" onclick="clearSleepCalc()">清除重填</button>
+          </div>
+
+          <div style="font-size:0.84rem;font-weight:700;color:var(--muted);margin-bottom:6px;">勾選近期最困擾的狀況（可複選）：</div>
+          <div class="inline-checks">
+            <label class="inline-check" for="symOnset">
+              <input id="symOnset" type="checkbox" onchange="evaluateSleep()" />
+              <span>入睡困難（＞ 30 分鐘）</span>
+            </label>
+            <label class="inline-check" for="symMaint">
+              <input id="symMaint" type="checkbox" onchange="evaluateSleep()" />
+              <span>半夜易醒難再睡著</span>
+            </label>
+            <label class="inline-check" for="symEarly">
+              <input id="symEarly" type="checkbox" onchange="evaluateSleep()" />
+              <span>比預期提早醒來</span>
+            </label>
+            <label class="inline-check" for="symRacing">
+              <input id="symRacing" type="checkbox" onchange="evaluateSleep()" />
+              <span>一躺床腦袋停不下來／擔心睡不著</span>
+            </label>
+          </div>
+
+          <div id="seResultBox" class="result-box">
+            <strong>📋 睡眠效率判讀與建議：</strong>輸入躺床與實際睡著時數（公式：實際睡著 ÷ 躺床時間 × 100%），或勾選困擾類型，系統將提供今晚最適合優先啟動的 CBT-I 策略，並同步印於 A4 手冊第 1 頁。
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 認知治療：破解 10 大睡眠迷思與矛盾意向法 -->
+      <article id="sec-2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 認知治療：破解 10 大睡眠迷思與矛盾意向法</h2>
+          <span class="tag">卸下睡眠焦慮</span>
+        </div>
+
+        <p>許多長期失眠者的痛苦，往往不是來自「少睡兩小時」，而是來自對睡眠的<strong>過度擔心與誤解</strong>。可勾選您曾經擔心過的念頭，方便診間重點討論：</p>
+
+        <div class="toolbar-row">
+          <span style="font-size:0.86rem;font-weight:700;color:var(--primary-dark);">勾選您有共鳴或擔心的項目（預設全未勾）：</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="mythCountBadge" class="tag">已勾選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearMyths()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="myth-grid">
+          <label class="myth-card" for="myth-1">
+            <input id="myth-1" class="myth-chk" type="checkbox" onchange="updateMyths()" />
+            <div>
+              <div class="myth-q">迷思 1：每天一定要睡滿 8 小時？</div>
+              <div class="myth-a"><strong>正解：睡眠時數因人而異。</strong>就像每個人的食量有大有小，重點是隔天白天精神是否足夠，不必死守 8 小時。</div>
+            </div>
+          </label>
+
+          <label class="myth-card" for="myth-2">
+            <input id="myth-2" class="myth-chk" type="checkbox" onchange="updateMyths()" />
+            <div>
+              <div class="myth-q">迷思 2：昨晚沒睡好，明天一定很慘？</div>
+              <div class="myth-a"><strong>正解：平常心看待睡眠。</strong>不斷擔心失眠後果造成的焦慮與過度激發，對健康的影響遠大於少睡本身。</div>
+            </div>
+          </label>
+
+          <label class="myth-card" for="myth-3">
+            <input id="myth-3" class="myth-chk" type="checkbox" onchange="updateMyths()" />
+            <div>
+              <div class="myth-q">迷思 3：睡不著時，躺著閉眼也是休息？</div>
+              <div class="myth-a"><strong>正解：醒著超過 15–20 分鐘離開床更好。</strong>長期躺床煩躁會形成「床 → 清醒」制約，日後一上床就啟動清醒系統。</div>
+            </div>
+          </label>
+
+          <label class="myth-card" for="myth-4">
+            <input id="myth-4" class="myth-chk" type="checkbox" onchange="updateMyths()" />
+            <div>
+              <div class="myth-q">迷思 4：一定要 11 點前上床養肝排毒？</div>
+              <div class="myth-a"><strong>正解：作息穩定比特定幾點睡更重要。</strong>老是擔心錯過「排毒時間」傷肝，反倒因為焦慮而更加睡不著。</div>
+            </div>
+          </label>
+
+          <label class="myth-card" for="myth-5">
+            <input id="myth-5" class="myth-chk" type="checkbox" onchange="updateMyths()" />
+            <div>
+              <div class="myth-q">迷思 5：喝酒是有效的助眠方式？</div>
+              <div class="myth-a"><strong>正解：剛開始像昏睡，長期無效又傷身。</strong>酒精讓後半夜睡不安穩，且會利尿夜尿、易依賴並加重睡眠呼吸中止。</div>
+            </div>
+          </label>
+
+          <label class="myth-card" for="myth-6">
+            <input id="myth-6" class="myth-chk" type="checkbox" onchange="updateMyths()" />
+            <div>
+              <div class="myth-q">迷思 6：沒睡好白天多喝咖啡提神？</div>
+              <div class="myth-a"><strong>正解：過量或太晚喝，晚上更難睡。</strong>咖啡因抑制恆定系統且代謝需 7–8 小時；下午 3 點後建議停喝咖啡、濃茶。</div>
+            </div>
+          </label>
+
+          <label class="myth-card" for="myth-7">
+            <input id="myth-7" class="myth-chk" type="checkbox" onchange="updateMyths()" />
+            <div>
+              <div class="myth-q">迷思 7：平日睡不夠，週末大補眠？</div>
+              <div class="myth-a"><strong>正解：週末補眠不宜過多（≤ 1 小時）。</strong>每五天晚睡晚起一次會讓生理時鐘往後延，影響週間入睡與白天精神。</div>
+            </div>
+          </label>
+
+          <label class="myth-card" for="myth-8">
+            <input id="myth-8" class="myth-chk" type="checkbox" onchange="updateMyths()" />
+            <div>
+              <div class="myth-q">迷思 8：臥室全天保持無光才好睡？</div>
+              <div class="myth-a"><strong>正解：晚上暗、白天亮最助眠。</strong>早上讓陽光入屋或照光 15 分鐘，能調整褪黑激素並維持正常生理時鐘。</div>
+            </div>
+          </label>
+
+          <label class="myth-card" for="myth-9">
+            <input id="myth-9" class="myth-chk" type="checkbox" onchange="updateMyths()" />
+            <div>
+              <div class="myth-q">迷思 9：吃安眠藥必然會戒不掉？</div>
+              <div class="myth-a"><strong>正解：突然停藥易有「反彈性失眠」。</strong>停藥初期睡不好很常見，常被誤以為上癮；配合醫師漸進減藥並給身體適應時間。</div>
+            </div>
+          </label>
+
+          <label class="myth-card" for="myth-10">
+            <input id="myth-10" class="myth-chk" type="checkbox" onchange="updateMyths()" />
+            <div>
+              <div class="myth-q">迷思 10：睡不好是因為寢具不夠好？</div>
+              <div class="myth-a"><strong>正解：寢具影響有限，太在意反而干擾睡眠。</strong>對寢具、環境或睡眠有過高期待會帶來壓力，壓力常才是睡不好的主因。</div>
+            </div>
+          </label>
+        </div>
+
+        <h3 class="sub-heading">🔄 矛盾意向法（Paradoxical Intention）：放下「必須睡著」的壓力</h3>
+        <div class="info-card accent">
+          <p style="margin-bottom:6px;"><strong>為什麼有效？</strong>「越想快點睡著」越會檢查自己睡了沒，引發表現焦慮與交感神經亢奮。矛盾意向法反其道而行，卸下「必須睡著」的任務後，自然睡意反而更容易出現。</p>
+          <ul>
+            <li><strong>步驟 1：</strong>睡前把時鐘與手機螢幕轉向看不到，停止計算「還剩幾個小時可睡」。</li>
+            <li><strong>步驟 2：</strong>安靜躺好後，溫和告訴自己：「<em>我今晚的目標不是立刻睡著，只是舒服地躺著，試著保持清醒休息 10 分鐘就好。</em>」</li>
+            <li><strong>步驟 3：</strong>允許清醒存在，不與睡不著對抗，把注意力放在舒服的姿勢與緩慢呼吸上。</li>
+          </ul>
+          <p style="margin-top:6px;font-size:0.86rem;color:var(--muted);"><strong>⚠️ 怎麼與「刺激控制法」搭配？</strong>矛盾意向法適合「一躺床就緊張、越用力越清醒」的入睡前焦慮（非 AASM 2021 單獨核心建議，常作輔助技巧）。若您已經清醒煩躁超過 <strong>15–20 分鐘</strong>，請改採下一章的<strong>刺激控制法</strong>果斷離床，不要硬撐在床上煎熬。</p>
+        </div>
+      </article>
+
+      <!-- ③ 行為治療：刺激控制法與 24 小時好眠時間表 -->
+      <article id="sec-3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 行為治療：刺激控制法與 24 小時好眠時間表</h2>
+          <span class="tag">重建好眠習慣</span>
+        </div>
+
+        <h3 class="sub-heading" style="margin-top:4px;">🛏️ 刺激控制法（CBT-I 核心王牌）：口訣「離離・靜鬆・累上床」</h3>
+        <p>失眠久了，床會被大腦誤認為「焦慮與清醒的場所」（床 → 清醒）。刺激控制法的目標是把這個惡性連結，重新扭轉回「<strong>床 → 放鬆、睡覺</strong>」：</p>
+
+        <div class="step-row">
+          <div class="step-card">
+            <span class="step-num">第一招：離離</span>
+            <h3>15–20 分鐘睡不著就離床</h3>
+            <p>憑感覺約 15–20 分鐘仍清醒或開始煩躁（<strong>不要一直看時鐘</strong>），果斷起床離開床鋪與臥室，切斷床與清醒的連結。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">第二招：靜鬆</span>
+            <h3>昏暗靜態放鬆（禁 3C）</h3>
+            <p>到客廳或床邊椅開微暗暖燈，做單調放鬆的事（如腹式呼吸、折衣服、翻枯燥紙本書）。<strong>嚴禁滑手機、追劇、辦公或吃宵夜</strong>。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">第三招：累上床</span>
+            <h3>真的睏了才回床上</h3>
+            <p>感覺眼皮沉重、睡意來襲才回到床上；若躺下後又睡不著，<strong>再次重複「離離 → 靜鬆 → 累上床」</strong>直到睡著（半夜醒來亦同）。</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>✅ 刺激控制必搭的兩條鐵則</h3>
+            <ul>
+              <li><strong>床鋪專用：</strong>床只留給睡覺與親密行為，不在床上滑手機、看電視或處理公事。</li>
+              <li><strong>固定起床：</strong>無論昨晚睡得多差，<strong>每天固定時間起床不賴床</strong>，才能穩定生理時鐘並累積今晚睡意。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🧭 實作提醒：前 1–2 週可能會比較累</h3>
+            <ul>
+              <li>重新建立「床＝睡覺」制約需要時間，初期離床反覆數次屬正常過渡期；只要白天堅持不補長眠，通常數週內入睡速度會明顯改善。</li>
+              <li><strong>長者防跌提醒：</strong>半夜起身離床前先在床邊坐穩 30 秒，並準備好微暗小夜燈，避免摸黑跌倒。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">⏰ 24 小時好眠管理策略（個人化作息時間表試算）</h3>
+        <p>好眠不是入夜後才開始的事，而是<strong>從起床那一刻就開始準備</strong>。輸入您平常的就寢與起床時間，立即算出專屬時間點（同步寫入 A4 手冊第 2 頁）：</p>
+
+        <div class="calc-panel" style="margin-bottom:12px;">
+          <div class="calc-panel-title">🗓️ 個人化 24 小時作息換算器（未輸入時下方顯示 23:00 睡／07:00 起標準範例）</div>
+          <div class="input-row" style="margin-bottom:0;">
+            <div class="input-group">
+              <label for="bedTimeInput">習慣就寢時間</label>
+              <input id="bedTimeInput" type="time" oninput="updateSchedule()" />
+            </div>
+            <div class="input-group">
+              <label for="wakeTimeInput">固定起床時間</label>
+              <input id="wakeTimeInput" type="time" oninput="updateSchedule()" />
+            </div>
+            <button type="button" class="btn btn-sm" onclick="clearSchedule()">清除重填</button>
+          </div>
+          <div id="schedStatus" style="margin-top:8px;font-size:0.86rem;color:var(--primary-dark);font-weight:700;">
+            目前顯示：標準參考範例（假設 23:00 就寢、07:00 起床）
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:20%;">建議時間</th>
+                <th style="width:24%;">好眠管理行動</th>
+                <th style="width:56%;">具體怎麼做與背後原理</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong id="sched-t-1">07:00 – 07:15</strong></td>
+                <td><strong>① 起床照光 15 分鐘</strong></td>
+                <td>起床後拉開窗簾或到陽台曬太陽，讓大腦知道白天開始，矯正延後的生理時鐘。</td>
+              </tr>
+              <tr>
+                <td><strong id="sched-t-2">07:15 – 07:45</strong></td>
+                <td><strong>② 早晨戶外運動 30 分</strong></td>
+                <td>可搭配照光一起散步、快走或伸展（與「⑤ 傍晚室內運動」二選一），兼顧累積睡意。</td>
+              </tr>
+              <tr>
+                <td><strong id="sched-t-3">12:30 – 13:30</strong></td>
+                <td><strong>③ 午休強力小睡</strong></td>
+                <td>調 <strong>20 分鐘鬧鐘</strong>小睡恢復體力；即使昨晚沒睡好，<strong>絕對不要超過 30 分鐘</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong id="sched-t-4">15:00 以後</strong></td>
+                <td><strong>④ 停止咖啡因攝取</strong></td>
+                <td>咖啡因代謝需 7–8 小時（睡前 8 小時起停喝），之後避開咖啡、濃茶、能量飲、可樂。</td>
+              </tr>
+              <tr>
+                <td><strong id="sched-t-5">18:00 – 19:00</strong></td>
+                <td><strong>⑤ 傍晚室內運動</strong></td>
+                <td>若早上沒空運動可改傍晚做（<strong>選室內</strong>避免強光延後時鐘），勿在睡前 2–3 小時劇烈運動。</td>
+              </tr>
+              <tr>
+                <td><strong id="sched-t-6">21:00 以後</strong></td>
+                <td><strong>⑥ 不碰酒精飲料</strong></td>
+                <td>睡前 2 小時起停酒，避免後半夜易醒、利尿與呼吸中止；<strong>有吃安眠藥者更嚴禁飲酒</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong id="sched-t-7">21:00 – 22:00</strong></td>
+                <td><strong>⑦ 遠離 3C 產品</strong></td>
+                <td>睡前 1–2 小時放下手機、平板與電腦，減少藍光延後褪黑激素與訊息刺激大腦亢奮。</td>
+              </tr>
+              <tr>
+                <td><strong id="sched-t-8">22:30 – 23:00</strong></td>
+                <td><strong>⑧ 睡前放鬆儀式</strong></td>
+                <td>預留 <strong>15–30 分鐘</strong>進行腹式呼吸、漸進式肌肉放鬆或自我暗示，讓清醒系統降溫。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ④ ★ 核心實戰：三大實證放鬆訓練與我的好眠處方（翡翠綠強化區） -->
+      <article id="sec-4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 三大實證放鬆訓練與我的好眠處方</h2>
+          <span class="tag lifestyle">降低清醒系統核心</span>
+        </div>
+
+        <div class="callout-lifestyle" style="margin-top:0;">
+          <strong>🌿 「逗點空間」理念：給大腦一個暫停的逗點</strong><br />
+          研究後設分析證實，放鬆訓練能有效壓低過度活躍的清醒系統；其中<strong>漸進式肌肉放鬆法</strong>平均可縮短入睡時間與夜醒時間各 <strong>20–30 分鐘</strong>，總睡眠時間增加 <strong>20–30 分鐘</strong>。<strong>實作策略：</strong>不必一次學全部，先選 <strong>1 種</strong>最順手的，每晚睡前練習 <strong>15–30 分鐘</strong>，持之以恆 2–3 週就會明顯進步！
+        </div>
+
+        <div class="relax-tabs" role="tablist" aria-label="三大放鬆訓練方式切換">
+          <button id="tab-btn-breath" class="relax-tab active" type="button" role="tab" aria-selected="true" onclick="switchRelaxTab('breath')">1. 腹式呼吸法（入門首選）</button>
+          <button id="tab-btn-pmr" class="relax-tab" type="button" role="tab" aria-selected="false" onclick="switchRelaxTab('pmr')">2. 漸進式肌肉放鬆（14 動作）</button>
+          <button id="tab-btn-auto" class="relax-tab" type="button" role="tab" aria-selected="false" onclick="switchRelaxTab('auto')">3. 自我暗示放鬆訓練</button>
+        </div>
+
+        <!-- Tab 1: 腹式呼吸法 -->
+        <div id="pane-breath" class="relax-pane active" role="tabpanel">
+          <div class="grid-2">
+            <div class="info-card">
+              <h3>✨ 4 大好處</h3>
+              <ul>
+                <li><strong>充分氣體交換：</strong>橫膈膜下沉，吸入更多氧氣。</li>
+                <li><strong>身心放鬆：</strong>啟動副交感神經，降低緊繃心跳。</li>
+                <li><strong>轉移注意力：</strong>專注呼吸起伏，離開煩惱思緒。</li>
+                <li><strong>保養身體：</strong>促進循環與穩定自律神經。</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3>🎯 4 個上手訣竅</h3>
+              <ul>
+                <li><strong>充分呼氣：</strong>先完整吐光底層空氣再深吸。</li>
+                <li><strong>鼻吸嘴吐：</strong>初學嘴吐易控氣，吐氣微發「嘶」聲。</li>
+                <li><strong>無形氣球：</strong>吸氣鼓肚子、吐氣消肚子，胸部少起伏。</li>
+                <li><strong>輕壓腹部：</strong>不好抓感覺時，吐氣輕壓腹部、吸氣推手。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="info-card lifestyle-card" style="margin-bottom:10px;">
+            <h3>📋 4 步驟實際做法 ＆ 4 個練習時機</h3>
+            <ol style="margin:0 0 8px;padding-left:20px;font-size:0.9rem;">
+              <li><strong>準備姿勢：</strong>舒適坐著（頭頸有靠），或平躺屈膝、雙腳分開約 20 公分、腳尖微外展並閉眼。</li>
+              <li><strong>關注呼吸：</strong>雙手交疊輕放肚臍附近，感受手掌溫度與腹部起伏。</li>
+              <li><strong>鼻吸嘴吐循環：</strong>先用嘴巴慢慢吐光空氣（腹部下沉）→ 再用鼻子深吸至腹部（肚子像氣球隆起）。</li>
+              <li><strong>持續放鬆：</strong>嘴吐氣發出輕柔如微風的「嘶」聲，順便放鬆嘴唇、舌頭與下巴，持續 10–15 分鐘。</li>
+            </ol>
+            <p style="font-size:0.86rem;"><strong>最佳 4 時機：</strong>① 睡前準備入睡時　② 半夜醒來（建議<strong>離床坐椅子</strong>練習）　③ 壓力事件前 10 分鐘　④ 熟練後白天任何空檔 10 分鐘。</p>
+          </div>
+
+          <div class="pacer-box" aria-label="腹式呼吸視覺節奏引導器">
+            <div style="font-weight:800;color:var(--lifestyle);font-size:0.95rem;">🫁 診間即時跟練：腹式呼吸節奏引導器（鼻吸 4 秒 → 嘴嘶慢吐 6 秒）</div>
+            <div class="pacer-stage">
+              <div id="pacerCircle" class="pacer-circle">準備</div>
+            </div>
+            <div id="pacerText" class="pacer-text">準備好了嗎？點擊下方按鈕開始 1 分鐘練習</div>
+            <div id="pacerSub" class="pacer-sub">雙手輕放腹部，放鬆肩膀｜完成次數：0 / 6 次</div>
+            <div class="pacer-controls">
+              <button id="pacerStartBtn" type="button" class="btn btn-lifestyle" onclick="togglePacer()">▶ 開始 1 分鐘練習</button>
+              <button type="button" class="btn" onclick="resetPacer()">↺ 重設</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: 漸進式肌肉放鬆法 (PMR) -->
+        <div id="pane-pmr" class="relax-pane" role="tabpanel">
+          <p style="margin:0 0 10px;font-size:0.9rem;">由傑克布森 (E. Jacobson) 於 1938 年發展，核心原則是<strong>「先刻意繃緊約 5 秒 → 吐氣瞬間徹底放開 10–15 秒」</strong>，體會緊張與放鬆的對比。初學請找頭頸有支撐的安靜座位、穿著寬鬆衣物：</p>
+
+          <div class="pmr-group">
+            <h4>✋ 一、手部與肩頸（4 動作｜適合上班族、肩頸僵硬者）</h4>
+            <ol class="pmr-list">
+              <li><strong>用力握拳（手掌）：</strong>用力握緊雙手拳頭感受緊繃，再慢慢放開置於大腿感受放鬆。</li>
+              <li><strong>雙手平推（前臂）：</strong>雙手抬平、指尖朝上用力向前推，感受前臂緊繃後放下放鬆。</li>
+              <li><strong>雙肘內夾（上臂）：</strong>手掌貼近耳朵、手肘向內夾緊感受上臂緊繃，再慢慢放回大腿。</li>
+              <li><strong>用力聳肩（肩膀）：</strong>肩膀用力往上靠近耳朵，停留感受後一口氣沉下釋放所有緊繃。</li>
+            </ol>
+          </div>
+
+          <div class="pmr-group">
+            <h4>🙂 二、臉部（4 動作｜適合常皺眉、頭痛、愛動腦者）</h4>
+            <ol class="pmr-list" start="5">
+              <li><strong>揚眉皺額（額頭）：</strong>眉毛用力上揚並皺緊額頭皮膚，感受張力後放鬆撫平。</li>
+              <li><strong>緊閉雙眼（眼周）：</strong>用力瞇緊雙眼感受眼周肌肉收緊，再輕輕放鬆眼皮。</li>
+              <li><strong>收頜讀「一」（臉頰下顎）：</strong>發出類似「一」並輕咬牙關，感受兩頰繃緊後鬆開下顎微張。</li>
+              <li><strong>緊閉雙唇（唇周）：</strong>嘴唇緊緊抿住，感受唇周緊繃後自然放開。</li>
+            </ol>
+          </div>
+
+          <div class="pmr-group">
+            <h4>🚶 三、身體與腿部（6 動作｜適合胸悶緊繃、背部僵硬、易焦慮者）</h4>
+            <ol class="pmr-list" start="9">
+              <li><strong>下巴貼胸（頸前）：</strong>頭輕往前傾讓下巴靠近胸口，感受頸前緊繃後慢慢回正放鬆。</li>
+              <li><strong>上背緊夾（上背）：</strong>挺胸將兩側肩胛骨向中間夾緊拱起，感受背部張力後放鬆回原坐姿。</li>
+              <li><strong>深吸擴胸（胸部）：</strong>深吸氣並閉氣約 10 秒感受胸腔張力，再緩慢吐氣恢復自然呼吸（<em>※ 高血壓或心肺疾病者請改輕吸 3 秒、勿長時間閉氣</em>）。</li>
+              <li><strong>腹部緊縮（腹部）：</strong>用力收緊腹部肌肉如微縮肚，感受緊繃後慢慢鬆開。</li>
+              <li><strong>雙腿前伸（大腿）：</strong>雙腿往前伸直、收緊膝蓋與大腿，停留後緩緩放下。</li>
+              <li><strong>腳掌上揚（小腿腳踝）：</strong>腳掌用力向上翹起（腳尖朝向自己），感受小腿與腳背緊繃後完全放鬆。</li>
+            </ol>
+          </div>
+
+          <div class="callout-lifestyle" style="margin:8px 0 0;">
+            <strong>📅 熟練進程：</strong>前 <strong>2–3 週</strong>建議每天練習 1 次全套 14 動作（約 30 分鐘）；熟練後可只挑選最容易緊繃的部位縮短為 <strong>10–15 分鐘</strong>，或與腹式呼吸交替使用。<em>動作以微痠緊為度，避免抽筋或劇痛。</em>
+          </div>
+        </div>
+
+        <!-- Tab 3: 自我暗示放鬆訓練 -->
+        <div id="pane-auto" class="relax-pane" role="tabpanel">
+          <p style="margin:0 0 10px;font-size:0.9rem;">如同「想到一顆檸檬就自然分泌口水」，<strong>正向想像與自我暗示</strong>能引導身體先平靜，進一步帶動情緒安穩下來（心理學實證：生理放鬆可穩定情緒解讀）。</p>
+
+          <div class="info-card" style="margin-bottom:10px;">
+            <h3>🛋️ 練習前 4 項安心環境準備</h3>
+            <ul>
+              <li>預留 <strong>15 分鐘</strong>不被打擾的安靜、隱密空間（手機調靜音、避開電話鈴聲）。</li>
+              <li>將室內燈光調暗、溫度調至舒適宜人。</li>
+              <li>換穿寬鬆柔軟的衣物，解開過緊的皮帶或鈕扣。</li>
+              <li>若戴眼鏡或手錶，練習期間可暫時取下。</li>
+            </ul>
+          </div>
+
+          <div class="script-card" style="margin-bottom:10px;">
+            <strong>🗣️ 閉眼慢呼吸，在心中溫柔默念這 4 句引導語（每句停留 2–3 次呼吸）：</strong>
+            <ol>
+              <li><strong>沉重放鬆：</strong>「我的雙肩、手臂和雙腿正一點一點放鬆，穩穩地交給床墊（椅子）支撐。」</li>
+              <li><strong>溫熱安穩：</strong>「一股溫暖而舒服的感覺，慢慢流過我的手掌與雙腳。」</li>
+              <li><strong>呼吸平緩：</strong>「我的呼吸變得自然、均勻而緩慢，不需要用力。」</li>
+              <li><strong>安心休息：</strong>「此刻沒有任何必須處理的事，我只需要平靜地休息。」</li>
+            </ol>
+          </div>
+
+          <div class="callout-warn" style="margin:0;">
+            <strong>🤝 放鬆訓練重要提醒：</strong>若自行練習後覺得效果不明顯，可能是練習時間不足、難以專注或該方法暫不適合自己，<strong>請千萬不要氣餒</strong>。在醫師或受過 CBT-I 訓練之臨床心理師評估下挑選並親自帶領，往往能獲得更理想的放鬆效果。
+          </div>
+        </div>
+
+        <div class="goal-toolbar">
+          <span style="font-weight:800;color:var(--lifestyle);">勾選我這 2 週要優先實踐的好眠處方（預設全不勾，同步印於 A4 手冊）：</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="goalCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearGoals()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="goal-C1">
+            <input id="goal-C1" class="cbti-goal-chk" type="checkbox" onchange="updateGoals()" />
+            <div>
+              <div class="goal-title">1. 固定起床時間＋起床照光 15 分鐘</div>
+              <div class="goal-desc">不論昨晚睡多差都準時起床、週末補眠 ≤ 1 小時，拉開窗簾讓陽光校準生理時鐘。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-C2">
+            <input id="goal-C2" class="cbti-goal-chk" type="checkbox" onchange="updateGoals()" />
+            <div>
+              <div class="goal-title">2. 執行刺激控制「離離・靜鬆・累上床」</div>
+              <div class="goal-desc">躺床 15–20 分鐘睡不著就起身做昏暗靜態活動，睏了再回床；不在床上滑手機。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-C3">
+            <input id="goal-C3" class="cbti-goal-chk" type="checkbox" onchange="updateGoals()" />
+            <div>
+              <div class="goal-title">3. 午睡 ≤ 30 分鐘＋下午停咖啡因</div>
+              <div class="goal-desc">睡前 8 小時（約下午 3 點後）不再喝咖啡、濃茶或提神飲，保留夜間睡眠驅力。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-C4">
+            <input id="goal-C4" class="cbti-goal-chk" type="checkbox" onchange="updateGoals()" />
+            <div>
+              <div class="goal-title">4. 睡前 2h 不碰酒＋1–2h 遠離 3C</div>
+              <div class="goal-desc">避免酒精破壞後半夜深睡與夜尿，也減少藍光抑制褪黑激素與大腦過度興奮。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-C5">
+            <input id="goal-C5" class="cbti-goal-chk" type="checkbox" onchange="updateGoals()" />
+            <div>
+              <div class="goal-title">5. 每晚睡前 15–30 分鐘放鬆練習</div>
+              <div class="goal-desc">從腹式呼吸、漸進式肌肉放鬆 14 動作或自我暗示中先挑 1 種固定練習 2–3 週。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-C6">
+            <input id="goal-C6" class="cbti-goal-chk" type="checkbox" onchange="updateGoals()" />
+            <div>
+              <div class="goal-title">6. 放下「必須睡滿 8 小時」焦慮</div>
+              <div class="goal-desc">把時鐘轉開、以平常心看待睡眠；搭配矛盾意向法卸除睡眠表現壓力。</div>
+            </div>
+          </label>
+        </div>
+      </article>
+
+      <!-- ⑤ 用藥安全、紅旗就醫警訊與簡易資料來源 -->
+      <article id="sec-5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 安眠藥物安全觀念、就醫警訊與資料來源</h2>
+          <span class="tag">安全用藥與轉介</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>💊 CBT-I 與安眠藥可以併行嗎？怎麼減藥？</h3>
+            <ul>
+              <li><strong>短中長期互補：</strong>安眠藥可在急性失眠期短期緩解，CBT-I 則能解決長期失眠根源。</li>
+              <li><strong>切勿自行突然停藥：</strong>驟停常會出現暫時性「<strong>反彈性失眠</strong>」（前幾天睡不好），易誤以為已經成癮。</li>
+              <li><strong>漸進式減藥：</strong>待 CBT-I 習慣與放鬆技巧穩定後，請與處方醫師討論分階段慢慢減量，給身體適應時間。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🛡️ 安眠藥居家安全鐵則</h3>
+            <ul>
+              <li><strong>嚴禁配酒或混用鎮靜劑：</strong>會加乘中樞抑制與呼吸中止風險，可能危及生命。</li>
+              <li><strong>服藥即上床：</strong>吞藥後立刻準備就寢，避免滑倒、頭暈或發生夜間異常行為（如夢遊進食）。</li>
+              <li><strong>勿自行加量或共用：</strong>高齡長者尤須留意隔日嗜睡與跌倒風險；回診時請主動反映副作用。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 紅旗警訊（出現任一項請主動告知醫師，排查其他睡眠或身心疾病）：</strong>
+          <ul style="margin:6px 0 0;padding-left:20px;">
+            <li><strong>阻塞型睡眠呼吸中止症 (OSA) 警訊：</strong>嚴重打鼾、夜間呼吸暫停或嗆醒、白天極度嗜睡打瞌睡。</li>
+            <li><strong>不寧腿症候群 (RLS) 警訊：</strong>睡前雙腿出現難以言喻的痠癢抽動感，一定要起來走動才能緩解。</li>
+            <li><strong>情緒與身心困擾：</strong>合併持續情緒低落、明顯焦慮恐慌或出現自傷意念（請立即就醫或撥打衛福部 <strong>1925 安心專線</strong>）。</li>
+            <li><strong>用藥異常反應：</strong>服藥後出現夢遊、夜間無意識進食／外出或記憶空白。</li>
+            <li><strong>慢性影響安全：</strong>失眠持續 <strong>3 個月以上</strong>且嚴重影響白天工作、注意力或行車安全，建議轉介睡眠專科或臨床心理師執行個別化 CBT-I。</li>
+          </ul>
+        </div>
+
+        <div class="sources-box">
+          <h3>📚 簡易參考資料來源</h3>
+          <ul>
+            <li>美國內科醫師學會 (ACP) 暨美國睡眠醫學學會 (AASM) 成人慢性失眠治療臨床實證指引。</li>
+            <li>楊建銘教授著《失眠可以自療》（時報出版）— 常見睡眠迷思破解與失眠認知行為自療原則。</li>
+            <li>臺灣心理健康發展協會「睡眠管理職人」失眠認知行為治療 (CBT-I) 衛教系列（刺激控制法、矛盾意向法、24 小時好眠管理策略、逗點空間三大放鬆訓練：腹式呼吸、漸進式肌肉放鬆與自我暗示訓練）。</li>
+            <li>台灣睡眠醫學學會一般成人失眠衛教原則。</li>
+          </ul>
+        </div>
+
+        <div style="text-align:right;margin-top:14px;">
+          <button class="btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 居家實作手冊（共 4 頁）</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        家醫科通用版衛教資料｜僅供醫療衛教參考，個別診斷與安眠藥物調整請遵照醫師指示。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 4 頁居家實作手冊 (@media print, 2 張雙面 A4)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="失眠認知行為治療 (CBT-I) A4 居家實作手冊">
+
+    <!-- 第 1 頁：總覽、迷思正解與優先行動處方 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">失眠認知行為治療 (CBT-I) 居家實作手冊</h1>
+          <div class="ps-sub">成人慢性失眠第一線非藥物療法｜第 1 頁／共 4 頁（建議雙面列印為 2 張 A4）</div>
+        </div>
+        <div class="ps-target-box">
+          好眠核心三原則：<br />
+          <strong>穩定生理時鐘・重建床睡連結・降低焦慮</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <strong>我的評估與作息摘要：</strong>
+        <span id="psSummaryBar">尚未輸入睡眠時數或個人作息時間（可參考第 2 頁之標準時間表手寫調整）。</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、影響睡眠的「三巨頭」</span>
+          <span class="ps-block-sub">睡好需要三個系統一起配合</span>
+        </div>
+        <div class="ps-three-col">
+          <div class="ps-mini-box"><strong>1. 恆定系統（想睡驅力）</strong><br />白天清醒活動累積睡意；午睡超過 30 分、白天躺床或太晚喝咖啡都會削弱睡意。</div>
+          <div class="ps-mini-box"><strong>2. 生理時鐘（穩定節律）</strong><br />靠<strong>早晨陽光</strong>與褪黑激素校準；週末大補眠或睡前看 3C 藍光會讓時鐘延後。</div>
+          <div class="ps-mini-box"><strong>3. 清醒系統（過度激發）</strong><br />睡前焦慮、擔心明天沒精神會讓大腦停不下來，須靠破除迷思與放鬆降溫。</div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>二、破解 10 大常見睡眠迷思（速查正解）</span>
+          <span class="ps-block-sub">放下錯誤期待，減少睡眠焦慮</span>
+        </div>
+        <table class="ps-table ps-myth-table">
+          <thead>
+            <tr>
+              <th style="width:42%;">常見迷思</th>
+              <th style="width:58%;">實證正解與實際做法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. 每天一定要睡滿 8 小時？</td><td><strong>時數因人而異</strong>（如食量不同），重點看隔天白天精神是否足夠。</td></tr>
+            <tr><td>2. 沒睡好，明天一定很慘？</td><td><strong>平常心看待</strong>；過度擔心失眠後果的焦慮，比少睡本身更傷健康。</td></tr>
+            <tr><td>3. 睡不著時，躺著閉眼也是休息？</td><td>醒著躺床超過 <strong>15–20 分鐘</strong>會讓大腦學到「床＝清醒」，離開床更好。</td></tr>
+            <tr><td>4. 一定要 11 點前睡才養肝？</td><td><strong>維持作息穩定</strong>比特定幾點睡更重要，焦慮傷肝反而不易入睡。</td></tr>
+            <tr><td>5. 喝酒是有效的助眠方式？</td><td>長期無效又傷身；<strong>破壞後半夜深睡</strong>、利尿夜尿並加重呼吸中止。</td></tr>
+            <tr><td>6. 沒睡好白天多喝咖啡提神？</td><td>咖啡因代謝需 7–8 小時；<strong>過量或下午 3 點後喝</strong>會殘留影響晚上睡意。</td></tr>
+            <tr><td>7. 平日睡不夠，週末大補眠？</td><td><strong>週末補眠 ≤ 1 小時</strong>，大幅晚睡晚起會讓生理時鐘往後延。</td></tr>
+            <tr><td>8. 臥室全天無光才睡得好？</td><td><strong>晚上暗、白天亮！</strong>早晨照光 15 分鐘調節褪黑激素，穩住生理時鐘。</td></tr>
+            <tr><td>9. 吃安眠藥一定會戒不掉？</td><td>突然停藥易出現<strong>「反彈性失眠」</strong>；配合醫師漸進減藥給身體適應期。</td></tr>
+            <tr><td>10. 睡不好是因為寢具不夠好？</td><td>寢具影響有限，過度講究與期待反而製造壓力，<strong>壓力才是失眠主因</strong>。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>三、★ 我這 2 週要優先實踐的 CBT-I 好眠處方</span>
+          <span class="ps-block-sub" id="psGoalSummary">先挑 1–3 項開始最容易成功</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-C1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 固定起床時間＋照光 15 分</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>週末補眠 ≤ 1 小時，早晨開窗曬太陽。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 刺激控制「離離・靜鬆・累上床」</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>躺 15–20 分睡不著就離床，床不滑手機。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 午睡 ≤ 30 分＋下午停咖啡因</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>睡前 8 小時（約 15:00 後）不喝咖啡濃茶。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 睡前 2h 停酒＋1–2h 遠離 3C</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>避免後半夜易醒與藍光抑制褪黑激素。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 睡前 15–30 分放鬆訓練</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>腹式呼吸、肌肉放鬆或自我暗示先選 1 種。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-C6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 放下「必須睡滿 8 小時」焦慮</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>轉開時鐘，搭矛盾意向法卸除睡眠壓力。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁：刺激控制法、矛盾意向法與 24 小時作息表 -->
+    <div class="ps-page-2">
+      <div class="ps-page-head">
+        <span>失眠 CBT-I 實作手冊｜刺激控制法、矛盾意向法與 24 小時作息表</span>
+        <span class="ps-page-num">第 2 頁／共 4 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>四、刺激控制法實際操作（打破「床＝清醒」制約）</span>
+          <span class="ps-block-sub">口訣：離離・靜鬆・累上床</span>
+        </div>
+        <div class="ps-three-col">
+          <div class="ps-mini-box"><strong>① 離離（起身離床）</strong><br />躺床約 <strong>15–20 分鐘</strong>仍清醒或煩躁（憑感覺，<strong>不看時鐘</strong>），果斷起身離開臥室。</div>
+          <div class="ps-mini-box"><strong>② 靜鬆（昏暗靜態）</strong><br />開微暗暖燈，做單調輕鬆的事等待睡意；<strong>絕不滑手機、追劇或辦公</strong>。</div>
+          <div class="ps-mini-box"><strong>③ 累上床（睏了再回）</strong><br />眼皮沉重才回床睡；若 15–20 分又睡不著，<strong>再重複①②③</strong>（半夜醒亦同）。</div>
+        </div>
+        <div class="ps-two-col">
+          <div class="ps-mini-box">
+            <strong>✅ 離床時適合做的事：</strong>腹式呼吸、輕柔肌肉放鬆、折衣服、翻枯燥紙本書、靜坐發呆。<br />
+            <strong>❌ 離床時禁止做的事：</strong>看時鐘算時間、滑手機平板、看刺激電視劇、吃宵夜、做激烈家務。
+          </div>
+          <div class="ps-mini-box">
+            <strong>📌 必須搭配的兩條鐵則：</strong><br />
+            1. <strong>床只用來睡覺</strong>（與親密行為），不在床上滑手機看電視。<br />
+            2. <strong>每天固定時間起床不賴床</strong>（長者起身先坐穩 30 秒、開小夜燈防跌）。
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>五、矛盾意向法（適合「越努力想睡越清醒」者）</span>
+          <span class="ps-block-sub">卸下睡眠表現焦慮</span>
+        </div>
+        <ol class="ps-list">
+          <li><strong>收起時鐘：</strong>睡前將鬧鐘與手機螢幕轉向看不到，不再計算「還剩幾小時可睡」。</li>
+          <li><strong>溫和反其道：</strong>告訴自己「<em>我現在不需要立刻睡著，只是安靜躺著、試著保持清醒休息 10 分鐘就好。</em>」</li>
+          <li><strong>何時換招：</strong>當不再對抗清醒，焦慮下降後睡意往往自然出現；<strong>但若已清醒煩躁達 15–20 分鐘，請改用上方「刺激控制法」離床</strong>，不要硬躺煎熬。</li>
+        </ol>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>六、我的 24 小時好眠管理時間表</span>
+          <span class="ps-block-sub" id="psSchedSub">標準參考（23:00 睡／07:00 起）；可於右欄填寫個人時間</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:19%;">建議時段</th>
+              <th style="width:14%;">我的時間</th>
+              <th style="width:23%;">好眠行動</th>
+              <th style="width:44%;">實際做法重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong id="ps-sched-1">07:00–07:15</strong></td><td>____:____</td><td><strong>起床照光 15 分</strong></td><td>拉開窗簾或到陽台曬太陽，校準生理時鐘。</td></tr>
+            <tr><td><strong id="ps-sched-2">07:15–07:45</strong></td><td>____:____</td><td><strong>早晨戶外運動 30 分</strong></td><td>搭配照光散步／快走（與傍晚運動二選一）。</td></tr>
+            <tr><td><strong id="ps-sched-3">12:30–13:30</strong></td><td>____:____</td><td><strong>午休強力小睡</strong></td><td>設 20 分鐘鬧鐘，<strong>絕不超過 30 分鐘</strong>。</td></tr>
+            <tr><td><strong id="ps-sched-4">15:00 以後</strong></td><td>____:____</td><td><strong>停止咖啡因</strong></td><td>睡前 8 小時起停喝咖啡、濃茶、可樂、能量飲。</td></tr>
+            <tr><td><strong id="ps-sched-5">18:00–19:00</strong></td><td>____:____</td><td><strong>傍晚室內運動</strong></td><td>選<strong>室內</strong>避傍晚強光；勿睡前 2–3 小時劇烈動。</td></tr>
+            <tr><td><strong id="ps-sched-6">21:00 以後</strong></td><td>____:____</td><td><strong>不碰酒精飲料</strong></td><td>睡前 2 小時起停酒；服安眠藥者嚴禁喝酒。</td></tr>
+            <tr><td><strong id="ps-sched-7">21:00–22:00</strong></td><td>____:____</td><td><strong>遠離 3C 產品</strong></td><td>睡前 1–2 小時收起手機平板，防藍光與亢奮。</td></tr>
+            <tr><td><strong id="ps-sched-8">22:30–23:00</strong></td><td>____:____</td><td><strong>睡前放鬆儀式</strong></td><td>預留 15–30 分鐘做第 3 頁任一種放鬆訓練。</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:9.3pt;color:#374151;margin-top:6pt;">
+          ※ <strong>調整原則：</strong>若您習慣 24:00 睡、08:00 起，將全部時間往後順延 1 小時即可。最重要的是<strong>每天穩定、定時定量</strong>。
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 3 頁：三大實證放鬆訓練完整動作手冊 -->
+    <div class="ps-page-3">
+      <div class="ps-page-head">
+        <span>失眠 CBT-I 實作手冊｜三大實證放鬆訓練完整動作指南</span>
+        <span class="ps-page-num">第 3 頁／共 4 頁</span>
+      </div>
+
+      <div class="ps-patient-bar" style="background:#E9F7F4;border-color:#1F7A6E;">
+        <strong>放鬆訓練原則（逗點空間）：</strong>每晚預留 <strong>15–30 分鐘</strong>，不必一次學全部，<strong>先挑選 1 種最順手的持續練習 2–3 週</strong>。
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-relax-sub">1. 腹式呼吸法（入門首選｜睡前、半夜離床坐姿、壓力前皆適用）</div>
+        <div class="ps-two-col">
+          <div class="ps-mini-box">
+            <strong>4 個上手訣竅：</strong><br />
+            • <strong>充分呼氣：</strong>先完整吐光肺底空氣再吸。<br />
+            • <strong>鼻吸嘴吐：</strong>吐氣嘴微張發輕柔「嘶」聲。<br />
+            • <strong>無形氣球：</strong>吸氣鼓肚、吐氣消肚，胸少動。<br />
+            • <strong>輕壓腹部：</strong>不好抓時吐氣輕壓、吸氣推手。
+          </div>
+          <div class="ps-mini-box">
+            <strong>4 步驟實際做法（建議 10–15 分鐘）：</strong><br />
+            ① 坐穩頭頸有靠（或平躺屈膝、腳分開 20 公分）。<br />
+            ② 雙手交疊輕放肚臍上方，閉眼專注腹部。<br />
+            ③ 嘴慢吐 <strong>6 秒</strong>腹部下沉 → 鼻深吸 <strong>4 秒</strong>隆起。<br />
+            ④ 放鬆下巴舌頭，專注微風嘶聲重複循環。
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-relax-sub">2. 漸進式肌肉放鬆法（PMR｜全套 14 動作：先繃緊約 5 秒 → 吐氣徹底放開 10–15 秒）</div>
+        <div class="ps-pmr-grid">
+          <div class="ps-pmr-col">
+            <strong>一、手部與肩頸（1–4）</strong>
+            <ol>
+              <li><strong>用力握拳：</strong>雙手緊握拳頭後鬆開置大腿。</li>
+              <li><strong>雙手平推：</strong>指尖朝上往前平推繃緊前臂。</li>
+              <li><strong>雙肘內夾：</strong>掌貼耳朵、手肘內夾緊繃上臂。</li>
+              <li><strong>用力聳肩：</strong>雙肩拉向耳朵後沉下全鬆。</li>
+            </ol>
+          </div>
+          <div class="ps-pmr-col">
+            <strong>二、臉部動作（5–8）</strong>
+            <ol start="5">
+              <li><strong>揚眉皺額：</strong>眉毛上揚拉緊額頭再撫平。</li>
+              <li><strong>緊閉雙眼：</strong>眼周用力瞇緊再輕輕放鬆。</li>
+              <li><strong>收頜讀「一」：</strong>輕咬牙關繃兩頰後鬆開。</li>
+              <li><strong>緊閉雙唇：</strong>雙唇緊抿再自然放開。</li>
+            </ol>
+          </div>
+          <div class="ps-pmr-col">
+            <strong>三、身體與腿部（9–14）</strong>
+            <ol start="9">
+              <li><strong>下巴貼胸：</strong>頭前傾緊繃頸前後回正。</li>
+              <li><strong>上背緊夾：</strong>挺胸肩胛向中夾緊後放鬆。</li>
+              <li><strong>深吸擴胸：</strong>閉氣約 10 秒再慢吐<em>（心肺／高血壓改 3 秒勿久閉）</em>。</li>
+              <li><strong>腹部緊縮：</strong>用力收肚後慢慢鬆開。</li>
+              <li><strong>雙腿前伸：</strong>伸直收緊大腿再放下。</li>
+              <li><strong>腳掌上揚：</strong>腳尖朝己翹起繃小腿後放。</li>
+            </ol>
+          </div>
+        </div>
+        <div style="font-size:9.3pt;color:#1F2937;margin-top:5pt;">
+          ※ 初學前 2–3 週每天 1 次全套（約 30 分鐘）；熟練後可挑最緊繃的部位縮短至 10–15 分鐘。動作以微痠緊為度，勿抽筋硬用力。
+        </div>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-relax-sub">3. 自我暗示放鬆訓練（以身體放鬆帶動情緒平靜｜每次約 15 分鐘）</div>
+        <div class="ps-two-col">
+          <div class="ps-mini-box">
+            <strong>4 項安心環境準備：</strong><br />
+            • 保留 15 分鐘不受打擾的隱密空間（手機靜音）。<br />
+            • 調暗燈光、室溫調整至舒適宜人。<br />
+            • 換穿寬鬆衣物、解開緊繃腰帶。<br />
+            • 練習期間暫時取下眼鏡或手錶。
+          </div>
+          <div class="ps-mini-box">
+            <strong>閉眼默念 4 句引導語（每句停留 2–3 呼吸）：</strong><br />
+            ① 「我的雙肩與手臂正慢慢放鬆、交給床墊支撐。」<br />
+            ② 「一股溫暖舒服的感覺流過手掌與雙腳。」<br />
+            ③ 「我的呼吸自然、均勻而緩慢，不需用力。」<br />
+            ④ 「現在沒有必須處理的事，我只需安心休息。」
+          </div>
+        </div>
+        <div style="font-size:9.3pt;color:#1F2937;margin-top:5pt;">
+          ※ <strong>專業指導提醒：</strong>若自練效果不明顯（時間不足、難以專注或方式暫不合），請勿氣餒，可諮詢醫師或臨床心理師評估並親自帶領練習。
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 4 頁：安眠藥安全、7 天睡眠日記與簡易資料來源 -->
+    <div class="ps-page-4">
+      <div class="ps-page-head">
+        <span>失眠 CBT-I 實作手冊｜用藥安全、7 天睡眠日記與資料來源</span>
+        <span class="ps-page-num">第 4 頁／共 4 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>七、安眠藥物正確觀念與居家安全守則</span></div>
+        <ul class="ps-list">
+          <li><strong>勿自行驟然停藥：</strong>突然停藥常引起暫時性「<strong>反彈性失眠</strong>」（易誤認上癮）；請待 CBT-I 技巧穩定後，與醫師討論漸進式減量。</li>
+          <li><strong>嚴禁配酒與混用鎮靜劑：</strong>酒精會加乘呼吸抑制與睡眠呼吸中止風險，非常危險。</li>
+          <li><strong>服藥後立即上床：</strong>避免藥效發作導致頭暈跌倒或無意識行為；高齡長者請特別留意隔日暈眩防跌。</li>
+        </ul>
+      </div>
+
+      <div class="ps-danger-box">
+        <strong>🚨 紅旗就醫警訊（出現任一項請主動告知醫師進一步評估）：</strong>
+        嚴重打鼾、夜間呼吸暫停嗆醒、白天極度嗜睡（排查<strong>睡眠呼吸中止症</strong>）；睡前雙腿不適抽動須走動緩解（排查<strong>不寧腿症候群</strong>）；持續憂鬱焦慮或自傷念頭（撥 <strong>1925 安心專線</strong>）；夢遊或服藥失憶；失眠 ≥ 3 個月嚴重影響白天與行車安全。
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>八、我的 7 天居家睡眠與好眠習慣實作日記</span>
+          <span class="ps-block-sub">回診請攜帶本表供醫師參考</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:12%;">日期<br />(月/日)</th>
+              <th style="width:20%;">上床／起床<br />時間</th>
+              <th style="width:13%;">估計睡著<br />(小時)</th>
+              <th style="width:13%;">午睡 ≤30 分<br />(打勾)</th>
+              <th style="width:16%;">停晚咖啡＆<br />睡前無 3C</th>
+              <th style="width:14%;">睡前放鬆<br />15 分</th>
+              <th style="width:12%;">隔日精神<br />(1–5 分)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td>/</td><td></td><td>☐</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td></td><td>/</td><td></td><td>☐</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td></td><td>/</td><td></td><td>☐</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td></td><td>/</td><td></td><td>☐</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td></td><td>/</td><td></td><td>☐</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td></td><td>/</td><td></td><td>☐</td><td>☐</td><td>☐</td><td></td></tr>
+            <tr><td></td><td>/</td><td></td><td>☐</td><td>☐</td><td>☐</td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="ps-note-line"><strong>📝 下次回診我想與醫師討論的問題／安眠藥使用狀況：</strong></div>
+      </div>
+
+      <div class="ps-sources">
+        <strong>📚 簡易資料來源：</strong><br />
+        • 美國內科醫師學會 (ACP) 暨美國睡眠醫學學會 (AASM) 成人慢性失眠治療臨床實證指引<br />
+        • 楊建銘教授著《失眠可以自療》（時報出版）— 睡眠迷思破解與認知行為自療原則<br />
+        • 臺灣心理健康發展協會「睡眠管理職人」失眠認知行為治療衛教系列（刺激控制法、矛盾意向法、24 小時好眠策略、逗點空間三大放鬆訓練）<br />
+        • 台灣睡眠醫學學會一般成人失眠衛教原則
+      </div>
+
+      <div class="ps-footer">
+        家醫科通用版衛教資料｜本手冊僅供醫療衛教參考，個別診斷、失眠病因評估與藥物調整請遵照醫師指示。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* =========================================================
+       ① 簡易睡眠效率 (SE) 與困擾自評器
+       ========================================================= */
+    function evaluateSleep() {
+      const rawTib = document.getElementById("tibInput").value.trim();
+      const rawTst = document.getElementById("tstInput").value.trim();
+      const syms = [
+        { id: "symOnset", label: "入睡困難", tip: "優先練習<strong>刺激控制法</strong>（15–20 分睡不著離床）與睡前放鬆儀式。" },
+        { id: "symMaint", label: "半夜易醒", tip: "醒來勿看時鐘，超過 15–20 分離床坐姿做<strong>腹式呼吸</strong>，睏了再回床；睡前 2h 禁酒。" },
+        { id: "symEarly", label: "早醒", tip: "檢視早晨照光與傍晚光線暴露，避免週末大補眠，並評估是否合併情緒低落。" },
+        { id: "symRacing", label: "腦袋停不下來", tip: "善用<strong>破除睡眠迷思</strong>、<strong>矛盾意向法</strong>，以及<strong>漸進式肌肉放鬆／自我暗示</strong>。" }
+      ];
+
+      const picked = [];
+      syms.forEach((s) => {
+        const el = document.getElementById(s.id);
+        const lbl = el.closest(".inline-check");
+        if (lbl) lbl.classList.toggle("selected", el.checked);
+        if (el.checked) picked.push(s);
+      });
+
+      const box = document.getElementById("seResultBox");
+      if (rawTib === "" && rawTst === "" && picked.length === 0) {
+        box.className = "result-box";
+        box.innerHTML = "<strong>📋 睡眠效率判讀與建議：</strong>輸入躺床與實際睡著時數（公式：實際睡著 ÷ 躺床時間 × 100%），或勾選困擾類型，系統將提供今晚最適合優先啟動的 CBT-I 策略，並同步印於 A4 手冊第 1 頁。";
+        updatePrintSummary();
+        return;
+      }
+
+      const tib = rawTib !== "" ? parseFloat(rawTib) : null;
+      const tst = rawTst !== "" ? parseFloat(rawTst) : null;
+      const lines = [];
+      let level = "";
+
+      if (tib !== null && tst !== null && !Number.isNaN(tib) && !Number.isNaN(tst) && tib > 0) {
+        if (tst > tib) {
+          level = "warn";
+          lines.push("⚠️ <strong>請確認數值：</strong>「實際睡著時數」不能大於「躺在床上的總時數」，請重新檢查輸入數字。");
+        } else {
+          const se = Math.round((tst / tib) * 100);
+          if (se >= 85) {
+            level = "ok";
+            lines.push("✅ <strong>睡眠效率約 " + se + "%（良好，目標 ≥ 85%）</strong>：代表您躺在床上的時間多數真的有睡著！請繼續維持穩定起床時間、24 小時作息與睡前放鬆。");
+          } else if (se >= 75) {
+            level = "warn";
+            lines.push("🟡 <strong>睡眠效率約 " + se + "%（偏低，目標 ≥ 85%）</strong>：有部分時間是清醒躺在床上。建議優先執行第 ③ 章<strong>刺激控制法「離離・靜鬆・累上床」</strong>，縮短清醒躺床時間。");
+          } else {
+            level = "danger";
+            lines.push("🟠 <strong>睡眠效率約 " + se + "%（明顯偏低，目標 ≥ 85%）</strong>：清醒躺床時間過長，容易加重「床＝清醒」制約！建議<strong>立刻落實刺激控制法與固定起床</strong>，若持續 3 個月以上建議與醫師或臨床心理師討論完整 CBT-I。");
+          }
+        }
+      } else if (tib !== null || tst !== null) {
+        lines.push("ℹ️ 請同時填入「躺床總時數」與「實際睡著時數」即可計算睡眠效率 (SE)。");
+      }
+
+      picked.forEach((p) => {
+        lines.push("• <strong>" + p.label + "：</strong>" + p.tip);
+      });
+
+      box.className = "result-box" + (level ? " " + level : "");
+      box.innerHTML = lines.join("<br />");
+      updatePrintSummary();
+    }
+
+    function clearSleepCalc() {
+      document.getElementById("tibInput").value = "";
+      document.getElementById("tstInput").value = "";
+      ["symOnset", "symMaint", "symEarly", "symRacing"].forEach((id) => {
+        document.getElementById(id).checked = false;
+      });
+      evaluateSleep();
+    }
+
+    /* =========================================================
+       ② 10 大睡眠迷思互動檢核
+       ========================================================= */
+    function updateMyths() {
+      let count = 0;
+      document.querySelectorAll(".myth-chk").forEach((chk) => {
+        const card = chk.closest(".myth-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        if (chk.checked) count++;
+      });
+      document.getElementById("mythCountBadge").textContent = "已勾選 " + count + " 項";
+    }
+
+    function clearMyths() {
+      document.querySelectorAll(".myth-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      updateMyths();
+    }
+
+    /* =========================================================
+       ③ 24 小時好眠管理時間表試算器
+       ========================================================= */
+    function fmtMin(totalMin) {
+      const m = ((totalMin % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(m / 60)).padStart(2, "0");
+      const mm = String(m % 60).padStart(2, "0");
+      return hh + ":" + mm;
+    }
+
+    function parseTimeToMin(val) {
+      if (!val || !val.includes(":")) return null;
+      const parts = val.split(":");
+      const h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      if (Number.isNaN(h) || Number.isNaN(m)) return null;
+      return h * 60 + m;
+    }
+
+    function updateSchedule() {
+      const bedVal = document.getElementById("bedTimeInput").value;
+      const wakeVal = document.getElementById("wakeTimeInput").value;
+      const bedMin = parseTimeToMin(bedVal);
+      const wakeMin = parseTimeToMin(wakeVal);
+      const statusEl = document.getElementById("schedStatus");
+      const psSub = document.getElementById("psSchedSub");
+
+      let useBed = 23 * 60;
+      let useWake = 7 * 60;
+      let isCustom = false;
+
+      if (bedMin !== null && wakeMin !== null) {
+        useBed = bedMin;
+        useWake = wakeMin;
+        isCustom = true;
+      } else if (bedMin !== null) {
+        useBed = bedMin;
+        useWake = bedMin + 8 * 60;
+        isCustom = true;
+      } else if (wakeMin !== null) {
+        useWake = wakeMin;
+        useBed = wakeMin - 8 * 60;
+        isCustom = true;
+      }
+
+      const slots = [
+        fmtMin(useWake) + "–" + fmtMin(useWake + 15),
+        fmtMin(useWake + 15) + "–" + fmtMin(useWake + 45),
+        fmtMin(useWake + 330) + "–" + fmtMin(useWake + 390),
+        fmtMin(useBed - 480) + " 以後",
+        fmtMin(useBed - 300) + "–" + fmtMin(useBed - 240),
+        fmtMin(useBed - 120) + " 以後",
+        fmtMin(useBed - 120) + "–" + fmtMin(useBed - 60),
+        fmtMin(useBed - 30) + "–" + fmtMin(useBed)
+      ];
+
+      slots.forEach((txt, idx) => {
+        const num = idx + 1;
+        const sc = document.getElementById("sched-t-" + num);
+        const ps = document.getElementById("ps-sched-" + num);
+        if (sc) sc.textContent = txt.replace("–", " – ");
+        if (ps) ps.textContent = txt;
+      });
+
+      if (isCustom) {
+        statusEl.textContent = "已依您的作息計算專屬時間表（約 " + fmtMin(useBed) + " 就寢、" + fmtMin(useWake) + " 起床），已同步至 A4 手冊第 2 頁！";
+        psSub.textContent = "已依個人作息試算（約 " + fmtMin(useBed) + " 睡／" + fmtMin(useWake) + " 起）";
+      } else {
+        statusEl.textContent = "目前顯示：標準參考範例（假設 23:00 就寢、07:00 起床）";
+        psSub.textContent = "標準參考（23:00 睡／07:00 起）；可於右欄填寫個人時間";
+      }
+      updatePrintSummary();
+    }
+
+    function clearSchedule() {
+      document.getElementById("bedTimeInput").value = "";
+      document.getElementById("wakeTimeInput").value = "";
+      updateSchedule();
+    }
+
+    function updatePrintSummary() {
+      const parts = [];
+      const rawTib = document.getElementById("tibInput").value.trim();
+      const rawTst = document.getElementById("tstInput").value.trim();
+      if (rawTib !== "" && rawTst !== "") {
+        const tib = parseFloat(rawTib);
+        const tst = parseFloat(rawTst);
+        if (!Number.isNaN(tib) && !Number.isNaN(tst) && tib > 0 && tst <= tib) {
+          parts.push("躺床 " + tib + "h／睡著 " + tst + "h（睡眠效率 " + Math.round((tst / tib) * 100) + "%）");
+        }
+      }
+      const bedVal = document.getElementById("bedTimeInput").value;
+      const wakeVal = document.getElementById("wakeTimeInput").value;
+      if (bedVal || wakeVal) {
+        const bedMin = parseTimeToMin(bedVal) !== null ? parseTimeToMin(bedVal) : (parseTimeToMin(wakeVal) - 480);
+        const wakeMin = parseTimeToMin(wakeVal) !== null ? parseTimeToMin(wakeVal) : (parseTimeToMin(bedVal) + 480);
+        parts.push("作息 " + fmtMin(bedMin) + " 睡／" + fmtMin(wakeMin) + " 起（停咖啡 " + fmtMin(bedMin - 480) + "・停 3C " + fmtMin(bedMin - 120) + "）");
+      }
+      const symLabels = [];
+      [
+        ["symOnset", "入睡困難"],
+        ["symMaint", "半夜易醒"],
+        ["symEarly", "早醒"],
+        ["symRacing", "思緒停不下"]
+      ].forEach(([id, lbl]) => {
+        if (document.getElementById(id).checked) symLabels.push(lbl);
+      });
+      if (symLabels.length > 0) {
+        parts.push("主要困擾：" + symLabels.join("、"));
+      }
+      document.getElementById("psSummaryBar").textContent = parts.length > 0
+        ? parts.join("｜")
+        : "尚未輸入睡眠時數或個人作息時間（可參考第 2 頁之標準時間表手寫調整）。";
+    }
+
+    /* =========================================================
+       ④ 三大放鬆訓練分頁 + 腹式呼吸節奏引導器 + 好眠處方同步
+       ========================================================= */
+    function switchRelaxTab(name) {
+      ["breath", "pmr", "auto"].forEach((key) => {
+        const btn = document.getElementById("tab-btn-" + key);
+        const pane = document.getElementById("pane-" + key);
+        const active = key === name;
+        if (btn) {
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        }
+        if (pane) pane.classList.toggle("active", active);
+      });
+    }
+
+    let pacerTimer = null;
+    let pacerRunning = false;
+    let pacerPhase = "prep"; // prep (3s) -> inhale (4s) -> exhale (6s)
+    let pacerSecLeft = 0;
+    let pacerCount = 0;
+    const PACER_TARGET = 6;
+
+    function renderPacerState() {
+      const circle = document.getElementById("pacerCircle");
+      const text = document.getElementById("pacerText");
+      const sub = document.getElementById("pacerSub");
+      const btn = document.getElementById("pacerStartBtn");
+
+      if (!pacerRunning && pacerCount === 0 && pacerSecLeft === 0) {
+        circle.className = "pacer-circle";
+        circle.textContent = "準備";
+        text.textContent = "準備好了嗎？點擊下方按鈕開始 1 分鐘練習";
+        sub.textContent = "雙手輕放腹部，放鬆肩膀｜完成次數：0 / " + PACER_TARGET + " 次";
+        btn.textContent = "▶ 開始 1 分鐘練習";
+        return;
+      }
+
+      if (pacerCount >= PACER_TARGET && !pacerRunning) {
+        circle.className = "pacer-circle";
+        circle.textContent = "完成";
+        text.textContent = "做得很好！感覺一下肩膀與腹部是否更放鬆了";
+        sub.textContent = "已完成 " + PACER_TARGET + " / " + PACER_TARGET + " 次深長腹式呼吸，可再按開始繼續練習";
+        btn.textContent = "▶ 再練習 1 分鐘";
+        return;
+      }
+
+      circle.textContent = pacerSecLeft > 0 ? String(pacerSecLeft) : "…";
+      sub.textContent = "雙手輕放腹部，放鬆肩膀與下巴｜完成次數：" + pacerCount + " / " + PACER_TARGET + " 次";
+      btn.textContent = pacerRunning ? "⏸ 暫停練習" : "▶ 繼續練習";
+    }
+
+    function stepPacer() {
+      if (!pacerRunning) return;
+      pacerSecLeft -= 1;
+      if (pacerSecLeft <= 0) {
+        const circle = document.getElementById("pacerCircle");
+        const text = document.getElementById("pacerText");
+        if (pacerPhase === "prep") {
+          pacerPhase = "inhale";
+          pacerSecLeft = 4;
+          circle.className = "pacer-circle inhale";
+          text.textContent = "鼻子慢慢吸氣，肚子像氣球一樣鼓起來";
+        } else if (pacerPhase === "inhale") {
+          pacerPhase = "exhale";
+          pacerSecLeft = 6;
+          circle.className = "pacer-circle exhale";
+          text.textContent = "嘴巴微發「嘶」聲慢慢吐氣，肚子縮回去";
+        } else {
+          pacerCount += 1;
+          if (pacerCount >= PACER_TARGET) {
+            pacerRunning = false;
+            clearInterval(pacerTimer);
+            pacerTimer = null;
+            renderPacerState();
+            return;
+          }
+          pacerPhase = "inhale";
+          pacerSecLeft = 4;
+          circle.className = "pacer-circle inhale";
+          text.textContent = "鼻子慢慢吸氣，肚子像氣球一樣鼓起來";
+        }
+      }
+      renderPacerState();
+    }
+
+    function togglePacer() {
+      const circle = document.getElementById("pacerCircle");
+      const text = document.getElementById("pacerText");
+      if (pacerRunning) {
+        pacerRunning = false;
+        if (pacerTimer) {
+          clearInterval(pacerTimer);
+          pacerTimer = null;
+        }
+        renderPacerState();
+        return;
+      }
+      if (pacerCount >= PACER_TARGET || (pacerCount === 0 && pacerSecLeft === 0)) {
+        pacerCount = 0;
+        pacerPhase = "prep";
+        pacerSecLeft = 3;
+        circle.className = "pacer-circle prep";
+        text.textContent = "先用嘴巴把氣緩緩吐乾淨…";
+      }
+      pacerRunning = true;
+      renderPacerState();
+      pacerTimer = setInterval(stepPacer, 1000);
+    }
+
+    function resetPacer() {
+      pacerRunning = false;
+      if (pacerTimer) {
+        clearInterval(pacerTimer);
+        pacerTimer = null;
+      }
+      pacerPhase = "prep";
+      pacerSecLeft = 0;
+      pacerCount = 0;
+      renderPacerState();
+    }
+
+    function updateGoals() {
+      let count = 0;
+      document.querySelectorAll(".cbti-goal-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("goal-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) count++;
+      });
+      document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "已勾選 " + count + " 項優先實踐（黑粗框標示）"
+        : "先挑 1–3 項開始最容易成功";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".cbti-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      updateGoals();
+    }
+
+    /* =========================================================
+       ScrollSpy 與原生 4 頁 A4 自動防溢頁縮放
+       ========================================================= */
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2", ".ps-page-3", ".ps-page-4"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.78, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2, .print-sheet .ps-page-3, .print-sheet .ps-page-4").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    evaluateSleep();
+    updateMyths();
+    updateSchedule();
+    updateGoals();
+  </script>
+</body>
+</html>

@@ -734,7 +734,7 @@
           <div class="duplex-mode-title">雙面列印防混頁模式</div>
           <label class="mode-option" for="modeFit2">
             <input id="modeFit2" name="duplexMode" type="radio" value="fit2" onchange="updateModeCards()" />
-            <span><strong>自動精準縮放為每主題 2 頁（推薦）</strong><br />自動微調高度使每份剛好 1 張雙面 A4，不浪費空白頁</span>
+            <span><strong>自動精準縮放對齊各主題預定頁數（推薦）</strong><br />自動微調每頁高度使各份維持預定偶數頁（如 2 頁或 4 頁），不浪費空白頁</span>
           </label>
           <label class="mode-option" for="modeBlank">
             <input id="modeBlank" name="duplexMode" type="radio" value="blank" onchange="updateModeCards()" />
@@ -774,6 +774,7 @@
       { id: "obesity", title: "⚖️ 體重管理與肥胖照護" },
       { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃" },
       { id: "bone", title: "🦴 骨關節與高齡照護" },
+      { id: "sleep-mental", title: "🌙 睡眠障礙與身心調適" },
       { id: "vaccine", title: "💉 成人疫苗與預防保健" }
     ];
 
@@ -801,6 +802,7 @@
       { id: "sedated-endoscopy-sdm", group: "renal-gi", title: "無痛（舒眠）胃鏡與大腸鏡 SDM", type: "醫病共享決策 SDM", color: "#854D0E", href: "modules/sedated-endoscopy-sdm.html", kw: "無痛 舒眠 胃鏡 大腸鏡 麻醉 Propofol OSA 禁水 陪同 GLP-1 瘦瘦針 猛健樂 胰妥讚 自費" },
       { id: "osteoporosis-sdm", group: "bone", title: "骨質疏鬆與骨密度缺乏治療 SDM", type: "醫病共享決策 SDM", color: "#6B21A8", href: "modules/osteoporosis-sdm.html", kw: "骨鬆 骨質缺乏 保骼麗 雙磷酸鹽 益穩挺 鈣穩 DXA" },
       { id: "sarcopenia", group: "bone", title: "肌少症診療建議與增肌處方", type: "疾病衛教", color: "#6B21A8", href: "modules/sarcopenia.html", kw: "肌少症 AWGS 2025 50歲 SARC-F 小腿圍 握力 起立坐下 蛋白質 阻抗運動 防跌" },
+      { id: "insomnia-cbti", group: "sleep-mental", title: "睡眠障礙與失眠認知行為治療 (CBT-I)", type: "疾病衛教", color: "#2E3A6B", pages: 4, href: "modules/insomnia-cbti.html", kw: "失眠 睡眠障礙 CBT-I 認知行為治療 睡眠迷思 刺激控制 離離靜鬆累上床 矛盾意向 24小時好眠 腹式呼吸 漸進式肌肉放鬆 PMR 自我暗示 睡眠效率 安眠藥 反彈性失眠" },
       { id: "adult-vaccines", group: "vaccine", title: "台灣成人與慢性病疫苗接種指引", type: "疫苗專區", color: "#166534", href: "modules/adult-vaccines.html", kw: "成人疫苗 慢性病 糖尿病 PCV20 PCV21 肺炎鏈球菌 RSV Tdap B肝 A肝 ACIP" },
       { id: "flu-vaccine-sdm", group: "vaccine", title: "流感疫苗選擇 SDM 與接種注意事項", type: "醫病共享決策 SDM", color: "#166534", href: "modules/flu-vaccine-sdm.html", kw: "流感 公費 佐劑 細胞培養 高劑量 雞蛋" },
       { id: "zoster-vaccine", group: "vaccine", title: "帶狀皰疹疫苗接種建議與注意事項", type: "疫苗專區", color: "#166534", href: "modules/zoster-vaccine.html", kw: "皮蛇 RZV Shingrix 欣剋疹 兩劑" },
@@ -902,7 +904,7 @@
                   '<input type="checkbox" ' + (checked ? 'checked ' : '') + 'onchange="toggleTopic(\'' + item.id + '\')" />' +
                   '<div>' +
                     '<div class="item-title">' + item.title + '</div>' +
-                    '<div class="item-meta">' + item.type + '｜2 頁 A4（1 張雙面）</div>' +
+                    '<div class="item-meta">' + item.type + '｜' + (item.pages || 2) + ' 頁 A4（' + Math.ceil((item.pages || 2) / 2) + ' 張雙面）</div>' +
                   '</div>' +
                 '</label>'
               );
@@ -930,9 +932,15 @@
       const mobileText = document.getElementById("mobileQueueText");
 
       const count = selectedOrder.length;
+      const totalPages = selectedOrder.reduce((sum, id) => {
+        const t = TOPIC_MAP[id];
+        return sum + (t && t.pages ? t.pages : 2);
+      }, 0);
+      const totalSheets = Math.ceil(totalPages / 2);
+
       if (mobileBar && mobileText) {
         mobileBar.classList.toggle("visible", count > 0);
-        mobileText.textContent = "已選 " + count + " 份（約 " + (count * 2) + " 頁）";
+        mobileText.textContent = "已選 " + count + " 份（約 " + totalPages + " 頁）";
       }
       if (count === 0) {
         stats.textContent = "尚未選擇主題（0 份）";
@@ -942,17 +950,22 @@
         return;
       }
 
-      stats.textContent = "已選 " + count + " 份衛教單｜共約 " + (count * 2) + " 頁（" + count + " 張雙面 A4）";
+      stats.textContent = "已選 " + count + " 份衛教單｜共約 " + totalPages + " 頁（" + totalSheets + " 張雙面 A4）";
       btn.disabled = false;
-      btn.textContent = "🖨️ 一次列印已選 " + count + " 份衛教單（" + (count * 2) + " 頁）";
+      btn.textContent = "🖨️ 一次列印已選 " + count + " 份衛教單（" + totalPages + " 頁）";
 
+      let cursorPage = 1;
       list.innerHTML = selectedOrder.map((id, idx) => {
         const item = TOPIC_MAP[id];
+        const pg = item.pages || 2;
+        const startPage = cursorPage;
+        const endPage = cursorPage + pg - 1;
+        cursorPage += pg;
         return (
           '<div class="queue-item" style="--item-color:' + item.color + ';">' +
             '<div class="queue-item-info">' +
               '<div class="queue-item-title">' + (idx + 1) + '. ' + item.title + '</div>' +
-              '<div class="queue-item-sub">' + item.type + '｜第 ' + (idx * 2 + 1) + '–' + (idx * 2 + 2) + ' 頁</div>' +
+              '<div class="queue-item-sub">' + item.type + '｜第 ' + startPage + '–' + endPage + ' 頁</div>' +
             '</div>' +
             '<div class="queue-btns">' +
               '<button type="button" class="btn-mini" title="上移" onclick="moveQueueItem(' + idx + ', -1)" ' + (idx === 0 ? 'disabled' : '') + '>↑</button>' +
@@ -1086,12 +1099,10 @@
       let totalPrintedPages = 0;
 
       wrappers.forEach((wrap, idx) => {
-        const p1 = wrap.querySelector(".ps-page-1");
-        const p2 = wrap.querySelector(".ps-page-2");
+        const pageEls = Array.from(wrap.querySelectorAll(".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6"));
         let topicPages = 0;
 
-        [p1, p2].forEach((pageEl) => {
-          if (!pageEl) return;
+        pageEls.forEach((pageEl) => {
           pageEl.style.zoom = "";
           const rawH = pageEl.scrollHeight;
           let zoom = 1;

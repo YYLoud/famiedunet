@@ -547,11 +547,11 @@
             id="searchInput"
             class="search-input"
             type="search"
-            placeholder="快速搜尋（按 / 鍵聚焦）：疾病、縮寫或藥名（如 HTN、CKD、肥胖、GLP-1、猛健樂、保骼麗）"
+            placeholder="快速搜尋（按 / 鍵聚焦）：疾病、縮寫或藥名（如 HTN、CKD、失眠、CBT-I、肥胖、GLP-1、猛健樂）"
             oninput="applyFilters()"
           />
         </div>
-        <div class="result-meta" id="resultCount">顯示 33 / 33 個主題</div>
+        <div class="result-meta" id="resultCount">顯示 34 / 34 個主題</div>
       </div>
 
       <div class="filter-rows">
@@ -582,6 +582,7 @@
       { id: "obesity", title: "⚖️ 體重管理與肥胖照護", sub: "2026 台灣成人肥胖指引：非藥物減重、藥物 SDM、門診初診評估與 GLP-1 腸泌素實證指南" },
       { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃", sub: "慢性腎臟病總覽、分期營養、護腎藥物 SDM、脂肪肝、大腸鏡清腸與無痛內視鏡 SDM" },
       { id: "bone", title: "🦴 骨關節與高齡照護", sub: "骨質疏鬆與骨密度缺乏 SDM、肌少症診療與增肌處方" },
+      { id: "sleep-mental", title: "🌙 睡眠障礙與身心調適", sub: "失眠認知行為治療 (CBT-I)、睡眠衛生、刺激控制與實證放鬆訓練" },
       { id: "vaccine", title: "💉 成人疫苗與預防保健", sub: "成人疫苗總覽、流感 SDM、帶狀皰疹、戒菸藥物衛教與電腦斷層對比劑 SDM" }
     ];
 
@@ -986,6 +987,24 @@
         href: "modules/sarcopenia.html"
       },
       {
+        id: "insomnia-cbti",
+        group: "sleep-mental",
+        title: "睡眠障礙與失眠認知行為治療 (CBT-I)",
+        shortAbbr: "CBT-I / 失眠",
+        abbr: "Insomnia CBT-I Sleep Hygiene Stimulus Control PMR",
+        category: "睡眠與身心",
+        type: "疾病衛教",
+        pages: 4,
+        guideline: "ACP / AASM 慢性失眠第一線指引",
+        lifestyle: "三大睡眠系統、破解 10 大迷思、刺激控制三招、24 小時好眠試算與三大放鬆訓練（4 頁 A4 實作手冊）。",
+        keywords: ["失眠", "睡眠障礙", "CBT-I", "認知行為治療", "睡眠迷思", "刺激控制", "離離靜鬆累上床", "矛盾意向", "24小時好眠", "腹式呼吸", "漸進式肌肉放鬆", "PMR", "自我暗示", "睡眠效率", "安眠藥", "反彈性失眠"],
+        status: "live",
+        themeColor: "#2E3A6B",
+        themeDark: "#1D254A",
+        themeSoft: "#EEF1FA",
+        href: "modules/insomnia-cbti.html"
+      },
+      {
         id: "adult-vaccines",
         group: "vaccine",
         title: "台灣成人與慢性病疫苗接種指引",
@@ -1322,7 +1341,12 @@
         return;
       }
       tray.classList.add("visible");
-      text.textContent = "已選 " + n + " 份待印衛教單（共約 " + (n * 2) + " 頁／" + n + " 張雙面 A4）";
+      const totalPages = printQueue.reduce((sum, id) => {
+        const t = TOPICS.find((item) => item.id === id);
+        return sum + (t && t.pages ? t.pages : 2);
+      }, 0);
+      const totalSheets = Math.ceil(totalPages / 2);
+      text.textContent = "已選 " + n + " 份待印衛教單（共約 " + totalPages + " 頁／" + totalSheets + " 張雙面 A4）";
       goBtn.href = "print-hub.html?select=" + encodeURIComponent(printQueue.join(","));
     }
 
