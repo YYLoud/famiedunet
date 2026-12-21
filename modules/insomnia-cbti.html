@@ -1477,6 +1477,276 @@
         flex: 1 1 100%;
       }
     }
+
+    /* =========================================================
+       臨床情境實證推薦與醫師客製化列印選單
+       ========================================================= */
+    .sidebar-print-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #C5D0EA;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .sidebar-print-status.is-custom {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-color: #80CFC3;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .scenario-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-height: 48px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .scenario-card:hover {
+      background: #F8FAFC;
+      border-color: var(--primary);
+    }
+
+    .scenario-card.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .scenario-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .scenario-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .scenario-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.38;
+      margin-top: 1px;
+    }
+
+    .custom-print-panel {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 2px solid var(--lifestyle-accent);
+      border-radius: 11px;
+      padding: 14px 15px;
+      scroll-margin-top: 16px;
+    }
+
+    .custom-print-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid rgba(42, 157, 143, 0.25);
+    }
+
+    .custom-print-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--lifestyle);
+    }
+
+    .custom-print-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .print-mod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .print-mod-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-height: 54px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FAFBFD;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .print-mod-card:hover {
+      background: #F2FBF9;
+      border-color: var(--lifestyle-accent);
+    }
+
+    .print-mod-card.selected {
+      background: var(--lifestyle-soft);
+      border: 2px solid var(--lifestyle);
+    }
+
+    .print-mod-card.is-skipped {
+      background: #FFFBEB;
+      border: 1.5px dashed #D97706;
+    }
+
+    .print-mod-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .print-mod-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .print-mod-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.32;
+    }
+
+    .print-mod-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.32;
+      margin-top: 2px;
+    }
+
+    .mod-tag {
+      display: none;
+      margin-top: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .mod-tag.is-rec {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .mod-tag.is-custom {
+      display: inline-block;
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .mod-tag.is-skip {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+    }
+
+    .custom-print-note {
+      margin-top: 9px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #F8FAFC;
+      border-radius: 8px;
+      padding: 7px 10px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* 客製化動態列印模式：自動收合未勾選區塊並移除強制換頁 */
+    .print-sheet.ps-custom-mode .ps-page-1,
+    .print-sheet.ps-custom-mode .ps-page-2,
+    .print-sheet.ps-custom-mode .ps-page-3 {
+      break-after: auto !important;
+      page-break-after: auto !important;
+    }
+
+    .print-sheet.ps-custom-mode .ps-page-head {
+      display: none !important;
+    }
+
+    .print-sheet.ps-custom-mode .ps-mod-hidden {
+      display: none !important;
+    }
+
+    .print-sheet.ps-custom-mode .ps-block {
+      margin-bottom: 8pt !important;
+    }
+
+    @media screen and (max-width: 960px) {
+      .print-mod-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 860px) {
+      .sidebar-print-status {
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 4px 10px;
+      }
+      .custom-print-panel {
+        scroll-margin-top: 118px;
+      }
+      .scenario-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .print-mod-grid {
+        grid-template-columns: 1fr;
+      }
+      .custom-print-panel {
+        scroll-margin-top: 14px;
+        padding: 12px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1500,7 +1770,8 @@
         </nav>
 
         <div class="sidebar-actions">
-          <button class="btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 實作手冊</button>
+          <div id="sidebarPrintStatus" class="sidebar-print-status">列印模式：完整版（4 頁 A4）</div>
+          <button id="sidebarPrintBtn" class="btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 實作手冊</button>
           <a class="btn-home" href="../index.html">← 返回衛教首頁</a>
         </div>
       </div>
@@ -1561,28 +1832,162 @@
             <button type="button" class="btn btn-sm" onclick="clearSleepCalc()">清除重填</button>
           </div>
 
-          <div style="font-size:0.84rem;font-weight:700;color:var(--muted);margin-bottom:6px;">勾選近期最困擾的狀況（可複選）：</div>
-          <div class="inline-checks">
-            <label class="inline-check" for="symOnset">
-              <input id="symOnset" type="checkbox" onchange="evaluateSleep()" />
-              <span>入睡困難（＞ 30 分鐘）</span>
+          <div style="font-size:0.86rem;font-weight:800;color:var(--primary-dark);margin-bottom:6px;">勾選病患符合的臨床情境（可複選，系統將依 AASM／ACP 實證自動配對 CBT-I 建議與列印模組）：</div>
+          <div class="scenario-grid">
+            <label class="scenario-card" for="sc-onset">
+              <input id="sc-onset" class="scenario-chk" type="checkbox" onchange="evaluateSleep()" />
+              <div>
+                <div class="scenario-title">入睡困難</div>
+                <div class="scenario-sub">躺床 ＞ 30 分鐘仍難入睡</div>
+              </div>
             </label>
-            <label class="inline-check" for="symMaint">
-              <input id="symMaint" type="checkbox" onchange="evaluateSleep()" />
-              <span>半夜易醒難再睡著</span>
+            <label class="scenario-card" for="sc-maint">
+              <input id="sc-maint" class="scenario-chk" type="checkbox" onchange="evaluateSleep()" />
+              <div>
+                <div class="scenario-title">半夜易醒／醒後難再睡</div>
+                <div class="scenario-sub">睡眠中斷、反覆醒來</div>
+              </div>
             </label>
-            <label class="inline-check" for="symEarly">
-              <input id="symEarly" type="checkbox" onchange="evaluateSleep()" />
-              <span>比預期提早醒來</span>
+            <label class="scenario-card" for="sc-hyperarousal">
+              <input id="sc-hyperarousal" class="scenario-chk" type="checkbox" onchange="evaluateSleep()" />
+              <div>
+                <div class="scenario-title">腦袋停不下來／擔心明天睡不好</div>
+                <div class="scenario-sub">認知過度激發、睡眠表現焦慮</div>
+              </div>
             </label>
-            <label class="inline-check" for="symRacing">
-              <input id="symRacing" type="checkbox" onchange="evaluateSleep()" />
-              <span>一躺床腦袋停不下來／擔心睡不著</span>
+            <label class="scenario-card" for="sc-circadian">
+              <input id="sc-circadian" class="scenario-chk" type="checkbox" onchange="evaluateSleep()" />
+              <div>
+                <div class="scenario-title">作息混亂／假日補眠／晚咖啡 3C</div>
+                <div class="scenario-sub">生理時鐘延後與睡眠衛生干擾</div>
+              </div>
+            </label>
+            <label class="scenario-card" for="sc-tension">
+              <input id="sc-tension" class="scenario-chk" type="checkbox" onchange="evaluateSleep()" />
+              <div>
+                <div class="scenario-title">肩頸緊繃／壓力大或合併焦慮</div>
+                <div class="scenario-sub">身體過度緊繃、難放鬆</div>
+              </div>
+            </label>
+            <label class="scenario-card" for="sc-hypnotic">
+              <input id="sc-hypnotic" class="scenario-chk" type="checkbox" onchange="evaluateSleep()" />
+              <div>
+                <div class="scenario-title">服用安眠藥中／想逐步減藥</div>
+                <div class="scenario-sub">擔心戒不掉、反彈性失眠</div>
+              </div>
+            </label>
+            <label class="scenario-card" for="sc-elderly">
+              <input id="sc-elderly" class="scenario-chk" type="checkbox" onchange="evaluateSleep()" />
+              <div>
+                <div class="scenario-title">高齡長者淺眠早醒</div>
+                <div class="scenario-sub">重視夜間安全防跌與用藥風險</div>
+              </div>
             </label>
           </div>
 
           <div id="seResultBox" class="result-box">
-            <strong>📋 睡眠效率判讀與建議：</strong>輸入躺床與實際睡著時數（公式：實際睡著 ÷ 躺床時間 × 100%），或勾選困擾類型，系統將提供今晚最適合優先啟動的 CBT-I 策略，並同步印於 A4 手冊第 1 頁。
+            <strong>📋 睡眠效率與實證建議：</strong>輸入躺床與實際睡著時數（公式：實際睡著 ÷ 躺床時間 × 100%），或勾選上方一項以上臨床情境，系統將整理實證建議理由並自動勾選適合的衛教單模組。
+          </div>
+
+          <!-- 醫師客製化列印模組勾選面板 -->
+          <div id="customPrintPanel" class="custom-print-panel" aria-label="客製化門診衛教單勾選">
+            <div class="custom-print-head">
+              <h3 class="custom-print-title">🖨️ 客製化門診衛教單勾選（依情境自動建議，醫師可自由增減）</h3>
+              <span id="printModeBadge" class="tag">完整版 4 頁（未個別勾選）</span>
+            </div>
+
+            <div class="custom-print-tools">
+              <button type="button" class="btn btn-sm" onclick="resetPrintModsToRecommended()">↺ 依情境重設建議</button>
+              <button type="button" class="btn btn-sm" onclick="selectAllPrintMods()">☑ 全選 9 項</button>
+              <button type="button" class="btn btn-sm" onclick="clearAllPrintMods()">✕ 清除（改印完整 4 頁）</button>
+            </div>
+
+            <div class="print-mod-grid">
+              <label class="print-mod-card" for="pm-myths">
+                <input id="pm-myths" class="print-mod-chk" data-mod="myths" type="checkbox" onchange="onManualPrintModChange('myths')" />
+                <div class="print-mod-body">
+                  <div class="print-mod-title">睡眠三巨頭 ＆ 10 大迷思</div>
+                  <div class="print-mod-desc">認知重建・破解災難化想法</div>
+                  <span id="tag-mod-myths" class="mod-tag"></span>
+                </div>
+              </label>
+
+              <label class="print-mod-card" for="pm-paradox">
+                <input id="pm-paradox" class="print-mod-chk" data-mod="paradox" type="checkbox" onchange="onManualPrintModChange('paradox')" />
+                <div class="print-mod-body">
+                  <div class="print-mod-title">矛盾意向法</div>
+                  <div class="print-mod-desc">放下「必須睡著」表現焦慮</div>
+                  <span id="tag-mod-paradox" class="mod-tag"></span>
+                </div>
+              </label>
+
+              <label class="print-mod-card" for="pm-stimulus">
+                <input id="pm-stimulus" class="print-mod-chk" data-mod="stimulus" type="checkbox" onchange="onManualPrintModChange('stimulus')" />
+                <div class="print-mod-body">
+                  <div class="print-mod-title">刺激控制法</div>
+                  <div class="print-mod-desc">離離・靜鬆・累上床＋防跌</div>
+                  <span id="tag-mod-stimulus" class="mod-tag"></span>
+                </div>
+              </label>
+
+              <label class="print-mod-card" for="pm-schedule">
+                <input id="pm-schedule" class="print-mod-chk" data-mod="schedule" type="checkbox" onchange="onManualPrintModChange('schedule')" />
+                <div class="print-mod-body">
+                  <div class="print-mod-title">24 小時好眠時間表</div>
+                  <div class="print-mod-desc">8 時段行動＋個人作息換算</div>
+                  <span id="tag-mod-schedule" class="mod-tag"></span>
+                </div>
+              </label>
+
+              <label class="print-mod-card" for="pm-breath">
+                <input id="pm-breath" class="print-mod-chk" data-mod="breath" type="checkbox" onchange="onManualPrintModChange('breath')" />
+                <div class="print-mod-body">
+                  <div class="print-mod-title">放鬆①：腹式呼吸法</div>
+                  <div class="print-mod-desc">4 訣竅＋4 步驟入門首選</div>
+                  <span id="tag-mod-breath" class="mod-tag"></span>
+                </div>
+              </label>
+
+              <label class="print-mod-card" for="pm-pmr">
+                <input id="pm-pmr" class="print-mod-chk" data-mod="pmr" type="checkbox" onchange="onManualPrintModChange('pmr')" />
+                <div class="print-mod-body">
+                  <div class="print-mod-title">放鬆②：漸進式肌肉放鬆</div>
+                  <div class="print-mod-desc">PMR 全套 14 動作口令</div>
+                  <span id="tag-mod-pmr" class="mod-tag"></span>
+                </div>
+              </label>
+
+              <label class="print-mod-card" for="pm-auto">
+                <input id="pm-auto" class="print-mod-chk" data-mod="auto" type="checkbox" onchange="onManualPrintModChange('auto')" />
+                <div class="print-mod-body">
+                  <div class="print-mod-title">放鬆③：自我暗示放鬆</div>
+                  <div class="print-mod-desc">安心環境＋4 句默念引導語</div>
+                  <span id="tag-mod-auto" class="mod-tag"></span>
+                </div>
+              </label>
+
+              <label class="print-mod-card" for="pm-meds">
+                <input id="pm-meds" class="print-mod-chk" data-mod="meds" type="checkbox" onchange="onManualPrintModChange('meds')" />
+                <div class="print-mod-body">
+                  <div class="print-mod-title">安眠藥安全與紅旗警訊</div>
+                  <div class="print-mod-desc">漸進減藥・禁酒・排查 OSA</div>
+                  <span id="tag-mod-meds" class="mod-tag"></span>
+                </div>
+              </label>
+
+              <label class="print-mod-card" for="pm-diary">
+                <input id="pm-diary" class="print-mod-chk" data-mod="diary" type="checkbox" onchange="onManualPrintModChange('diary')" />
+                <div class="print-mod-body">
+                  <div class="print-mod-title">7 天居家睡眠實作日記</div>
+                  <div class="print-mod-desc">大格手寫表＋回診討論欄</div>
+                  <span id="tag-mod-diary" class="mod-tag"></span>
+                </div>
+              </label>
+            </div>
+
+            <div class="custom-print-note">
+              💡 未勾選任何項目時，列印預設輸出「<strong>完整 4 頁手冊</strong>」；勾選 1 項以上時，列印單將自動精簡為「<strong>個人化 CBT-I 處方單</strong>」，僅印出所選模組（並自動納入第 ④ 章已勾選的優先目標與簡易資料來源），消除多餘空白頁。
+            </div>
           </div>
         </div>
       </article>
@@ -2061,8 +2466,9 @@
           </ul>
         </div>
 
-        <div style="text-align:right;margin-top:14px;">
-          <button class="btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 居家實作手冊（共 4 頁）</button>
+        <div class="inline-actions">
+          <a class="btn btn-sm" href="#customPrintPanel">⚙️ 調整客製化列印項目</a>
+          <button id="inlinePrintBtn" class="btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 實作手冊（完整 4 頁）</button>
         </div>
       </article>
 
@@ -2075,14 +2481,14 @@
   <!-- =========================================================
        視圖二：A4 長者友善 4 頁居家實作手冊 (@media print, 2 張雙面 A4)
        ========================================================= -->
-  <section class="print-sheet" aria-label="失眠認知行為治療 (CBT-I) A4 居家實作手冊">
+  <section id="printSheet" class="print-sheet" aria-label="失眠認知行為治療 (CBT-I) A4 居家實作手冊">
 
     <!-- 第 1 頁：總覽、迷思正解與優先行動處方 -->
     <div class="ps-page-1">
       <header class="ps-header">
         <div>
-          <h1 class="ps-title">失眠認知行為治療 (CBT-I) 居家實作手冊</h1>
-          <div class="ps-sub">成人慢性失眠第一線非藥物療法｜第 1 頁／共 4 頁（建議雙面列印為 2 張 A4）</div>
+          <h1 id="psHeaderTitle" class="ps-title">失眠認知行為治療 (CBT-I) 居家實作手冊</h1>
+          <div id="psHeaderSub" class="ps-sub">成人慢性失眠第一線非藥物療法｜第 1 頁／共 4 頁（建議雙面列印為 2 張 A4）</div>
         </div>
         <div class="ps-target-box">
           好眠核心三原則：<br />
@@ -2095,9 +2501,9 @@
         <span id="psSummaryBar">尚未輸入睡眠時數或個人作息時間（可參考第 2 頁之標準時間表手寫調整）。</span>
       </div>
 
-      <div class="ps-block">
+      <div class="ps-block" data-print-mod="myths">
         <div class="ps-block-title">
-          <span>一、影響睡眠的「三巨頭」</span>
+          <span><span class="ps-sec-num" data-full-num="一、">一、</span>影響睡眠的「三巨頭」</span>
           <span class="ps-block-sub">睡好需要三個系統一起配合</span>
         </div>
         <div class="ps-three-col">
@@ -2107,9 +2513,9 @@
         </div>
       </div>
 
-      <div class="ps-block">
+      <div class="ps-block" data-print-mod="myths">
         <div class="ps-block-title">
-          <span>二、破解 10 大常見睡眠迷思（速查正解）</span>
+          <span><span class="ps-sec-num" data-full-num="二、">二、</span>破解 10 大常見睡眠迷思（速查正解）</span>
           <span class="ps-block-sub">放下錯誤期待，減少睡眠焦慮</span>
         </div>
         <table class="ps-table ps-myth-table">
@@ -2134,9 +2540,9 @@
         </table>
       </div>
 
-      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+      <div class="ps-block ps-lifestyle" data-print-mod="goals" style="margin-bottom:0;">
         <div class="ps-block-title">
-          <span>三、★ 我這 2 週要優先實踐的 CBT-I 好眠處方</span>
+          <span><span class="ps-sec-num" data-full-num="三、">三、</span>★ 我這 2 週要優先實踐的 CBT-I 好眠處方</span>
           <span class="ps-block-sub" id="psGoalSummary">先挑 1–3 項開始最容易成功</span>
         </div>
         <div class="ps-s-grid">
@@ -2175,9 +2581,9 @@
         <span class="ps-page-num">第 2 頁／共 4 頁</span>
       </div>
 
-      <div class="ps-block">
+      <div class="ps-block" data-print-mod="stimulus">
         <div class="ps-block-title">
-          <span>四、刺激控制法實際操作（打破「床＝清醒」制約）</span>
+          <span><span class="ps-sec-num" data-full-num="四、">四、</span>刺激控制法實際操作（打破「床＝清醒」制約）</span>
           <span class="ps-block-sub">口訣：離離・靜鬆・累上床</span>
         </div>
         <div class="ps-three-col">
@@ -2198,21 +2604,21 @@
         </div>
       </div>
 
-      <div class="ps-block">
+      <div class="ps-block" data-print-mod="paradox">
         <div class="ps-block-title">
-          <span>五、矛盾意向法（適合「越努力想睡越清醒」者）</span>
+          <span><span class="ps-sec-num" data-full-num="五、">五、</span>矛盾意向法（適合「越努力想睡越清醒」者）</span>
           <span class="ps-block-sub">卸下睡眠表現焦慮</span>
         </div>
         <ol class="ps-list">
           <li><strong>收起時鐘：</strong>睡前將鬧鐘與手機螢幕轉向看不到，不再計算「還剩幾小時可睡」。</li>
           <li><strong>溫和反其道：</strong>告訴自己「<em>我現在不需要立刻睡著，只是安靜躺著、試著保持清醒休息 10 分鐘就好。</em>」</li>
-          <li><strong>何時換招：</strong>當不再對抗清醒，焦慮下降後睡意往往自然出現；<strong>但若已清醒煩躁達 15–20 分鐘，請改用上方「刺激控制法」離床</strong>，不要硬躺煎熬。</li>
+          <li><strong>何時換招：</strong>當不再對抗清醒，焦慮下降後睡意往往自然出現；<strong>但若已清醒煩躁達 15–20 分鐘，請改用「刺激控制法」離床</strong>，不要硬躺煎熬。</li>
         </ol>
       </div>
 
-      <div class="ps-block" style="margin-bottom:0;">
+      <div class="ps-block" data-print-mod="schedule" style="margin-bottom:0;">
         <div class="ps-block-title">
-          <span>六、我的 24 小時好眠管理時間表</span>
+          <span><span class="ps-sec-num" data-full-num="六、">六、</span>我的 24 小時好眠管理時間表</span>
           <span class="ps-block-sub" id="psSchedSub">標準參考（23:00 睡／07:00 起）；可於右欄填寫個人時間</span>
         </div>
         <table class="ps-table">
@@ -2232,7 +2638,7 @@
             <tr><td><strong id="ps-sched-5">18:00–19:00</strong></td><td>____:____</td><td><strong>傍晚室內運動</strong></td><td>選<strong>室內</strong>避傍晚強光；勿睡前 2–3 小時劇烈動。</td></tr>
             <tr><td><strong id="ps-sched-6">21:00 以後</strong></td><td>____:____</td><td><strong>不碰酒精飲料</strong></td><td>睡前 2 小時起停酒；服安眠藥者嚴禁喝酒。</td></tr>
             <tr><td><strong id="ps-sched-7">21:00–22:00</strong></td><td>____:____</td><td><strong>遠離 3C 產品</strong></td><td>睡前 1–2 小時收起手機平板，防藍光與亢奮。</td></tr>
-            <tr><td><strong id="ps-sched-8">22:30–23:00</strong></td><td>____:____</td><td><strong>睡前放鬆儀式</strong></td><td>預留 15–30 分鐘做第 3 頁任一種放鬆訓練。</td></tr>
+            <tr><td><strong id="ps-sched-8">22:30–23:00</strong></td><td>____:____</td><td><strong>睡前放鬆儀式</strong></td><td>預留 15–30 分鐘做任一種實證放鬆訓練。</td></tr>
           </tbody>
         </table>
         <div style="font-size:9.3pt;color:#374151;margin-top:6pt;">
@@ -2248,12 +2654,12 @@
         <span class="ps-page-num">第 3 頁／共 4 頁</span>
       </div>
 
-      <div class="ps-patient-bar" style="background:#E9F7F4;border-color:#1F7A6E;">
+      <div id="psRelaxIntro" class="ps-patient-bar" data-print-mod-any="breath,pmr,auto" style="background:#E9F7F4;border-color:#1F7A6E;">
         <strong>放鬆訓練原則（逗點空間）：</strong>每晚預留 <strong>15–30 分鐘</strong>，不必一次學全部，<strong>先挑選 1 種最順手的持續練習 2–3 週</strong>。
       </div>
 
-      <div class="ps-block ps-lifestyle">
-        <div class="ps-relax-sub">1. 腹式呼吸法（入門首選｜睡前、半夜離床坐姿、壓力前皆適用）</div>
+      <div class="ps-block ps-lifestyle" data-print-mod="breath">
+        <div class="ps-relax-sub"><span class="ps-relax-num" data-full-num="1. ">1. </span>腹式呼吸法（入門首選｜睡前、半夜離床坐姿、壓力前皆適用）</div>
         <div class="ps-two-col">
           <div class="ps-mini-box">
             <strong>4 個上手訣竅：</strong><br />
@@ -2272,8 +2678,8 @@
         </div>
       </div>
 
-      <div class="ps-block ps-lifestyle">
-        <div class="ps-relax-sub">2. 漸進式肌肉放鬆法（PMR｜全套 14 動作：先繃緊約 5 秒 → 吐氣徹底放開 10–15 秒）</div>
+      <div class="ps-block ps-lifestyle" data-print-mod="pmr">
+        <div class="ps-relax-sub"><span class="ps-relax-num" data-full-num="2. ">2. </span>漸進式肌肉放鬆法（PMR｜全套 14 動作：先繃緊約 5 秒 → 吐氣徹底放開 10–15 秒）</div>
         <div class="ps-pmr-grid">
           <div class="ps-pmr-col">
             <strong>一、手部與肩頸（1–4）</strong>
@@ -2310,8 +2716,8 @@
         </div>
       </div>
 
-      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
-        <div class="ps-relax-sub">3. 自我暗示放鬆訓練（以身體放鬆帶動情緒平靜｜每次約 15 分鐘）</div>
+      <div class="ps-block ps-lifestyle" data-print-mod="auto" style="margin-bottom:0;">
+        <div class="ps-relax-sub"><span class="ps-relax-num" data-full-num="3. ">3. </span>自我暗示放鬆訓練（以身體放鬆帶動情緒平靜｜每次約 15 分鐘）</div>
         <div class="ps-two-col">
           <div class="ps-mini-box">
             <strong>4 項安心環境準備：</strong><br />
@@ -2341,8 +2747,8 @@
         <span class="ps-page-num">第 4 頁／共 4 頁</span>
       </div>
 
-      <div class="ps-block">
-        <div class="ps-block-title"><span>七、安眠藥物正確觀念與居家安全守則</span></div>
+      <div class="ps-block" data-print-mod="meds">
+        <div class="ps-block-title"><span><span class="ps-sec-num" data-full-num="七、">七、</span>安眠藥物正確觀念與居家安全守則</span></div>
         <ul class="ps-list">
           <li><strong>勿自行驟然停藥：</strong>突然停藥常引起暫時性「<strong>反彈性失眠</strong>」（易誤認上癮）；請待 CBT-I 技巧穩定後，與醫師討論漸進式減量。</li>
           <li><strong>嚴禁配酒與混用鎮靜劑：</strong>酒精會加乘呼吸抑制與睡眠呼吸中止風險，非常危險。</li>
@@ -2350,14 +2756,14 @@
         </ul>
       </div>
 
-      <div class="ps-danger-box">
+      <div class="ps-danger-box" data-print-mod="meds">
         <strong>🚨 紅旗就醫警訊（出現任一項請主動告知醫師進一步評估）：</strong>
         嚴重打鼾、夜間呼吸暫停嗆醒、白天極度嗜睡（排查<strong>睡眠呼吸中止症</strong>）；睡前雙腿不適抽動須走動緩解（排查<strong>不寧腿症候群</strong>）；持續憂鬱焦慮或自傷念頭（撥 <strong>1925 安心專線</strong>）；夢遊或服藥失憶；失眠 ≥ 3 個月嚴重影響白天與行車安全。
       </div>
 
-      <div class="ps-block">
+      <div class="ps-block" data-print-mod="diary">
         <div class="ps-block-title">
-          <span>八、我的 7 天居家睡眠與好眠習慣實作日記</span>
+          <span><span class="ps-sec-num" data-full-num="八、">八、</span>我的 7 天居家睡眠與好眠習慣實作日記</span>
           <span class="ps-block-sub">回診請攜帶本表供醫師參考</span>
         </div>
         <table class="ps-log-table">
@@ -2401,38 +2807,92 @@
 
   <script>
     /* =========================================================
-       ① 簡易睡眠效率 (SE) 與困擾自評器
+       ① 臨床情境實證配對、睡眠效率 (SE) 與醫師客製化列印引擎
        ========================================================= */
+    const PRINT_MOD_KEYS = ["myths", "paradox", "stimulus", "schedule", "breath", "pmr", "auto", "meds", "diary"];
+    const CN_NUMS = ["一、", "二、", "三、", "四、", "五、", "六、", "七、", "八、", "九、", "十、", "十一、", "十二、"];
+    const MOD_LABELS = {
+      myths: "睡眠三巨頭＆10大迷思",
+      paradox: "矛盾意向法",
+      stimulus: "刺激控制法",
+      schedule: "24小時好眠時間表",
+      breath: "腹式呼吸法",
+      pmr: "漸進式肌肉放鬆",
+      auto: "自我暗示放鬆",
+      meds: "安眠藥安全與警訊",
+      diary: "7天睡眠日記"
+    };
+
+    const CLINICAL_SCENARIOS = [
+      {
+        id: "sc-onset",
+        label: "入睡困難",
+        mods: ["stimulus", "breath", "schedule", "diary"],
+        rationale: "AASM 強烈建議以「刺激控制法」打破床＝清醒制約，搭配「腹式呼吸」降低睡前亢奮與「24 小時作息」累積睡意。"
+      },
+      {
+        id: "sc-maint",
+        label: "半夜易醒／醒後難再睡",
+        mods: ["stimulus", "schedule", "breath", "meds", "diary"],
+        rationale: "夜醒超過 15–20 分鐘不看時鐘離床做「腹式呼吸」；落實睡前 2h 禁酒、午睡 ≤ 30 分，並留意「安眠藥安全／排查呼吸中止症與夜尿」。"
+      },
+      {
+        id: "sc-hyperarousal",
+        label: "腦袋停不下來／睡眠焦慮",
+        mods: ["myths", "paradox", "auto", "diary"],
+        rationale: "過度思慮與表現焦慮：優先「破解睡眠迷思」降低災難化想法，輔以「矛盾意向法」卸除必須睡著的壓力，並以「自我暗示」平靜思緒。"
+      },
+      {
+        id: "sc-circadian",
+        label: "作息混亂／補眠／晚咖啡 3C",
+        mods: ["schedule", "myths", "diary"],
+        rationale: "生理時鐘延後與習慣干擾：優先執行「24 小時好眠作息」（早起照光 15 分、固定起床、下午停咖啡、睡前遠離 3C）並「破解作息與補眠迷思」。"
+      },
+      {
+        id: "sc-tension",
+        label: "肩頸緊繃／壓力焦慮",
+        mods: ["pmr", "breath", "auto", "schedule"],
+        rationale: "生理緊繃與壓力：後設分析證實「漸進式肌肉放鬆 (PMR)」可縮短入睡與夜醒 20–30 分，搭配「腹式呼吸／自我暗示」與日間運動平衡自律神經。"
+      },
+      {
+        id: "sc-hypnotic",
+        label: "使用安眠藥／想逐步減藥",
+        mods: ["meds", "myths", "stimulus", "breath", "diary"],
+        rationale: "安全減藥規劃：先以「安眠藥安全守則」與「迷思破解（反彈性失眠 ≠ 成癮）」建立信心，並用「刺激控制＋腹式呼吸」打底，再與醫師漸進減量。"
+      },
+      {
+        id: "sc-elderly",
+        label: "高齡長者淺眠早醒",
+        mods: ["schedule", "breath", "stimulus", "meds"],
+        rationale: "高齡失眠與防跌：強化早晨照光、白天活動與午睡 ≤ 30 分；採溫和「腹式呼吸」，夜起落實床邊坐穩 30 秒與小夜燈防跌，並留意安眠藥隔日暈眩風險。"
+      }
+    ];
+
+    const manualOverrides = {};
+    let latestRecommended = new Set();
+
     function evaluateSleep() {
       const rawTib = document.getElementById("tibInput").value.trim();
       const rawTst = document.getElementById("tstInput").value.trim();
-      const syms = [
-        { id: "symOnset", label: "入睡困難", tip: "優先練習<strong>刺激控制法</strong>（15–20 分睡不著離床）與睡前放鬆儀式。" },
-        { id: "symMaint", label: "半夜易醒", tip: "醒來勿看時鐘，超過 15–20 分離床坐姿做<strong>腹式呼吸</strong>，睏了再回床；睡前 2h 禁酒。" },
-        { id: "symEarly", label: "早醒", tip: "檢視早晨照光與傍晚光線暴露，避免週末大補眠，並評估是否合併情緒低落。" },
-        { id: "symRacing", label: "腦袋停不下來", tip: "善用<strong>破除睡眠迷思</strong>、<strong>矛盾意向法</strong>，以及<strong>漸進式肌肉放鬆／自我暗示</strong>。" }
-      ];
-
-      const picked = [];
-      syms.forEach((s) => {
-        const el = document.getElementById(s.id);
-        const lbl = el.closest(".inline-check");
-        if (lbl) lbl.classList.toggle("selected", el.checked);
-        if (el.checked) picked.push(s);
-      });
-
-      const box = document.getElementById("seResultBox");
-      if (rawTib === "" && rawTst === "" && picked.length === 0) {
-        box.className = "result-box";
-        box.innerHTML = "<strong>📋 睡眠效率判讀與建議：</strong>輸入躺床與實際睡著時數（公式：實際睡著 ÷ 躺床時間 × 100%），或勾選困擾類型，系統將提供今晚最適合優先啟動的 CBT-I 策略，並同步印於 A4 手冊第 1 頁。";
-        updatePrintSummary();
-        return;
-      }
-
       const tib = rawTib !== "" ? parseFloat(rawTib) : null;
       const tst = rawTst !== "" ? parseFloat(rawTst) : null;
+
+      const pickedScenarios = [];
+      const recSet = new Set();
+
+      CLINICAL_SCENARIOS.forEach((sc) => {
+        const el = document.getElementById(sc.id);
+        const card = el.closest(".scenario-card");
+        if (card) card.classList.toggle("selected", el.checked);
+        if (el.checked) {
+          pickedScenarios.push(sc);
+          sc.mods.forEach((m) => recSet.add(m));
+        }
+      });
+
       const lines = [];
       let level = "";
+      let lowSe = false;
 
       if (tib !== null && tst !== null && !Number.isNaN(tib) && !Number.isNaN(tst) && tib > 0) {
         if (tst > tib) {
@@ -2442,34 +2902,219 @@
           const se = Math.round((tst / tib) * 100);
           if (se >= 85) {
             level = "ok";
-            lines.push("✅ <strong>睡眠效率約 " + se + "%（良好，目標 ≥ 85%）</strong>：代表您躺在床上的時間多數真的有睡著！請繼續維持穩定起床時間、24 小時作息與睡前放鬆。");
+            lines.push("✅ <strong>睡眠效率約 " + se + "%（良好，目標 ≥ 85%）</strong>：代表您躺在床上的時間多數真的有睡著，請繼續維持穩定起床與好眠習慣。");
           } else if (se >= 75) {
             level = "warn";
-            lines.push("🟡 <strong>睡眠效率約 " + se + "%（偏低，目標 ≥ 85%）</strong>：有部分時間是清醒躺在床上。建議優先執行第 ③ 章<strong>刺激控制法「離離・靜鬆・累上床」</strong>，縮短清醒躺床時間。");
+            lowSe = true;
+            lines.push("🟡 <strong>睡眠效率約 " + se + "%（偏低，目標 ≥ 85%）</strong>：清醒躺床時間偏多，實證優先導入「<strong>刺激控制法</strong>」與「<strong>7 天睡眠日記</strong>」追蹤成效。");
           } else {
             level = "danger";
-            lines.push("🟠 <strong>睡眠效率約 " + se + "%（明顯偏低，目標 ≥ 85%）</strong>：清醒躺床時間過長，容易加重「床＝清醒」制約！建議<strong>立刻落實刺激控制法與固定起床</strong>，若持續 3 個月以上建議與醫師或臨床心理師討論完整 CBT-I。");
+            lowSe = true;
+            lines.push("🟠 <strong>睡眠效率約 " + se + "%（明顯偏低，目標 ≥ 85%）</strong>：清醒躺床過久易加重「床＝清醒」制約！實證強烈建議「<strong>刺激控制法</strong>」＋「<strong>7 天睡眠日記</strong>」，若持續 ≥ 3 個月建議轉介完整 CBT-I。");
           }
         }
       } else if (tib !== null || tst !== null) {
         lines.push("ℹ️ 請同時填入「躺床總時數」與「實際睡著時數」即可計算睡眠效率 (SE)。");
       }
 
-      picked.forEach((p) => {
-        lines.push("• <strong>" + p.label + "：</strong>" + p.tip);
+      if (lowSe) {
+        recSet.add("stimulus");
+        recSet.add("diary");
+      }
+
+      latestRecommended = recSet;
+
+      // 依建議自動勾選／取消，同時保留醫師手動覆寫狀態
+      PRINT_MOD_KEYS.forEach((key) => {
+        const chk = document.getElementById("pm-" + key);
+        if (!chk) return;
+        if (Object.prototype.hasOwnProperty.call(manualOverrides, key)) {
+          chk.checked = manualOverrides[key];
+        } else {
+          chk.checked = recSet.has(key);
+        }
       });
 
-      box.className = "result-box" + (level ? " " + level : "");
-      box.innerHTML = lines.join("<br />");
+      const box = document.getElementById("seResultBox");
+      if (rawTib === "" && rawTst === "" && pickedScenarios.length === 0) {
+        box.className = "result-box";
+        box.innerHTML = "<strong>📋 睡眠效率與實證建議：</strong>輸入躺床與實際睡著時數（公式：實際睡著 ÷ 躺床時間 × 100%），或勾選上方一項以上臨床情境，系統將整理實證建議理由並自動勾選適合的衛教單模組。";
+      } else {
+        pickedScenarios.forEach((sc) => {
+          lines.push("• <strong>" + sc.label + "：</strong>" + sc.rationale);
+        });
+        if (recSet.size > 0) {
+          const recNames = PRINT_MOD_KEYS.filter((k) => recSet.has(k)).map((k) => MOD_LABELS[k]);
+          lines.push("👉 <strong>實證建議優先組合（共 " + recNames.length + " 項，已自動勾選於下方）：</strong>" + recNames.join("、") + "。醫師可於下方自由增減。");
+        }
+        box.className = "result-box" + (level ? " " + level : "");
+        box.innerHTML = lines.join("<br />");
+      }
+
+      syncCustomPrintSheet();
       updatePrintSummary();
+    }
+
+    function onManualPrintModChange(modKey) {
+      const chk = document.getElementById("pm-" + modKey);
+      if (!chk) return;
+      manualOverrides[modKey] = chk.checked;
+      syncCustomPrintSheet();
+    }
+
+    function resetPrintModsToRecommended() {
+      PRINT_MOD_KEYS.forEach((key) => {
+        delete manualOverrides[key];
+        const chk = document.getElementById("pm-" + key);
+        if (chk) chk.checked = latestRecommended.has(key);
+      });
+      syncCustomPrintSheet();
+    }
+
+    function selectAllPrintMods() {
+      PRINT_MOD_KEYS.forEach((key) => {
+        manualOverrides[key] = true;
+        const chk = document.getElementById("pm-" + key);
+        if (chk) chk.checked = true;
+      });
+      syncCustomPrintSheet();
+    }
+
+    function clearAllPrintMods() {
+      PRINT_MOD_KEYS.forEach((key) => {
+        manualOverrides[key] = false;
+        const chk = document.getElementById("pm-" + key);
+        if (chk) chk.checked = false;
+      });
+      syncCustomPrintSheet();
+    }
+
+    function syncCustomPrintSheet() {
+      const sheet = document.getElementById("printSheet");
+      if (!sheet) return;
+
+      const selectedMods = new Set();
+      PRINT_MOD_KEYS.forEach((key) => {
+        const chk = document.getElementById("pm-" + key);
+        const card = chk ? chk.closest(".print-mod-card") : null;
+        const tag = document.getElementById("tag-mod-" + key);
+        const isChecked = chk ? chk.checked : false;
+        const isRec = latestRecommended.has(key);
+
+        if (isChecked) selectedMods.add(key);
+        if (card) {
+          card.classList.toggle("selected", isChecked);
+          card.classList.toggle("is-skipped", isRec && !isChecked);
+        }
+        if (tag) {
+          if (isRec && isChecked) {
+            tag.className = "mod-tag is-rec";
+            tag.textContent = "實證建議";
+          } else if (isRec && !isChecked) {
+            tag.className = "mod-tag is-skip";
+            tag.textContent = "建議已略過";
+          } else if (!isRec && isChecked) {
+            tag.className = "mod-tag is-custom";
+            tag.textContent = "醫師自選";
+          } else {
+            tag.className = "mod-tag";
+            tag.textContent = "";
+          }
+        }
+      });
+
+      const count = selectedMods.size;
+      const isCustom = count > 0;
+      const modeBadge = document.getElementById("printModeBadge");
+      const sideStatus = document.getElementById("sidebarPrintStatus");
+      const sideBtn = document.getElementById("sidebarPrintBtn");
+      const inlineBtn = document.getElementById("inlinePrintBtn");
+      const headerTitle = document.getElementById("psHeaderTitle");
+      const headerSub = document.getElementById("psHeaderSub");
+
+      if (!isCustom) {
+        if (modeBadge) {
+          modeBadge.className = "tag";
+          modeBadge.textContent = "完整版 4 頁（未個別勾選）";
+        }
+        if (sideStatus) {
+          sideStatus.classList.remove("is-custom");
+          sideStatus.textContent = "列印模式：完整版（4 頁 A4）";
+        }
+        if (sideBtn) sideBtn.textContent = "🖨️ 列印 A4 實作手冊";
+        if (inlineBtn) inlineBtn.textContent = "🖨️ 列印 A4 實作手冊（完整 4 頁）";
+
+        sheet.classList.remove("ps-custom-mode");
+        sheet.querySelectorAll(".ps-mod-hidden").forEach((el) => el.classList.remove("ps-mod-hidden"));
+        if (headerTitle) headerTitle.textContent = "失眠認知行為治療 (CBT-I) 居家實作手冊";
+        if (headerSub) headerSub.textContent = "成人慢性失眠第一線非藥物療法｜第 1 頁／共 4 頁（建議雙面列印為 2 張 A4）";
+        sheet.querySelectorAll("[data-full-num]").forEach((el) => {
+          el.textContent = el.dataset.fullNum;
+        });
+        return;
+      }
+
+      if (modeBadge) {
+        modeBadge.className = "tag lifestyle";
+        modeBadge.textContent = "客製處方：已選 " + count + " 項";
+      }
+      if (sideStatus) {
+        sideStatus.classList.add("is-custom");
+        sideStatus.textContent = "列印模式：客製 " + count + " 項模組";
+      }
+      if (sideBtn) sideBtn.textContent = "🖨️ 列印客製化處方單（" + count + " 項）";
+      if (inlineBtn) inlineBtn.textContent = "🖨️ 列印客製化處方單（已選 " + count + " 項）";
+
+      sheet.classList.add("ps-custom-mode");
+      if (headerTitle) headerTitle.textContent = "個人化失眠 CBT-I 好眠處方單";
+      if (headerSub) headerSub.textContent = "依門診評估量身勾選（共 " + count + " 項重點模組｜僅印出本次建議項目）";
+
+      const hasCheckedGoals = Array.from(document.querySelectorAll(".cbti-goal-chk")).some((c) => c.checked);
+      sheet.querySelectorAll("[data-print-mod]").forEach((el) => {
+        const mod = el.dataset.printMod;
+        let show = false;
+        if (mod === "goals") {
+          show = hasCheckedGoals;
+        } else {
+          show = selectedMods.has(mod);
+        }
+        el.classList.toggle("ps-mod-hidden", !show);
+      });
+
+      const relaxIntro = document.getElementById("psRelaxIntro");
+      if (relaxIntro) {
+        const anyRelax = selectedMods.has("breath") || selectedMods.has("pmr") || selectedMods.has("auto");
+        relaxIntro.classList.toggle("ps-mod-hidden", !anyRelax);
+      }
+
+      // 依實際可見區塊自動重編中文序號
+      let secIdx = 0;
+      sheet.querySelectorAll(".ps-sec-num").forEach((numEl) => {
+        const block = numEl.closest("[data-print-mod]");
+        if (block && !block.classList.contains("ps-mod-hidden")) {
+          numEl.textContent = CN_NUMS[secIdx] || ((secIdx + 1) + "、");
+          secIdx += 1;
+        }
+      });
+
+      let relIdx = 1;
+      sheet.querySelectorAll(".ps-relax-num").forEach((numEl) => {
+        const block = numEl.closest("[data-print-mod]");
+        if (block && !block.classList.contains("ps-mod-hidden")) {
+          numEl.textContent = relIdx + ". ";
+          relIdx += 1;
+        }
+      });
     }
 
     function clearSleepCalc() {
       document.getElementById("tibInput").value = "";
       document.getElementById("tstInput").value = "";
-      ["symOnset", "symMaint", "symEarly", "symRacing"].forEach((id) => {
-        document.getElementById(id).checked = false;
+      CLINICAL_SCENARIOS.forEach((sc) => {
+        const el = document.getElementById(sc.id);
+        if (el) el.checked = false;
       });
+      Object.keys(manualOverrides).forEach((k) => delete manualOverrides[k]);
       evaluateSleep();
     }
 
@@ -2592,20 +3237,16 @@
         parts.push("作息 " + fmtMin(bedMin) + " 睡／" + fmtMin(wakeMin) + " 起（停咖啡 " + fmtMin(bedMin - 480) + "・停 3C " + fmtMin(bedMin - 120) + "）");
       }
       const symLabels = [];
-      [
-        ["symOnset", "入睡困難"],
-        ["symMaint", "半夜易醒"],
-        ["symEarly", "早醒"],
-        ["symRacing", "思緒停不下"]
-      ].forEach(([id, lbl]) => {
-        if (document.getElementById(id).checked) symLabels.push(lbl);
+      CLINICAL_SCENARIOS.forEach((sc) => {
+        const el = document.getElementById(sc.id);
+        if (el && el.checked) symLabels.push(sc.label);
       });
       if (symLabels.length > 0) {
-        parts.push("主要困擾：" + symLabels.join("、"));
+        parts.push("臨床情境：" + symLabels.join("、"));
       }
       document.getElementById("psSummaryBar").textContent = parts.length > 0
         ? parts.join("｜")
-        : "尚未輸入睡眠時數或個人作息時間（可參考第 2 頁之標準時間表手寫調整）。";
+        : "尚未輸入睡眠時數、臨床情境或個人作息時間（可於門診評估後帶回參考）。";
     }
 
     /* =========================================================
@@ -2750,6 +3391,7 @@
       document.getElementById("psGoalSummary").textContent = count > 0
         ? "已勾選 " + count + " 項優先實踐（黑粗框標示）"
         : "先挑 1–3 項開始最容易成功";
+      syncCustomPrintSheet();
     }
 
     function clearGoals() {
@@ -2797,6 +3439,11 @@
     function fitPrintSheetPages() {
       const sheet = document.querySelector(".print-sheet");
       if (!sheet) return;
+      syncCustomPrintSheet();
+      if (sheet.classList.contains("ps-custom-mode")) {
+        clearPrintSheetZoom();
+        return;
+      }
       const ruler = document.createElement("div");
       ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
       document.body.appendChild(ruler);
