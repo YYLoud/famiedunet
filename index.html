@@ -158,6 +158,103 @@
       white-space: nowrap;
     }
 
+    .search-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-collapse-bar {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-collapse-bar:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .collapsed-summary {
+      display: none;
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 6px 10px;
+      border: 1px dashed #CBD5E1;
+      border-radius: 9px;
+      background: #F8FAFC;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .collapsed-summary:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .collapsed-summary svg {
+      flex-shrink: 0;
+    }
+
+    .collapsed-summary span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .quick-bar.collapsed {
+      padding: 6px 12px;
+      margin-bottom: 12px;
+    }
+
+    .quick-bar.collapsed .search-row {
+      margin-bottom: 0;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quick-bar.collapsed .search-box,
+    .quick-bar.collapsed .filter-rows {
+      display: none;
+    }
+
+    .quick-bar.collapsed .collapsed-summary {
+      display: inline-flex;
+      min-height: 38px;
+    }
+
+    .quick-bar.collapsed .btn-collapse-bar {
+      min-height: 38px;
+      padding: 5px 11px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .quick-bar.collapsed .btn-collapse-bar:hover {
+      background: var(--primary-dark);
+    }
+
     .filter-rows {
       display: flex;
       flex-wrap: wrap;
@@ -498,6 +595,16 @@
       .search-input {
         font-size: 16px;
       }
+      .search-meta-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .quick-bar.collapsed .search-meta-actions {
+        width: auto;
+      }
+      .quick-bar.collapsed .result-meta {
+        display: none;
+      }
       .pill-group {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -536,8 +643,15 @@
       <a class="btn-print-hub" href="print-hub.html">🖨️ 批次複選列印中心</a>
     </header>
 
-    <section class="quick-bar" aria-label="診間快速搜尋與篩選">
+    <section id="quickBar" class="quick-bar" aria-label="診間快速搜尋與篩選">
       <div class="search-row">
+        <button id="collapsedSummary" type="button" class="collapsed-summary" onclick="setQuickBarCollapsed(false, true)" aria-label="展開搜尋與篩選">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span id="collapsedSummaryText">搜尋與篩選（點擊或按 / 展開）</span>
+        </button>
         <div class="search-box">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/>
@@ -551,10 +665,13 @@
             oninput="applyFilters()"
           />
         </div>
-        <div class="result-meta" id="resultCount">顯示 34 / 34 個主題</div>
+        <div class="search-meta-actions">
+          <div class="result-meta" id="resultCount">顯示 36 / 36 個主題</div>
+          <button id="toggleQuickBarBtn" type="button" class="btn-collapse-bar" aria-expanded="true" aria-controls="filterRows" onclick="toggleQuickBar()">▲ 收合</button>
+        </div>
       </div>
 
-      <div class="filter-rows">
+      <div id="filterRows" class="filter-rows">
         <div class="pill-group" id="groupPills" aria-label="臨床群組篩選"></div>
         <div class="pill-group" id="typePills" aria-label="頁面類型篩選"></div>
       </div>
@@ -1213,6 +1330,50 @@
     let activeGroup = "全部";
     let activeType = "全部類型";
     let printQueue = [];
+    let quickBarCollapsed = false;
+    try {
+      quickBarCollapsed = localStorage.getItem("fmEduQuickBarCollapsed") === "1";
+    } catch (e) {}
+
+    function updateCollapsedSummary(filteredCount) {
+      const el = document.getElementById("collapsedSummaryText");
+      if (!el) return;
+      const parts = [];
+      const q = (document.getElementById("searchInput").value || "").trim();
+      if (q) parts.push("「" + q + "」");
+      if (activeGroup !== "全部") {
+        const grp = CLINICAL_GROUPS.find((g) => g.id === activeGroup);
+        if (grp) parts.push(grp.title.replace(/^[^\s]+\s*/, ""));
+      }
+      if (activeType !== "全部類型") parts.push(activeType);
+      if (parts.length > 0) {
+        el.textContent = "篩選中：" + parts.join("・") + "（" + filteredCount + " / " + TOPICS.length + "）";
+      } else {
+        el.textContent = "搜尋與篩選（點擊或按 / 展開）";
+      }
+    }
+
+    function setQuickBarCollapsed(collapsed, focusSearch) {
+      quickBarCollapsed = Boolean(collapsed);
+      const bar = document.getElementById("quickBar");
+      const btn = document.getElementById("toggleQuickBarBtn");
+      if (bar) bar.classList.toggle("collapsed", quickBarCollapsed);
+      if (btn) {
+        btn.setAttribute("aria-expanded", String(!quickBarCollapsed));
+        btn.textContent = quickBarCollapsed ? "▼ 展開" : "▲ 收合";
+      }
+      try {
+        localStorage.setItem("fmEduQuickBarCollapsed", quickBarCollapsed ? "1" : "0");
+      } catch (e) {}
+      if (!quickBarCollapsed && focusSearch) {
+        const input = document.getElementById("searchInput");
+        if (input) input.focus();
+      }
+    }
+
+    function toggleQuickBar() {
+      setQuickBarCollapsed(!quickBarCollapsed, false);
+    }
 
     function filterTopics(topics, { group, type, query }) {
       const q = (query || "").trim().toLowerCase();
@@ -1318,6 +1479,7 @@
 
       document.getElementById("resultCount").textContent =
         "顯示 " + filtered.length + " / " + TOPICS.length + " 個主題";
+      updateCollapsedSummary(filtered.length);
 
       const host = document.getElementById("groupsHost");
       if (filtered.length === 0) {
@@ -1396,10 +1558,15 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
         e.preventDefault();
-        document.getElementById("searchInput").focus();
+        if (quickBarCollapsed) {
+          setQuickBarCollapsed(false, true);
+        } else {
+          document.getElementById("searchInput").focus();
+        }
       }
     });
 
+    setQuickBarCollapsed(quickBarCollapsed, false);
     renderGroupPills();
     renderTypePills();
     applyFilters();
