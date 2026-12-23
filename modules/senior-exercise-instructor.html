@@ -800,6 +800,127 @@
       line-height: 1.55;
     }
 
+    /* 摺疊式規則備註框 */
+    .rule-note-details {
+      margin: 12px 0;
+      border: 1.5px dashed #C084FC;
+      border-radius: 10px;
+      background: #FAF5FF;
+      padding: 2px 14px;
+    }
+    .rule-note-details[open] {
+      padding-bottom: 14px;
+    }
+    .rule-note-details > summary {
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      list-style: none;
+      padding: 6px 0;
+    }
+    .rule-note-details > summary::-webkit-details-marker { display: none; }
+    .rule-note-details > summary::before {
+      content: "▸";
+      display: inline-block;
+      color: var(--primary);
+      transition: transform 0.15s ease;
+    }
+    .rule-note-details[open] > summary::before {
+      transform: rotate(90deg);
+    }
+    .rule-note-body {
+      border-top: 1px dashed #D8B4FE;
+      padding-top: 10px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .rule-note-body h4 {
+      margin: 12px 0 6px;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+    }
+    .rule-note-body h4:first-child { margin-top: 0; }
+    .rule-note-body ul, .rule-note-body ol {
+      margin: 4px 0 8px;
+      padding-left: 20px;
+    }
+    .rule-note-body li { margin-bottom: 3px; }
+    .rule-note-body code {
+      background: #EDE9FE;
+      color: var(--primary-dark);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* 單堂帶課順序與時間配置 */
+    .flow-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 8px 0 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1.5px solid #D8B4FE;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .order-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .order-step {
+      border: 1.5px solid #CBD5E1;
+      border-top: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 11px;
+      background: #FFFFFF;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+    .order-step.is-walk { border-top-color: var(--lifestyle); background: var(--lifestyle-soft); }
+    .order-step strong { display: block; font-size: 0.86rem; color: var(--primary-dark); margin-bottom: 2px; }
+    .order-step.is-walk strong { color: var(--lifestyle); }
+    .order-min {
+      display: inline-block;
+      margin-bottom: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #EDE9FE;
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .order-step.is-walk .order-min { background: #CCFBF1; color: var(--lifestyle); }
+    .exec-rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin: 8px 0 4px;
+    }
+    .exec-rule-item {
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid var(--lifestyle);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #F8FAFC;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+    .exec-rule-item strong { display: block; color: var(--lifestyle); font-size: 0.82rem; margin-bottom: 2px; }
+
     /* =========================================================
        視圖二：預設 2 頁 A4 評估處方單 (.print-sheet)
        相容 print-hub.html 批次擷取
@@ -921,17 +1042,75 @@
     }
     .ps-log-table th { background: var(--primary-soft); font-weight: 700; height: 22pt; }
     .ps-footer { font-size: 9.5pt; color: #374151; margin-top: 6pt; line-height: 1.4; }
+    .ps-flow-bar {
+      background: #F5F3FF;
+      border: 1pt solid #6B21A8;
+      border-radius: 5pt;
+      padding: 4pt 7pt;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.38;
+      margin-top: 4pt;
+    }
+    .ps-6wk-note { font-size: 9.6pt; line-height: 1.4; margin: 0; padding-left: 15pt; }
+    .ps-6wk-note li { margin-bottom: 2pt; }
+    .ps-order-tag {
+      display: inline-block;
+      font-size: 8pt;
+      font-weight: 800;
+      border: 0.75pt solid #4C1D95;
+      color: #4C1D95;
+      border-radius: 3pt;
+      padding: 0 3pt;
+      margin-right: 3pt;
+    }
 
     /* =========================================================
        視圖三：完整指導者教案列印 (.full-manual-print)
        ========================================================= */
     .full-manual-print { display: none; }
+    .fm-page-break { break-after: page; page-break-after: always; }
     .fm-cover {
       border-bottom: 2.5pt solid var(--primary);
       padding-bottom: 8pt;
-      margin-bottom: 12pt;
+      margin-bottom: 10pt;
     }
     .fm-cover h1 { margin: 0 0 4pt; font-size: 20pt; color: var(--primary-dark); }
+    .fm-section-title {
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-left: 4pt solid var(--primary);
+      padding: 3pt 8pt;
+      background: var(--primary-soft);
+      margin: 9pt 0 5pt;
+    }
+    .fm-section-title.teal { color: var(--lifestyle); border-left-color: var(--lifestyle); background: var(--lifestyle-soft); }
+    .fm-domain-head {
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--primary-dark);
+      padding: 4pt 9pt;
+      border-radius: 5pt;
+      margin: 9pt 0 5pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .fm-domain-head.is-walk { background: var(--lifestyle); }
+    .fm-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 7pt; }
+    .fm-table th, .fm-table td { border: 0.9pt solid #374151; padding: 4pt 5pt; text-align: left; vertical-align: top; line-height: 1.38; }
+    .fm-table th { background: var(--primary-soft); color: #111827; font-weight: 800; }
+    .fm-rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; margin-bottom: 7pt; }
+    .fm-rule-box { border: 1pt solid #64748B; border-radius: 5pt; padding: 5.5pt 8pt; font-size: 9.8pt; line-height: 1.4; break-inside: avoid; }
+    .fm-rule-box strong { display: block; color: var(--primary-dark); margin-bottom: 2pt; }
+    .fm-6wk-log { width: 100%; border-collapse: collapse; font-size: 9.2pt; margin-top: 5pt; }
+    .fm-6wk-log th, .fm-6wk-log td { border: 0.9pt solid #374151; padding: 4pt 4pt; text-align: left; height: 26pt; vertical-align: middle; }
+    .fm-6wk-log th { background: var(--primary-soft); font-weight: 800; height: 22pt; }
     .fm-ex-card {
       border: 1.2pt solid #374151;
       border-radius: 6pt;
@@ -1333,6 +1512,66 @@
         </div>
         <div class="source-cite">[5] LLT FaME Manual 3, App. 5（5 階支撐與每頁 Seated alternative 坐姿替代版）；[1] VIVIFRAIL（第 1–6 週 vs 第 7–12 週升級）。</div>
 
+        <!-- 摺疊備註：系統自動推薦與保守分級規則 -->
+        <details class="rule-note-details">
+          <summary>ℹ️ 備註：檢視系統自動推薦與保守分級規則（展開／收合）</summary>
+          <div class="rule-note-body">
+            <h4>一、三步驟推薦與保守合併邏輯（<code>recomputeAll()</code> → <code>buildRecommendedSet()</code>）</h4>
+            <ol>
+              <li><strong>安全閘門檢查：</strong>勾選任 1 項絕對禁忌 → <strong>⛔ 鎖定課表（轉介醫師）</strong>；勾選地板禁忌 → 鎖定 <code>F1–F3</code>、<code>F6</code> 並自動置換為安全替代 <code>F4</code>（仰躺縮腹＋站姿推牆）。</li>
+              <li><strong>保守合併分級（取各測驗中較低／較安全階）：</strong>
+                <ul>
+                  <li><strong>功能等級 <code>tier</code>（A–E）：</strong>若同時填寫多項（臨床觀察、6m 步速、SPPB），一律取<strong>最低階</strong>（<code>Math.min</code>）；若皆未填則由 <code>bal</code>／<code>str</code> 較低者推導。</li>
+                  <li><strong>高跌倒風險 <code>fallRisk</code>：</strong>符合任一項即標記為高風險（近 1 年跌倒 ≥2 次或 1 次就醫、6m &gt;7.5s、30 秒坐站低於常模、四階段平衡 &lt; L3、SPPB 平衡 &lt; 4、TUG ≥12s、中度認知退化）。若 <code>tier</code> 為 B 或 C 且屬高跌倒風險，週排程自動強化為 <strong>B+ / C+（週 4 天輪狀圖＋1 天步行）</strong>。</li>
+                  <li><strong>步行延後 <code>tugDelay</code>：</strong>TUG ≥12 秒時自動提示「建議先練 4 週肌力平衡再啟動步行」。</li>
+                  <li><strong>預設手部支撐 <code>sup</code>：</strong>A 級／L1 → <code>2H</code>（雙手扶）、B 級／L2 → <code>1H</code>（單手扶）、C 級／L3 → <code>1F</code>（單手指尖）、D/E 級／L4 → <code>NS</code>（無支撐）。</li>
+                </ul>
+              </li>
+              <li><strong>訓練目的 × 能力矩陣自動精選：</strong>依選取之訓練目的與能力階級產出建議動作清單、週排程與預設支撐階。</li>
+            </ol>
+
+            <h4>二、各訓練目的 × 身體能力的「細項動作選擇對照表」</h4>
+            <p style="margin:2px 0 6px;color:var(--muted);">所有課表皆會<strong>固定先加入 4 項暖身</strong>：<code>W1</code>（深呼吸）、<code>W2</code>（踏步擺臂）、<code>W3</code>（坐姿轉頭收下巴）、<code>W4</code>（轉腰肩踝活動）。</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:22%;">訓練目的（<code>goal</code>）</th>
+                    <th style="width:18%;">分級／條件</th>
+                    <th style="width:60%;">系統自動勾選之動作細項</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td rowspan="5"><strong>① 衰弱復能</strong><br /><code>frailty</code>｜VIVIFRAIL</td><td><strong>A 級</strong></td><td><code>U1</code> 握力球、<code>U2</code> 舉水瓶、<code>L1</code> 坐姿踢小腿、<code>L7</code> 輔助起身、<code>B6</code> 直線走、<code>C1</code> 步行（肌力進步後啟動）、<code>C2</code> 上臂伸展</td></tr>
+                  <tr><td><strong>B 級</strong></td><td><code>U1</code>、<code>U2</code>、<code>L8</code> 微蹲、<code>B7</code> 腳尖/腳跟走、<code>C1</code>、<code>C2</code></td></tr>
+                  <tr><td><strong>C 級</strong></td><td><code>U3</code> 扭毛巾、<code>U2</code>、<code>L7</code> 坐站、<code>B8</code> 跨障、<code>B5</code> 8 字走、<code>C1</code>、<code>C2</code>、<code>C3</code> 腿後伸展</td></tr>
+                  <tr><td><strong>D 級</strong></td><td><code>U3</code>、<code>U2</code>、<code>L7</code>、<code>B9</code> 樓梯、<code>B14</code> 拍氣球、<code>B5</code>、<code>C1</code>、<code>C2</code>、<code>C3</code></td></tr>
+                  <tr><td><strong>E-FIT 級</strong></td><td><code>U8</code> 槓鈴二頭彎舉、<code>U9</code> 槓鈴俯身划船、<code>L9</code> 槓鈴深蹲、<code>L10</code> 槓鈴弓箭步、<code>B9</code>、<code>B14</code>、<code>B2</code> 單腳站、<code>C1</code>、<code>C2</code>、<code>C3</code></td></tr>
+                  <tr><td rowspan="5"><strong>② 居家防跌</strong><br /><code>fall</code>｜OTAGO 2024</td><td><strong>共同基礎</strong></td><td><code>L1</code>、<code>L3</code> 勾小腿、<code>L4</code> 側抬腿、<code>L5</code> 墊腳尖、<code>L6</code> 翹腳尖、<code>L7</code> 坐站、<code>L8</code> 微蹲、<code>C1</code>、<code>C3</code></td></tr>
+                  <tr><td><strong>平衡 L1</strong></td><td>＋ <code>B1</code> 前後腳直線站</td></tr>
+                  <tr><td><strong>平衡 L2</strong></td><td>＋ <code>B1</code>、<code>B2</code> 單腳站、<code>B3</code> 側併步走、<code>B4</code> 倒退走、<code>B5</code> 8 字走</td></tr>
+                  <tr><td><strong>平衡 L3</strong></td><td>＋ <code>B2</code>、<code>B3</code>、<code>B5</code>、<code>B6</code> 直線走、<code>B7</code> 腳尖/腳跟走</td></tr>
+                  <tr><td><strong>平衡 L4</strong></td><td>＋ <code>B2</code>、<code>B3</code>、<code>B4</code>、<code>B6</code>、<code>B7</code>、<code>B9</code> 樓梯、<code>B10</code> 倒退直線走</td></tr>
+                  <tr><td rowspan="3"><strong>③ 護骨挺背與起身</strong><br /><code>bone</code>｜FaME</td><td><strong>共同基礎</strong></td><td><code>U4</code> 上背彈力帶、<code>U5</code> 划船、<code>U6</code> 胸推、<code>U7</code> 手腕扭轉、<code>L4</code>、<code>L5</code>、<code>L7</code>、<code>B12</code> 鐘面弓步、<code>B13</code> 上舉踮腳、<code>F5</code> 骨盆底肌、<code>C2</code>、<code>C3</code></td></tr>
+                  <tr><td><strong>平衡進階</strong></td><td><code>bal ≥ 2</code> 加 <code>B11</code> 單腳擺盪；<code>bal ≥ 3</code> 加 <code>B8</code> 跨障</td></tr>
+                  <tr><td><strong>地板篩檢</strong></td><td><strong>無禁忌：</strong>加 <code>F1</code> 5 步驟下地板起身、<code>F2</code> 四足跪姿、<code>F3</code> 俯臥背伸展、<code>F6</code> 側躺髖外展<br /><strong>有禁忌：</strong>自動鎖定 <code>F1–F3</code>、<code>F6</code>，改加 <code>F4</code> 仰躺收腹＋推牆</td></tr>
+                  <tr><td rowspan="7"><strong>④ 全人綜合（推薦）</strong><br /><code>comprehensive</code></td><td><strong>共同基礎</strong></td><td><code>L1</code>、<code>L7</code>、<code>U4</code>、<code>C1</code>、<code>C2</code>、<code>C3</code></td></tr>
+                  <tr><td><strong>A 級</strong></td><td>＋ <code>U1</code>、<code>U2</code>、<code>B6</code></td></tr>
+                  <tr><td><strong>B 級</strong></td><td>＋ <code>L5</code>、<code>L6</code>、<code>U2</code>、<code>B1</code>、<code>B3</code></td></tr>
+                  <tr><td><strong>C 級</strong></td><td>＋ <code>L4</code>、<code>L5</code>、<code>U2</code>、<code>B2</code>、<code>B5</code>、<code>B12</code></td></tr>
+                  <tr><td><strong>D 級</strong></td><td>＋ <code>L4</code>、<code>L5</code>、<code>B2</code>、<code>B9</code>、<code>B12</code>、<code>B14</code>、<code>F5</code></td></tr>
+                  <tr><td><strong>E-FIT 級</strong></td><td>＋ <code>L9</code>、<code>U8</code>、<code>U9</code>、<code>B9</code>、<code>B12</code>、<code>B14</code>、<code>F5</code></td></tr>
+                  <tr><td><strong>地板禁忌</strong></td><td>若有勾選，額外加 <code>F4</code></td></tr>
+                  <tr><td><strong>⑤ 高體能健壯</strong><br /><code>fit</code>｜E-FIT + L4</td><td><strong>共同基礎</strong></td><td><code>L9</code>、<code>L10</code>、<code>U8</code>、<code>U9</code>、<code>U4</code>、<code>B9</code>、<code>B10</code>、<code>B11</code>、<code>B12</code>、<code>B14</code>、<code>B2</code>、<code>F5</code>、<code>C1</code>、<code>C2</code>、<code>C3</code>（無地板禁忌加 <code>F2</code>、<code>F3</code>、<code>F6</code>；有禁忌換 <code>F4</code>）</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>三、指導者手動覆寫與細項微調</h4>
+            <p style="margin:0;">除使用上方「手動覆寫功能等級」切換課表起點外，指導者仍可於下方動作清單直接<strong>勾選／取消勾選任何單一動作</strong>；這些手動變更會透過 URL 參數 <code>?ex=W1,L1,...</code> 精準同步給受訓者手冊。<em>（註：上述對照表直接對應本頁程式碼之 <code>buildRecommendedSet()</code> 邏輯。）</em></p>
+          </div>
+        </details>
+
         <!-- 一鍵同步至受訓者手冊 -->
         <div class="share-bar">
           <div class="share-info">
@@ -1349,6 +1588,16 @@
           <div id="weekGrid" class="week-grid"></div>
         </div>
         <div class="source-cite">[1] VIVIFRAIL 護照 A（週 5 輪狀圖）、B/C/D/E-FIT（週 3 輪狀圖＋2 步行）、B+/C+（週 4 輪狀圖＋1 步行）；[3][4] OTAGO（肌力隔日休、平衡 ≥3 次/週、步行 ≥2 次/週）；[6] FaME HEP。</div>
+
+        <h3 class="sub-heading">⏱️ 單堂課帶課順序、執行規範與預估時間配置</h3>
+        <div id="instSessionFlowHost">
+          <div style="font-size:0.86rem;color:var(--muted);padding:10px 12px;border:1px solid #CBD5E1;border-radius:10px;background:#F8FAFC;">完成安全篩檢、評估分級與目的選擇後，系統將自動計算單堂課各階段順序與總耗時。</div>
+        </div>
+
+        <h3 class="sub-heading" style="color:var(--lifestyle);">📆 6 週帶課進度與訪視／進退階檢核表</h3>
+        <div id="instSixWeekHost">
+          <div style="font-size:0.86rem;color:var(--muted);padding:10px 12px;border:1px solid #CBD5E1;border-radius:10px;background:#F8FAFC;">完成評估分級與目的選擇後，將自動產生第 1–6 週（或第 7–12 週）帶課進度與訪視檢核表。</div>
+        </div>
 
         <h3 class="sub-heading">
           <span>🏋️ 已組裝動作清單（可手動勾選增減・點開看指導口令與常見錯誤）</span>
@@ -1599,10 +1848,13 @@
       </div>
 
       <div class="ps-block" style="border:1.5pt solid #B91C1C;background:#FEF2F2;">
-        <div class="ps-block-title" style="color:#B91C1C;"><span>四、9 大立即停止警訊與進階鐵則</span></div>
+        <div class="ps-block-title" style="color:#B91C1C;"><span>四、6 週帶課進退階速查與 9 大立即停止警訊</span></div>
+        <ul class="ps-6wk-note" id="psInstSixWeek" style="margin-bottom:4pt;">
+          <li><strong>6 週節奏：</strong>W1–2 測重建基（穩練 2 週）→ W3–4 <code>1×10→2×10</code> 或減 1 階支撐 → W5–6 穩固並第 6 週重測加水／沙袋。</li>
+          <li><strong>退階路徑：</strong>加手扶階 → 減組數／減重 → 切換 FaME 坐姿替代（膝痛改 L2）；提踵／勾腳尖穩熟數週才解鎖踮腳／腳跟走。</li>
+        </ul>
         <ul class="ps-list">
           <li><strong>立即停止就醫：</strong>呼吸困難、胸痛／胸悶、心悸、頭暈／昏厥、無法舒適交談、極度疲勞、唇甲發紺、噁心、皮膚蒼白濕冷，或持續劇烈關節痛。</li>
-          <li><strong>實證進階門檻：</strong>FaME 每一支撐階穩練 ≥2 週；OTAGO <code>1×10→2×10</code> 後再加沙袋；VIVIFRAIL 第 6 週重測水瓶／槓鈴重。</li>
         </ul>
       </div>
 
@@ -1879,12 +2131,18 @@
         errors: "過度甩動手腕造成不適。",
         reg: "降低捲層厚度或改練軟球（U1）。", prog: "增加扭轉停留秒數至 3–5 秒。", seated: "原本即為坐姿執行。",
         safety: "腕關節疼痛者於無痛角度操作。" },
-      { id: "U8", name: "槓鈴彎舉與划船（E-FIT 健壯組）", en: "Barbell Curl & Row (E-FIT)", domain: "upper", sources: ["V"], cite: "[1] E-FIT Passport", equip: "可調槓鈴",
-        dose: (s) => s.week >= 7 ? "各 8 下×3 組（15RM，RIR 6–8 下）" : "各 10 下×3 組（20RM，RIR 8–10 下）",
-        cues: "划船時微屈髖保持背平直；彎舉時手肘固定身側不搖晃。",
-        errors: "圓背拉槓、聳肩或憋氣。",
-        reg: "減重或改做 U2 水瓶＋U5 彈力帶划船。", prog: "依 RIR &gt;8/10 下微調槓片。", seated: "彎舉可坐姿執行，划船可改 U5。",
+      { id: "U8", name: "槓鈴二頭彎舉（E-FIT 健壯組）", en: "Barbell Curl (E-FIT)", domain: "upper", sources: ["V"], cite: "[1] E-FIT Passport, pp. 14–15", equip: "可調槓鈴",
+        dose: (s) => s.week >= 7 ? "8 下×3 組（15RM，RIR 6–8 下，休 1 分）" : "10 下×3 組（20RM，RIR 8–10 下，休 1 分）",
+        cues: "雙腳與肩同寬、膝微彎、背打直，掌心朝上反手握槓；手肘貼緊身側彎舉至肩前再慢伸直放回。",
+        errors: "晃腰借力、聳肩或憋氣。",
+        reg: "減重或改做 U2 坐姿舉水瓶。", prog: "最後一組結束還可多做 &gt;6–8（或 &gt;8–10）下再微加重。", seated: "可改坐姿舉水瓶（U2）。",
         safety: "組間休息 1 分鐘。" },
+      { id: "U9", name: "槓鈴俯身划船（E-FIT 健壯組）", en: "Barbell Row (E-FIT)", domain: "upper", sources: ["V"], cite: "[1] E-FIT Passport, pp. 16–17", equip: "可調槓鈴",
+        dose: (s) => s.week >= 7 ? "8 下×3 組（15RM，RIR 6–8 下，休 1 分）" : "10 下×3 組（20RM，RIR 8–10 下，休 1 分）",
+        cues: "掌心朝下正手握槓，膝微彎、背部保持平直微前傾，平穩拉槓至胸腹處再慢放回。",
+        errors: "圓背拉槓、聳肩或憋氣。",
+        reg: "減重或改做 U5 彈力帶坐姿划船。", prog: "最後一組結束還可多做 &gt;6–8（或 &gt;8–10）下再微加重。", seated: "改做彈力帶坐姿划船（U5）。",
+        safety: "組間休息 1 分鐘；下背不適者立即改 U5。" },
 
       // --- 動態平衡與雙重任務 ---
       { id: "B1", name: "前後腳一直線站", en: "Tandem / Heel-Toe Stand", domain: "balance", sources: ["O", "F"], cite: "[3] Table 4; [4]; [6] B1", equip: "流理台／穩固椅",
@@ -1985,11 +2243,11 @@
         errors: "塌腰拱背、憋氣或重心歪斜。",
         reg: "僅練跪姿縮腹（SB1），或改練仰躺縮腹（F4 / SB2）。", prog: "逐步進階至對側手腳同時平抬（SB6）。", seated: "坐姿微收小腹維持 5–10 秒。",
         safety: "強化核心與腕骨承重；手腕疼痛者改墊拳或轉 F4。" },
-      { id: "F3", name: "俯臥背伸展與側躺髖外展", en: "Prone Back Ext & Side-Lying Hip (SB9–14)", domain: "floor", sources: ["F"], cite: "[6] FaME HEP, SB9–SB14", equip: "運動軟墊＋枕頭", isFloor: true,
+      { id: "F3", name: "俯臥背伸展（強化脊椎與姿勢）", en: "Prone Back Extension (SB9–SB12)", domain: "floor", sources: ["F"], cite: "[6] FaME HEP, SB9–SB12", equip: "運動軟墊＋薄枕", isFloor: true,
         dose: () => "每式 5–8 下（維持 3–5 秒）",
-        cues: "俯臥輪流微抬單臂／單腿或雙手墊額微抬胸（強化脊椎骨與姿勢）；側躺屈膝／伸直側抬腿（強化髖骨）。",
+        cues: "俯臥輪流微抬單臂／單腿，或雙手墊額微微抬胸（強化脊椎骨與防駝背）。",
         errors: "猛甩頭頸、過度反折下背。",
-        reg: "腹部或胸部墊薄枕減幅，側躺改屈膝版（SB13）。", prog: "雙手放身側微抬胸（SB12）、伸直上腿側抬（SB14）。", seated: "改練坐姿彈力帶上背強化（U4）＋髖外展（L4）。",
+        reg: "腹部或胸部墊薄枕縮小抬高幅度。", prog: "雙手置身側微抬胸（SB12）。", seated: "改練坐姿彈力帶上背強化（U4）。",
         safety: "具地板禁忌者自動置換為 F4。" },
       { id: "F4", name: "仰躺縮腹＋站姿推牆（地板禁忌安全替代）", en: "Supine Tummy Pull & Wall Press (SB2, SB8)", domain: "floor", sources: ["F"], cite: "[6] FaME HEP, SB2, SB8", equip: "床面／牆面",
         dose: () => "縮腹 5–10 秒×5–10 次；推牆 8–10 下×1–2 組",
@@ -2003,6 +2261,12 @@
         errors: "用力憋氣或夾緊臀肌。",
         reg: "先由躺姿開始，熟悉後改坐姿、站姿。", prog: "納入日常站姿功能動作前啟動。", seated: "原本即適合坐姿或躺姿練習。",
         safety: "改善漏尿困擾與核心穩定度。" },
+      { id: "F6", name: "側躺髖外展（強化髖骨）", en: "Side-Lying Hip Abduction (SB13–SB14)", domain: "floor", sources: ["F"], cite: "[6] FaME HEP, SB13–SB14", equip: "運動軟墊＋枕頭", isFloor: true,
+        dose: () => "每側 5–8 下（維持 3–5 秒）",
+        cues: "側躺墊上（頭枕枕頭、下腿微彎穩定身體），上腿伸直、腳尖朝前慢抬慢放，強化髖骨與臀中肌。",
+        errors: "骨盆後倒或腳尖外轉借力。",
+        reg: "改屈膝側抬腿（SB13）。", prog: "伸直上腿平穩慢抬慢放（SB14）。", seated: "改練扶椅側抬腿（L4）或坐姿彈力帶雙膝外推（S5）。",
+        safety: "具地板禁忌者自動置換為 F4。" },
 
       // --- 心肺步行與收操柔軟度 ---
       { id: "C1", name: "個人化步行／快走（或慢跑）計畫", en: "Walking / Jogging Plan", domain: "cardio_stretch", sources: ["V", "O", "F"], cite: "[1] A–E-FIT; [3] p. 14; [4] Guide; [6] pp. 69–71", equip: "防滑平底鞋＋慣用輔具",
@@ -2155,7 +2419,7 @@
         } else if (s.tier === "D") {
           ["U3", "U2", "L7", "B9", "B14", "B5", "C1", "C2", "C3"].forEach((x) => set.add(x));
         } else {
-          ["U8", "L9", "L10", "B9", "B14", "B2", "C1", "C2", "C3"].forEach((x) => set.add(x));
+          ["U8", "U9", "L9", "L10", "B9", "B14", "B2", "C1", "C2", "C3"].forEach((x) => set.add(x));
         }
       } else if (s.goal === "fall") {
         ["L1", "L3", "L4", "L5", "L6", "L7", "L8", "C1", "C3"].forEach((x) => set.add(x));
@@ -2175,11 +2439,11 @@
         if (s.floorContra) {
           set.add("F4");
         } else {
-          ["F1", "F2", "F3"].forEach((x) => set.add(x));
+          ["F1", "F2", "F3", "F6"].forEach((x) => set.add(x));
         }
       } else if (s.goal === "fit") {
-        ["L9", "L10", "U8", "U4", "B9", "B10", "B11", "B12", "B14", "B2", "F5", "C1", "C2", "C3"].forEach((x) => set.add(x));
-        if (!s.floorContra) { set.add("F2"); set.add("F3"); }
+        ["L9", "L10", "U8", "U9", "U4", "B9", "B10", "B11", "B12", "B14", "B2", "F5", "C1", "C2", "C3"].forEach((x) => set.add(x));
+        if (!s.floorContra) { set.add("F2"); set.add("F3"); set.add("F6"); }
         else set.add("F4");
       } else {
         // comprehensive（預設推薦融合：約 8–10 核心主動作，不堆疊）
@@ -2193,7 +2457,7 @@
         } else if (s.tier === "D") {
           set.add("L4"); set.add("L5"); set.add("B2"); set.add("B9"); set.add("B12"); set.add("B14"); set.add("F5");
         } else {
-          set.add("L9"); set.add("U8"); set.add("B9"); set.add("B12"); set.add("B14"); set.add("F5");
+          set.add("L9"); set.add("U8"); set.add("U9"); set.add("B9"); set.add("B12"); set.add("B14"); set.add("F5");
         }
         if (s.floorContra) set.add("F4");
       }
@@ -2372,6 +2636,7 @@
         state.selectedIds.delete("F1");
         state.selectedIds.delete("F2");
         state.selectedIds.delete("F3");
+        state.selectedIds.delete("F6");
         if (state.goal === "bone" || state.goal === "fit" || state.goal === "comprehensive") {
           state.selectedIds.add("F4");
         }
@@ -2379,6 +2644,8 @@
 
       renderEvalBanner(notes);
       renderSchedule();
+      renderInstSessionFlow();
+      renderInstSixWeekPlan();
       renderExercises();
       syncShareLink();
       syncPrintSheets();
@@ -2540,6 +2807,8 @@
       document.getElementById("selectedExCount").textContent = "已選 " + state.selectedIds.size + " 項";
       const card = document.getElementById("exchk-" + id).closest(".ex-card");
       if (card) card.classList.toggle("is-selected", on);
+      renderInstSessionFlow();
+      renderInstSixWeekPlan();
       syncShareLink();
       syncPrintSheets();
     }
@@ -2605,6 +2874,175 @@
         : "請勾選欲優先執行之項目";
     }
 
+    /* 單堂帶課順序與時間估算（依據 VIVIFRAIL / OTAGO 2024 / FaME） */
+    function buildSessionPlan(s, chosen) {
+      const warmup = chosen.filter((e) => e.domain === "warmup");
+      const strength = chosen.filter((e) => e.domain === "lower" || e.domain === "upper");
+      const balance = chosen.filter((e) => e.domain === "balance");
+      const floor = chosen.filter((e) => e.domain === "floor");
+      const stretch = chosen.filter((e) => e.domain === "cardio_stretch" && e.id !== "C1");
+      const walkEx = chosen.find((e) => e.id === "C1");
+
+      const stages = [];
+      let step = 1;
+      const addStage = (key, title, tag, items, min, note, cite) => {
+        if (items.length === 0) return;
+        stages.push({ step: step++, key, title, tag, items, min: Math.round(min), note, cite });
+      };
+
+      addStage("warmup", "暖身與姿勢檢核", "暖身", warmup, warmup.length ? 5 : 3,
+        "深呼吸 3 次＋姿勢檢核＋踏步擺臂與關節活動至微溫。", "[4] Otago 2024; [6] pp. 3–7");
+      addStage("strength", "肌力訓練（下肢＋上肢）", "肌力", strength, Math.max(8, strength.length * 2.5),
+        "先練大肌群；舉 2–3s／停 2s／放 4–5s，輕聲數出聲吐氣、組間休 1 分鐘。", "[1][2] 30RM; [3][4]; [6] 3-2-5s");
+      addStage("balance", "動態平衡防跌訓練", "平衡", balance, Math.max(5, balance.length * 2),
+        "須達微晃（wobbly）刺激，觀察下肢恢復步策略；轉身朝向支撐物勿軸轉。", "[4][5] App. 5; [6] HEP");
+      if (floor.length > 0) {
+        addStage("floor", "地板起身、核心與骨盆底", "核心", floor, Math.max(5, floor.length * 2.5),
+          "確認無地板禁忌才練 5 步驟下地板起身（起身後坐休防姿勢性低血壓）。", "[6] pp. 43–45, SB1–14");
+      }
+      addStage("stretch", "收操伸展（永遠排最後）", "伸展", stretch, stretch.length ? 5 : 0,
+        "永遠排於肌力／心肺之後，微緊繃維持 10–12s、休 5s，不可彈震。", "[1][2]; [6] pp. 63–68");
+
+      const sessionMin = stages.reduce((acc, st) => acc + st.min, 0);
+      const lo = Math.max(15, Math.floor((sessionMin - 3) / 5) * 5);
+      const hi = Math.ceil((sessionMin + 4) / 5) * 5;
+      const sessionRange = lo + "–" + hi + " 分鐘";
+
+      let walkMin = 0;
+      let walkRange = "";
+      let walkNote = "";
+      if (s.tier === "A") {
+        walkMin = 8; walkRange = "5–10 分鐘";
+        walkNote = "肌力提升後再啟動：輔助走 5–10 秒×5 組 → 1–2 分鐘";
+      } else if (s.tugDelay) {
+        walkMin = 0; walkRange = "第 1–4 週暫緩";
+        walkNote = "TUG ≥12 秒：先練 4 週肌力平衡，第 4–5 週起評估室內 5–10 分起步";
+      } else if (s.tier === "B") {
+        walkMin = s.week >= 7 ? 26 : 20;
+        walkRange = s.week >= 7 ? "約 25–30 分鐘" : "約 15–25 分鐘";
+        walkNote = s.week >= 7 ? "8 分鐘×3 組（休 1 分）" : "2–5 分鐘×5 組（休 1 分＋緩和 2 分）";
+      } else if (s.tier === "C") {
+        walkMin = s.week >= 7 ? 47 : 34;
+        walkRange = s.week >= 7 ? "約 45–50 分鐘" : "約 30–35 分鐘";
+        walkNote = s.week >= 7 ? "15 分鐘×3 組（休 1 分）" : "10 分鐘×3 組（休 1 分＋緩和 2 分）";
+      } else if (s.tier === "D") {
+        walkMin = s.week >= 7 ? 38 : 41;
+        walkRange = s.week >= 7 ? "連續 30–45 分鐘" : "約 40 分鐘";
+        walkNote = s.week >= 7 ? "連續快走 30–45 分鐘" : "20 分鐘×2 組（休 1 分）";
+      } else {
+        walkMin = s.week >= 7 ? 60 : 47;
+        walkRange = s.week >= 7 ? "連續 60 分鐘" : "約 45–50 分鐘";
+        walkNote = s.week >= 7 ? "每 10 分最後 3 分微加速" : "15 分鐘×3 組（最後 5 分加快；輕鬆改慢跑）";
+      }
+
+      const isPlus = s.fallRisk && (s.tier === "B" || s.tier === "C");
+      const trainDays = s.goal === "fall" ? 3 : (s.tier === "A" ? 5 : (isPlus ? 4 : 3));
+      const walkDays = s.tier === "A" ? 0 : (s.goal === "fall" ? (s.tugDelay ? 0 : 2) : (isPlus ? 1 : 2));
+
+      const wkLo = Math.max(60, Math.round((trainDays * lo + walkDays * Math.max(0, walkMin - 3)) / 10) * 10);
+      const wkHi = Math.max(wkLo + 20, Math.round((trainDays * hi + walkDays * (walkMin + 4)) / 10) * 10);
+      const weeklyMinRange = wkLo + "–" + wkHi + " 分鐘";
+
+      const scheduleShort = s.tier === "A"
+        ? "週一至週五全套輪狀圖（5 天），六日休息"
+        : (s.goal === "fall"
+          ? "週一三五肌力平衡（3 天）＋ " + (s.tugDelay ? "週二四平衡（步行 W4–5 解鎖）" : "週二四步行 30 分（2 天）")
+          : (isPlus
+            ? "週一二四五阻力平衡（4 天）＋ 週三步行（1 天）"
+            : "週一三五阻力平衡（3 天）＋ 週二四步行／有氧（2 天）"));
+
+      const walkStage = walkEx ? {
+        title: "步行／有氧計畫（排於非肌力日或拆段）",
+        min: walkMin, range: walkRange, note: walkNote, item: walkEx,
+        cite: "[1] A–E-FIT; [3] p. 14; [4] Guide; [6] pp. 69–71"
+      } : null;
+
+      return { stages, walkStage, sessionMin, sessionRange, trainDays, walkDays, weeklyMinRange, scheduleShort };
+    }
+
+    function buildSixWeekPlan(s, plan) {
+      const startWk = s.week >= 7 ? 7 : 1;
+      const freqBase = "訓練 " + plan.trainDays + " 天" + (plan.walkDays > 0 ? "＋步行 " + plan.walkDays + " 天" : "");
+      const supText = SUPPORT_LABEL[s.sup] || "雙手扶支撐";
+
+      if (startWk === 1) {
+        return [
+          { wk: "第 1 週", freq: freqBase, time: "單次 " + plan.sessionRange + (plan.walkDays > 0 ? "｜步行 " + plan.walkStage.range : ""), focus: "建立安全基準與測重：完成環境檢核與姿勢口訣；測 30RM 水瓶水量（A–D）／1–2 kg 沙袋（OTAGO ≥80 歲）／20RM 槓鈴（E-FIT）；平衡起始階「" + supText + "」。", check: "初訪／首堂：確認個案可自行穿脫沙袋、無憋氣。" },
+          { wk: "第 2 週", freq: freqBase, time: "單次 " + plan.sessionRange, focus: "動作穩定期（FaME 滿 2 週觀察期）：維持同重量與支撐階，強化慢上慢放節奏與呼吸控制。", check: "W2 訪視／電訪：排解初期輕微痠痛與修正錯誤姿勢。" },
+          { wk: "第 3 週", freq: freqBase, time: "單次約 " + (plan.sessionMin + 2) + "–" + (plan.sessionMin + 7) + " 分鐘", focus: "首波進退階檢核：前 2 週動作標準且自覺「很簡單」者，一次只調一項——OTAGO <code>1×10→2×10</code>、VIVIFRAIL <code>2×12–15</code>，或平衡減 1 階支撐（2H→1H→2F→1F→NS）。", check: "觀察下肢代償跨步能力；若「非常難」立即退階或切換坐姿。" },
+          { wk: "第 4 週", freq: s.tugDelay ? "訓練 " + plan.trainDays + " 天＋步行評估" : freqBase, time: "單次約 " + (plan.sessionMin + 2) + "–" + (plan.sessionMin + 7) + " 分鐘", focus: "穩固新階" + (s.tugDelay ? "＋<strong>評估解鎖步行</strong>（TUG ≥12s 滿 4 週後由室內 5–10 分→3×10 分起步）。" : "：穩固第 3 週調整後組數或支撐階。"), check: "W4 訪視：確認提踵／勾腳尖熟練度（前置條件）。" },
+          { wk: "第 5 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange, focus: "肌耐力與平衡深化：穩定達目標組數；檢核第二次滿 2 週減支撐或延長單腳站秒數（5s→10s）。", check: "檢視個案 7 天打卡順從度與跌倒事件紀錄。" },
+          { wk: "第 6 週", freq: freqBase + "（含重測日）", time: "每週總計 " + plan.weeklyMinRange, focus: "<strong>第 6 週階段重測與升級準備</strong>：重測水瓶 30RM 加水量／OTAGO 穩定 <code>2×10</code> 後加沙袋 0.5–1 kg／E-FIT 準備升 15RM；準備 W7 步行升級。", check: "守住 Stop here 線：評估是否核可解鎖新動作（如地板起身）。" }
+        ];
+      }
+      return [
+        { wk: "第 7 週", freq: freqBase, time: "單次 " + plan.sessionRange + (plan.walkDays > 0 ? "｜步行 " + plan.walkStage.range : ""), focus: "<strong>進階期啟動</strong>：套用第 6 週重測後新重量（VIVIFRAIL 20RM→15RM RIR 6–8 / 水瓶加水 / 沙袋升級）與新版步行時間。", check: "首節負荷測試日：確認新負荷不致憋氣或代償。" },
+        { wk: "第 8 週", freq: freqBase, time: "單次 " + plan.sessionRange, focus: "新負荷穩定期：持續監測動作控制與關節無痛原則，滿 2 週才進一步調升。", check: "W8 密集期最後一次家訪／門診評估。" },
+        { wk: "第 9 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange, focus: "動態平衡進階：滿 2 週減支撐、單腳站延長（10s→20s→30s）或強化弓步／雙重任務。", check: "電話追蹤順從度、頭暈或疼痛情形。" },
+        { wk: "第 10 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange, focus: "耐力強化期：每週總活動量朝 ≥150 分鐘（長期 ≥50 小時防跌實證量）累積。", check: "檢視步行環境安全與輔具使用狀況。" },
+        { wk: "第 11 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange, focus: "日常功能整合：確認無手起立、上下樓梯與戶外步態表現。", check: "生病中斷重啟者先降一階並重新確認。" },
+        { wk: "第 12 週", freq: freqBase + "（完整重測）", time: "每週總計 " + plan.weeklyMinRange, focus: "<strong>第 12 週完整重測與升階</strong>：重測 SPPB / 6m / 30s 坐站 / 四階段平衡 / TUG，評估升階或銜接維持班。", check: "完成 12 週評估紀錄，規劃 24–52 週維持追蹤。" }
+      ];
+    }
+
+    function renderInstSessionFlow() {
+      const host = document.getElementById("instSessionFlowHost");
+      if (!host) return;
+      const chosen = EXERCISES.filter((e) => state.selectedIds.has(e.id));
+      if (state.absLocked || !state.tier || !state.goal || chosen.length === 0) {
+        host.innerHTML = '<div style="font-size:0.86rem;color:var(--muted);padding:10px 12px;border:1px solid #CBD5E1;border-radius:10px;background:#F8FAFC;">完成安全篩檢、評估分級與目的選擇後，系統將自動計算單堂課各階段順序與總耗時。</div>';
+        return;
+      }
+      const plan = buildSessionPlan(state, chosen);
+      const orderStr = plan.stages.map((st) => "第" + st.step + "步 " + st.tag + "（" + st.min + "分）").join(" → ");
+      const cardsHtml = plan.stages.map((st) =>
+        '<div class="order-step">' +
+          '<span class="order-min">約 ' + st.min + ' 分鐘</span>' +
+          '<strong>' + st.step + '. ' + st.title + '</strong>' +
+          '<div>' + st.items.length + ' 項動作｜' + st.note + '</div>' +
+        '</div>'
+      ).join("") + (plan.walkStage ? (
+        '<div class="order-step is-walk">' +
+          '<span class="order-min">' + plan.walkStage.range + '</span>' +
+          '<strong>另排｜步行／有氧</strong>' +
+          '<div>' + plan.walkStage.note + '</div>' +
+        '</div>'
+      ) : "");
+
+      host.innerHTML =
+        '<div class="flow-summary-bar">' +
+          '<span>🔁 帶課順序：' + orderStr + '</span>' +
+          '<span style="margin-left:auto;color:var(--lifestyle);">單堂約 ' + plan.sessionRange + '｜每週總計約 ' + plan.weeklyMinRange + '</span>' +
+        '</div>' +
+        '<div class="order-flow">' + cardsHtml + '</div>' +
+        '<div class="exec-rules-grid">' +
+          '<div class="exec-rule-item"><strong>① 肌力節奏與呼吸</strong>舉 2–3s／停 2s／放 4–5s（FaME 3-2-5s）；要求輕數出聲防閉氣，組間休 1 分。</div>' +
+          '<div class="exec-rule-item"><strong>② 負荷測試基準</strong>VIVIFRAIL 30RM 水瓶（E-FIT 20→15RM, RIR）；OTAGO 8–10 下微累（≥80 歲 1–2 kg）。</div>' +
+          '<div class="exec-rule-item"><strong>③ 平衡觀察指標</strong>先確認「扶著能靠下肢跨步恢復」才減支撐；轉身朝向支撐物禁止軸轉。</div>' +
+          '<div class="exec-rule-item"><strong>④ 肌力前置與伸展</strong>提踵熟數週才練踮腳走、勾腳尖熟才練腳跟走；伸展一律放肌力／心肺之後。</div>' +
+        '</div>';
+    }
+
+    function renderInstSixWeekPlan() {
+      const host = document.getElementById("instSixWeekHost");
+      if (!host) return;
+      const chosen = EXERCISES.filter((e) => state.selectedIds.has(e.id));
+      if (state.absLocked || !state.tier || !state.goal || chosen.length === 0) {
+        host.innerHTML = '<div style="font-size:0.86rem;color:var(--muted);padding:10px 12px;border:1px solid #CBD5E1;border-radius:10px;background:#F8FAFC;">完成評估分級與目的選擇後，將自動產生第 1–6 週（或第 7–12 週）帶課進度與訪視檢核表。</div>';
+        return;
+      }
+      const plan = buildSessionPlan(state, chosen);
+      const rows = buildSixWeekPlan(state, plan);
+      const phaseTitle = state.week >= 7 ? "第 7–12 週進階強化期" : "第 1–6 週初始適應期";
+      host.innerHTML =
+        '<div style="font-size:0.84rem;color:var(--muted);margin-bottom:6px;">目前顯示：<strong>' + phaseTitle + '</strong>（' + plan.scheduleShort + '）</div>' +
+        '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+          '<th style="width:11%;">週次</th><th style="width:16%;">每週頻率</th><th style="width:17%;">預估耗時</th><th style="width:34%;">學員訓練與進退階重點</th><th style="width:22%;">指導者訪視／檢核</th>' +
+        '</tr></thead><tbody>' +
+        rows.map((r) => '<tr><td><strong>' + r.wk + '</strong></td><td>' + r.freq + '</td><td>' + r.time + '</td><td>' + r.focus + '</td><td>' + r.check + '</td></tr>').join("") +
+        '</tbody></table></div>';
+    }
+
     function syncPrintSheets() {
       const displayTier = state.absLocked
         ? "⛔ 絕對禁忌鎖定"
@@ -2625,12 +3063,32 @@
         "｜地板禁忌：" + (state.floorContra ? "有" : "無") +
         "｜SPPB：" + sppbVal + "｜6m：" + w6 + "s｜30s坐站：" + c30 + "次｜5x坐站：" + c5 + "s｜平衡：L" + state.bal + "｜TUG：" + tug + "s";
 
+      const chosen = EXERCISES.filter((e) => state.selectedIds.has(e.id));
+      const plan = (!state.absLocked && state.tier && state.goal && chosen.length > 0)
+        ? buildSessionPlan(state, chosen)
+        : null;
+
       document.getElementById("psPrescriptionMeta").innerHTML =
         "<li><strong>週期階段：</strong>第 " + (state.week >= 7 ? "7–12" : "1–6") + " 週｜<strong>預設支撐：</strong>" + SUPPORT_LABEL[state.sup] +
         "｜<strong>坐姿替代：</strong>" + (state.seated ? "是" : "否") + "｜<strong>跌倒風險：</strong>" + (state.fallRisk ? "高風險" : "一般") + "</li>" +
+        (plan
+          ? "<li><strong>一週排程：</strong>" + plan.scheduleShort + "｜<strong>單堂約 " + plan.sessionRange + "</strong>（每週總計約 " + plan.weeklyMinRange + "）</li>" +
+            "<li><strong>執行規範：</strong>舉 2–3s／停 2s／放 4–5s・出力吐氣・組間休 1 分・伸展排最後。<div class='ps-flow-bar'>帶課順序：" +
+            plan.stages.map((st) => st.step + "." + st.tag + "(" + st.min + "分)").join(" → ") +
+            (plan.walkStage ? " ｜ 另排步行：" + plan.walkStage.range : "") + "</div></li>"
+          : "") +
         (state.tugDelay ? "<li><strong>步行提示：</strong>TUG ≥ 12 秒，建議先練 4 週肌力平衡再啟動步行。</li>" : "");
 
-      const chosen = EXERCISES.filter((e) => state.selectedIds.has(e.id));
+      const instSix = document.getElementById("psInstSixWeek");
+      if (instSix && plan) {
+        const phaseTxt = state.week >= 7
+          ? "<strong>W7–8</strong> 套用新負荷適應 → <strong>W9–10</strong> 動態平衡與每週 ≥150 分 → <strong>W11–12</strong> 完整重測評估升階。"
+          : "<strong>W1–2</strong> 測重建基（穩練 ≥2 週）→ <strong>W3–4</strong> <code>1×10→2×10</code> 或減 1 階支撐" + (state.tugDelay ? "＋<strong>W4 解鎖步行評估</strong>" : "") + " → <strong>W5–6</strong> 穩固並第 6 週重測加水／沙袋。";
+        instSix.innerHTML =
+          "<li><strong>6 週節奏：</strong>" + phaseTxt + "</li>" +
+          "<li><strong>退階與前置：</strong>太難立即「加手扶 → 減組減重 → FaME 坐姿替代（膝痛改 L2）」；先熟提踵／勾腳尖再解鎖踮腳／腳跟走。</li>";
+      }
+
       document.getElementById("psExCount").textContent = "共 " + chosen.length + " 項動作";
       const tbody = document.getElementById("psExTableBody");
       if (state.absLocked) {
@@ -2638,10 +3096,17 @@
       } else if (chosen.length === 0) {
         tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#374151;">尚未選取動作（請於網頁選擇目的與動作）</td></tr>';
       } else {
-        tbody.innerHTML = chosen.map((ex) => {
+        const ordered = [];
+        if (plan) {
+          plan.stages.forEach((st) => st.items.forEach((ex) => ordered.push({ ex, tag: st.tag })));
+          if (plan.walkStage) ordered.push({ ex: plan.walkStage.item, tag: "步行" });
+        } else {
+          chosen.forEach((ex) => ordered.push({ ex, tag: "動作" }));
+        }
+        tbody.innerHTML = ordered.map(({ ex, tag }, idx) => {
           const srcs = ex.sources.map((c) => c === "V" ? "VIVIFRAIL" : (c === "O" ? "OTAGO" : "FaME")).join("/");
           const dose = state.seated ? ("坐姿替代：" + ex.seated) : ex.dose(state);
-          return "<tr><td><strong>" + ex.id + ". " + ex.name + "</strong></td><td>" + srcs + "</td><td>" + dose + "</td><td>" + ex.safety + "</td></tr>";
+          return "<tr><td><span class='ps-order-tag'>" + (idx + 1) + "." + tag + "</span><strong>" + ex.name + "</strong></td><td>" + srcs + "</td><td>" + dose + "</td><td>" + ex.safety + "</td></tr>";
         }).join("");
       }
     }
@@ -2649,43 +3114,97 @@
     function printFullManual() {
       const host = document.getElementById("fullManualPrint");
       const chosen = EXERCISES.filter((e) => state.selectedIds.has(e.id));
+      const list = chosen.length > 0 ? chosen : EXERCISES;
       const goalObj = GOALS.find((g) => g.id === state.goal);
       const showSrc = document.getElementById("toggleSources").checked;
-
-      let html =
-        '<div class="fm-cover">' +
-          '<h1>完整運動指導者教案（VIVIFRAIL × OTAGO × FaME）</h1>' +
-          '<div style="font-size:11pt;color:#374151;">' +
-            '訓練目的：<strong>' + (goalObj ? goalObj.title : "全動作參考") + '</strong>｜' +
-            '功能分級：<strong>' + (state.tier || "未分級") + (state.fallRisk && (state.tier === "B" || state.tier === "C") ? "+" : "") + '</strong>｜' +
-            '週期：第 ' + (state.week >= 7 ? "7–12" : "1–6") + ' 週｜預設支撐：' + SUPPORT_LABEL[state.sup] +
-            '｜共 ' + chosen.length + ' 項動作' +
-          '</div>' +
-        '</div>';
+      const effState = Object.assign({}, state, { tier: state.tier || "C", goal: state.goal || "comprehensive" });
+      const plan = buildSessionPlan(effState, list);
+      const sixRows = buildSixWeekPlan(effState, plan);
+      const phaseLabel = state.week >= 7 ? "第 7–12 週進階強化期" : "第 1–6 週初始適應期";
+      const equipList = Array.from(new Set(list.map((e) => e.equip).filter((x) => x !== "免器材")));
 
       if (state.absLocked) {
-        html += '<div class="fm-ex-card" style="border-color:#B91C1C;background:#FEF2F2;"><h3 style="color:#B91C1C;">⛔ 已觸發絕對禁忌症，請轉介醫師完整評估後再進行訓練。</h3></div>';
-      } else {
-        const list = chosen.length > 0 ? chosen : EXERCISES;
-        list.forEach((ex) => {
-          html +=
-            '<div class="fm-ex-card">' +
-              '<h3>' + ex.id + '. ' + ex.name + ' <span style="font-size:10pt;color:#475569;font-weight:600;">(' + ex.en + ')</span></h3>' +
-              '<div class="fm-ex-meta">劑量：' + (state.seated ? ("坐姿替代—" + ex.seated) : ex.dose(state)) + '｜器材：' + ex.equip + '</div>' +
-              '<div class="fm-ex-body">' +
-                '<p><strong>教學口令：</strong>' + ex.cues + '</p>' +
-                '<p><strong>常見錯誤修正：</strong>' + ex.errors + '</p>' +
-                '<p><strong>退階：</strong>' + ex.reg + ' ｜ <strong>進階：</strong>' + ex.prog + '</p>' +
-                '<p><strong>坐姿替代：</strong>' + ex.seated + ' ｜ <strong>安全：</strong>' + ex.safety + '</p>' +
-              '</div>' +
-              (showSrc ? '<div class="fm-cite">文獻出處：' + ex.cite + '</div>' : '') +
-            '</div>';
-        });
+        host.innerHTML = '<div class="fm-cover"><h1>完整運動指導者教案</h1></div>' +
+          '<div class="fm-ex-card" style="border-color:#B91C1C;background:#FEF2F2;"><h3 style="color:#B91C1C;">⛔ 已觸發絕對禁忌症，請轉介醫師完整評估後再進行訓練。</h3></div>';
+        document.body.classList.add("print-full-manual");
+        setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove("print-full-manual"), 1200); }, 60);
+        return;
       }
 
+      // 第 1 頁：個案摘要、單堂帶課順序與教學執行規範
+      let html = '<div class="fm-page-break">' +
+        '<div class="fm-cover">' +
+          '<h1>完整運動指導者教案（VIVIFRAIL × OTAGO × FaME）</h1>' +
+          '<div style="font-size:10.5pt;color:#1F2937;line-height:1.48;">' +
+            '訓練目的：<strong>' + (goalObj ? goalObj.title : "全動作參考") + '</strong>｜' +
+            '分級：<strong>' + effState.tier + (state.fallRisk && (effState.tier === "B" || effState.tier === "C") ? "+" : (effState.tier === "E" ? "-FIT" : "")) + '</strong>｜' +
+            '階段：<strong>' + phaseLabel + '</strong>｜支撐：<strong>' + SUPPORT_LABEL[state.sup] + '</strong><br />' +
+            '單堂預估：<strong>約 ' + plan.sessionRange + '</strong>｜每週總計：<strong>約 ' + plan.weeklyMinRange + '</strong>｜器材：' + (equipList.length ? equipList.join("、") : "穩固椅子與防滑平底鞋") +
+          '</div>' +
+        '</div>' +
+        '<div class="fm-section-title">一、單堂課帶課順序與時間配置表</div>' +
+        '<table class="fm-table"><thead><tr><th style="width:11%;">順序</th><th style="width:27%;">教學階段</th><th style="width:15%;">預估分鐘</th><th style="width:47%;">教學目標與注意事項</th></tr></thead><tbody>' +
+          plan.stages.map((st) => '<tr><td><strong>第 ' + st.step + ' 步</strong></td><td>' + st.title + '（' + st.items.length + ' 項）</td><td>約 ' + st.min + ' 分鐘</td><td>' + st.note + (showSrc ? ' <span style="font-size:8.2pt;color:#475569;">' + st.cite + '</span>' : '') + '</td></tr>').join("") +
+          (plan.walkStage ? '<tr><td><strong>另排</strong></td><td>' + plan.walkStage.title + '</td><td>' + plan.walkStage.range + '</td><td>' + plan.walkStage.note + (showSrc ? ' <span style="font-size:8.2pt;color:#475569;">' + plan.walkStage.cite + '</span>' : '') + '</td></tr>' : '') +
+        '</tbody></table>' +
+        '<div class="fm-section-title teal">二、指導者教學執行規範與測重標準</div>' +
+        '<div class="fm-rule-grid">' +
+          '<div class="fm-rule-box"><strong>① 姿勢檢核與安全場地</strong>動前完成 3 次深呼吸與挺背姿勢檢核；確認無地毯電線、穿包覆防滑鞋、個案旁有穩固桌椅。</div>' +
+          '<div class="fm-rule-box"><strong>② 速度節奏與出聲防憋氣</strong>肌力慢上 2–3s／停 2s／慢放 4–5s（FaME 3-2-5s），要求輕聲數「1,2,3」防閉氣；組間休 1 分鐘。</div>' +
+          '<div class="fm-rule-box"><strong>③ 起始測重與負荷校準</strong>VIVIFRAIL A–D 採 30RM 水瓶（W6 重測加水）；OTAGO ≥80 歲由 1–2 kg 沙袋起；E-FIT W1–6 為 20RM（RIR 8–10）、W7–12 為 15RM（RIR 6–8）。</div>' +
+          '<div class="fm-rule-box"><strong>④ 肌力前置條件與順序原則</strong>先練熟「提踵」數週才解鎖踮腳走、「勾腳尖」熟才解鎖腳跟走；伸展永遠排在肌力／心肺之後。</div>' +
+        '</div>' +
+      '</div>';
+
+      // 第 2 頁：完整 6 週帶課進度表 ＋ 進退階決策矩陣
+      html += '<div class="fm-page-break">' +
+        '<div class="fm-section-title">三、' + phaseLabel + '：6 週逐週帶課與訪視進度表</div>' +
+        '<p style="font-size:10pt;margin:0 0 5pt;"><strong>每週排程：</strong>' + plan.scheduleShort + '（每週總活動量約 ' + plan.weeklyMinRange + '）。</p>' +
+        '<table class="fm-table"><thead><tr><th style="width:10%;">週次</th><th style="width:16%;">每週頻率</th><th style="width:16%;">預估耗時</th><th style="width:36%;">學員訓練目標與調整重點</th><th style="width:22%;">指導者檢核／訪視</th></tr></thead><tbody>' +
+          sixRows.map((r) => '<tr><td><strong>' + r.wk + '</strong></td><td>' + r.freq + '</td><td>' + r.time + '</td><td>' + r.focus + '</td><td>' + r.check + '</td></tr>').join("") +
+        '</tbody></table>' +
+        '<div class="fm-section-title teal">四、指導者進階／退階決策矩陣</div>' +
+        '<table class="fm-table"><thead><tr><th style="width:18%;">決策方向</th><th style="width:28%;">觸發條件（實證依據）</th><th style="width:54%;">標準執行調整順序</th></tr></thead><tbody>' +
+          '<tr><td><strong>🔼 進階升級</strong></td><td>維持標準動作 <strong>≥ 2 週</strong>（FaME）、下肢能靠恢復跨步維持平衡（OTAGO）、自覺「很簡單」</td><td>① 肌力先由 <code>1×10 → 2×10</code>（VIVIFRAIL <code>2×12–15</code>）→ ② 平衡依 5 階減支撐（<code>2H→1H→2F→1F→NS</code>）→ ③ 穩定後加沙袋 0.5–1 kg 或第 6 週重測加水／升 15RM。</td></tr>' +
+          '<tr><td><strong>➡️ 維持觀察</strong></td><td>微喘可說話、微晃（wobbly）、次日僅輕微肌肉痠緊</td><td>維持原劑量與支撐階，強化動作品質與順從度；守住 Stop here 安全線，回診／訪視後再解鎖新動作。</td></tr>' +
+          '<tr><td><strong>🔽 安全退階</strong></td><td>自覺「非常難」、重壓椅背、膝痛或生病中斷後重啟</td><td>① 增加手扶支撐階 → ② 減半組數／卸下沙袋或減水量 → ③ 切換 FaME 坐姿替代版（膝痛者改做 <code>L2</code> 毛巾等長收縮）。</td></tr>' +
+        '</tbody></table>' +
+      '</div>';
+
+      // 第 3 頁起：依帶課順序分章之動作教案卡
+      const renderInstCard = (ex) =>
+        '<div class="fm-ex-card">' +
+          '<h3>' + ex.id + '. ' + ex.name + ' <span style="font-size:10pt;color:#475569;font-weight:600;">(' + ex.en + ')</span></h3>' +
+          '<div class="fm-ex-meta">劑量：' + (state.seated ? ("坐姿替代—" + ex.seated) : ex.dose(state)) + '｜器材：' + ex.equip + '</div>' +
+          '<div class="fm-ex-body">' +
+            '<p><strong>教學口令：</strong>' + ex.cues + '</p>' +
+            '<p><strong>常見錯誤修正：</strong>' + ex.errors + '</p>' +
+            '<p><strong>退階：</strong>' + ex.reg + ' ｜ <strong>進階：</strong>' + ex.prog + '</p>' +
+            '<p><strong>坐姿替代：</strong>' + ex.seated + ' ｜ <strong>安全：</strong>' + ex.safety + '</p>' +
+          '</div>' +
+          (showSrc ? '<div class="fm-cite">文獻出處：' + ex.cite + '</div>' : '') +
+        '</div>';
+
+      plan.stages.forEach((st) => {
+        html += '<div class="fm-domain-head"><span>第 ' + st.step + ' 步｜' + st.title + '</span><span>約 ' + st.min + ' 分鐘</span></div>';
+        st.items.forEach((ex) => { html += renderInstCard(ex); });
+      });
+      if (plan.walkStage) {
+        html += '<div class="fm-domain-head is-walk"><span>另排／非肌力日｜' + plan.walkStage.title + '</span><span>' + plan.walkStage.range + '</span></div>';
+        html += renderInstCard(plan.walkStage.item);
+      }
+
+      // 附錄：9 大警訊 ＋ 6 週訪視與重測追蹤紀錄表
+      html += '<div class="fm-section-title" style="border-left-color:#B91C1C;background:#FEF2F2;color:#B91C1C;">五、9 大運動不耐受立即停止警訊</div>' +
+        '<div class="fm-rule-box" style="border-color:#B91C1C;background:#FEF2F2;margin-bottom:7pt;">①呼吸困難　②胸痛胸悶　③心悸　④頭暈／昏厥　⑤無法舒適交談　⑥極度疲勞　⑦唇甲發紺　⑧噁心　⑨皮膚蒼白濕冷，或持續劇烈關節痛。</div>' +
+        '<div class="fm-section-title teal">六、6 週帶課追蹤與重測紀錄表</div>' +
+        '<table class="fm-6wk-log"><thead><tr><th style="width:11%;">週次</th><th style="width:14%;">日期</th><th style="width:16%;">形式</th><th style="width:27%;">完成率／自覺強度 (RPE)</th><th style="width:32%;">進退階調整・疼痛或跌倒紀錄</th></tr></thead><tbody>' +
+          sixRows.map((r) => '<tr><td><strong>' + r.wk + '</strong></td><td></td><td>☐家訪 ☐門診 ☐電訪</td><td>☐😊 ☐💪 ☐😰</td><td></td></tr>').join("") +
+        '</tbody></table>';
+
       if (showSrc) {
-        html += '<div class="fm-ex-card"><h3>參考文獻</h3><ol style="font-size:9.5pt;line-height:1.45;margin:4pt 0 0;padding-left:16pt;">' +
-          REFERENCES.map((r) => '<li>' + r + '</li>').join("") + '</ol></div>';
+        html += '<div class="fm-section-title">參考文獻</div><ol style="font-size:9.2pt;line-height:1.45;margin:4pt 0 0;padding-left:16pt;">' +
+          REFERENCES.map((r) => '<li>' + r + '</li>').join("") + '</ol>';
       }
 
       host.innerHTML = html;

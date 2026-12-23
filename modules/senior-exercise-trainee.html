@@ -544,6 +544,129 @@
 
     .site-footer { font-size: 0.8rem; color: var(--muted); text-align: center; padding: 14px 10px 4px; }
 
+    /* 摺疊式規則備註框 */
+    .rule-note-details {
+      margin: 12px 0 0;
+      border: 1.5px dashed #C084FC;
+      border-radius: 10px;
+      background: #FAF5FF;
+      padding: 2px 14px;
+    }
+    .rule-note-details[open] { padding-bottom: 12px; }
+    .rule-note-details > summary {
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      list-style: none;
+      padding: 6px 0;
+    }
+    .rule-note-details > summary::-webkit-details-marker { display: none; }
+    .rule-note-details > summary::before {
+      content: "▸";
+      display: inline-block;
+      color: var(--primary);
+      transition: transform 0.15s ease;
+    }
+    .rule-note-details[open] > summary::before { transform: rotate(90deg); }
+    .rule-note-body {
+      border-top: 1px dashed #D8B4FE;
+      padding-top: 9px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .rule-note-body ul { margin: 4px 0 4px; padding-left: 20px; }
+    .rule-note-body li { margin-bottom: 4px; }
+
+    /* 單次訓練順序與時間安排條 */
+    .flow-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 8px 0 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1.5px solid #D8B4FE;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .order-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .order-step {
+      border: 1.5px solid #CBD5E1;
+      border-top: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 11px;
+      background: #FFFFFF;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .order-step.is-walk { border-top-color: var(--lifestyle); background: var(--lifestyle-soft); }
+    .order-step strong { display: block; font-size: 0.88rem; color: var(--primary-dark); margin-bottom: 2px; }
+    .order-step.is-walk strong { color: var(--lifestyle); }
+    .order-min {
+      display: inline-block;
+      margin-bottom: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #EDE9FE;
+      color: var(--primary-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .order-step.is-walk .order-min { background: #CCFBF1; color: var(--lifestyle); }
+    .exec-rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin: 8px 0 4px;
+    }
+    .exec-rule-item {
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid var(--lifestyle);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #F8FAFC;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .exec-rule-item strong { display: block; color: var(--lifestyle); font-size: 0.84rem; margin-bottom: 2px; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+    }
+    table.data-table th, table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.48;
+    }
+    table.data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+    table.data-table tr:last-child td { border-bottom: 0; }
+    @media screen and (max-width: 860px) {
+      .table-wrap table.data-table { min-width: 520px; }
+    }
+
     /* =========================================================
        視圖二：預設 2 頁 A4 個人處方與 7 天打卡單 (.print-sheet)
        相容 print-hub.html 批次擷取
@@ -618,13 +741,72 @@
     .ps-log-table th, .ps-log-table td { border: 1pt solid #374151; padding: 4pt 5pt; text-align: center; height: 30pt; }
     .ps-log-table th { background: var(--primary-soft); font-weight: 700; height: 22pt; }
     .ps-footer { font-size: 9.5pt; color: #374151; margin-top: 5pt; }
+    .ps-flow-bar {
+      background: #F5F3FF;
+      border: 1pt solid #6B21A8;
+      border-radius: 5pt;
+      padding: 4.5pt 7pt;
+      font-size: 10pt;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.4;
+      margin-bottom: 4pt;
+    }
+    .ps-exec-line { font-size: 9.8pt; color: #1F2937; line-height: 1.38; margin: 0; }
+    .ps-6wk-note { font-size: 9.8pt; line-height: 1.42; margin: 0; padding-left: 15pt; }
+    .ps-6wk-note li { margin-bottom: 2pt; }
+    .ps-order-tag {
+      display: inline-block;
+      font-size: 8.5pt;
+      font-weight: 800;
+      border: 0.75pt solid #4C1D95;
+      color: #4C1D95;
+      border-radius: 3pt;
+      padding: 0 3.5pt;
+      margin-right: 4pt;
+    }
 
     /* =========================================================
        視圖三：完整動作圖文手冊列印 (.full-manual-print)
        ========================================================= */
     .full-manual-print { display: none; }
-    .fm-cover { border-bottom: 2.5pt solid var(--primary); padding-bottom: 8pt; margin-bottom: 11pt; }
+    .fm-page-break { break-after: page; page-break-after: always; }
+    .fm-cover { border-bottom: 2.5pt solid var(--primary); padding-bottom: 8pt; margin-bottom: 10pt; }
     .fm-cover h1 { margin: 0 0 4pt; font-size: 20pt; color: var(--primary-dark); }
+    .fm-section-title {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-left: 4pt solid var(--primary);
+      padding: 3pt 8pt;
+      background: var(--primary-soft);
+      margin: 10pt 0 6pt;
+    }
+    .fm-section-title.teal { color: var(--lifestyle); border-left-color: var(--lifestyle); background: var(--lifestyle-soft); }
+    .fm-domain-head {
+      font-size: 13pt;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--primary-dark);
+      padding: 4.5pt 9pt;
+      border-radius: 5pt;
+      margin: 10pt 0 6pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .fm-domain-head.is-walk { background: var(--lifestyle); }
+    .fm-table { width: 100%; border-collapse: collapse; font-size: 9.8pt; margin-bottom: 8pt; }
+    .fm-table th, .fm-table td { border: 0.9pt solid #374151; padding: 4pt 5.5pt; text-align: left; vertical-align: top; line-height: 1.38; }
+    .fm-table th { background: var(--primary-soft); color: #111827; font-weight: 800; }
+    .fm-rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; margin-bottom: 8pt; }
+    .fm-rule-box { border: 1pt solid #64748B; border-radius: 5pt; padding: 6pt 8pt; font-size: 10pt; line-height: 1.42; break-inside: avoid; }
+    .fm-rule-box strong { display: block; color: var(--primary-dark); margin-bottom: 2pt; }
+    .fm-6wk-log { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 6pt; }
+    .fm-6wk-log th, .fm-6wk-log td { border: 0.9pt solid #374151; padding: 5pt 3pt; text-align: center; height: 26pt; }
+    .fm-6wk-log th { background: var(--primary-soft); font-weight: 800; height: 22pt; }
     .fm-card {
       border: 1.2pt solid #374151;
       border-radius: 7pt;
@@ -837,6 +1019,32 @@
 
         <!-- 居家器材清單 -->
         <div id="equipSummary" class="callout-ok" style="display:none;margin-top:10px;"></div>
+
+        <!-- 單次訓練順序、執行方式與時間安排 -->
+        <h3 style="margin:18px 0 6px;font-size:1.04rem;color:var(--primary-dark);">⏱️ 每次運動順序、執行方式與時間安排</h3>
+        <div id="sessionFlowHost">
+          <div class="info-card" style="text-align:center;color:var(--muted);">選定課程後，這裡會自動算出每次的訓練順序、各段分鐘數與總耗時。</div>
+        </div>
+        <div class="source-cite">[1][2] VIVIFRAIL（伸展安排在肌力／心肺之後、組間休 1 分、30RM 水瓶測試）；[3][4] OTAGO 2024（舉 2–3s／放 4–5s、步行另排或拆 3×10 分）；[6] FaME HEP（上 3s・停 2–3s・下 5s、微晃原則）。</div>
+
+        <!-- 6 週完整運動課表 -->
+        <h3 style="margin:18px 0 6px;font-size:1.04rem;color:var(--lifestyle);">📆 我的 6 週完整運動課表與進退階時程</h3>
+        <div id="sixWeekHost">
+          <div class="info-card" style="text-align:center;color:var(--muted);">選定課程後，這裡會自動產生第 1–6 週（或第 7–12 週）逐週課表與進退階檢核點。</div>
+        </div>
+
+        <!-- 摺疊備註：課表安排原則（白話版） -->
+        <details class="rule-note-details">
+          <summary>ℹ️ 備註：系統如何為您安排這份個人化課表？（點此展開）</summary>
+          <div class="rule-note-body">
+            <ul>
+              <li><strong>安全第一、自動過濾：</strong>若您勾選有胸痛、昏厥或近期骨折等安全疑慮，會請您先詢問醫師；若有骨質疏鬆或嚴重關節炎不適合跪趴地板，系統會自動避開地板動作並改配安全的仰躺收腹與推牆。</li>
+              <li><strong>保守起點、加強防跌：</strong>有多項評估結果時，系統一律挑「較溫和、較安全」的那一級當作起點；若過去一年曾跌倒或平衡偏弱，會自動幫您加強每週的平衡與肌力天數。</li>
+              <li><strong>精選 30–45 分鐘不堆疊：</strong>依照您選的訓練目的（例如先找回力氣、在家簡單防跌、護骨挺背或全身兼顧），固定先做 4 項暖身，再挑選最適合該程度的肌力、平衡與伸展動作。</li>
+              <li><strong>指導者客製優先：</strong>如果您是透過醫師／老師給的專屬連結打開本頁，系統會直接載入老師為您微調後的專屬動作與支撐方式。</li>
+            </ul>
+          </div>
+        </details>
       </article>
 
       <!-- ③ 動作圖文教學（含 SVG 與退進階） -->
@@ -991,7 +1199,16 @@
 
       <div class="ps-block">
         <div class="ps-block-title">
-          <span>一、本次專屬動作清單（每次約 30–45 分鐘）</span>
+          <span>一、每次訓練順序、時間與執行 4 要訣</span>
+          <span class="ps-block-sub" id="psTimeSub">依能力動態估算</span>
+        </div>
+        <div class="ps-flow-bar" id="psFlowBar">尚未設定課程：建議順序為 ①暖身 5 分 → ②肌力 15 分 → ③平衡 10 分 → ④伸展 5 分（合計約 35 分）</div>
+        <p class="ps-exec-line"><strong>執行 4 要訣：</strong>①<strong>節奏</strong>：慢上 2–3 秒、停 2 秒、慢放 4–5 秒　②<strong>呼吸</strong>：出力吐氣輕數 1,2,3 絕不憋氣　③<strong>休息</strong>：組間休 1 分鐘　④<strong>測重</strong>：水瓶調至「有點費力」做 30 下，沙袋 1–2 kg 起步。</p>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>二、本次專屬動作清單（已依執行順序排列）</span>
           <span class="ps-block-sub" id="psExCount">共 0 項</span>
         </div>
         <ul class="ps-list" id="psExList">
@@ -1001,7 +1218,7 @@
 
       <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
         <div class="ps-block-title">
-          <span>二、★ 我優先要養成的居家運動習慣</span>
+          <span>三、★ 我優先要養成的居家運動習慣</span>
           <span class="ps-block-sub" id="psHabitSummary">請勾選優先項目</span>
         </div>
         <div class="ps-s-grid">
@@ -1021,8 +1238,20 @@
         <span class="ps-page-num">第 2 頁／共 2 頁</span>
       </div>
 
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>四、一週排程・6 週進度與進退階速查</span>
+          <span class="ps-block-sub" id="ps6WkSub">第 1–6 週</span>
+        </div>
+        <ul class="ps-6wk-note" id="psSixWeekSummary">
+          <li><strong>一週安排：</strong>週一三五阻力平衡＋週二四步行（可拆 3×10 分）；肌力做一天休一天。</li>
+          <li><strong>6 週進度：</strong><strong>W1–2</strong> 熟悉姿勢測重 → <strong>W3–4</strong> 滿 2 週減手扶或加量（1×10→2×10） → <strong>W5–6</strong> 穩固並第 6 週重測加水／沙袋。</li>
+          <li><strong>進退階口訣：</strong>太吃力立即「<strong>加一隻手扶 → 減重減組 → 換坐姿</strong>」；很輕鬆且穩練滿 2 週一次只調一項；守住 Stop here 安全線。</li>
+        </ul>
+      </div>
+
       <div class="ps-block" style="border:1.5pt solid #B91C1C;background:#FEF2F2;">
-        <div class="ps-block-title" style="color:#B91C1C;"><span>三、立即停止運動警訊（有任 1 項請停下並就醫）</span></div>
+        <div class="ps-block-title" style="color:#B91C1C;"><span>五、立即停止運動警訊（有任 1 項請停下並就醫）</span></div>
         <ul class="ps-list">
           <li><strong>停止紅旗：</strong>呼吸困難、胸痛胸悶、心悸、頭暈／快暈倒、喘到無法說話、極度疲勞、唇甲發紫、噁心、臉色蒼白冒冷汗，或關節尖銳疼痛。</li>
           <li><strong>步行安全：</strong>前後原地踏步 2 分鐘暖身收操；穿防滑鞋、目視前方、不邊走邊提重物聊天；戶外帶水與手機。</li>
@@ -1031,7 +1260,7 @@
 
       <div class="ps-block" style="margin-bottom:0;">
         <div class="ps-block-title">
-          <span>四、7 天運動與步行打卡表（回診請攜回）</span>
+          <span>六、7 天運動與步行打卡表（回診請攜回）</span>
           <span class="ps-block-sub">每格勾選感覺：😊輕鬆／💪有點難／😰太難</span>
         </div>
         <table class="ps-log-table">
@@ -1090,151 +1319,267 @@
       "NS": "不扶（旁備穩固椅）"
     };
 
-    /* 純 SVG 姿勢與安全圖示（零外部圖片） */
+    /* 純 SVG 姿勢與安全圖示：46 個動作一對一專屬示意（零外部圖片） */
     function renderExerciseSvg(key) {
-      const s = "#4C1D95", t = "#1F7A6E", g = "#64748B", a = "#EDE9FE";
+      const s = "#4C1D95", t = "#1F7A6E", g = "#64748B", a = "#EDE9FE", softT = "#CCFBF1", red = "#B91C1C";
       const wrap = (inner) => '<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="動作示意圖">' +
-        '<line x1="8" y1="90" x2="112" y2="90" stroke="#94A3B8" stroke-width="2"/>' + inner + '</svg>';
+        '<line x1="6" y1="90" x2="114" y2="90" stroke="#94A3B8" stroke-width="2"/>' + inner + '</svg>';
+      const wrapNoFloor = (inner) => '<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="動作示意圖">' + inner + '</svg>';
       switch (key) {
+        /* 1. W1 深呼吸 */
         case "breathe":
-          return wrap('<circle cx="55" cy="24" r="9" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><line x1="55" y1="33" x2="55" y2="62" stroke="' + s + '" stroke-width="4" stroke-linecap="round"/><line x1="55" y1="62" x2="46" y2="89" stroke="' + s + '" stroke-width="3.5"/><line x1="55" y1="62" x2="64" y2="89" stroke="' + s + '" stroke-width="3.5"/><path d="M74 30 Q86 24 88 18" fill="none" stroke="' + t + '" stroke-width="2.5" marker-end=""/><path d="M74 38 Q90 36 94 30" fill="none" stroke="' + t + '" stroke-width="2.5"/>');
-        case "neck":
-          return wrap('<rect x="30" y="54" width="34" height="6" rx="2" fill="' + g + '"/><line x1="34" y1="60" x2="34" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="60" y1="60" x2="60" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="48" cy="26" r="10" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><line x1="48" y1="36" x2="48" y2="54" stroke="' + s + '" stroke-width="4"/><path d="M30 22 A22 10 0 0 1 66 22" fill="none" stroke="' + t + '" stroke-width="2.5"/>');
+          return wrap('<circle cx="52" cy="22" r="9" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="52" y1="31" x2="52" y2="62" stroke="' + s + '" stroke-width="4" stroke-linecap="round"/><path d="M52 38 L42 48 L50 50" fill="none" stroke="' + s + '" stroke-width="2.8" stroke-linejoin="round"/><path d="M52 38 L62 48 L54 50" fill="none" stroke="' + s + '" stroke-width="2.8" stroke-linejoin="round"/><line x1="48" y1="62" x2="43" y2="89" stroke="' + s + '" stroke-width="3.5"/><line x1="56" y1="62" x2="61" y2="89" stroke="' + s + '" stroke-width="3.5"/><path d="M72 22 C82 18 90 22 94 16" fill="none" stroke="' + t + '" stroke-width="2.2"/><path d="M72 30 C84 30 92 28 98 34" fill="none" stroke="' + t + '" stroke-width="2.2"/><text x="74" y="14" font-size="8.5" font-weight="700" fill="' + t + '">吸/吐</text>');
+        /* 2. W2 原地踏步與擺臂 */
+        case "march":
+          return wrap('<circle cx="52" cy="18" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="52" y1="26" x2="52" y2="55" stroke="' + s + '" stroke-width="4"/><path d="M52 33 L36 42 L34 30" fill="none" stroke="' + s + '" stroke-width="3" stroke-linecap="round"/><path d="M52 33 L68 42 L74 52" fill="none" stroke="' + s + '" stroke-width="3" stroke-linecap="round"/><line x1="52" y1="55" x2="46" y2="89" stroke="' + s + '" stroke-width="3.5"/><path d="M52 55 L74 58 L70 76" fill="none" stroke="' + t + '" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 72 L84 52 M80 57 L84 51 L88 57" fill="none" stroke="' + t + '" stroke-width="2.2"/><path d="M26 30 Q26 42 32 48" fill="none" stroke="' + t + '" stroke-width="1.8" stroke-dasharray="3,2"/>');
+        /* 3. W3 坐姿轉頭與收下巴 */
+        case "neck_turn":
+          return wrap('<rect x="34" y="64" width="38" height="6" rx="2" fill="' + g + '"/><line x1="37" y1="70" x2="37" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="69" y1="70" x2="69" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="53" cy="28" r="11" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><path d="M48 28 L49 28 M57 28 L58 28" stroke="' + s + '" stroke-width="2.5" stroke-linecap="round"/><line x1="53" y1="39" x2="53" y2="64" stroke="' + s + '" stroke-width="4.5"/><path d="M30 28 C34 15 44 13 48 13" fill="none" stroke="' + t + '" stroke-width="2.3"/><path d="M32 23 L29 29 L35 28" fill="none" stroke="' + t + '" stroke-width="2"/><path d="M76 28 C72 15 62 13 58 13" fill="none" stroke="' + t + '" stroke-width="2.3"/><path d="M74 23 L77 29 L71 28" fill="none" stroke="' + t + '" stroke-width="2"/><path d="M84 40 L68 40 M73 36 L67 40 L73 44" fill="none" stroke="' + red + '" stroke-width="2"/><text x="72" y="51" font-size="8" font-weight="700" fill="' + red + '">收下巴</text>');
+        /* 4. W4 轉腰與肩踝暖身 */
+        case "trunk_mob":
+          return wrap('<rect x="36" y="56" width="36" height="5" rx="2" fill="' + g + '"/><line x1="39" y1="61" x2="39" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="69" y1="61" x2="69" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="54" cy="22" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="54" y1="30" x2="54" y2="56" stroke="' + s + '" stroke-width="4"/><path d="M40 36 L68 36" stroke="' + s + '" stroke-width="3.5" stroke-linecap="round"/><path d="M31 32 A7 7 0 1 1 31 40" fill="none" stroke="' + t + '" stroke-width="2"/><path d="M77 32 A7 7 0 1 0 77 40" fill="none" stroke="' + t + '" stroke-width="2"/><path d="M36 48 Q54 54 72 48" fill="none" stroke="' + red + '" stroke-width="2.2"/><path d="M68 45 L73 48 L69 52" fill="none" stroke="' + red + '" stroke-width="2"/><path d="M46 56 L46 84 L38 86" fill="none" stroke="' + s + '" stroke-width="3"/><path d="M62 56 L62 84 L72 80" fill="none" stroke="' + s + '" stroke-width="3"/><path d="M74 87 A9 9 0 0 0 74 75" fill="none" stroke="' + t + '" stroke-width="2"/>');
+        /* 5. L1 坐姿踢小腿 */
         case "seated_kick":
-          return wrap('<rect x="26" y="54" width="32" height="6" fill="' + g + '"/><line x1="28" y1="30" x2="28" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="55" y1="60" x2="55" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="40" cy="24" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><path d="M40 32 L40 53 L64 53 L88 46" fill="none" stroke="' + s + '" stroke-width="4" stroke-linecap="round"/><rect x="80" y="42" width="10" height="8" rx="2" fill="' + t + '"/><path d="M84 68 L90 54" stroke="' + t + '" stroke-width="2.2" stroke-dasharray="3,2"/>');
+          return wrap('<rect x="20" y="54" width="32" height="5" fill="' + g + '"/><line x1="22" y1="28" x2="22" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="49" y1="59" x2="49" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="34" cy="22" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><path d="M34 30 L34 52 L60 52 L88 46" fill="none" stroke="' + s + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="80" y="42" width="11" height="8" rx="2" fill="' + t + '"/><path d="M78 78 A28 28 0 0 0 92 54" fill="none" stroke="' + t + '" stroke-width="2.2" stroke-dasharray="3,2"/><path d="M88 58 L92 52 L95 59" fill="none" stroke="' + t + '" stroke-width="2"/>');
+        /* 6. L2 膝下墊毛巾輕壓 */
+        case "knee_brace":
+          return wrap('<rect x="18" y="54" width="34" height="5" fill="' + g + '"/><line x1="20" y1="30" x2="20" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="49" y1="59" x2="49" y2="90" stroke="' + g + '" stroke-width="3"/><rect x="52" y="58" width="46" height="6" rx="2" fill="#E2E8F0" stroke="' + g + '" stroke-width="1.5"/><circle cx="62" cy="54" r="6" fill="' + softT + '" stroke="' + t + '" stroke-width="2.2"/><circle cx="32" cy="24" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><path d="M32 32 L32 52 L62 49 L92 54 L94 45" fill="none" stroke="' + s + '" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 32 L62 44 M58 40 L62 45 L66 40" fill="none" stroke="' + red + '" stroke-width="2.2"/><text x="53" y="29" font-size="8" font-weight="700" fill="' + red + '">下壓</text>');
+        /* 7. L3 扶椅勾小腿（腿後彎曲向臀） */
+        case "hamstring_curl":
+          return wrap('<rect x="20" y="45" width="20" height="4" fill="' + g + '"/><line x1="22" y1="45" x2="22" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="52" cy="19" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="52" y1="27" x2="52" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="52" y1="36" x2="31" y2="45" stroke="' + s + '" stroke-width="3"/><line x1="52" y1="56" x2="52" y2="89" stroke="' + s + '" stroke-width="3.6"/><path d="M56 56 L58 72 L78 60" fill="none" stroke="' + t + '" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="74" y="57" width="9" height="7" rx="2" fill="' + t + '"/><path d="M74 84 A22 22 0 0 0 84 64" fill="none" stroke="' + t + '" stroke-width="2.2" stroke-dasharray="3,2"/><path d="M80 68 L84 62 L87 69" fill="none" stroke="' + t + '" stroke-width="2"/>');
+        /* 8. L4 扶椅側抬腿（正面視角往旁平抬） */
+        case "side_hip":
+          return wrap('<rect x="14" y="46" width="22" height="4" fill="' + g + '"/><line x1="16" y1="46" x2="16" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="56" cy="20" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="56" y1="28" x2="56" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="48" y1="36" x2="66" y2="36" stroke="' + s + '" stroke-width="3"/><line x1="48" y1="36" x2="30" y2="46" stroke="' + s + '" stroke-width="2.8"/><line x1="66" y1="36" x2="72" y2="48" stroke="' + s + '" stroke-width="2.8"/><line x1="52" y1="56" x2="52" y2="89" stroke="' + s + '" stroke-width="3.6"/><line x1="60" y1="56" x2="88" y2="74" stroke="' + t + '" stroke-width="3.8" stroke-linecap="round"/><rect x="82" y="69" width="9" height="7" rx="2" fill="' + t + '"/><path d="M78 86 A26 26 0 0 0 94 64" fill="none" stroke="' + t + '" stroke-width="2.2" stroke-dasharray="3,2"/><path d="M90 68 L94 62 L97 69" fill="none" stroke="' + t + '" stroke-width="2"/>');
+        /* 9. L5 扶椅墊腳尖（腳跟離地抬高） */
+        case "calf_raise":
+          return wrap('<rect x="18" y="44" width="22" height="4" fill="' + g + '"/><line x1="20" y1="44" x2="20" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="56" cy="15" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="56" y1="23" x2="56" y2="52" stroke="' + s + '" stroke-width="4"/><line x1="56" y1="33" x2="34" y2="44" stroke="' + s + '" stroke-width="3"/><line x1="56" y1="52" x2="58" y2="76" stroke="' + s + '" stroke-width="3.8"/><path d="M58 76 L67 89 L73 89" fill="none" stroke="' + t + '" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 86 L46 72 M42 76 L46 71 L50 76" fill="none" stroke="' + red + '" stroke-width="2.2"/><text x="74" y="84" font-size="8" font-weight="700" fill="' + t + '">墊腳跟</text>');
+        /* 10. L6 扶椅翹腳尖（腳跟貼地、腳尖上勾） */
+        case "toe_raise":
+          return wrap('<rect x="18" y="44" width="22" height="4" fill="' + g + '"/><line x1="20" y1="44" x2="20" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="56" cy="18" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="56" y1="26" x2="56" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="56" y1="36" x2="34" y2="44" stroke="' + s + '" stroke-width="3"/><line x1="56" y1="56" x2="56" y2="88" stroke="' + s + '" stroke-width="3.8"/><line x1="56" y1="88" x2="72" y2="78" stroke="' + t + '" stroke-width="3.8" stroke-linecap="round"/><path d="M78 86 L78 71 M74 75 L78 70 L82 75" fill="none" stroke="' + red + '" stroke-width="2.2"/><text x="84" y="79" font-size="8" font-weight="700" fill="' + t + '">翹腳尖</text>');
+        /* 11. L7 椅子坐站練習 */
         case "sit_stand":
-          return wrap('<rect x="18" y="56" width="30" height="5" fill="' + g + '"/><line x1="20" y1="34" x2="20" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="46" y1="61" x2="46" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="62" cy="20" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><path d="M62 28 L56 54 L66 72 L60 89" fill="none" stroke="' + s + '" stroke-width="4" stroke-linecap="round"/><path d="M78 46 L78 24 M72 30 L78 22 L84 30" fill="none" stroke="' + t + '" stroke-width="2.5"/>');
-        case "stand_leg":
-          return wrap('<rect x="20" y="46" width="18" height="4" fill="' + g + '"/><line x1="22" y1="46" x2="22" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="56" cy="22" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><line x1="56" y1="30" x2="56" y2="58" stroke="' + s + '" stroke-width="4"/><line x1="56" y1="40" x2="34" y2="46" stroke="' + s + '" stroke-width="3"/><line x1="56" y1="58" x2="52" y2="89" stroke="' + s + '" stroke-width="3.5"/><line x1="56" y1="58" x2="80" y2="82" stroke="' + t + '" stroke-width="3.5" stroke-linecap="round"/><path d="M76 68 Q88 70 88 80" fill="none" stroke="' + t + '" stroke-width="2"/>');
-        case "calf":
-          return wrap('<rect x="22" y="46" width="22" height="4" fill="' + g + '"/><line x1="24" y1="46" x2="24" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="62" cy="18" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><line x1="62" y1="26" x2="62" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="62" y1="36" x2="38" y2="46" stroke="' + s + '" stroke-width="3"/><line x1="62" y1="56" x2="58" y2="82" stroke="' + s + '" stroke-width="3.5"/><line x1="58" y1="82" x2="68" y2="89" stroke="' + t + '" stroke-width="3.5"/><path d="M84 44 L84 26 M79 31 L84 24 L89 31" fill="none" stroke="' + t + '" stroke-width="2.5"/>');
-        case "upper_band":
-          return wrap('<rect x="44" y="58" width="32" height="5" fill="' + g + '"/><line x1="47" y1="63" x2="47" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="73" y1="63" x2="73" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="60" cy="24" r="9" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><line x1="60" y1="33" x2="60" y2="58" stroke="' + s + '" stroke-width="4"/><line x1="30" y1="43" x2="90" y2="43" stroke="' + t + '" stroke-width="3.5"/><line x1="60" y1="38" x2="32" y2="43" stroke="' + s + '" stroke-width="3"/><line x1="60" y1="38" x2="88" y2="43" stroke="' + s + '" stroke-width="3"/>');
-        case "bottle":
-          return wrap('<circle cx="60" cy="22" r="9" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><line x1="60" y1="31" x2="60" y2="62" stroke="' + s + '" stroke-width="4"/><path d="M60 36 L40 48 L36 32" fill="none" stroke="' + s + '" stroke-width="3"/><path d="M60 36 L80 48 L84 32" fill="none" stroke="' + s + '" stroke-width="3"/><rect x="31" y="22" width="10" height="14" rx="2" fill="' + t + '"/><rect x="79" y="22" width="10" height="14" rx="2" fill="' + t + '"/><line x1="54" y1="62" x2="50" y2="89" stroke="' + s + '" stroke-width="3.5"/><line x1="66" y1="62" x2="70" y2="89" stroke="' + s + '" stroke-width="3.5"/>');
-        case "balance_stand":
-          return wrap('<rect x="18" y="46" width="22" height="4" fill="' + g + '"/><line x1="20" y1="46" x2="20" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="60" cy="20" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><line x1="60" y1="28" x2="60" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="60" y1="38" x2="36" y2="46" stroke="' + s + '" stroke-width="3"/><line x1="60" y1="56" x2="60" y2="89" stroke="' + s + '" stroke-width="3.5"/><path d="M60 56 L78 68 L68 78" fill="none" stroke="' + t + '" stroke-width="3.5" stroke-linecap="round"/>');
-        case "balance_walk":
-          return wrap('<line x1="16" y1="44" x2="104" y2="44" stroke="' + g + '" stroke-width="3" stroke-dasharray="5,3"/><circle cx="48" cy="22" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><line x1="48" y1="30" x2="48" y2="58" stroke="' + s + '" stroke-width="3.5"/><line x1="48" y1="58" x2="38" y2="89" stroke="' + s + '" stroke-width="3.5"/><line x1="48" y1="58" x2="60" y2="89" stroke="' + t + '" stroke-width="3.5"/><path d="M68 78 L92 78 M86 72 L94 78 L86 84" fill="none" stroke="' + t + '" stroke-width="2.5"/>');
-        case "lunge":
-          return wrap('<circle cx="52" cy="20" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><line x1="52" y1="28" x2="52" y2="56" stroke="' + s + '" stroke-width="4"/><path d="M52 56 L76 66 L76 89" fill="none" stroke="' + t + '" stroke-width="3.5" stroke-linecap="round"/><path d="M52 56 L30 74 L26 89" fill="none" stroke="' + s + '" stroke-width="3.5" stroke-linecap="round"/><path d="M84 36 Q96 42 94 54" fill="none" stroke="' + t + '" stroke-width="2"/>');
-        case "floor":
-          return wrap('<rect x="16" y="48" width="24" height="5" fill="' + g + '"/><line x1="18" y1="30" x2="18" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="38" y1="53" x2="38" y2="90" stroke="' + g + '" stroke-width="3"/><rect x="44" y="83" width="60" height="6" rx="3" fill="' + a + '" stroke="' + t + '" stroke-width="1.5"/><circle cx="62" cy="56" r="7" fill="' + a + '" stroke="' + s + '" stroke-width="2.2"/><path d="M62 63 L52 72 L40 53" fill="none" stroke="' + s + '" stroke-width="3"/><path d="M56 72 L68 83 L84 83" fill="none" stroke="' + s + '" stroke-width="3.5"/>');
-        case "walk":
-          return wrap('<circle cx="48" cy="20" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><line x1="48" y1="28" x2="52" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="50" y1="36" x2="36" y2="48" stroke="' + s + '" stroke-width="3"/><line x1="50" y1="36" x2="66" y2="44" stroke="' + s + '" stroke-width="3"/><line x1="52" y1="56" x2="38" y2="88" stroke="' + s + '" stroke-width="3.5"/><line x1="52" y1="56" x2="68" y2="88" stroke="' + t + '" stroke-width="3.5"/><path d="M76 58 L98 58 M92 52 L100 58 L92 64" fill="none" stroke="' + t + '" stroke-width="2.5"/>');
-        default: // stretch
-          return wrap('<circle cx="60" cy="28" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><line x1="60" y1="36" x2="60" y2="66" stroke="' + s + '" stroke-width="4"/><path d="M60 40 L46 18 L60 10 L74 18 L60 40" fill="none" stroke="' + t + '" stroke-width="3" stroke-linejoin="round"/><line x1="54" y1="66" x2="50" y2="89" stroke="' + s + '" stroke-width="3.5"/><line x1="66" y1="66" x2="70" y2="89" stroke="' + s + '" stroke-width="3.5"/>');
+          return wrap('<rect x="16" y="56" width="28" height="5" fill="' + g + '"/><line x1="18" y1="34" x2="18" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="42" y1="61" x2="42" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="62" cy="18" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><path d="M62 26 L54 54 L66 72 L60 89" fill="none" stroke="' + s + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="58" y1="36" x2="74" y2="42" stroke="' + s + '" stroke-width="3" stroke-linecap="round"/><path d="M84 62 L84 26 M78 33 L84 24 L90 33" fill="none" stroke="' + t + '" stroke-width="2.6"/><text x="78" y="75" font-size="8" font-weight="700" fill="' + t + '">起/坐</text>');
+        /* 12. L8 扶桌微蹲（前有穩桌＋雙手扶桌＋後有備椅） */
+        case "table_squat":
+          return wrap('<rect x="10" y="58" width="26" height="5" fill="' + g + '"/><line x1="12" y1="38" x2="12" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="34" y1="63" x2="34" y2="90" stroke="' + g + '" stroke-width="3"/><rect x="78" y="44" width="32" height="5" rx="1" fill="#475569"/><line x1="84" y1="49" x2="84" y2="90" stroke="#475569" stroke-width="3"/><line x1="106" y1="49" x2="106" y2="90" stroke="#475569" stroke-width="3"/><circle cx="56" cy="24" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><path d="M56 32 L49 54 L60 72 L56 89" fill="none" stroke="' + s + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="53" y1="38" x2="82" y2="44" stroke="' + t + '" stroke-width="3.2" stroke-linecap="round"/><path d="M68 74 L68 58 M64 63 L68 57 L72 63 M68 74 L64 69 M68 74 L72 69" fill="none" stroke="' + t + '" stroke-width="1.8"/><text x="82" y="39" font-size="7.5" font-weight="700" fill="#475569">穩桌</text><text x="14" y="54" font-size="7" font-weight="700" fill="' + g + '">椅</text>');
+        /* 13. L9 槓鈴深蹲（雙肩後方扛槓鈴＋槓片） */
+        case "barbell_squat":
+          return wrap('<line x1="20" y1="29" x2="100" y2="29" stroke="#1E293B" stroke-width="3.5"/><rect x="18" y="19" width="7" height="20" rx="2" fill="' + t + '"/><rect x="95" y="19" width="7" height="20" rx="2" fill="' + t + '"/><circle cx="60" cy="18" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="60" y1="26" x2="60" y2="54" stroke="' + s + '" stroke-width="4.2"/><path d="M60 32 L38 35 L36 29" fill="none" stroke="' + s + '" stroke-width="2.8"/><path d="M60 32 L82 35 L84 29" fill="none" stroke="' + s + '" stroke-width="2.8"/><path d="M60 54 L44 68 L48 89" fill="none" stroke="' + s + '" stroke-width="3.8" stroke-linecap="round"/><path d="M60 54 L76 68 L72 89" fill="none" stroke="' + s + '" stroke-width="3.8" stroke-linecap="round"/><path d="M106 50 L106 70 M102 65 L106 71 L110 65" fill="none" stroke="' + t + '" stroke-width="2"/>');
+        /* 14. L10 槓鈴弓箭步（肩扛槓鈴＋前後分腿蹲） */
+        case "barbell_lunge":
+          return wrap('<line x1="26" y1="28" x2="88" y2="28" stroke="#1E293B" stroke-width="3.2"/><circle cx="26" cy="28" r="6" fill="' + t + '"/><circle cx="88" cy="28" r="6" fill="' + t + '"/><circle cx="57" cy="17" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="57" y1="25" x2="57" y2="53" stroke="' + s + '" stroke-width="4.2"/><path d="M57 53 L80 62 L80 89" fill="none" stroke="' + t + '" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 53 L36 74 L24 88" fill="none" stroke="' + s + '" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>');
+        /* 15. U1 擠壓握力球 */
+        case "squeeze_ball":
+          return wrapNoFloor('<rect x="30" y="60" width="40" height="5" fill="' + g + '"/><circle cx="50" cy="24" r="9" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="50" y1="33" x2="50" y2="60" stroke="' + s + '" stroke-width="4"/><path d="M50 40 L74 44" stroke="' + s + '" stroke-width="3.5" stroke-linecap="round"/><circle cx="82" cy="44" r="10" fill="' + t + '" stroke="#115E59" stroke-width="2"/><path d="M68 30 L74 36 M96 30 L90 36 M68 58 L74 52 M96 58 L90 52" stroke="' + red + '" stroke-width="2.2" stroke-linecap="round"/><text x="72" y="76" font-size="8.5" font-weight="700" fill="' + t + '">握力球</text>');
+        /* 16. U2 坐姿舉水瓶 */
+        case "bottle_curl":
+          return wrap('<circle cx="60" cy="22" r="9" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="60" y1="31" x2="60" y2="62" stroke="' + s + '" stroke-width="4"/><path d="M60 36 L40 48 L36 36" fill="none" stroke="' + s + '" stroke-width="3"/><path d="M60 36 L80 48 L84 36" fill="none" stroke="' + s + '" stroke-width="3"/><rect x="31" y="23" width="10" height="14" rx="2" fill="#0284C7"/><rect x="34" y="19" width="4" height="4" fill="#0369A1"/><rect x="79" y="23" width="10" height="14" rx="2" fill="#0284C7"/><rect x="82" y="19" width="4" height="4" fill="#0369A1"/><line x1="54" y1="62" x2="50" y2="89" stroke="' + s + '" stroke-width="3.5"/><line x1="66" y1="62" x2="70" y2="89" stroke="' + s + '" stroke-width="3.5"/><path d="M22 44 L22 24 M18 29 L22 23 L26 29" fill="none" stroke="' + t + '" stroke-width="2"/>');
+        /* 17. U3 雙手扭毛巾 */
+        case "wring_towel":
+          return wrapNoFloor('<rect x="26" y="42" width="68" height="12" rx="6" fill="' + softT + '" stroke="' + t + '" stroke-width="2.2"/><path d="M40 42 L48 54 M54 42 L62 54 M68 42 L76 54" stroke="' + t + '" stroke-width="2"/><circle cx="34" cy="48" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><circle cx="86" cy="48" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.5"/><path d="M24 34 A14 14 0 0 1 42 28" fill="none" stroke="' + red + '" stroke-width="2.2"/><path d="M38 25 L43 28 L39 32" fill="none" stroke="' + red + '" stroke-width="2"/><path d="M96 62 A14 14 0 0 1 78 68" fill="none" stroke="' + red + '" stroke-width="2.2"/><path d="M82 71 L77 68 L81 64" fill="none" stroke="' + red + '" stroke-width="2"/><text x="42" y="80" font-size="8.5" font-weight="700" fill="' + s + '">反向扭毛巾</text>');
+        /* 18. U4 彈力帶拉開上背 */
+        case "band_back":
+          return wrap('<rect x="42" y="58" width="36" height="5" fill="' + g + '"/><line x1="45" y1="63" x2="45" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="75" y1="63" x2="75" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="60" cy="22" r="9" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="60" y1="31" x2="60" y2="58" stroke="' + s + '" stroke-width="4"/><line x1="28" y1="43" x2="92" y2="43" stroke="' + t + '" stroke-width="3.5"/><line x1="60" y1="38" x2="30" y2="43" stroke="' + s + '" stroke-width="3"/><line x1="60" y1="38" x2="90" y2="43" stroke="' + s + '" stroke-width="3"/><path d="M24 43 L14 43 M18 39 L13 43 L18 47 M96 43 L106 43 M102 39 L107 43 L102 47" fill="none" stroke="' + red + '" stroke-width="2.2"/>');
+        /* 19. U5 彈力帶坐姿划船 */
+        case "band_row":
+          return wrap('<rect x="18" y="56" width="30" height="5" fill="' + g + '"/><line x1="20" y1="32" x2="20" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="45" y1="61" x2="45" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="34" cy="26" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><path d="M34 34 L34 55 L92 66 L94 56" fill="none" stroke="' + s + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="93" y1="59" x2="44" y2="45" stroke="' + t + '" stroke-width="3"/><path d="M34 40 L24 45 L46 45" fill="none" stroke="' + s + '" stroke-width="3" stroke-linecap="round"/><path d="M32 34 L20 34 M24 30 L19 34 L24 38" fill="none" stroke="' + red + '" stroke-width="2.2"/><text x="58" y="42" font-size="8" font-weight="700" fill="' + t + '">往後拉</text>');
+        /* 20. U6 彈力帶胸推／抱樹 */
+        case "band_chest":
+          return wrap('<rect x="18" y="54" width="30" height="5" fill="' + g + '"/><line x1="20" y1="28" x2="20" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="46" y1="59" x2="46" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="36" cy="24" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><path d="M36 32 L36 53 L64 53 L66 89" fill="none" stroke="' + s + '" stroke-width="4" stroke-linecap="round"/><line x1="34" y1="40" x2="78" y2="38" stroke="' + t + '" stroke-width="3.2"/><path d="M36 38 Q58 26 78 38" fill="none" stroke="' + s + '" stroke-width="3"/><path d="M84 38 L98 38 M93 34 L99 38 L93 42" fill="none" stroke="' + red + '" stroke-width="2.2"/><text x="64" y="27" font-size="8" font-weight="700" fill="' + t + '">抱樹前推</text>');
+        /* 21. U7 彈力帶手腕與握力扭轉 */
+        case "band_wrist":
+          return wrapNoFloor('<rect x="28" y="41" width="64" height="14" rx="7" fill="' + t + '" stroke="#115E59" stroke-width="2"/><path d="M44 41 L52 55 M58 41 L66 55 M72 41 L80 55" stroke="' + softT + '" stroke-width="2"/><path d="M22 36 A12 12 0 0 1 36 27" fill="none" stroke="' + s + '" stroke-width="2.4"/><path d="M33 23 L38 27 L33 31" fill="none" stroke="' + s + '" stroke-width="2"/><path d="M98 60 A12 12 0 0 1 84 69" fill="none" stroke="' + s + '" stroke-width="2.4"/><path d="M87 73 L82 69 L87 65" fill="none" stroke="' + s + '" stroke-width="2"/><text x="34" y="83" font-size="8.5" font-weight="700" fill="' + s + '">捲彈力帶扭腕</text>');
+        /* 22. U8 槓鈴二頭彎舉（站姿身體前握槓鈴） */
+        case "barbell_curl":
+          return wrap('<circle cx="60" cy="18" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="60" y1="26" x2="60" y2="58" stroke="' + s + '" stroke-width="4.2"/><line x1="54" y1="58" x2="48" y2="89" stroke="' + s + '" stroke-width="3.6"/><line x1="66" y1="58" x2="72" y2="89" stroke="' + s + '" stroke-width="3.6"/><line x1="26" y1="42" x2="94" y2="42" stroke="#1E293B" stroke-width="3.5"/><rect x="22" y="32" width="7" height="20" rx="2" fill="' + t + '"/><rect x="91" y="32" width="7" height="20" rx="2" fill="' + t + '"/><path d="M52 34 L46 49 L44 42" fill="none" stroke="' + s + '" stroke-width="3"/><path d="M68 34 L74 49 L76 42" fill="none" stroke="' + s + '" stroke-width="3"/><path d="M16 56 A20 20 0 0 1 18 32" fill="none" stroke="' + red + '" stroke-width="2.2"/><path d="M14 36 L18 30 L22 36" fill="none" stroke="' + red + '" stroke-width="2"/>');
+        /* 23. U9 槓鈴俯身划船（前傾平背上拉槓鈴） */
+        case "barbell_row":
+          return wrap('<circle cx="80" cy="28" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><path d="M74 33 L44 46 L42 66 L38 89" fill="none" stroke="' + s + '" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="42" y1="66" x2="54" y2="89" stroke="' + s + '" stroke-width="3.8"/><line x1="68" y1="36" x2="68" y2="66" stroke="' + s + '" stroke-width="3.2"/><line x1="56" y1="68" x2="88" y2="68" stroke="#1E293B" stroke-width="3.5"/><circle cx="72" cy="68" r="8" fill="' + t + '" stroke="#115E59" stroke-width="2"/><path d="M90 60 L90 42 M86 47 L90 41 L94 47" fill="none" stroke="' + red + '" stroke-width="2.4"/><text x="77" y="54" font-size="8" font-weight="700" fill="' + red + '">上拉</text>');
+        /* 24. B1 前後腳一直線站 */
+        case "tandem_stand":
+          return wrap('<rect x="14" y="46" width="22" height="4" fill="' + g + '"/><line x1="16" y1="46" x2="16" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="62" cy="18" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="62" y1="26" x2="62" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="62" y1="36" x2="36" y2="46" stroke="' + s + '" stroke-width="3"/><line x1="62" y1="56" x2="54" y2="86" stroke="' + s + '" stroke-width="3.5"/><line x1="62" y1="56" x2="70" y2="86" stroke="' + t + '" stroke-width="3.5"/><rect x="44" y="84" width="17" height="5" rx="2" fill="' + s + '"/><rect x="62" y="84" width="17" height="5" rx="2" fill="' + t + '"/><text x="45" y="79" font-size="7.5" font-weight="700" fill="' + t + '">腳跟貼腳尖</text>');
+        /* 25. B2 單腳站立平衡 */
+        case "one_leg_stand":
+          return wrap('<rect x="16" y="46" width="22" height="4" fill="' + g + '"/><line x1="18" y1="46" x2="18" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="62" cy="18" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="62" y1="26" x2="62" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="62" y1="36" x2="36" y2="46" stroke="' + s + '" stroke-width="3"/><line x1="62" y1="56" x2="62" y2="89" stroke="' + s + '" stroke-width="3.8"/><path d="M62 56 L82 64 L72 78" fill="none" stroke="' + t + '" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><text x="74" y="24" font-size="8" font-weight="700" fill="' + t + '">停10-30s</text>');
+        /* 26. B3 扶牆／桌側併步走 */
+        case "side_walk":
+          return wrap('<line x1="12" y1="44" x2="108" y2="44" stroke="' + g + '" stroke-width="3" stroke-dasharray="5,3"/><circle cx="60" cy="20" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="60" y1="28" x2="60" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="46" y1="36" x2="74" y2="36" stroke="' + s + '" stroke-width="3"/><line x1="56" y1="56" x2="46" y2="89" stroke="' + s + '" stroke-width="3.6"/><line x1="64" y1="56" x2="74" y2="89" stroke="' + t + '" stroke-width="3.6"/><path d="M36 74 L16 74 M21 70 L15 74 L21 78 M84 74 L104 74 M99 70 L105 74 L99 78" fill="none" stroke="' + t + '" stroke-width="2.3"/>');
+        /* 27. B4 扶桌倒退走（人朝右、箭頭往後←） */
+        case "back_walk":
+          return wrap('<line x1="10" y1="44" x2="110" y2="44" stroke="#475569" stroke-width="3"/><circle cx="64" cy="20" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><circle cx="68" cy="19" r="1.5" fill="' + s + '"/><line x1="64" y1="28" x2="64" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="64" y1="37" x2="78" y2="44" stroke="' + s + '" stroke-width="3"/><line x1="64" y1="56" x2="74" y2="89" stroke="' + s + '" stroke-width="3.5"/><line x1="64" y1="56" x2="50" y2="86" stroke="' + t + '" stroke-width="3.5"/><path d="M44 72 L18 72 M24 67 L17 72 L24 77" fill="none" stroke="' + red + '" stroke-width="2.5"/><text x="16" y="64" font-size="8" font-weight="700" fill="' + red + '">倒退走</text>');
+        /* 28. B5 8 字形行走轉身（俯視雙水瓶與完整 8 字虛線路徑） */
+        case "figure8":
+          return wrapNoFloor('<path d="M34 50 C10 18, 56 18, 60 50 C64 82, 110 82, 86 50 C110 18, 64 18, 60 50 C56 82, 10 82, 34 50" fill="none" stroke="' + t + '" stroke-width="3" stroke-dasharray="5,3"/><rect x="28" y="42" width="10" height="16" rx="2" fill="#0284C7"/><rect x="31" y="38" width="4" height="4" fill="#0369A1"/><rect x="82" y="42" width="10" height="16" rx="2" fill="#0284C7"/><rect x="85" y="38" width="4" height="4" fill="#0369A1"/><path d="M30 22 L38 22 L34 17 M90 78 L82 78 L86 83" fill="none" stroke="' + red + '" stroke-width="2.2"/><text x="36" y="95" font-size="8.5" font-weight="700" fill="' + s + '">繞兩水瓶走 8 字</text>');
+        /* 29. B6 前後腳一直線走 */
+        case "tandem_walk":
+          return wrap('<line x1="12" y1="44" x2="108" y2="44" stroke="' + g + '" stroke-width="3" stroke-dasharray="4,3"/><circle cx="48" cy="20" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="48" y1="28" x2="48" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="48" y1="36" x2="62" y2="44" stroke="' + s + '" stroke-width="2.8"/><line x1="48" y1="56" x2="42" y2="85" stroke="' + s + '" stroke-width="3.5"/><line x1="48" y1="56" x2="56" y2="85" stroke="' + t + '" stroke-width="3.5"/><rect x="34" y="84" width="14" height="4.5" rx="2" fill="' + s + '"/><rect x="50" y="84" width="14" height="4.5" rx="2" fill="' + t + '"/><path d="M72 72 L98 72 M92 67 L99 72 L92 77" fill="none" stroke="' + t + '" stroke-width="2.4"/><text x="71" y="64" font-size="7.5" font-weight="700" fill="' + t + '">直線前進</text>');
+        /* 30. B7 腳尖走與腳跟走（明確邁步前進動態） */
+        case "heel_toe_walk":
+          return wrap('<line x1="10" y1="42" x2="110" y2="42" stroke="' + g + '" stroke-width="2.5" stroke-dasharray="4,3"/><circle cx="46" cy="18" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="46" y1="26" x2="46" y2="54" stroke="' + s + '" stroke-width="3.8"/><line x1="46" y1="34" x2="62" y2="42" stroke="' + s + '" stroke-width="2.8"/><path d="M46 54 L34 78 L42 89" fill="none" stroke="' + s + '" stroke-width="3.5" stroke-linecap="round"/><path d="M46 54 L60 88 L72 79" fill="none" stroke="' + t + '" stroke-width="3.5" stroke-linecap="round"/><path d="M76 62 L102 62 M96 57 L103 62 L96 67" fill="none" stroke="' + red + '" stroke-width="2.5"/><path d="M16 54 L28 54 M14 64 L24 64" stroke="' + t + '" stroke-width="2"/><text x="68" y="54" font-size="7.5" font-weight="700" fill="' + t + '">墊腳/腳跟走</text>');
+        /* 31. B8 跨越障礙物 */
+        case "step_over":
+          return wrap('<rect x="14" y="45" width="18" height="4" fill="' + g + '"/><line x1="16" y1="45" x2="16" y2="90" stroke="' + g + '" stroke-width="3"/><rect x="64" y="79" width="18" height="10" rx="3" fill="' + red + '"/><circle cx="44" cy="19" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="44" y1="27" x2="44" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="44" y1="36" x2="26" y2="45" stroke="' + s + '" stroke-width="2.8"/><line x1="44" y1="56" x2="44" y2="89" stroke="' + s + '" stroke-width="3.6"/><path d="M44 56 L66 56 L80 74" fill="none" stroke="' + t + '" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 68 Q72 44 92 74" fill="none" stroke="' + t + '" stroke-width="2" stroke-dasharray="3,2"/><path d="M88 68 L93 75 L96 67" fill="none" stroke="' + t + '" stroke-width="1.8"/>');
+        /* 32. B9 扶扶手上下樓梯（清晰階梯＋斜扶手） */
+        case "stairs":
+          return wrap('<path d="M22 90 L22 76 L46 76 L46 62 L70 62 L70 48 L98 48 L98 90" fill="#E2E8F0" stroke="#475569" stroke-width="2.5"/><line x1="20" y1="54" x2="96" y2="20" stroke="' + t + '" stroke-width="3.2"/><line x1="26" y1="76" x2="26" y2="51" stroke="' + g + '" stroke-width="2"/><line x1="74" y1="48" x2="74" y2="30" stroke="' + g + '" stroke-width="2"/><circle cx="44" cy="20" r="7" fill="' + a + '" stroke="' + s + '" stroke-width="2.3"/><line x1="44" y1="27" x2="44" y2="50" stroke="' + s + '" stroke-width="3.6"/><line x1="44" y1="34" x2="62" y2="35" stroke="' + s + '" stroke-width="2.8"/><line x1="44" y1="50" x2="36" y2="75" stroke="' + s + '" stroke-width="3.4"/><path d="M44 50 L60 50 L60 61" fill="none" stroke="' + t + '" stroke-width="3.4" stroke-linecap="round"/><path d="M80 42 L96 34 M90 32 L97 34 L94 40" fill="none" stroke="' + red + '" stroke-width="2"/>');
+        /* 33. B10 倒退直線走 */
+        case "back_tandem":
+          return wrap('<line x1="12" y1="44" x2="108" y2="44" stroke="' + g + '" stroke-width="2.5" stroke-dasharray="4,3"/><circle cx="64" cy="20" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><circle cx="68" cy="19" r="1.5" fill="' + s + '"/><line x1="64" y1="28" x2="64" y2="56" stroke="' + s + '" stroke-width="4"/><line x1="64" y1="36" x2="76" y2="44" stroke="' + s + '" stroke-width="2.8"/><line x1="64" y1="56" x2="58" y2="85" stroke="' + t + '" stroke-width="3.5"/><line x1="64" y1="56" x2="70" y2="85" stroke="' + s + '" stroke-width="3.5"/><rect x="48" y="84" width="14" height="4.5" rx="2" fill="' + t + '"/><rect x="64" y="84" width="14" height="4.5" rx="2" fill="' + s + '"/><path d="M42 72 L16 72 M22 67 L15 72 L22 77" fill="none" stroke="' + red + '" stroke-width="2.4"/><text x="14" y="64" font-size="7.5" font-weight="700" fill="' + red + '">倒退直線</text>');
+        /* 34. B11 單腳擺盪（紅鶴擺盪） */
+        case "flamingo_swing":
+          return wrap('<rect x="14" y="46" width="22" height="4" fill="' + g + '"/><line x1="16" y1="46" x2="16" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="58" cy="18" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="58" y1="26" x2="58" y2="55" stroke="' + s + '" stroke-width="4"/><line x1="58" y1="36" x2="34" y2="46" stroke="' + s + '" stroke-width="3"/><line x1="58" y1="55" x2="58" y2="89" stroke="' + s + '" stroke-width="3.6"/><line x1="58" y1="55" x2="74" y2="79" stroke="' + t + '" stroke-width="3.6" stroke-linecap="round"/><line x1="58" y1="55" x2="42" y2="77" stroke="' + t + '" stroke-width="2.5" stroke-dasharray="3,2"/><path d="M36 80 Q58 88 80 80" fill="none" stroke="' + red + '" stroke-width="2.2"/><path d="M41 77 L35 80 L40 84 M75 77 L81 80 L76 84" fill="none" stroke="' + red + '" stroke-width="1.8"/>');
+        /* 35. B12 鐘面弓步練習（地面清晰時鐘刻度 12 / 3 / 6 / 9＋跨步箭頭） */
+        case "clock_lunge":
+          return wrapNoFloor('<circle cx="60" cy="52" r="38" fill="#FAF5FF" stroke="' + s + '" stroke-width="2.5"/><text x="53" y="25" font-size="9.5" font-weight="800" fill="' + s + '">12</text><text x="87" y="55" font-size="9.5" font-weight="800" fill="' + s + '">3</text><text x="57" y="85" font-size="9.5" font-weight="800" fill="' + s + '">6</text><text x="26" y="55" font-size="9.5" font-weight="800" fill="' + s + '">9</text><circle cx="60" cy="52" r="6" fill="' + t + '"/><path d="M60 44 L60 28 M56 32 L60 27 L64 32" fill="none" stroke="' + red + '" stroke-width="2.2"/><path d="M66 46 L78 34 M72 34 L79 33 L78 40" fill="none" stroke="' + red + '" stroke-width="2.2"/><path d="M68 52 L83 52 M78 48 L84 52 L78 56" fill="none" stroke="' + red + '" stroke-width="2.2"/><path d="M66 58 L78 70 M78 64 L79 71 L72 70" fill="none" stroke="' + red + '" stroke-width="2.2"/><text x="6" y="96" font-size="7.5" font-weight="700" fill="' + g + '">中心站立，往各方向跨步</text>');
+        /* 36. B13 向上伸展踮腳平衡 */
+        case "upward_reach":
+          return wrap('<rect x="18" y="48" width="22" height="4" fill="' + g + '"/><line x1="20" y1="48" x2="20" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="58" cy="24" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="58" y1="32" x2="58" y2="58" stroke="' + s + '" stroke-width="4"/><line x1="58" y1="40" x2="36" y2="48" stroke="' + s + '" stroke-width="3"/><line x1="58" y1="38" x2="64" y2="10" stroke="' + t + '" stroke-width="3.6" stroke-linecap="round"/><line x1="58" y1="58" x2="58" y2="78" stroke="' + s + '" stroke-width="3.8"/><path d="M58 78 L66 89 L72 89" fill="none" stroke="' + t + '" stroke-width="3.6" stroke-linecap="round"/><path d="M84 44 L84 14 M79 20 L84 12 L89 20" fill="none" stroke="' + red + '" stroke-width="2.2"/>');
+        /* 37. B14 邊拍氣球邊走路（明顯氣球＋結＋線＋拍打軌跡） */
+        case "balloon_walk":
+          return wrap('<circle cx="42" cy="26" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="42" y1="34" x2="44" y2="60" stroke="' + s + '" stroke-width="4"/><line x1="43" y1="40" x2="64" y2="34" stroke="' + s + '" stroke-width="3" stroke-linecap="round"/><line x1="44" y1="60" x2="34" y2="89" stroke="' + s + '" stroke-width="3.5"/><line x1="44" y1="60" x2="56" y2="89" stroke="' + t + '" stroke-width="3.5"/><ellipse cx="80" cy="22" rx="13" ry="15" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/><polygon points="78,37 82,37 80,41" fill="#CA8A04"/><path d="M80 41 Q84 49 77 56" fill="none" stroke="#CA8A04" stroke-width="1.5"/><path d="M64 34 L70 30 M68 38 L74 36" stroke="' + red + '" stroke-width="2"/><path d="M66 78 L96 78 M90 73 L97 78 L90 83" fill="none" stroke="' + t + '" stroke-width="2.4"/>');
+        /* 38. F1 安全下地板與起身 5 步驟 */
+        case "floor_getup":
+          return wrap('<rect x="12" y="46" width="26" height="5" fill="' + g + '"/><line x1="14" y1="26" x2="14" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="36" y1="51" x2="36" y2="90" stroke="' + g + '" stroke-width="3"/><rect x="44" y="83" width="66" height="6" rx="3" fill="' + softT + '" stroke="' + t + '" stroke-width="1.5"/><circle cx="58" cy="48" r="7" fill="' + a + '" stroke="' + s + '" stroke-width="2.2"/><path d="M56 55 L50 70 L36 50" fill="none" stroke="' + s + '" stroke-width="3.2" stroke-linecap="round"/><path d="M52 70 L66 82 L84 82" fill="none" stroke="' + s + '" stroke-width="3.5" stroke-linecap="round"/><path d="M88 68 L74 44 M72 52 L74 43 L81 47" fill="none" stroke="' + red + '" stroke-width="2"/>');
+        /* 39. F2 四足跪姿核心與手腕承重（鳥狗式，無椅子） */
+        case "quadruped":
+          return wrap('<rect x="12" y="82" width="96" height="6" rx="3" fill="' + softT + '" stroke="' + t + '" stroke-width="1.5"/><circle cx="72" cy="48" r="7" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="65" y1="54" x2="40" y2="56" stroke="' + s + '" stroke-width="4.2" stroke-linecap="round"/><line x1="62" y1="55" x2="62" y2="81" stroke="' + s + '" stroke-width="3.4"/><path d="M40 56 L40 81 L28 81" fill="none" stroke="' + s + '" stroke-width="3.4" stroke-linejoin="round"/><line x1="66" y1="52" x2="98" y2="50" stroke="' + t + '" stroke-width="3.5" stroke-linecap="round"/><line x1="40" y1="56" x2="10" y2="54" stroke="' + t + '" stroke-width="3.5" stroke-linecap="round"/><path d="M100 44 L108 44 M10 46 L18 46" stroke="' + red + '" stroke-width="2"/>');
+        /* 40. F3 俯臥背伸展（趴姿軟墊上微抬胸與手臂，無椅子） */
+        case "prone_back":
+          return wrap('<rect x="10" y="82" width="100" height="6" rx="3" fill="' + softT + '" stroke="' + t + '" stroke-width="1.5"/><path d="M16 80 L58 80 L84 64" fill="none" stroke="' + s + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="91" cy="57" r="7" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="82" y1="64" x2="104" y2="52" stroke="' + t + '" stroke-width="3.2" stroke-linecap="round"/><path d="M96 72 A18 18 0 0 0 96 44" fill="none" stroke="' + red + '" stroke-width="2.2"/><path d="M91 49 L96 42 L100 49" fill="none" stroke="' + red + '" stroke-width="2"/><text x="16" y="72" font-size="8" font-weight="700" fill="' + s + '">趴墊抬胸</text>');
+        /* 41. F4 仰躺收腹＋站姿推牆 */
+        case "wall_supine":
+          return wrap('<line x1="12" y1="18" x2="12" y2="89" stroke="#475569" stroke-width="4"/><circle cx="38" cy="24" r="6.5" fill="' + a + '" stroke="' + s + '" stroke-width="2.2"/><line x1="36" y1="30" x2="44" y2="58" stroke="' + s + '" stroke-width="3.5"/><line x1="44" y1="58" x2="50" y2="89" stroke="' + s + '" stroke-width="3.2"/><line x1="36" y1="38" x2="14" y2="40" stroke="' + t + '" stroke-width="3"/><line x1="60" y1="14" x2="60" y2="88" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/><rect x="66" y="83" width="46" height="5" rx="2" fill="' + softT + '" stroke="' + t + '" stroke-width="1.2"/><circle cx="72" cy="76" r="5.5" fill="' + a + '" stroke="' + s + '" stroke-width="2"/><path d="M77 78 L96 78 L104 64 L110 81" fill="none" stroke="' + s + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 64 L88 74 M85 71 L88 75 L91 71" fill="none" stroke="' + red + '" stroke-width="1.8"/><text x="18" y="16" font-size="7.5" font-weight="700" fill="' + s + '">推牆</text><text x="72" y="57" font-size="7.5" font-weight="700" fill="' + s + '">仰躺收腹</text>');
+        /* 42. F5 骨盆底肌訓練（骨盆底部碗狀上提箭頭） */
+        case "pelvic_floor":
+          return wrap('<rect x="34" y="64" width="52" height="6" rx="2" fill="' + g + '"/><line x1="38" y1="70" x2="38" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="82" y1="70" x2="82" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="60" cy="20" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="60" y1="28" x2="60" y2="54" stroke="' + s + '" stroke-width="4"/><path d="M44 54 Q60 66 76 54" fill="' + softT + '" stroke="' + t + '" stroke-width="3"/><path d="M52 59 L52 44 M49 48 L52 43 L55 48 M60 61 L60 44 M57 48 L60 43 L63 48 M68 59 L68 44 M65 48 L68 43 L71 48" fill="none" stroke="' + red + '" stroke-width="2"/><text x="41" y="81" font-size="8" font-weight="700" fill="' + t + '">骨盆底輕上提</text>');
+        /* 43. F6 側躺髖外展（側躺軟墊＋頭枕枕頭＋上腿直抬，無椅子） */
+        case "side_hip_lie":
+          return wrap('<rect x="10" y="82" width="100" height="6" rx="3" fill="' + softT + '" stroke="' + t + '" stroke-width="1.5"/><rect x="12" y="75" width="14" height="7" rx="3" fill="#E2E8F0" stroke="' + g + '" stroke-width="1.5"/><circle cx="22" cy="69" r="6.5" fill="' + a + '" stroke="' + s + '" stroke-width="2.2"/><line x1="28" y1="72" x2="58" y2="74" stroke="' + s + '" stroke-width="4"/><path d="M58 76 L72 79 L62 82" fill="none" stroke="' + s + '" stroke-width="3" stroke-linecap="round"/><line x1="58" y1="74" x2="96" y2="54" stroke="' + t + '" stroke-width="3.8" stroke-linecap="round"/><path d="M100 76 A26 26 0 0 0 98 46" fill="none" stroke="' + red + '" stroke-width="2.2"/><path d="M94 50 L98 44 L103 50" fill="none" stroke="' + red + '" stroke-width="2"/><text x="30" y="54" font-size="8" font-weight="700" fill="' + s + '">側躺上腿直抬</text>');
+        /* 44. C1 個人化步行／快走計畫 */
+        case "walking_plan":
+          return wrap('<circle cx="48" cy="18" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="48" y1="26" x2="52" y2="55" stroke="' + s + '" stroke-width="4"/><line x1="50" y1="35" x2="34" y2="48" stroke="' + s + '" stroke-width="3"/><line x1="50" y1="35" x2="68" y2="42" stroke="' + s + '" stroke-width="3"/><line x1="52" y1="55" x2="36" y2="88" stroke="' + s + '" stroke-width="3.6"/><line x1="52" y1="55" x2="72" y2="88" stroke="' + t + '" stroke-width="3.6"/><path d="M78 58 L104 58 M97 52 L105 58 L97 64" fill="none" stroke="' + t + '" stroke-width="2.6"/><path d="M16 48 L28 48 M14 58 L24 58" stroke="' + g + '" stroke-width="2"/>');
+        /* 45. C2 向上與椅上胸背手臂伸展 */
+        case "arm_stretch":
+          return wrap('<rect x="38" y="60" width="44" height="5" fill="' + g + '"/><line x1="42" y1="65" x2="42" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="78" y1="65" x2="78" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="60" cy="34" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><line x1="60" y1="42" x2="60" y2="60" stroke="' + s + '" stroke-width="4"/><path d="M60 44 L44 22 L60 10 L76 22 L60 44" fill="none" stroke="' + t + '" stroke-width="3.2" stroke-linejoin="round"/><path d="M60 6 L60 15" stroke="' + red + '" stroke-width="2"/>');
+        /* 46. C3 坐姿大腿後側與小腿伸展（腳跟放地板、腳尖勾起、身體微前傾） */
+        default:
+          return wrap('<rect x="18" y="56" width="32" height="5" fill="' + g + '"/><line x1="20" y1="30" x2="20" y2="90" stroke="' + g + '" stroke-width="3"/><line x1="47" y1="61" x2="47" y2="90" stroke="' + g + '" stroke-width="3"/><circle cx="44" cy="28" r="8" fill="' + a + '" stroke="' + s + '" stroke-width="2.4"/><path d="M40 36 L34 55 L58 59 L92 88 L98 76" fill="none" stroke="' + s + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="38" y1="42" x2="66" y2="60" stroke="' + t + '" stroke-width="3" stroke-linecap="round"/><path d="M52 24 L68 38 M63 39 L69 39 L67 33" fill="none" stroke="' + red + '" stroke-width="2.2"/><text x="68" y="34" font-size="8" font-weight="700" fill="' + red + '">微前傾</text>');
       }
     }
 
     const EXERCISES = [
       { id: "W1", name: "運動前深呼吸準備", domain: "warmup", sources: ["O"], svg: "breathe", cite: "[4] Otago 2024 Patient Guide", equip: "免器材",
         dose: () => "3 次慢深呼吸（鼻吸口吐）", steps: "挺直站好或坐好，雙腳與肩同寬，肩膀放鬆。用鼻子慢慢吸氣，再用嘴巴緩緩吐氣 3 次。", breath: "吸氣慢、吐氣更慢", reg: "頭暈者改坐姿靠椅背做。", prog: "銜接暖身踏步。", seated: "坐姿挺直深呼吸 3 次。" },
-      { id: "W2", name: "踏步與擺臂暖身", domain: "warmup", sources: ["F"], svg: "walk", cite: "[6] FaME HEP, pp. 3–4", equip: "免器材／穩固椅",
+      { id: "W2", name: "踏步與擺臂暖身", domain: "warmup", sources: ["F"], svg: "march", cite: "[6] FaME HEP, pp. 3–4", equip: "免器材／穩固椅",
         dose: () => "踏步 1–2 分鐘至身體微溫", steps: "原地輕輕踏步，腳尖先落地再滾到腳跟，雙手自然前後擺動，讓身體暖起來。", breath: "邊踏步邊自然呼吸", reg: "改坐椅前緣原地抬腳擺臂。", prog: "膝蓋稍微抬高一點。", seated: "坐椅前三分之一交替抬腳擺臂。" },
-      { id: "W3", name: "坐姿轉頭與收下巴", domain: "warmup", sources: ["O"], svg: "neck", cite: "[3] pp. 34–35; [4] Otago 2024", equip: "穩固椅",
+      { id: "W3", name: "坐姿轉頭與收下巴", domain: "warmup", sources: ["O"], svg: "neck_turn", cite: "[3] pp. 34–35; [4] Otago 2024", equip: "穩固椅",
         dose: () => "左右轉頭各 5 次＋收下巴 10 次", steps: "坐姿挺直，慢慢將頭轉向右邊、再轉向左邊；接著平視前方把下巴水平往後縮，做出微微雙下巴。", breath: "轉頭不要憋氣", reg: "動作放慢、轉小幅一點。", prog: "停 2 秒再慢慢回正。", seated: "原本即為坐姿執行。" },
-      { id: "W4", name: "轉腰與肩踝暖身", domain: "warmup", sources: ["O", "F"], svg: "neck", cite: "[3] pp. 36–38; [6] pp. 5–7", equip: "穩固椅",
+      { id: "W4", name: "轉腰與肩踝暖身", domain: "warmup", sources: ["O", "F"], svg: "trunk_mob", cite: "[3] pp. 36–38; [6] pp. 5–7", equip: "穩固椅",
         dose: () => "肩繞環・側彎・轉腰・腳踝各 4–5 次", steps: "骨盆穩住不動，輕柔轉動肩膀、左右側彎（像夾在兩片玻璃間）、左右轉腰與勾壓腳踝。", breath: "自然呼吸不憋氣", reg: "全部改坐椅上完成。", prog: "在舒服不痛的範圍內慢慢放大。", seated: "坐姿雙腳平踩完成所有動作。" },
 
       { id: "L1", name: "坐姿踢小腿（前大腿肌力）", domain: "lower", sources: ["V", "O", "F"], svg: "seated_kick", cite: "[1] A級; [3] Table 4; [4]; [5] pp. 70–71; [6] S10", equip: "穩固椅＋腳踝沙袋",
         dose: (s) => s.tier === "A" ? "每腳 12 下×3 組（500g 沙包，累了可取下）" : (s.str <= 1 ? "每腳 5–8 下×1 組（可先不綁沙袋）" : (s.str === 2 ? "每腳 10 下×1 組（0.5–1 kg 沙袋）" : "每腳 10 下×2 組（1–1.5 kg 沙袋）")),
-        steps: "背靠椅背坐好，慢慢把一邊小腿伸直（數 1,2,3 上），再花 4–5 秒慢慢放回地面，換腳練習。", breath: "伸直吐氣・輕數 1,2,3", reg: "取下沙袋空腳踢；膝蓋會痛改練 L2 毛巾輕壓。", prog: "先從 1 組×10 下練到穩做 2 組×10 下，再加沙袋重量。", seated: "原本就是坐姿練習。" },
-      { id: "L2", name: "膝下墊毛巾輕壓（膝痛友善）", domain: "lower", sources: ["F"], svg: "seated_kick", cite: "[5] App. 5, pp. 72–73", equip: "毛巾捲＋穩固椅",
-        dose: () => "維持用力 10 秒×5–10 次/腳", steps: "把捲好的毛巾放在膝蓋下方，勾起腳趾輕輕往下壓毛巾，感覺大腿前側緊繃。", breath: "輕數秒數不憋氣", reg: "先維持 5 秒即可。", prog: "穩定做滿 10 秒再接 L1。", seated: "原本就是坐姿練習。" },
-      { id: "L3", name: "扶椅勾小腿（大腿後側）", domain: "lower", sources: ["O", "F"], svg: "stand_leg", cite: "[3] Table 4; [4]; [6] S11", equip: "穩固椅＋腳踝沙袋",
+        steps: "背靠椅背坐好，慢慢把一邊小腿伸直（數 1,2,3 上），再花 4–5 秒慢慢放回地面，換腳練習。", breath: "伸直吐氣・輕數 1,2,3", reg: "取下沙袋空腳踢；膝蓋會痛改練「膝下墊毛巾輕壓」。", prog: "先從 1 組×10 下練到穩做 2 組×10 下，再加沙袋重量。", seated: "原本就是坐姿練習。" },
+      { id: "L2", name: "膝下墊毛巾輕壓（膝痛友善）", domain: "lower", sources: ["F"], svg: "knee_brace", cite: "[5] App. 5, pp. 72–73", equip: "毛巾捲＋穩固椅",
+        dose: () => "維持用力 10 秒×5–10 次/腳", steps: "把捲好的毛巾放在膝蓋下方，勾起腳趾輕輕往下壓毛巾，感覺大腿前側緊繃。", breath: "輕數秒數不憋氣", reg: "先維持 5 秒即可。", prog: "穩定做滿 10 秒再接「坐姿踢小腿」。", seated: "原本就是坐姿練習。" },
+      { id: "L3", name: "扶椅勾小腿（大腿後側）", domain: "lower", sources: ["O", "F"], svg: "hamstring_curl", cite: "[3] Table 4; [4]; [6] S11", equip: "穩固椅＋腳踝沙袋",
         dose: (s) => s.str <= 1 ? "每腳 5–8 下×1 組（免沙袋）" : (s.str === 2 ? "每腳 10 下×1 組（0.5–1 kg）" : "每腳 10 下×2 組（1–1.5 kg）"),
         steps: "雙手扶椅背站直，膝蓋併齊，把一邊腳跟慢慢往臀部勾起來，再慢慢放下。", breath: "勾起吐氣・放下吸氣", reg: "不綁沙袋、勾小幅一點。", prog: "穩做 2 組×10 下再加沙袋重量。", seated: "坐姿用彈力帶踩腳往回勾。" },
-      { id: "L4", name: "扶椅側抬腿（臀側護髖防跌）", domain: "lower", sources: ["O", "F"], svg: "stand_leg", cite: "[3] Table 4; [4]; [6] S12", equip: "穩固椅＋腳踝沙袋",
+      { id: "L4", name: "扶椅側抬腿（臀側護髖防跌）", domain: "lower", sources: ["O", "F"], svg: "side_hip", cite: "[3] Table 4; [4]; [6] S12", equip: "穩固椅＋腳踝沙袋",
         dose: (s) => s.str <= 1 ? "每腳 5–8 下×1 組（免沙袋）" : (s.str === 2 ? "每腳 10 下×1 組（0.5–1 kg）" : "每腳 10 下×2 組（1–1.5 kg）"),
-        steps: "身體站直扶椅背，腿打直、腳尖朝正前方，慢慢往旁邊抬起再慢慢放下，身體不要歪。", breath: "抬腿吐氣・回正吸氣", reg: "免沙袋小幅抬起，或坐姿雙膝套彈力帶往外推。", prog: "穩做 2 組×10 下再加沙袋。", seated: "坐姿大腿綁彈力帶雙膝往外推開（FaME S5）。" },
-      { id: "L5", name: "扶椅墊腳尖（小腿肌力）", domain: "lower", sources: ["O", "F"], svg: "calf", cite: "[3] Table 4; [4]; [5] pp. 66–67; [6] S13", equip: "穩固椅／桌面",
+        steps: "身體站直扶椅背，腿打直、腳尖朝正前方，慢慢往旁邊抬起再慢慢放下，身體不要歪。", breath: "抬腿吐氣・回正吸氣", reg: "免沙袋小幅抬起，或坐姿雙膝套彈力帶往外推。", prog: "穩做 2 組×10 下再加沙袋。", seated: "坐姿大腿綁彈力帶，雙膝往外推開。" },
+      { id: "L5", name: "扶椅墊腳尖（小腿肌力）", domain: "lower", sources: ["O", "F"], svg: "calf_raise", cite: "[3] Table 4; [4]; [5] pp. 66–67; [6] S13", equip: "穩固椅／桌面",
         dose: (s) => (s.tier === "D" || s.tier === "E") ? "10 下×2 組（不扶）" : "5→10 下×1–2 組（" + SUPPORT_LABEL[s.sup] + "）",
-        steps: "站直扶椅，重心放在大拇趾與第二趾球，慢慢把腳跟直直墊高，停 1 秒再慢慢放回地面。", breath: "輕數 1,2,3 上、1,2,3 下", reg: "雙腳站近一點、雙手扶穩或改坐姿墊腳。", prog: "穩定滿 2 週後減少扶椅的手（2H→1H→1F→不扶）。", seated: "坐椅前緣雙腳平踩，原地抬高腳跟慢放。" },
-      { id: "L6", name: "扶椅翹腳尖（防絆倒脛前肌）", domain: "lower", sources: ["O", "F"], svg: "calf", cite: "[3] Table 4; [4]; [5] pp. 68–69; [6] S14", equip: "穩固椅／桌面",
+        steps: "站直扶椅，重心放在大拇趾與第二趾球，慢慢把腳跟直直墊高，停 1 秒再慢慢放回地面。", breath: "輕數 1,2,3 上、1,2,3 下", reg: "雙腳站近一點、雙手扶穩或改坐姿墊腳。", prog: "穩定滿 2 週後減少扶椅的手（雙手扶 → 單手扶 → 單手指尖 → 不扶）。", seated: "坐椅前緣雙腳平踩，原地抬高腳跟慢放。" },
+      { id: "L6", name: "扶椅翹腳尖（防絆倒脛前肌）", domain: "lower", sources: ["O", "F"], svg: "toe_raise", cite: "[3] Table 4; [4]; [5] pp. 68–69; [6] S14", equip: "穩固椅／桌面",
         dose: (s) => (s.tier === "D" || s.tier === "E") ? "10 下×2 組（不扶）" : "5→10 下×1–2 組（" + SUPPORT_LABEL[s.sup] + "）",
-        steps: "身體挺直、臀部不往後翹，平穩勾起兩腳腳尖，再慢慢輕放回地面。", breath: "勾起吐氣・慢放吸氣", reg: "改坐椅上勾腳尖，幅度小一點。", prog: "穩定滿 2 週後逐步減少手扶。", seated: "坐姿雙腳平踩，原地勾起腳尖慢放。" },
+        steps: "身體挺直、臀部不往後翹，平穩勾起兩腳腳尖，再慢慢輕放回地面。", breath: "勾起吐氣・慢放吸氣", reg: "改坐椅上勾腳尖，幅度小一點。", prog: "穩定滿 2 週後逐步減少手扶（雙手扶 → 單手扶 → 單手指尖 → 不扶）。", seated: "坐姿雙腳平踩，原地勾起腳尖慢放。" },
       { id: "L7", name: "椅子坐站練習（站起防跌關鍵）", domain: "lower", sources: ["V", "O", "F"], svg: "sit_stand", cite: "[1] A/C/D; [3] Table 4; [4]; [5] pp. 50–51; [6] S8", equip: "穩固靠牆椅子",
         dose: (s) => s.tier === "A" ? "人員協助起身 12 下×3 組（休 1 分）" : (s.tier === "B" ? "5–10 下×1–2 組（雙手撐→單手撐）" : (s.tier === "C" ? "10–12 下×2–3 組（" + SUPPORT_LABEL[s.sup] + "）" : "12 下×3 組（不扶手，慢坐慢起）")),
         steps: "坐椅前三分之一、腳跟貼地微往後移，挺胸起身；坐下前先讓「膝蓋後側碰到椅緣」再慢慢坐回。", breath: "站起時吐氣・不要憋氣", reg: "椅面墊硬墊墊高，或先練習「壓腳跟微抬臀 1 吋再坐下」。", prog: "雙手撐→單手撐→不扶手→2–3 組→起身繞椅走。", seated: "先練壓腳跟微抬臀 1 吋，起身前原地踏步防頭暈。" },
-      { id: "L8", name: "扶桌微蹲（模擬坐下）", domain: "lower", sources: ["V", "O", "F"], svg: "sit_stand", cite: "[1] B級; [3] Table 4; [4]; [5] pp. 38–39; [6] B3", equip: "桌前／身後放椅",
+      { id: "L8", name: "扶桌微蹲（模擬坐下）", domain: "lower", sources: ["V", "O", "F"], svg: "table_squat", cite: "[1] B級; [3] Table 4; [4]; [5] pp. 38–39; [6] B3", equip: "桌前／身後放椅",
         dose: (s) => s.tier === "B" ? "12 下×3 組（扶桌，休 1 分）" : "10 下×2–3 組（" + SUPPORT_LABEL[s.sup] + "）",
         steps: "站在穩桌前、身後放穩椅子，臀部輕輕往後推微蹲（像要坐下），膝蓋朝前不內夾再站起。", breath: "站起時吐氣", reg: "蹲淺一點、雙手扶穩桌面。", prog: "減少手扶→10 下×3 組→接踮腳上舉。", seated: "坐椅上練習壓地微離椅面。" },
-      { id: "L9", name: "槓鈴深蹲（健壯組）", domain: "lower", sources: ["V"], svg: "sit_stand", cite: "[1] E-FIT Passport", equip: "可調槓鈴（至 30 kg）",
+      { id: "L9", name: "槓鈴深蹲（健壯組）", domain: "lower", sources: ["V"], svg: "barbell_squat", cite: "[1] E-FIT Passport", equip: "可調槓鈴（至 30 kg）",
         dose: (s) => s.week >= 7 ? "8 下×3 組（15RM，還可再做 6–8 下）" : "10 下×3 組（20RM，還可再做 8–10 下）",
-        steps: "背打直、腳與肩同寬，慢蹲至大腿約平行地面，再用大腿出力穩穩站起。", breath: "站起吐氣・不憋氣", reg: "改徒手微蹲或坐站練習。", prog: "最後一組結束還可輕鬆多做超過 8/10 下再微加重。", seated: "改做無槓鈴坐站練習 L7。" },
-      { id: "L10", name: "槓鈴弓箭步（健壯組）", domain: "lower", sources: ["V"], svg: "lunge", cite: "[1] E-FIT Passport", equip: "可調槓鈴或徒手",
+        steps: "槓鈴放於雙肩後方（勿壓頸骨），背打直、腳與肩同寬，慢蹲至大腿約平行地面，再用大腿出力穩穩站起。", breath: "站起吐氣・不憋氣", reg: "放下槓鈴改徒手微蹲或椅子坐站練習。", prog: "最後一組結束還可輕鬆多做超過 8/10 下再微加重。", seated: "改做無槓鈴「椅子坐站練習」。" },
+      { id: "L10", name: "槓鈴弓箭步（健壯組）", domain: "lower", sources: ["V"], svg: "barbell_lunge", cite: "[1] E-FIT Passport", equip: "可調槓鈴或徒手",
         dose: (s) => s.week >= 7 ? "8 下×3 組（雙腿交替）" : "10 下×3 組（雙腿交替）",
-        steps: "前後腳交替跨步下蹲，前膝保持不超過腳尖，上身挺直穩回站姿。", breath: "推回時吐氣", reg: "放下槓鈴改徒手或扶椅弓步 B12。", prog: "穩定輕鬆後微調重量。", seated: "坐姿單腿交替前點伸屈。" },
+        steps: "槓鈴放於雙肩後方，前後腳交替跨步下蹲，前膝保持不超過腳尖，上身挺直穩回站姿。", breath: "推回時吐氣", reg: "放下槓鈴改徒手或「扶椅鐘面弓步」。", prog: "穩定輕鬆後微調重量。", seated: "坐姿單腿交替前點伸屈。" },
 
-      { id: "U1", name: "擠壓握力球", domain: "upper", sources: ["V"], svg: "bottle", cite: "[1] A/B 級護照", equip: "軟式握力球",
-        dose: () => "每手 12 下×3 組（休 1 分）", steps: "單手緊捏軟球維持 2–3 秒再慢慢放鬆，做完換手。", breath: "捏緊時吐氣", reg: "換更軟的球或先做 8 下。", prog: "換稍硬球或改扭毛巾 U3。", seated: "原本就是坐姿練習。" },
-      { id: "U2", name: "坐姿舉水瓶（手臂力氣）", domain: "upper", sources: ["V"], svg: "bottle", cite: "[1] A–D 級護照", equip: "2 瓶 500 ml 水瓶",
+      { id: "U1", name: "擠壓握力球", domain: "upper", sources: ["V"], svg: "squeeze_ball", cite: "[1] A/B 級護照", equip: "軟式握力球",
+        dose: () => "每手 12 下×3 組（休 1 分）", steps: "單手緊捏軟式握力球維持 2–3 秒再慢慢放鬆，做完換手。", breath: "捏緊時吐氣", reg: "換更軟的球或先做 8 下。", prog: "換稍硬球或改練「雙手扭毛巾」。", seated: "原本就是坐姿練習。" },
+      { id: "U2", name: "坐姿舉水瓶（手臂力氣）", domain: "upper", sources: ["V"], svg: "bottle_curl", cite: "[1] A–D 級護照", equip: "2 瓶 500 ml 水瓶",
         dose: (s) => s.week >= 7 ? "12 下×3 組（第 6 週重測加水，休 1 分）" : "12 下×3 組（調到「有點費力」水量，休 1 分）",
         steps: "雙手握水瓶，手肘靠緊身體慢慢舉到肩膀高，再慢慢放回身側。", breath: "上舉吐氣・放下吸氣", reg: "倒掉一點水減輕重量。", prog: "第 6 週後覺得變輕鬆，再慢慢增加水量。", seated: "原本就是坐姿練習。" },
-      { id: "U3", name: "雙手扭毛巾", domain: "upper", sources: ["V"], svg: "upper_band", cite: "[1] C/D 級護照", equip: "小毛巾 1 條",
-        dose: () => "12 下×3 組（停 2–3 秒，休 1 分）", steps: "雙手像擰濕毛巾一樣反向用力扭轉維持 2–3 秒，左右交替。", breath: "用力扭時吐氣", reg: "改用握力球 U1。", prog: "換厚一點的毛巾增加抓握難度。", seated: "原本就是坐姿練習。" },
-      { id: "U4", name: "彈力帶拉開上背（改善駝背）", domain: "upper", sources: ["F"], svg: "upper_band", cite: "[6] FaME HEP, S1", equip: "彈力帶（Theraband）",
+      { id: "U3", name: "雙手扭毛巾", domain: "upper", sources: ["V"], svg: "wring_towel", cite: "[1] C/D 級護照", equip: "小毛巾 1 條",
+        dose: () => "12 下×3 組（停 2–3 秒，休 1 分）", steps: "雙手像擰濕毛巾一樣反向用力扭轉維持 2–3 秒，左右交替。", breath: "用力扭時吐氣", reg: "改用「軟式握力球」輕捏。", prog: "換厚一點的毛巾增加抓握難度。", seated: "原本就是坐姿練習。" },
+      { id: "U4", name: "彈力帶拉開上背（改善駝背）", domain: "upper", sources: ["F"], svg: "band_back", cite: "[6] FaME HEP, S1", equip: "彈力帶（Theraband）",
         dose: (s) => s.str <= 1 ? "5–8 下×1 組（輕阻力）" : "8–10 下×1–2 組（上 3s・停 2s・下 5s）",
         steps: "掌心朝上輕握彈力帶（不要繞手掌勒住），水平往兩側拉開並夾緊肩胛骨。", breath: "拉開吐氣・放鬆吸氣", reg: "抓寬一點減少阻力。", prog: "抓短增加阻力或升級成 2 組×10 下。", seated: "原本就是坐姿練習。" },
-      { id: "U5", name: "彈力帶坐姿划船", domain: "upper", sources: ["F"], svg: "upper_band", cite: "[6] FaME HEP, S6", equip: "彈力帶",
+      { id: "U5", name: "彈力帶坐姿划船", domain: "upper", sources: ["F"], svg: "band_row", cite: "[6] FaME HEP, S6", equip: "彈力帶",
         dose: () => "8–10 下×1–2 組（慢拉慢放）", steps: "確認彈力帶穩穩卡在腳底中央，挺胸把手肘貼身往後拉，再慢慢放回。", breath: "往後拉時吐氣", reg: "膝蓋微彎、用較輕阻力。", prog: "縮短帶長或增加到 2 組。", seated: "原本就是坐姿練習。" },
-      { id: "U6", name: "彈力帶胸推／抱樹", domain: "upper", sources: ["F"], svg: "upper_band", cite: "[6] FaME HEP, S7", equip: "彈力帶",
-        dose: () => "8–10 下×1–2 組（手腕打直）", steps: "彈力帶繞背後腋下，雙手向前平推微交叉像抱大樹。", breath: "往前推時吐氣", reg: "改做雙手推牆 F4。", prog: "縮短帶長增加阻力。", seated: "原本就是坐姿練習。" },
-      { id: "U7", name: "彈力帶手腕與握力扭轉", domain: "upper", sources: ["F"], svg: "upper_band", cite: "[6] FaME HEP, S9", equip: "彈力帶",
-        dose: () => "左右手各 5 次", steps: "把彈力帶捲成圓管，雙手緊握慢慢反向扭轉拉開。", breath: "自然呼吸", reg: "改捏軟式握力球 U1。", prog: "扭轉時多停 3–5 秒。", seated: "原本就是坐姿練習。" },
-      { id: "U8", name: "槓鈴彎舉與划船（健壯組）", domain: "upper", sources: ["V"], svg: "bottle", cite: "[1] E-FIT Passport", equip: "可調槓鈴",
-        dose: (s) => s.week >= 7 ? "各 8 下×3 組（15RM）" : "各 10 下×3 組（20RM）",
-        steps: "彎舉手肘貼身不晃；划船時背打平微前傾把槓鈴拉向腹部。", breath: "用力吐氣", reg: "減輕重量或改用水瓶 U2＋彈力帶 U5。", prog: "依 RIR 保留次數微加重。", seated: "彎舉坐姿，划船改 U5。" },
+      { id: "U6", name: "彈力帶胸推／抱樹", domain: "upper", sources: ["F"], svg: "band_chest", cite: "[6] FaME HEP, S7", equip: "彈力帶",
+        dose: () => "8–10 下×1–2 組（手腕打直）", steps: "彈力帶繞背後腋下，雙手向前平推微交叉像抱大樹。", breath: "往前推時吐氣", reg: "改做「站姿雙手推牆」。", prog: "縮短帶長增加阻力。", seated: "原本就是坐姿練習。" },
+      { id: "U7", name: "彈力帶手腕與握力扭轉", domain: "upper", sources: ["F"], svg: "band_wrist", cite: "[6] FaME HEP, S9", equip: "彈力帶",
+        dose: () => "左右手各 5 次", steps: "把彈力帶捲成圓管，雙手緊握慢慢反向扭轉拉開。", breath: "自然呼吸", reg: "改捏「軟式握力球」。", prog: "扭轉時多停 3–5 秒。", seated: "原本就是坐姿練習。" },
+      { id: "U8", name: "槓鈴二頭彎舉（健壯組）", domain: "upper", sources: ["V"], svg: "barbell_curl", cite: "[1] E-FIT Passport, pp. 14–15", equip: "可調槓鈴",
+        dose: (s) => s.week >= 7 ? "8 下×3 組（15RM，休 1 分）" : "10 下×3 組（20RM，休 1 分）",
+        steps: "背打直、膝微彎、雙腳與肩同寬，掌心朝上反手握槓鈴；手肘貼緊身側慢慢向上彎舉至肩前再伸直放回。", breath: "上舉吐氣・放下吸氣", reg: "減輕槓鈴重量，或改做「坐姿舉水瓶」。", prog: "最後一組結束還可輕鬆多做超過 6–8（或 8–10）下再微加重。", seated: "可改「坐姿舉水瓶」替代。" },
+      { id: "U9", name: "槓鈴俯身划船（健壯組）", domain: "upper", sources: ["V"], svg: "barbell_row", cite: "[1] E-FIT Passport, pp. 16–17", equip: "可調槓鈴",
+        dose: (s) => s.week >= 7 ? "8 下×3 組（15RM，休 1 分）" : "10 下×3 組（20RM，休 1 分）",
+        steps: "掌心朝下正手握槓鈴，膝微彎、背部打平身體微微前傾，平穩把槓鈴拉向胸腹處再慢放回原位。", breath: "拉起吐氣・放下吸氣", reg: "減輕槓鈴重量，或改做「彈力帶坐姿划船」。", prog: "最後一組結束還可輕鬆多做超過 6–8（或 8–10）下再微加重。", seated: "改做「彈力帶坐姿划船」替代。" },
 
-      { id: "B1", name: "前後腳一直線站", domain: "balance", sources: ["O", "F"], svg: "balance_stand", cite: "[3] Table 4; [4]; [6] B1", equip: "流理台／穩固椅",
+      { id: "B1", name: "前後腳一直線站", domain: "balance", sources: ["O", "F"], svg: "tandem_stand", cite: "[3] Table 4; [4]; [6] B1", equip: "流理台／穩固椅",
         dose: (s) => "維持 10 秒，換腳重複（" + SUPPORT_LABEL[s.sup] + "）",
-        steps: "一腳腳跟貼著另一腳腳尖，目視前方、挺胸收腹，感覺微微晃動是正常的平衡訓練。", breath: "自然呼吸不憋氣", reg: "改成「半前後腳站」（腳趾貼在另一腳旁邊）並雙手扶穩。", prog: "穩練滿 2 週後減少手扶（2H→1H→指尖→不扶）。", seated: "坐椅前緣練習腳跟貼腳尖微移重心。" },
-      { id: "B2", name: "單腳站立平衡", domain: "balance", sources: ["O", "V", "F"], svg: "balance_stand", cite: "[3] Table 4; [4]; [1] E-FIT; [5] p. 45; [6] B7", equip: "穩固椅／桌面",
+        steps: "一腳腳跟貼著另一腳腳尖，目視前方、挺胸收腹，感覺微微晃動是正常的平衡訓練。", breath: "自然呼吸不憋氣", reg: "改成「半前後腳站」（腳趾貼在另一腳旁邊）並雙手扶穩。", prog: "穩練滿 2 週後減少手扶（雙手扶 → 單手扶 → 雙手指尖 → 單手指尖 → 不扶）。", seated: "坐椅前緣練習腳跟貼腳尖微移重心。" },
+      { id: "B2", name: "單腳站立平衡", domain: "balance", sources: ["O", "V", "F"], svg: "one_leg_stand", cite: "[3] Table 4; [4]; [1] E-FIT; [5] p. 45; [6] B7", equip: "穩固椅／桌面",
         dose: (s) => s.bal >= 4 ? "每腳 30 秒（不扶）" : (s.bal === 3 ? "每腳 10 秒（不扶，旁備椅）" : "每腳 5→10 秒（" + SUPPORT_LABEL[s.sup] + "）"),
-        steps: "支撐腳膝微彎不鎖死，輕輕抬起另一腳站穩；旁邊隨時保留穩固椅面或桌面。", breath: "放鬆自然呼吸", reg: "站於兩椅間，抬起的腳尖輕輕點地幫忙平衡。", prog: "5s→10s→20s→30s，穩定滿 2 週再減手扶。", seated: "坐姿單腳微抬離地維持 5–10 秒。" },
-      { id: "B3", name: "扶牆／桌側併步走", domain: "balance", sources: ["O", "F"], svg: "balance_walk", cite: "[3] Table 4; [4]; [5] pp. 46–47; [6] B5", equip: "長桌／牆面",
+        steps: "支撐腳膝微彎不鎖死，輕輕抬起另一腳站穩；旁邊隨時保留穩固椅面或桌面。", breath: "放鬆自然呼吸", reg: "站於兩椅間，抬起的腳尖輕輕點地幫忙平衡。", prog: "5 秒 → 10 秒 → 20 秒 → 30 秒，穩定滿 2 週再減手扶。", seated: "坐姿單腳微抬離地維持 5–10 秒。" },
+      { id: "B3", name: "扶牆／桌側併步走", domain: "balance", sources: ["O", "F"], svg: "side_walk", cite: "[3] Table 4; [4]; [5] pp. 46–47; [6] B5", equip: "長桌／牆面",
         dose: (s) => s.bal >= 3 ? "左右各 10 步×4 趟（不扶）" : "左右各 5→10 步×1–4 趟（" + SUPPORT_LABEL[s.sup] + "）",
         steps: "面向長桌或牆面，腳尖朝正前方不外八，向右側跨小步再併腳，走完換左邊。", breath: "穩定節奏自然呼吸", reg: "一次只練習跨 1 小步再併回。", prog: "從 1 趟慢慢加到 4 趟，再減少手扶。", seated: "坐椅前緣左右各小踩 2 步再併回。" },
-      { id: "B4", name: "扶桌倒退走", domain: "balance", sources: ["O", "F"], svg: "balance_walk", cite: "[3] Table 4; [4]; [5] pp. 52–53; [6] B9", equip: "長桌／牆面",
+      { id: "B4", name: "扶桌倒退走", domain: "balance", sources: ["O", "F"], svg: "back_walk", cite: "[3] Table 4; [4]; [5] pp. 52–53; [6] B9", equip: "長桌／牆面",
         dose: (s) => s.bal >= 4 ? "10 步×4 趟（不扶）" : "5→10 步×1–4 趟（" + SUPPORT_LABEL[s.sup] + "）",
         steps: "清空身後雜物，側身單手輕扶桌面，眼睛直看前方（不要回頭看），小步往後退。", breath: "自然呼吸", reg: "走極小步（一腳長）或在兩椅間練習。", prog: "10 步全程穩後再減手扶。", seated: "坐椅前緣腳往後小踩 3 步。" },
-      { id: "B5", name: "8 字形行走轉身", domain: "balance", sources: ["V", "O", "F"], svg: "balance_walk", cite: "[1] C/D; [3] Table 4; [4]; [5] pp. 56–57; [6] B6", equip: "2 個水瓶或椅子（距 ≥1 m）",
-        dose: () => "繞 8 字 2 圈×2–3 組（兩圈間可停下穩一下）", steps: "平常步速繞著兩瓶水走 8 字，轉身時併腳小步轉、不要急轉。", breath: "自然呼吸", reg: "每繞完一圈就手扶椅背站穩休息一下。", prog: "拿掉椅子支撐順暢連續繞完 2 圈。", seated: "改做任兩項其他動作的坐姿版。" },
-      { id: "B6", name: "前後腳一直線走", domain: "balance", sources: ["V", "O", "F"], svg: "balance_walk", cite: "[1] A級; [3] Table 4; [4]; [6] B12", equip: "長桌／牆面",
+      { id: "B5", name: "8 字形行走轉身", domain: "balance", sources: ["V", "O", "F"], svg: "figure8", cite: "[1] C/D; [3] Table 4; [4]; [5] pp. 56–57; [6] B6", equip: "2 個水瓶或椅子（距 ≥1 m）",
+        dose: () => "繞 8 字 2 圈×2–3 組（兩圈間可停下穩一下）", steps: "平常步速繞著兩瓶水走成一個「8」字，經過中間轉彎時併腳小步轉、不要急轉。", breath: "自然呼吸", reg: "每繞完一圈就手扶椅背站穩休息一下。", prog: "拿掉椅子支撐順暢連續繞完 2 圈。", seated: "改做任兩項其他動作的坐姿版。" },
+      { id: "B6", name: "前後腳一直線走", domain: "balance", sources: ["V", "O", "F"], svg: "tandem_walk", cite: "[1] A級; [3] Table 4; [4]; [6] B12", equip: "長桌／牆面",
         dose: (s) => s.tier === "A" ? "15 步×3 組（扶牆／桌／家人）" : (s.bal >= 4 ? "10 步×2 趟（不扶）" : "5→10 步×2–4 趟（" + SUPPORT_LABEL[s.sup] + "）"),
         steps: "後腳腳尖貼著前腳腳跟慢慢往前走，眼睛看前方，轉身時記得朝向牆壁或桌子。", breath: "自然呼吸", reg: "兩腳稍微留一點寬度扶穩走。", prog: "慢慢縮窄間距並減少手扶。", seated: "坐姿腳跟貼腳尖交替小步前進。" },
-      { id: "B7", name: "腳尖走與腳跟走", domain: "balance", sources: ["V", "O", "F"], svg: "calf", cite: "[1] B級; [3] Table 4; [4]; [5] pp. 48–49; [6] B10–B11", equip: "長桌／扶手",
+      { id: "B7", name: "腳尖走與腳跟走", domain: "balance", sources: ["V", "O", "F"], svg: "heel_toe_walk", cite: "[1] B級; [3] Table 4; [4]; [5] pp. 48–49; [6] B10–B11", equip: "長桌／扶手",
         dose: (s) => s.tier === "B" ? "腳尖 7 步＋腳跟 7 步＝14 步×3 組（扶桌）" : "各 5→10 步×4 趟（" + SUPPORT_LABEL[s.sup] + "）",
-        steps: "先練熟 L5/L6 墊腳與翹腳數週後再練！墊起腳尖走幾步，再勾起腳尖用腳跟走，停下先併腳再放下。", breath: "自然呼吸不憋氣", reg: "退回原地 L5 提踵／L6 勾腳尖。", prog: "減少手扶（閉眼進階須有旁人全程陪同）。", seated: "坐姿前緣墊腳／腳跟小步移動 3 步。" },
-      { id: "B8", name: "跨越障礙物", domain: "balance", sources: ["V", "F"], svg: "lunge", cite: "[1] C級; [5] p. 60; [6] B5a/B8a", equip: "地面膠帶或軟拖鞋",
+        steps: "先練熟原地「扶椅墊腳尖」與「扶椅翹腳尖」數週再練！墊起腳尖往前走幾步，再勾起腳尖用腳跟往前走，停下先併腳再放下。", breath: "自然呼吸不憋氣", reg: "退回原地「扶椅墊腳尖／翹腳尖」。", prog: "減少手扶（閉眼進階須有旁人全程陪同）。", seated: "坐姿前緣墊腳／腳跟小步移動 3 步。" },
+      { id: "B8", name: "跨越障礙物", domain: "balance", sources: ["V", "F"], svg: "step_over", cite: "[1] C級; [5] p. 60; [6] B5a/B8a", equip: "地面膠帶或軟拖鞋",
         dose: (s) => s.tier === "C" ? "每組跨 5 次×8 組（休 1 分，扶桌）" : "左右各跨 1→2 次", steps: "側身扶椅，清楚抬高膝蓋與腳尖跨過地上貼的膠帶或軟拖鞋，不要急。", breath: "自然呼吸", reg: "只貼平地膠帶練習空跨。", prog: "減少手扶、左右交替順暢跨過。", seated: "坐姿交替抬膝模擬跨步。" },
-      { id: "B9", name: "扶扶手上下樓梯", domain: "balance", sources: ["V", "O", "F"], svg: "lunge", cite: "[1] D/E-FIT; [3] Table 4; [5] p. 58; [6] B4", equip: "具扶手樓梯",
+      { id: "B9", name: "扶扶手上下樓梯", domain: "balance", sources: ["V", "O", "F"], svg: "stairs", cite: "[1] D/E-FIT; [3] Table 4; [5] p. 58; [6] B4", equip: "具扶手樓梯",
         dose: (s) => s.tier === "E" ? (s.week >= 7 ? "20 階×5 組（休 1 分）" : "20 階×3 組（休 1 分）") : (s.tier === "D" ? "20 階×3 組（休 1 分）" : "每日數次累積至 14 階（扶扶手）"),
-        steps: "手輕握扶手維持穩定，用大腿力量踩上去；初期先「好腳上、弱腳下」。", breath: "自然呼吸", reg: "每一階雙腳併齊再走下一階。", prog: "改弱腳領先、再交替上下階。", seated: "改做 L7 椅子坐站練習。" },
-      { id: "B10", name: "倒退直線走（高難度）", domain: "balance", sources: ["O", "F"], svg: "balance_walk", cite: "[3] Table 4; [4]; [5] pp. 54–55; [6] B13", equip: "長桌／雙椅間",
-        dose: () => "5→10 步×2 趟（旁人陪伴安全練習）", steps: "兩腳留一點小縫隙，一腳慢慢移到另一腳正後方往後走。", breath: "自然呼吸", reg: "先站兩椅間練半直線後退。", prog: "單手→指尖→不扶（最多 2 組×10 步）。", seated: "坐姿練習腳跟貼另一腳尖小退 3 步。" },
-      { id: "B11", name: "單腳擺盪（紅鶴擺盪）", domain: "balance", sources: ["F"], svg: "balance_stand", cite: "[5] App. 5, p. 61; [6] B7a", equip: "穩固椅",
+        steps: "手輕握扶手維持穩定，用大腿力量踩上去；初期先「好腳上、弱腳下」。", breath: "自然呼吸", reg: "每一階雙腳併齊再走下一階。", prog: "改弱腳領先、再交替上下階。", seated: "改做「椅子坐站練習」。" },
+      { id: "B10", name: "倒退直線走（高難度）", domain: "balance", sources: ["O", "F"], svg: "back_tandem", cite: "[3] Table 4; [4]; [5] pp. 54–55; [6] B13", equip: "長桌／雙椅間",
+        dose: () => "5→10 步×2 趟（旁人陪伴安全練習）", steps: "兩腳留一點小縫隙，一腳慢慢移到另一腳正後方往後走。", breath: "自然呼吸", reg: "先站兩椅間練半直線後退。", prog: "單手 → 指尖 → 不扶（最多 2 組×10 步）。", seated: "坐姿練習腳跟貼另一腳尖小退 3 步。" },
+      { id: "B11", name: "單腳擺盪（紅鶴擺盪）", domain: "balance", sources: ["F"], svg: "flamingo_swing", cite: "[5] App. 5, p. 61; [6] B7a", equip: "穩固椅",
         dose: () => "每腳 3→6 次受控前後擺盪", steps: "側身單手扶椅，上身保持穩住不動，另一腳輕離地慢慢前後擺動。", breath: "自然呼吸", reg: "腳尖輕輕滑過地板不離地。", prog: "滿 2 週穩定後減少手扶。", seated: "改做坐姿平衡替代動作。" },
-      { id: "B12", name: "鐘面弓步練習（防急煞絆倒）", domain: "balance", sources: ["F"], svg: "lunge", cite: "[5] App. 5, pp. 62–63; [6] B8", equip: "穩固椅",
-        dose: () => "前・側・斜前・斜後各 1→2 次/腿", steps: "像公車急煞要穩住一樣，往時鐘四個方向各跨小半步屈膝（不超 90°）再踩回中間。", breath: "踩回時吐氣", reg: "縮小跨步幅度並雙手扶穩。", prog: "跨大一點並滿 2 週後減少手扶。", seated: "坐姿往前／側／斜向小步點地收回。" },
-      { id: "B13", name: "向上伸展踮腳平衡", domain: "balance", sources: ["F"], svg: "stretch", cite: "[5] App. 5, p. 64; [6] B3a", equip: "穩固椅",
+      { id: "B12", name: "鐘面弓步練習（防急煞絆倒）", domain: "balance", sources: ["F"], svg: "clock_lunge", cite: "[5] App. 5, pp. 62–63; [6] B8", equip: "穩固椅",
+        dose: () => "前・側・斜前・斜後各 1→2 次/腿", steps: "想像自己站在時鐘正中央：往 12 點（前）、1–2 點（斜前）、3 點（側）與 4–5 點（斜後）各跨小半步屈膝（不超 90°）再踩回中間。", breath: "踩回時吐氣", reg: "縮小跨步幅度並雙手扶穩。", prog: "跨大一點並滿 2 週後減少手扶。", seated: "坐姿往前／側／斜向小步點地收回。" },
+      { id: "B13", name: "向上伸展踮腳平衡", domain: "balance", sources: ["F"], svg: "upward_reach", cite: "[5] App. 5, p. 64; [6] B3a", equip: "穩固椅",
         dose: () => "左右手各 3→6 次", steps: "一手扶椅、另一手貼耳朵往天花板舉高，同步提起雙腳跟，再慢慢放下。", breath: "上舉吸氣、放下吐氣", reg: "坐著做舉手伸展不踮腳。", prog: "不扶椅改雙手同時上舉。", seated: "坐椅前緣單手扶椅面、一手上舉微提腳跟。" },
-      { id: "B14", name: "邊拍氣球邊走路", domain: "balance", sources: ["V"], svg: "walk", cite: "[1] D / E-FIT 護照", equip: "氣球 1 顆",
+      { id: "B14", name: "邊拍氣球邊走路", domain: "balance", sources: ["V"], svg: "balloon_walk", cite: "[1] D / E-FIT 護照", equip: "氣球 1 顆",
         dose: () => "直線 10 步×3 組（休 30 秒）", steps: "在空曠無雜物處邊走直線邊雙手輕拍氣球不落地，練平衡兼練腦力反應。", breath: "自然呼吸", reg: "坐著或原地站著輕拍氣球。", prog: "拉長步行距離。", seated: "坐姿雙手交替輕拍氣球。" },
 
-      { id: "F1", name: "安全下地板與起身 5 步驟", domain: "floor", sources: ["F"], svg: "floor", cite: "[6] FaME HEP, pp. 43–45", equip: "扶手椅＋軟墊（可疊枕頭）", isFloor: true,
-        dose: () => "緩慢練習 1–2 趟", steps: "面向扶手椅：①雙手扶椅 ②逐腳慢跪 ③雙手滑下 ④臀坐側地 ⑤側躺。起身照順序反著做，坐回椅子休息幾分鐘防頭暈。", breath: "慢慢呼吸不急促", reg: "椅子前面疊幾個枕頭墊高高度。", prog: "撤除枕頭獨立完成 5 步驟。", seated: "有骨鬆／心臟病／嚴重關節炎者自動鎖定，改練 F4。" },
-      { id: "F2", name: "四足跪姿核心與手腕承重", domain: "floor", sources: ["F"], svg: "floor", cite: "[6] FaME HEP, SB1, SB3–SB6", equip: "運動軟墊", isFloor: true,
-        dose: () => "維持 5–10 秒，每側 5–8 次", steps: "跪在軟墊上，膝在髖下、手在肩下，微收小腹，慢慢往前滑／抬一隻手或往後伸一隻腳。", breath: "不要憋氣", reg: "只練收小腹，或改練 F4 仰躺收腹。", prog: "對側手腳同時平舉（鳥狗式）。", seated: "坐姿挺直微收小腹 5–10 秒。" },
-      { id: "F3", name: "俯臥背伸展與側躺髖外展", domain: "floor", sources: ["F"], svg: "floor", cite: "[6] FaME HEP, SB9–SB14", equip: "運動軟墊＋枕頭", isFloor: true,
-        dose: () => "每式 5–8 下（停 3–5 秒）", steps: "趴墊上輕抬單臂／單腿或微微抬胸（強化脊椎骨）；側躺輕抬上方腿（強化髖骨）。", breath: "自然呼吸", reg: "胸腹墊薄枕縮小幅度，側躺先屈膝。", prog: "雙手置身側微抬胸、伸直上腿側抬。", seated: "改練坐姿彈力帶 U4 ＋ 側抬腿 L4。" },
-      { id: "F4", name: "仰躺收腹＋站姿推牆（護骨安全替代）", domain: "floor", sources: ["F"], svg: "floor", cite: "[6] FaME HEP, SB2, SB8", equip: "床面／牆面",
+      { id: "F1", name: "安全下地板與起身 5 步驟", domain: "floor", sources: ["F"], svg: "floor_getup", cite: "[6] FaME HEP, pp. 43–45", equip: "扶手椅＋軟墊（可疊枕頭）", isFloor: true,
+        dose: () => "緩慢練習 1–2 趟", steps: "面向扶手椅：①雙手扶椅 ②逐腳慢跪 ③雙手滑下 ④臀坐側地 ⑤側躺。起身照順序反著做，坐回椅子休息幾分鐘防頭暈。", breath: "慢慢呼吸不急促", reg: "椅子前面疊幾個枕頭墊高高度。", prog: "撤除枕頭獨立完成 5 步驟。", seated: "有骨鬆／心臟病／嚴重關節炎者自動鎖定，改練「仰躺收腹＋站姿推牆」。" },
+      { id: "F2", name: "四足跪姿核心與手腕承重", domain: "floor", sources: ["F"], svg: "quadruped", cite: "[6] FaME HEP, SB1, SB3–SB6", equip: "運動軟墊", isFloor: true,
+        dose: () => "維持 5–10 秒，每側 5–8 次", steps: "跪在軟墊上，膝在髖下、手在肩下，微收小腹，慢慢往前滑／抬一隻手或往後伸一隻腳。", breath: "不要憋氣", reg: "只練收小腹，或改練「仰躺收腹」。", prog: "對側手腳同時平舉（鳥狗式）。", seated: "坐姿挺直微收小腹 5–10 秒。" },
+      { id: "F3", name: "俯臥背伸展（強化脊椎與姿勢）", domain: "floor", sources: ["F"], svg: "prone_back", cite: "[6] FaME HEP, SB9–SB12", equip: "運動軟墊＋薄枕", isFloor: true,
+        dose: () => "每式 5–8 下（停 3–5 秒）", steps: "趴在運動軟墊上（腹部可墊薄枕），輪流輕抬單臂／單腿，或雙手墊額頭微微抬起胸口，強化脊椎骨與挺背姿勢。", breath: "自然呼吸不憋氣", reg: "胸腹墊薄枕縮小抬高幅度。", prog: "雙手放身側微微抬胸。", seated: "改練「坐姿彈力帶拉開上背」。" },
+      { id: "F4", name: "仰躺收腹＋站姿推牆（護骨安全替代）", domain: "floor", sources: ["F"], svg: "wall_supine", cite: "[6] FaME HEP, SB2, SB8", equip: "床面／牆面",
         dose: () => "收腹 5–10 秒×5–10 次；推牆 8–10 下×1–2 組", steps: "仰躺屈膝輕收下腹貼向床面；站姿雙手扶牆慢慢彎手肘靠近再推回，強化上肢與核心。", breath: "推回時吐氣", reg: "站近牆面一點減輕負荷。", prog: "腳往後站半步增加難度。", seated: "可改雙手輕推穩固桌面。" },
-      { id: "F5", name: "骨盆底肌練習（防漏尿強化）", domain: "floor", sources: ["F"], svg: "breathe", cite: "[6] FaME HEP, pp. 61–62", equip: "免器材（躺／坐／站）",
+      { id: "F5", name: "骨盆底肌練習（防漏尿強化）", domain: "floor", sources: ["F"], svg: "pelvic_floor", cite: "[6] FaME HEP, pp. 61–62", equip: "免器材（躺／坐／站）",
         dose: () => "每日 1 組：慢縮 10s（休 4s）×10 次 ＋ 快縮 1s×10 次", steps: "像忍住排氣／排尿一樣輕輕上提放鬆，不要夾大腿或憋氣；咳嗽或提物前可先微縮。", breath: "放鬆自然呼吸", reg: "先由躺著練習比較容易感受。", prog: "坐姿或站姿日常中練習。", seated: "原本就適合坐姿或躺姿練習。" },
+      { id: "F6", name: "側躺髖外展（強化髖骨）", domain: "floor", sources: ["F"], svg: "side_hip_lie", cite: "[6] FaME HEP, SB13–SB14", equip: "運動軟墊＋枕頭", isFloor: true,
+        dose: () => "每側 5–8 下（停 3–5 秒）", steps: "側躺在軟墊上（頭枕枕頭、下方腿微彎穩定身體），上方腿保持伸直、腳尖朝前慢慢往上抬起再慢放，強化髖骨與臀側肌力。", breath: "抬起吐氣・放下吸氣", reg: "上方腿先彎曲膝蓋縮小負荷。", prog: "伸直上方腿穩定慢抬慢放。", seated: "改練「扶椅側抬腿」或坐姿彈力帶雙膝外推。" },
 
-      { id: "C1", name: "個人化步行／快走計畫", domain: "cardio_stretch", sources: ["V", "O", "F"], svg: "walk", cite: "[1] A–E-FIT; [3] p. 14; [4] Guide; [6] pp. 69–71", equip: "防滑平底鞋＋慣用輔具",
+      { id: "C1", name: "個人化步行／快走計畫", domain: "cardio_stretch", sources: ["V", "O", "F"], svg: "walking_plan", cite: "[1] A–E-FIT; [3] p. 14; [4] Guide; [6] pp. 69–71", equip: "防滑平底鞋＋慣用輔具",
         dose: (s) => {
           if (s.tier === "A") return "肌力進步後啟動：輔助走 5–10 秒×5 組 → 1–2 分鐘";
           if (s.tugDelay) return "建議先練 4 週肌力平衡再開始步行（目前可先室內安全短走 5–10 分）";
@@ -1244,9 +1589,9 @@
           return s.week >= 7 ? "連續 60 分鐘（每 10 分最後 3 分微加速）" : "15 分鐘×3 組（最後 5 分加快；輕鬆可慢跑）";
         },
         steps: "前後各原地踏步 2 分鐘暖身收操；腳跟先著地、目視前方，不邊走邊聊天提重物。", breath: "微喘但仍可舒適交談", reg: "拆成多次 5–10 分鐘室內走廊散步。", prog: "第 7 週拉長每次時間，朝每週 150 分鐘邁進。", seated: "肌力極弱時先以坐姿踏步替代。" },
-      { id: "C2", name: "向上與椅上胸背手臂伸展", domain: "cardio_stretch", sources: ["V", "F"], svg: "stretch", cite: "[1] A–E-FIT; [6] pp. 64, 67", equip: "穩固椅",
+      { id: "C2", name: "向上與椅上胸背手臂伸展", domain: "cardio_stretch", sources: ["V", "F"], svg: "arm_stretch", cite: "[1] A–E-FIT; [6] pp. 64, 67", equip: "穩固椅",
         dose: () => "維持 10–12 秒、放鬆 5 秒，3 次×3 組", steps: "運動結束後再做！雙手往後扶椅背挺胸，及雙手互扣向上拉長，拉到微緊不痛即可。", breath: "慢吸慢吐不憋氣", reg: "舉到舒服的高度就好。", prog: "慢慢延長停留到 15–20 秒。", seated: "原本就是坐姿練習。" },
-      { id: "C3", name: "坐姿大腿後側與小腿伸展", domain: "cardio_stretch", sources: ["V", "F"], svg: "seated_kick", cite: "[1] C/D/E-FIT; [6] pp. 63, 65", equip: "穩固椅",
+      { id: "C3", name: "坐姿大腿後側與小腿伸展", domain: "cardio_stretch", sources: ["V", "F"], svg: "leg_stretch", cite: "[1] C/D/E-FIT; [6] pp. 63, 65", equip: "穩固椅",
         dose: () => "兩腿交替 6 次×3 組（維持 10–12 秒）", steps: "坐椅前緣一腳伸直腳跟點地、腳尖微勾，背打直身體微往前傾，感受腿後微微拉長。", breath: "規律呼吸不憋氣", reg: "前傾幅度小一點。", prog: "延長停留至 15–20 秒。", seated: "原本就是坐姿練習。" }
     ];
 
@@ -1282,7 +1627,7 @@
         else if (s.tier === "B") ["U1","U2","L8","B7","C1","C2"].forEach((x) => set.add(x));
         else if (s.tier === "C") ["U3","U2","L7","B8","B5","C1","C2","C3"].forEach((x) => set.add(x));
         else if (s.tier === "D") ["U3","U2","L7","B9","B14","B5","C1","C2","C3"].forEach((x) => set.add(x));
-        else ["U8","L9","L10","B9","B14","B2","C1","C2","C3"].forEach((x) => set.add(x));
+        else ["U8","U9","L9","L10","B9","B14","B2","C1","C2","C3"].forEach((x) => set.add(x));
       } else if (s.goal === "fall") {
         ["L1","L3","L4","L5","L6","L7","L8","C1","C3"].forEach((x) => set.add(x));
         if (s.bal <= 1) set.add("B1");
@@ -1293,17 +1638,17 @@
         ["U4","U5","U6","U7","L4","L5","L7","B12","B13","F5","C2","C3"].forEach((x) => set.add(x));
         if (s.bal >= 2) set.add("B11");
         if (s.bal >= 3) set.add("B8");
-        if (s.floorContra) set.add("F4"); else ["F1","F2","F3"].forEach((x) => set.add(x));
+        if (s.floorContra) set.add("F4"); else ["F1","F2","F3","F6"].forEach((x) => set.add(x));
       } else if (s.goal === "fit") {
-        ["L9","L10","U8","U4","B9","B10","B11","B12","B14","B2","F5","C1","C2","C3"].forEach((x) => set.add(x));
-        if (s.floorContra) set.add("F4"); else { set.add("F2"); set.add("F3"); }
+        ["L9","L10","U8","U9","U4","B9","B10","B11","B12","B14","B2","F5","C1","C2","C3"].forEach((x) => set.add(x));
+        if (s.floorContra) set.add("F4"); else { set.add("F2"); set.add("F3"); set.add("F6"); }
       } else {
         ["L1","L7","U4","C1","C2","C3"].forEach((x) => set.add(x));
         if (s.tier === "A") ["U1","U2","B6"].forEach((x) => set.add(x));
         else if (s.tier === "B") ["L5","L6","U2","B1","B3"].forEach((x) => set.add(x));
         else if (s.tier === "C") ["L4","L5","U2","B2","B5","B12"].forEach((x) => set.add(x));
         else if (s.tier === "D") ["L4","L5","B2","B9","B12","B14","F5"].forEach((x) => set.add(x));
-        else ["L9","U8","B9","B12","B14","F5"].forEach((x) => set.add(x));
+        else ["L9","U8","U9","B9","B12","B14","F5"].forEach((x) => set.add(x));
         if (s.floorContra) set.add("F4");
       }
       return Array.from(set);
@@ -1344,7 +1689,7 @@
         tState.exIds = buildDefaultIds(tState);
       }
       if (tState.floorContra) {
-        tState.exIds = tState.exIds.filter((id) => !["F1", "F2", "F3"].includes(id));
+        tState.exIds = tState.exIds.filter((id) => !["F1", "F2", "F3", "F6"].includes(id));
         if (!tState.exIds.includes("F4") && (tState.goal === "bone" || tState.goal === "fit" || tState.goal === "comprehensive")) tState.exIds.push("F4");
       }
 
@@ -1643,43 +1988,351 @@
       }
     }
 
+    /* 單次訓練順序與時間估算（依據 VIVIFRAIL / OTAGO 2024 / FaME） */
+    function buildSessionPlan(s, chosen) {
+      const warmup = chosen.filter((e) => e.domain === "warmup");
+      const strength = chosen.filter((e) => e.domain === "lower" || e.domain === "upper");
+      const balance = chosen.filter((e) => e.domain === "balance");
+      const floor = chosen.filter((e) => e.domain === "floor");
+      const stretch = chosen.filter((e) => e.domain === "cardio_stretch" && e.id !== "C1");
+      const walkEx = chosen.find((e) => e.id === "C1");
+
+      const stages = [];
+      let step = 1;
+      const addStage = (key, title, tag, items, min, note, cite) => {
+        if (items.length === 0) return;
+        stages.push({ step: step++, key, title, tag, items, min: Math.round(min), note, cite });
+      };
+
+      addStage("warmup", "暖身與姿勢檢核", "暖身", warmup, warmup.length ? 5 : 3,
+        "深呼吸 3 次＋挺背收腹＋循環踏步與關節活動，讓關節與血液暖開。", "[4] Otago 2024; [6] pp. 3–7");
+      addStage("strength", "肌力訓練（下肢＋上肢）", "肌力", strength, Math.max(8, strength.length * 2.5),
+        "趁體力最佳先練大肌群；舉 2–3 秒、停 2 秒、放 4–5 秒，出力吐氣、組間休 1 分鐘。", "[1][2] 30RM; [3][4]; [6] 3-2-5s");
+      addStage("balance", "動態平衡防跌訓練", "平衡", balance, Math.max(5, balance.length * 2),
+        "練到「微晃」最有效！旁備穩固桌椅，轉身朝向支撐物勿急轉。", "[4][5] App. 5; [6] HEP");
+      if (floor.length > 0) {
+        addStage("floor", "地板起身、核心與骨盆底", "核心", floor, Math.max(5, floor.length * 2.5),
+          "無地板禁忌才練 5 步驟下地板起身（起身後坐休防頭暈）；骨盆底肌可每日 1 組。", "[6] pp. 43–45, SB1–14");
+      }
+      addStage("stretch", "收操伸展（永遠排最後）", "伸展", stretch, stretch.length ? 5 : 0,
+        "肌力結束後再伸展！拉至微緊不痛維持 10–12 秒、放鬆 5 秒，絕不猛拉。", "[1][2]; [6] pp. 63–68");
+
+      const sessionMin = stages.reduce((acc, st) => acc + st.min, 0);
+      const lo = Math.max(15, Math.floor((sessionMin - 3) / 5) * 5);
+      const hi = Math.ceil((sessionMin + 4) / 5) * 5;
+      const sessionRange = lo + "–" + hi + " 分鐘";
+
+      let walkMin = 0;
+      let walkRange = "";
+      let walkNote = "";
+      if (s.tier === "A") {
+        walkMin = 8; walkRange = "5–10 分鐘";
+        walkNote = "待肌力進步後再啟動：輔助走 5–10 秒×5 組 → 1–2 分鐘";
+      } else if (s.tugDelay) {
+        walkMin = 0; walkRange = "第 1–4 週暫緩";
+        walkNote = "TUG ≥12 秒：先練 4 週肌力平衡，第 4–5 週起評估從室內 5–10 分啟動";
+      } else if (s.tier === "B") {
+        walkMin = s.week >= 7 ? 26 : 20;
+        walkRange = s.week >= 7 ? "約 25–30 分鐘" : "約 15–25 分鐘";
+        walkNote = s.week >= 7 ? "8 分鐘×3 組（休 1 分）" : "2–5 分鐘×5 組（休 1 分＋緩和 2 分）";
+      } else if (s.tier === "C") {
+        walkMin = s.week >= 7 ? 47 : 34;
+        walkRange = s.week >= 7 ? "約 45–50 分鐘" : "約 30–35 分鐘";
+        walkNote = s.week >= 7 ? "15 分鐘×3 組（休 1 分）" : "10 分鐘×3 組（休 1 分＋緩和 2 分）";
+      } else if (s.tier === "D") {
+        walkMin = s.week >= 7 ? 38 : 41;
+        walkRange = s.week >= 7 ? "連續 30–45 分鐘" : "約 40 分鐘";
+        walkNote = s.week >= 7 ? "連續快走 30–45 分鐘" : "20 分鐘×2 組（休 1 分）";
+      } else {
+        walkMin = s.week >= 7 ? 60 : 47;
+        walkRange = s.week >= 7 ? "連續 60 分鐘" : "約 45–50 分鐘";
+        walkNote = s.week >= 7 ? "每 10 分最後 3 分微加速" : "15 分鐘×3 組（最後 5 分加快；太輕鬆改慢跑）";
+      }
+
+      const isPlus = s.fallRisk && (s.tier === "B" || s.tier === "C");
+      const trainDays = s.goal === "fall" ? 3 : (s.tier === "A" ? 5 : (isPlus ? 4 : 3));
+      const walkDays = s.tier === "A" ? 0 : (s.goal === "fall" ? (s.tugDelay ? 0 : 2) : (isPlus ? 1 : 2));
+
+      const wkLo = Math.max(60, Math.round((trainDays * lo + walkDays * Math.max(0, walkMin - 3)) / 10) * 10);
+      const wkHi = Math.max(wkLo + 20, Math.round((trainDays * hi + walkDays * (walkMin + 4)) / 10) * 10);
+      const weeklyMinRange = wkLo + "–" + wkHi + " 分鐘";
+
+      const scheduleShort = s.tier === "A"
+        ? "週一至週五全套溫和練習（5 天），六日休息"
+        : (s.goal === "fall"
+          ? "週一三五肌力平衡（3 天）＋ " + (s.tugDelay ? "週二四輕鬆平衡（步行第 4–5 週啟動）" : "週二四步行 30 分（2 天）")
+          : (isPlus
+            ? "週一二四五阻力平衡（4 天）＋ 週三步行（1 天）"
+            : "週一三五阻力平衡（3 天）＋ 週二四步行／有氧（2 天）"));
+
+      const walkStage = walkEx ? {
+        title: "步行／快走有氧計畫（排於非肌力日或拆段）",
+        min: walkMin, range: walkRange, note: walkNote, item: walkEx,
+        cite: "[1] A–E-FIT; [3] p. 14; [4] Guide; [6] pp. 69–71"
+      } : null;
+
+      return { stages, walkStage, sessionMin, sessionRange, trainDays, walkDays, weeklyMinRange, scheduleShort };
+    }
+
+    /* 動態 6 週漸進課表（W1–W6 或 W7–W12） */
+    function buildSixWeekPlan(s, plan) {
+      const startWk = s.week >= 7 ? 7 : 1;
+      const freqBase = "訓練 " + plan.trainDays + " 天" + (plan.walkDays > 0 ? "＋步行 " + plan.walkDays + " 天" : "");
+      const supText = SUPPORT_LABEL[s.sup] || "雙手扶支撐";
+
+      if (startWk === 1) {
+        return [
+          {
+            wk: "第 1 週", freq: freqBase, time: "單次 " + plan.sessionRange + (plan.walkDays > 0 ? "｜步行 " + plan.walkStage.range : ""),
+            focus: "建立安全基礎與起始測重：先熟悉姿勢口訣、清除居家雜物。肌力測試起始重量（水瓶 30RM 有點費力水量／沙袋 1–2 kg／健壯組 20RM），平衡從「" + supText + "」開始。",
+            adjust: "若太累可先減半組數或改坐姿版，重點是做標準不憋氣。"
+          },
+          {
+            wk: "第 2 週", freq: freqBase, time: "單次 " + plan.sessionRange,
+            focus: "動作穩定期（滿 2 週觀察期）：維持與第 1 週相同重量與手扶方式，讓身體適應節奏（慢上慢放）。前 2 週輕微肌肉痠緊屬正常。",
+            adjust: "確認沒有尖銳關節痛或頭暈；還不穩就繼續維持原階。"
+          },
+          {
+            wk: "第 3 週", freq: freqBase, time: "單次約 " + (plan.sessionMin + 2) + "–" + (plan.sessionMin + 7) + " 分鐘",
+            focus: "第一次進退階檢核：前 2 週都穩又覺得「😊 很簡單」者，<strong>一次只調一項</strong>——先把肌力次數加量（1×10→2×10），或把平衡減少一階手扶（2H→1H→2F→1F→不扶）。",
+            adjust: "感覺「😰 非常難」就多加一隻手扶、倒掉一點水或換坐姿版。"
+          },
+          {
+            wk: "第 4 週", freq: s.tugDelay ? "訓練 " + plan.trainDays + " 天＋評估啟動步行" : freqBase, time: "單次約 " + (plan.sessionMin + 2) + "–" + (plan.sessionMin + 7) + " 分鐘",
+            focus: "穩固新階" + (s.tugDelay ? "＋<strong>解鎖步行計畫</strong>：練滿 4 週肌力平衡後，可評估開始室內安全短走（5–10 分→3×10 分）。" : "：持續維持第 3 週調整後的組數或支撐方式，讓平衡與肌力再穩固 1 週。"),
+            adjust: "檢查提踵／勾腳尖是否穩熟，才準備進階踮腳走／腳跟走。"
+          },
+          {
+            wk: "第 5 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange,
+            focus: "肌耐力與平衡深化：穩定做到目標組數（2×10 或 3×12）；若已連續 2 週輕鬆穩站，可再減少一階手扶或延長單腳秒數（5s→10s）。",
+            adjust: "每週記得填寫 7 天打卡表，記下 😊/💪/😰 感覺。"
+          },
+          {
+            wk: "第 6 週", freq: freqBase + "（含重測日）", time: "每週總計 " + plan.weeklyMinRange,
+            focus: "<strong>第 6 週重測與升級準備</strong>：重測水瓶水量（加一點水維持有點費力）／沙袋穩做 2×10 後準備加 0.5–1 kg／健壯組準備升 15RM；準備下週起拉長步行時間。",
+            adjust: "遵守 Stop here 安全線：新動作（如地板起身）經指導者評估再解鎖。"
+          }
+        ];
+      }
+      return [
+        { wk: "第 7 週", freq: freqBase, time: "單次 " + plan.sessionRange + (plan.walkDays > 0 ? "｜步行 " + plan.walkStage.range : ""), focus: "<strong>進階期啟動</strong>：套用第 6 週重測後的新水量／新沙袋重量（健壯組 20RM→15RM）與升級後的步行時間。", adjust: "剛加重若覺得偏吃力，先維持原本的次數慢慢適應。" },
+        { wk: "第 8 週", freq: freqBase, time: "單次 " + plan.sessionRange, focus: "新負荷穩定期：確認新重量下動作仍標準、不憋氣、無關節疼痛，持續記錄每日自覺費力程度。", adjust: "滿 2 週適應良好才安排下一次小幅進階。" },
+        { wk: "第 9 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange, focus: "動態平衡深化：依能力再減少一階手扶、延長單腳站時間（10s→20s→30s）或增加弓步穩定度。", adjust: "搖晃過大或非常難就退回上一階支撐。" },
+        { wk: "第 10 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange, focus: "耐力與活動量累積：朝每週總活動 ≥150 分鐘（長期累積 ≥50 小時防跌實證量）穩健前進。", adjust: "步行太長可拆成 3 次 10 分鐘完成。" },
+        { wk: "第 11 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange, focus: "生活功能遷移檢核：感受從椅子站起、上下樓梯、戶外走路是否更穩、更省力。", adjust: "遇生病中斷重啟時先降一階練習。" },
+        { wk: "第 12 週", freq: freqBase + "（完整重測）", time: "每週總計 " + plan.weeklyMinRange, focus: "<strong>第 12 週完整重測與升階</strong>：重測 SPPB／6m 步速／30 秒坐站／TUG，評估進階至下一級課程或維持班。", adjust: "恭喜完成 12 週實證訓練計畫！" }
+      ];
+    }
+
+    function renderSessionFlow(plan) {
+      const host = document.getElementById("sessionFlowHost");
+      if (!host) return;
+      if (tState.medLocked || !plan || plan.stages.length === 0) {
+        host.innerHTML = '<div class="info-card" style="text-align:center;color:var(--muted);">選定課程後，這裡會自動算出每次的訓練順序、各段分鐘數與總耗時。</div>';
+        return;
+      }
+      const orderStr = plan.stages.map((st) => "第" + st.step + "步 " + st.tag + "（" + st.min + "分）").join(" → ");
+      const cardsHtml = plan.stages.map((st) =>
+        '<div class="order-step">' +
+          '<span class="order-min">約 ' + st.min + ' 分鐘</span>' +
+          '<strong>' + st.step + '. ' + st.title + '</strong>' +
+          '<div>' + st.items.length + ' 項動作｜' + st.note + '</div>' +
+        '</div>'
+      ).join("") + (plan.walkStage ? (
+        '<div class="order-step is-walk">' +
+          '<span class="order-min">' + plan.walkStage.range + '</span>' +
+          '<strong>另排｜步行／有氧</strong>' +
+          '<div>' + plan.walkStage.note + '</div>' +
+        '</div>'
+      ) : "");
+
+      host.innerHTML =
+        '<div class="flow-summary-bar">' +
+          '<span>🔁 建議順序：' + orderStr + '</span>' +
+          '<span style="margin-left:auto;color:var(--lifestyle);">單次約 ' + plan.sessionRange + '｜每週總計約 ' + plan.weeklyMinRange + '</span>' +
+        '</div>' +
+        '<div class="order-flow">' + cardsHtml + '</div>' +
+        '<div class="exec-rules-grid">' +
+          '<div class="exec-rule-item"><strong>① 動作速度與節奏</strong>慢慢舉起／站起 2–3 秒 → 停 2 秒 → 慢慢放下 4–5 秒（FaME：上 3 秒、停 2–3 秒、下 5 秒）。</div>' +
+          '<div class="exec-rule-item"><strong>② 呼吸絕不憋氣</strong>用力時吐氣，或輕聲數出「1、2、3」，讓血壓維持平穩更安全。</div>' +
+          '<div class="exec-rule-item"><strong>③ 組間休息與拆段</strong>每做完 1 組休息 1 分鐘；平衡與步行也可以拆成每天幾次 5–10 分鐘完成。</div>' +
+          '<div class="exec-rule-item"><strong>④ 起始重量怎麼抓？</strong>水瓶裝到「有點費力」可連舉 30 下；腳踝沙袋由 1–2 kg（或空腳）起步，寧輕勿重。</div>' +
+        '</div>';
+    }
+
+    function renderSixWeekPlan(plan) {
+      const host = document.getElementById("sixWeekHost");
+      if (!host) return;
+      if (tState.medLocked || !plan || plan.stages.length === 0) {
+        host.innerHTML = '<div class="info-card" style="text-align:center;color:var(--muted);">選定課程後，這裡會自動產生第 1–6 週（或第 7–12 週）逐週課表與進退階檢核點。</div>';
+        return;
+      }
+      const rows = buildSixWeekPlan(tState, plan);
+      const phaseTitle = tState.week >= 7 ? "第 7–12 週進階強化期" : "第 1–6 週初始適應期";
+      host.innerHTML =
+        '<div style="font-size:0.86rem;color:var(--muted);margin-bottom:6px;">目前顯示：<strong>' + phaseTitle + '</strong>（每週 ' + plan.scheduleShort + '）</div>' +
+        '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+          '<th style="width:12%;">週次</th><th style="width:18%;">每週排程</th><th style="width:18%;">預估時間</th><th style="width:32%;">本週執行重點</th><th style="width:20%;">進退階提醒</th>' +
+        '</tr></thead><tbody>' +
+        rows.map((r) => '<tr><td><strong>' + r.wk + '</strong></td><td>' + r.freq + '</td><td>' + r.time + '</td><td>' + r.focus + '</td><td>' + r.adjust + '</td></tr>').join("") +
+        '</tbody></table></div>';
+    }
+
+    function syncPrintSheet(plan) {
+      const g = GOALS.find((x) => x.id === tState.goal);
+      const dispTier = tState.tier ? ((tState.fallRisk && (tState.tier === "B" || tState.tier === "C")) ? tState.tier + "+" : tState.tier) : "";
+      document.getElementById("psTierBox").textContent = tState.medLocked ? "請先問醫師" : (g ? (g.title.slice(2) + (dispTier ? "｜" + dispTier + (dispTier === "E" ? "-FIT" : " 級") : "")) : "尚未設定");
+      document.getElementById("psGoalSummaryText").textContent = tState.medLocked
+        ? "已勾選安全疑慮，請先經醫師或物理治療師確認後再開始。"
+        : (g ? "每週依排程規律練習；同一支撐穩練 ≥2 週再減手扶；肌力穩做 2×10 下再加重；第 12 週重測進步升階。" : "請於網頁選擇課程目的與目前能力。");
+
+      const chosen = EXERCISES.filter((e) => tState.exIds.includes(e.id));
+      document.getElementById("psExCount").textContent = "共 " + chosen.length + " 項動作";
+      const flowBar = document.getElementById("psFlowBar");
+      const timeSub = document.getElementById("psTimeSub");
+      const listEl = document.getElementById("psExList");
+      const wkSub = document.getElementById("ps6WkSub");
+      const wkSummary = document.getElementById("psSixWeekSummary");
+
+      if (tState.medLocked) {
+        if (timeSub) timeSub.textContent = "已暫停";
+        if (flowBar) flowBar.textContent = "⛔ 已勾選安全疑慮，請先攜帶本單回診詢問醫師或物理治療師。";
+        listEl.innerHTML = '<li style="color:#B91C1C;font-weight:700;">暫停練習，請先回診評估。</li>';
+      } else if (chosen.length === 0 || !plan) {
+        if (timeSub) timeSub.textContent = "依能力動態估算";
+        if (flowBar) flowBar.textContent = "建議順序：①暖身 5 分 → ②肌力 15 分 → ③平衡 10 分 → ④伸展 5 分（合計約 35 分）";
+        listEl.innerHTML = '<li>尚未選定課程（請先於網頁完成 3 步驟選擇）。</li>';
+      } else {
+        if (timeSub) timeSub.textContent = "單次 " + plan.sessionRange + "｜每週 " + plan.weeklyMinRange;
+        if (flowBar) flowBar.textContent = "執行順序：" + plan.stages.map((st) => st.step + "." + st.tag + "(" + st.min + "分)").join(" → ") +
+          (plan.walkStage ? " ｜ 另排步行：" + plan.walkStage.range : "");
+        const ordered = [];
+        plan.stages.forEach((st) => st.items.forEach((ex) => ordered.push({ ex, tag: st.tag })));
+        if (plan.walkStage) ordered.push({ ex: plan.walkStage.item, tag: "步行" });
+        listEl.innerHTML = ordered.map(({ ex, tag }) => {
+          const dose = tState.seated ? ("坐姿替代：" + ex.seated) : ex.dose(tState);
+          return '<li><span class="ps-order-tag">' + tag + '</span><strong>' + ex.name + '：</strong>' + dose + '</li>';
+        }).join("");
+
+        if (wkSub) wkSub.textContent = tState.week >= 7 ? "第 7–12 週進階期" : "第 1–6 週初始期";
+        if (wkSummary) {
+          const phaseLine = tState.week >= 7
+            ? "<strong>W7–8</strong> 套用新重量適應 → <strong>W9–10</strong> 減手扶／拉長步行至每週 ≥150 分 → <strong>W11–12</strong> 完整重測評估升階。"
+            : "<strong>W1–2</strong> 熟悉姿勢測重（穩 2 週） → <strong>W3–4</strong> 加量（1×10→2×10）或減 1 階手扶" + (tState.tugDelay ? "＋<strong>W4 評估啟動步行</strong>" : "") + " → <strong>W5–6</strong> 穩固並第 6 週重測加水／沙袋。";
+          wkSummary.innerHTML =
+            "<li><strong>一週安排：</strong>" + plan.scheduleShort + "（每週總計約 " + plan.weeklyMinRange + "）。</li>" +
+            "<li><strong>6 週進度：</strong>" + phaseLine + "</li>" +
+            "<li><strong>進退階口訣：</strong>太吃力立即「<strong>加一隻手扶 → 減重減組 → 換坐姿</strong>」；輕鬆且穩練滿 2 週一次只調一項；守住 Stop here 安全線。</li>";
+        }
+      }
+    }
+
     function renderAll() {
+      const chosen = EXERCISES.filter((e) => tState.exIds.includes(e.id));
+      const plan = (tState.medLocked || !tState.goal || !tState.tier || chosen.length === 0)
+        ? null
+        : buildSessionPlan(tState, chosen);
       renderTargets();
       renderSchedule();
+      renderSessionFlow(plan);
+      renderSixWeekPlan(plan);
       renderExercises();
-      syncPrintSheet();
+      syncPrintSheet(plan);
     }
 
     function printFullManual() {
       const host = document.getElementById("fullManualPrint");
       const chosen = EXERCISES.filter((e) => tState.exIds.includes(e.id));
+      const list = chosen.length ? chosen : EXERCISES;
       const g = GOALS.find((x) => x.id === tState.goal);
       const showSrc = document.getElementById("toggleSources").checked;
-
-      let html = '<div class="fm-cover"><h1>我的完整居家運動圖文手冊</h1>' +
-        '<div style="font-size:11pt;color:#374151;">課程：<strong>' + (g ? g.title : "全動作參考") + '</strong>｜支撐：' + (tState.seated ? "坐姿替代版" : SUPPORT_LABEL[tState.sup]) + '｜用力吐氣不憋氣</div></div>';
+      const plan = buildSessionPlan(Object.assign({}, tState, { tier: tState.tier || "C", goal: tState.goal || "comprehensive" }), list);
+      const sixRows = buildSixWeekPlan(Object.assign({}, tState, { tier: tState.tier || "C", goal: tState.goal || "comprehensive" }), plan);
+      const equipList = Array.from(new Set(list.map((e) => e.equip).filter((x) => x !== "免器材")));
+      const phaseLabel = tState.week >= 7 ? "第 7–12 週進階強化期" : "第 1–6 週初始適應期";
 
       if (tState.medLocked) {
-        html += '<div class="fm-card" style="grid-template-columns:1fr;border-color:#B91C1C;background:#FEF2F2;"><h3 style="color:#B91C1C;">⛔ 請先經醫師評估安全後再開始練習。</h3></div>';
-      } else {
-        const list = chosen.length ? chosen : EXERCISES;
-        list.forEach((ex) => {
-          html += '<div class="fm-card">' +
-            '<div class="fm-svg">' + renderExerciseSvg(ex.svg) + '</div>' +
-            '<div>' +
-              '<h3>' + ex.name + '</h3>' +
-              '<div class="fm-dose">' + (tState.seated ? ("坐姿替代—" + ex.seated) : ex.dose(tState)) + '</div>' +
-              '<div class="fm-text">' + (tState.seated ? ex.seated : ex.steps) + '（' + ex.breath + '）</div>' +
-              '<div class="fm-text"><strong>🔽 退階：</strong>' + ex.reg + '　<strong>🔼 進階：</strong>' + ex.prog + '</div>' +
-              (showSrc ? '<div class="fm-cite">文獻出處：' + ex.cite + '</div>' : '') +
-            '</div>' +
-          '</div>';
-        });
+        host.innerHTML = '<div class="fm-cover"><h1>我的完整居家運動圖文手冊</h1></div>' +
+          '<div class="fm-card" style="grid-template-columns:1fr;border-color:#B91C1C;background:#FEF2F2;"><h3 style="color:#B91C1C;">⛔ 已勾選安全疑慮，請先經醫師或物理治療師評估確認安全後再開始練習。</h3></div>';
+        document.body.classList.add("print-full-manual");
+        setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove("print-full-manual"), 1200); }, 60);
+        return;
       }
+
+      // 第 1 頁：封面、安全姿勢、單次訓練順序與執行方法
+      let html = '<div class="fm-page-break">' +
+        '<div class="fm-cover"><h1>我的完整居家運動圖文手冊</h1>' +
+          '<div style="font-size:10.8pt;color:#1F2937;line-height:1.5;">' +
+            '課程：<strong>' + (g ? g.title : "全動作參考手冊") + '</strong>｜階段：<strong>' + phaseLabel + '</strong>｜' +
+            '支撐：<strong>' + (tState.seated ? "坐姿替代版" : SUPPORT_LABEL[tState.sup]) + '</strong><br />' +
+            '單次訓練時間：<strong>約 ' + plan.sessionRange + '</strong>｜每週總計：<strong>約 ' + plan.weeklyMinRange + '</strong>｜居家器材：' + (equipList.length ? equipList.join("、") : "穩固椅子與防滑平底鞋") +
+          '</div>' +
+        '</div>' +
+        '<div class="fm-section-title">一、每次運動順序與時間分配（照順序做最安全有效）</div>' +
+        '<table class="fm-table"><thead><tr><th style="width:12%;">順序</th><th style="width:26%;">階段</th><th style="width:16%;">預估時間</th><th style="width:46%;">重點說明</th></tr></thead><tbody>' +
+          plan.stages.map((st) => '<tr><td><strong>第 ' + st.step + ' 步</strong></td><td>' + st.title + '（' + st.items.length + ' 項）</td><td>約 ' + st.min + ' 分鐘</td><td>' + st.note + (showSrc ? ' <span style="color:#475569;font-size:8.5pt;">' + st.cite + '</span>' : '') + '</td></tr>').join("") +
+          (plan.walkStage ? '<tr><td><strong>另排</strong></td><td>' + plan.walkStage.title + '</td><td>' + plan.walkStage.range + '</td><td>' + plan.walkStage.note + (showSrc ? ' <span style="color:#475569;font-size:8.5pt;">' + plan.walkStage.cite + '</span>' : '') + '</td></tr>' : '') +
+        '</tbody></table>' +
+        '<div class="fm-section-title teal">二、如何正確執行（4 大核心規範）與動前姿勢口訣</div>' +
+        '<div class="fm-rule-grid">' +
+          '<div class="fm-rule-box"><strong>① 動前環境與姿勢檢核</strong>移開小地毯電線、穿防滑平底鞋、手旁有穩固椅。挺直背脊、雙腳與髖同寬、膝微彎不鎖死、目視前方、先深呼吸 3 次。</div>' +
+          '<div class="fm-rule-box"><strong>② 動作速度與呼吸（絕不憋氣）</strong>慢起／舉 2–3 秒 → 停 2 秒 → 慢放 4–5 秒（FaME 3-2-5 秒）；用力時吐氣或輕數「1、2、3」。</div>' +
+          '<div class="fm-rule-box"><strong>③ 組間休息與平衡原則</strong>肌力每組休 1 分鐘、做一天休一天；平衡要感到「微晃」才有效，轉身務必朝向支撐物勿急轉。</div>' +
+          '<div class="fm-rule-box"><strong>④ 起始重量測試法</strong>水瓶調至「有點費力」可連做 30 下（30RM）；腳踝沙袋由 1–2 kg 起步（寧輕勿重）；伸展永遠放最後。</div>' +
+        '</div>' +
+      '</div>';
+
+      // 第 2 頁：完整 6 週課表 ＋ 進退階操作總指南
+      html += '<div class="fm-page-break">' +
+        '<div class="fm-section-title">三、' + phaseLabel + '：完整 6 週逐週課表</div>' +
+        '<p style="font-size:10.2pt;margin:0 0 6pt;"><strong>一週排程原則：</strong>' + plan.scheduleShort + '（每週總活動時間約 ' + plan.weeklyMinRange + '）。</p>' +
+        '<table class="fm-table"><thead><tr><th style="width:11%;">週次</th><th style="width:17%;">每週頻率</th><th style="width:17%;">預估耗時</th><th style="width:35%;">本週執行重點</th><th style="width:20%;">進退階檢核</th></tr></thead><tbody>' +
+          sixRows.map((r) => '<tr><td><strong>' + r.wk + '</strong></td><td>' + r.freq + '</td><td>' + r.time + '</td><td>' + r.focus + '</td><td>' + r.adjust + '</td></tr>').join("") +
+        '</tbody></table>' +
+        '<div class="fm-section-title teal">四、何時該「進階」或「退階」？（系統化操作指引）</div>' +
+        '<table class="fm-table"><thead><tr><th style="width:18%;">練習後感覺</th><th style="width:26%;">判斷門檻</th><th style="width:56%;">具體調整步驟（一次只調一項）</th></tr></thead><tbody>' +
+          '<tr><td><strong>😊 很簡單</strong><br />幾乎不喘沒痠</td><td>連續穩練 <strong>≥ 2 週</strong>且姿勢標準</td><td>① 先加次數/組數（如 <code>1×10 → 2×10</code>）→ ② 平衡減少一階手扶（<code>雙手扶 → 單手扶 → 雙手指尖 → 單手指尖 → 不扶</code>）→ ③ 第 6 週重測加水／沙袋 +0.5–1 kg。</td></tr>' +
+          '<tr><td><strong>💪 有點難</strong><br />微喘可說話・微晃</td><td>最佳進步區間</td><td>維持目前重量、組數與手扶方式，每週規律完成就是最安全有效的進步節奏。</td></tr>' +
+          '<tr><td><strong>😰 非常難</strong><br />很喘・明顯搖晃</td><td>當日體力不佳或負荷過重</td><td>立即退階：① 多加一隻手扶穩 → ② 減半組數或倒水／卸下沙袋 → ③ 切換「坐姿替代版」。<strong>守住 Stop here 安全線</strong>，新動作先詢問指導者。</td></tr>' +
+        '</tbody></table>' +
+        '<div class="fm-rule-box" style="border-color:#B91C1C;background:#FEF2F2;color:#7F1D1D;"><strong>⚠️ 正常肌肉痠 vs 該停止的警訊</strong>輕微肌肉痠緊屬前 1–2 週正常適應；若出現<strong>尖銳關節痛</strong>、生病發燒中斷後重啟，或發生下方 9 大警訊請立即停下就醫。</div>' +
+      '</div>';
+
+      // 第 3 頁起：依執行順序分章之動作圖文教學
+      const renderCard = (ex) =>
+        '<div class="fm-card">' +
+          '<div class="fm-svg">' + renderExerciseSvg(ex.svg) + '</div>' +
+          '<div>' +
+            '<h3>' + ex.name + '</h3>' +
+            '<div class="fm-dose">' + (tState.seated ? ("坐姿替代—" + ex.seated) : ex.dose(tState)) + '</div>' +
+            '<div class="fm-text">' + (tState.seated ? ex.seated : ex.steps) + '（' + ex.breath + '）</div>' +
+            '<div class="fm-text"><strong>🔽 退階：</strong>' + ex.reg + '　<strong>🔼 進階：</strong>' + ex.prog + '</div>' +
+            (showSrc ? '<div class="fm-cite">文獻出處：' + ex.cite + '</div>' : '') +
+          '</div>' +
+        '</div>';
+
+      plan.stages.forEach((st) => {
+        html += '<div class="fm-domain-head"><span>第 ' + st.step + ' 步｜' + st.title + '</span><span>約 ' + st.min + ' 分鐘</span></div>';
+        st.items.forEach((ex) => { html += renderCard(ex); });
+      });
+      if (plan.walkStage) {
+        html += '<div class="fm-domain-head is-walk"><span>另排／非肌力日｜' + plan.walkStage.title + '</span><span>' + plan.walkStage.range + '</span></div>';
+        html += renderCard(plan.walkStage.item);
+      }
+
+      // 附錄：9 大警訊 ＋ 6 週總打卡表 ＋ 參考文獻
+      html += '<div class="fm-section-title" style="border-left-color:#B91C1C;background:#FEF2F2;color:#B91C1C;">五、9 大立即停止警訊（出現任 1 項立即停止就醫）</div>' +
+        '<div class="fm-rule-box" style="border-color:#B91C1C;background:#FEF2F2;margin-bottom:8pt;">①呼吸困難　②胸痛胸悶　③心悸　④頭暈／快暈倒　⑤喘到無法說話　⑥極度疲勞無力　⑦唇甲發紫　⑧噁心想吐　⑨臉色蒼白冒冷汗（或持續關節劇痛）</div>' +
+        '<div class="fm-section-title teal">六、6 週連續運動打卡總表（完成打 ✓，回診請攜回）</div>' +
+        '<table class="fm-6wk-log"><thead><tr><th style="width:12%;">週次</th><th>週一</th><th>週二</th><th>週三</th><th>週四</th><th>週五</th><th>週六</th><th>週日</th><th style="width:16%;">自覺感受</th><th style="width:16%;">備註／跌倒</th></tr></thead><tbody>' +
+          sixRows.map((r) => '<tr><td><strong>' + r.wk + '</strong></td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>😊 💪 😰</td><td></td></tr>').join("") +
+        '</tbody></table>';
+
       if (showSrc) {
-        html += '<div class="fm-card" style="grid-template-columns:1fr;"><h3>參考文獻</h3><ol style="font-size:9.5pt;line-height:1.45;margin:4pt 0 0;padding-left:16pt;">' +
-          REFERENCES.map((r) => '<li>' + r + '</li>').join("") + '</ol></div>';
+        html += '<div class="fm-section-title">參考文獻</div><ol style="font-size:9.2pt;line-height:1.45;margin:4pt 0 0;padding-left:16pt;">' +
+          REFERENCES.map((r) => '<li>' + r + '</li>').join("") + '</ol>';
       }
+
       host.innerHTML = html;
       document.body.classList.add("print-full-manual");
       setTimeout(() => {
