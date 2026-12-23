@@ -781,7 +781,7 @@
     .svg-diagram-wrap svg {
       display: block;
       width: 100%;
-      min-width: 680px;
+      min-width: 0;
       height: auto;
       font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
     }
@@ -1227,6 +1227,9 @@
         width: 100%;
         min-width: 0;
       }
+      .svg-diagram-wrap svg {
+        min-width: 620px;
+      }
     }
   </style>
 </head>
@@ -1271,41 +1274,120 @@
         </div>
       </section>
 
-      <!-- ① Rate vs. Rhythm Control 臨床決策路徑 -->
+      <!-- ① 門診總控流程、AF 分型與 Rate vs. Rhythm 分流 -->
       <article id="sec-1" class="section-card">
         <div class="section-header">
-          <h2 class="section-title">① Rate Control vs. Rhythm Control 臨床決策路徑</h2>
-          <span class="tag">AF-CARE [R] 策略分流</span>
+          <h2 class="section-title">① 門診總控流程、AF 分型與 Rate vs. Rhythm 分流</h2>
+          <span class="tag">AF-CARE × ABC 總路徑</span>
         </div>
 
         <div class="callout-danger" style="margin-top:0; margin-bottom:12px;">
           <strong>Step 0｜急性血行動力學評估（優先排除急症）：</strong>若出現低血壓／休克、急性肺水腫、進行性心肌缺血胸痛或意識改變，<strong>立即安排同步直流電擊整流 (DCCV)</strong>，並同步啟動抗凝血評估（<strong>發作 &gt;24 小時〔2024 ESC 縮短自舊版 48 小時；2023 ACC/AHA 仍為 ≥48 小時〕或時間不明者</strong>，轉復前須 TEE 排除血栓或完整抗凝 ≥3 週，且轉復後至少維持抗凝 4 週）。
         </div>
 
-        <div class="grid-4">
-          <div class="flow-card">
-            <span class="flow-step">Step 1｜症狀與病程</span>
-            <strong>EHRA 分級與確診時程</strong>
-            評估症狀嚴重度（EHRA I–IV）及發病是否 <strong>≤12 個月（Early AF）</strong>；初診均需先給予適當 Rate control 緩解心室反應。
-          </div>
-          <div class="flow-card">
-            <span class="flow-step">Step 2｜心臟結構與誘因</span>
-            <strong>TTE 指標與可逆病因</strong>
-            確認 LVEF（≤40% vs. &gt;40%）、左心房大小/體積、瓣膜病變；排除甲亢、發燒感染、急性酒精、手術後或心衰失代償等次發性誘因。
-          </div>
-          <div class="flow-card">
-            <span class="flow-step">Step 3｜策略分流</span>
-            <strong>Rhythm vs. Rate 權衡</strong>
-            陣發性／早期 AF、有症狀或合併 HFrEF/TIC 應積極考慮 Rhythm control（AAD 或第一線 PVI）；高齡無症狀、左房極大或共識接受者採 Rate control。
-          </div>
-          <div class="flow-card">
-            <span class="flow-step">Step 4｜動態重評 [E]</span>
-            <strong>抗凝與目標定期檢視</strong>
-            Rate control 初期寬鬆目標 <strong>&lt;110 bpm</strong>（RACE II），有症狀再採 &lt;80 bpm；無論選擇何種節律策略，抗凝永遠依 CHA₂DS₂-VA 決定。
-          </div>
+        <h3 style="margin:14px 0 4px; font-size:1.03rem; color:var(--primary);">步驟一（全局總地圖）｜圖 1：AF 門診／急診臨床處置判斷邏輯決策樹</h3>
+        <p style="margin:0 0 6px; font-size:0.86rem; color:var(--muted);">2024 ESC 的 <strong>AF-CARE</strong> 與 2026 APHRS 的 <strong>ABC</strong> 主架構完全相通（皆為急症先排除 → 穩定後三軌並行）。先看這張全局圖，再往下定位分型與微調心率／心律。</p>
+        <div class="svg-diagram-wrap">
+          <svg viewBox="0 0 920 426" role="img" aria-label="AF 門診與急診臨床處置判斷邏輯決策樹">
+            <defs>
+              <marker id="dtArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+              <marker id="dtArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C" />
+              </marker>
+            </defs>
+
+            <!-- 頂端：確診 -->
+            <rect x="275" y="10" width="370" height="40" rx="10" fill="#701A75" />
+            <text x="460" y="35" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800">確診 AF（12 導程或單導程 ECG ≥ 30 秒）</text>
+            <line x1="460" y1="50" x2="460" y2="68" stroke="#475569" stroke-width="2" marker-end="url(#dtArr)" />
+
+            <!-- Step 0 判斷框 -->
+            <rect x="240" y="70" width="440" height="44" rx="22" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2.2" />
+            <text x="460" y="97" text-anchor="middle" fill="#7F1D1D" font-size="12.5" font-weight="800">Step 0：血行動力學不穩定？（休克／肺水腫／缺血胸痛／意識變）</text>
+
+            <!-- 左分支：急症 DCCV -->
+            <path d="M 240 92 L 152 92 L 152 132" fill="none" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#dtArrRed)" />
+            <rect x="176" y="79" width="40" height="19" rx="5" fill="#B91C1C" />
+            <text x="196" y="92" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">是</text>
+
+            <rect x="18" y="135" width="268" height="72" rx="9" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2" />
+            <text x="152" y="157" text-anchor="middle" fill="#7F1D1D" font-size="12.5" font-weight="800">立即同步直流電擊整流 (DCCV)</text>
+            <text x="152" y="177" text-anchor="middle" fill="#1F2937" font-size="11">&gt;24h (ESC) / ≥48h (ACC) 或不明者</text>
+            <text x="152" y="195" text-anchor="middle" fill="#1F2937" font-size="11">TEE 排除血栓或抗凝 ≥3 週；術後 ≥4 週</text>
+
+            <!-- 右／主分支：穩定三軌 -->
+            <path d="M 680 92 L 732 92 L 732 132" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#dtArr)" />
+            <rect x="690" y="79" width="38" height="19" rx="5" fill="#15803D" />
+            <text x="709" y="92" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">否</text>
+
+            <rect x="313" y="138" width="589" height="40" rx="9" fill="#EDF4F8" stroke="#1B4965" stroke-width="1.8" />
+            <text x="607" y="163" text-anchor="middle" fill="#123347" font-size="12.5" font-weight="800">啟動 AF-CARE（2024 ESC）/ ABC（2026 APHRS）三軌並行處置</text>
+
+            <!-- 三軌連接線 -->
+            <path d="M 607 178 L 607 200 M 159 200 L 761 200 M 159 200 L 159 220 M 460 200 L 460 220 M 761 200 L 761 220" fill="none" stroke="#475569" stroke-width="2" />
+            <line x1="159" y1="208" x2="159" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#dtArr)" />
+            <line x1="460" y1="208" x2="460" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#dtArr)" />
+            <line x1="761" y1="208" x2="761" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#dtArr)" />
+
+            <!-- Track 1: [A] 防中風 -->
+            <rect x="18" y="224" width="282" height="190" rx="10" fill="#FDF4FF" stroke="#701A75" stroke-width="2" />
+            <rect x="18" y="224" width="282" height="32" rx="10" fill="#701A75" />
+            <rect x="18" y="244" width="282" height="12" fill="#701A75" />
+            <text x="159" y="245" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">[A] 防中風抗凝路徑</text>
+
+            <rect x="30" y="266" width="258" height="38" rx="7" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="1.4" />
+            <text x="159" y="282" text-anchor="middle" fill="#4A044E" font-size="11.2" font-weight="700">機械瓣膜／中重度二尖瓣狹窄？</text>
+            <text x="159" y="297" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="700">是 → 唯一標準：Warfarin（禁 DOAC）</text>
+
+            <rect x="30" y="312" width="258" height="44" rx="7" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="1.4" />
+            <text x="159" y="330" text-anchor="middle" fill="#111827" font-size="11.2" font-weight="700">否 → CHA₂DS₂-VA / VASc 首選 DOAC</text>
+            <text x="159" y="347" text-anchor="middle" fill="#374151" font-size="10.8">CG CrCl 精準調量；禁忌／出血史評 LAAO</text>
+
+            <rect x="30" y="364" width="258" height="40" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4" />
+            <text x="159" y="381" text-anchor="middle" fill="#78350F" font-size="11" font-weight="700">HAS-BLED（2026 APHRS Class I）</text>
+            <text x="159" y="397" text-anchor="middle" fill="#78350F" font-size="10.6">修正可控因子＋加密追蹤，禁以高分停藥</text>
+
+            <!-- Track 2: [R] 心率 / 心律 -->
+            <rect x="313" y="224" width="294" height="190" rx="10" fill="#EDF4F8" stroke="#1B4965" stroke-width="2" />
+            <rect x="313" y="224" width="294" height="32" rx="10" fill="#1B4965" />
+            <rect x="313" y="244" width="294" height="12" fill="#1B4965" />
+            <text x="460" y="245" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">[R] 心率 vs. 心律控制分流</text>
+
+            <rect x="325" y="266" width="270" height="32" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4" />
+            <text x="460" y="286" text-anchor="middle" fill="#1E3A8A" font-size="11.2" font-weight="700">先穩心室率（LVEF ≤40% 嚴禁 Dilti/Vera）</text>
+
+            <rect x="325" y="305" width="270" height="52" rx="7" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.4" />
+            <text x="460" y="322" text-anchor="middle" fill="#0C4A6E" font-size="11.2" font-weight="800">Rhythm（陣發／≤12月／症狀重／HFrEF）</text>
+            <text x="460" y="338" text-anchor="middle" fill="#1F2937" font-size="10.7">無 SHD：Class Ic / Drone / 一線 PVI (Class I)</text>
+            <text x="460" y="352" text-anchor="middle" fill="#1F2937" font-size="10.7">HFrEF：僅 Amiodarone 或 HFrEF 消融</text>
+
+            <rect x="325" y="364" width="270" height="40" rx="7" fill="#F1F5F9" stroke="#475569" stroke-width="1.4" />
+            <text x="460" y="381" text-anchor="middle" fill="#0F172A" font-size="11.1" font-weight="800">Rate（無症狀／高齡／LA&gt;55／永久性）</text>
+            <text x="460" y="397" text-anchor="middle" fill="#334155" font-size="10.7">寬鬆 &lt;110 → 有症狀 &lt;80 → Ablate &amp; Pace</text>
+
+            <!-- Track 3: [C]+[E] 共病與動態追蹤 -->
+            <rect x="620" y="224" width="282" height="190" rx="10" fill="#E9F7F4" stroke="#1F7A6E" stroke-width="2" />
+            <rect x="620" y="224" width="282" height="32" rx="10" fill="#1F7A6E" />
+            <rect x="620" y="244" width="282" height="12" fill="#1F7A6E" />
+            <text x="761" y="245" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">[C]+[E] 上游共病與動態追蹤</text>
+
+            <rect x="632" y="266" width="258" height="38" rx="7" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4" />
+            <text x="761" y="282" text-anchor="middle" fill="#134E4A" font-size="11.1" font-weight="700">血壓 &lt;130/80・減重 ≥10%・限酒戒酒</text>
+            <text x="761" y="297" text-anchor="middle" fill="#374151" font-size="10.6">LEGACY 減重降低復發與電燒失敗率</text>
+
+            <rect x="632" y="312" width="258" height="44" rx="7" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4" />
+            <text x="761" y="329" text-anchor="middle" fill="#134E4A" font-size="11.1" font-weight="700">OSA・心衰 GDMT・控糖・運動戒菸</text>
+            <text x="761" y="346" text-anchor="middle" fill="#374151" font-size="10.6">2026 APHRS：心理健康與失智預防</text>
+
+            <rect x="632" y="364" width="258" height="40" rx="7" fill="#FFFFFF" stroke="#1F7A6E" stroke-width="1.4" />
+            <text x="761" y="381" text-anchor="middle" fill="#134E4A" font-size="11" font-weight="700">動態重評（每 4–12 月）</text>
+            <text x="761" y="397" text-anchor="middle" fill="#374151" font-size="10.6">CrCl ÷ 10 月查腎、Hb、風險分數與多重用藥</text>
+          </svg>
         </div>
 
-        <h3 style="margin:16px 0 4px; font-size:1.03rem; color:var(--primary);">圖 1｜AF 臨床分型進展軸 × 對應治療與台灣健保路徑</h3>
+        <h3 style="margin:16px 0 4px; font-size:1.03rem; color:var(--primary);">步驟二（定位分型）｜圖 2：AF 臨床分型進展軸 × 對應治療與台灣健保路徑</h3>
         <div class="svg-diagram-wrap">
           <svg viewBox="0 0 920 364" role="img" aria-label="AF 臨床分型進展軸與對應治療健保路徑圖">
             <defs>
@@ -1435,7 +1517,7 @@
             <text x="460" y="326" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">鐵則：不論哪一臨床分型（含消融成功後），抗凝保護永遠獨立依 CHA₂DS₂-VA / CHA₂DS₂-VASc 分數決定</text>
             <text x="460" y="344" text-anchor="middle" fill="#F5D0FE" font-size="11.5" font-weight="600">上游共病控制 [C] 與早期節律介入（≤12 個月）可減緩心房基質重塑進展</text>
           </svg>
-          <p class="svg-caption">註：初診 AF（First-diagnosed）是指首次經 ECG 確診，尚未依發作持續時間歸類之狀態；手機或窄螢幕可左右滑動檢視完整圖表。</p>
+          <p class="svg-caption">註：初診 AF（First-diagnosed）是指首次經 ECG 確診，尚未依發作持續時間歸類之狀態；手機版可左右滑動檢視。</p>
         </div>
 
         <h3 style="margin:14px 0 6px; font-size:1.03rem; color:var(--primary);">AF 臨床分型定義與對應處置總表（2024 ESC × 2026 APHRS）</h3>
@@ -1488,106 +1570,36 @@
           </table>
         </div>
 
-        <h3 style="margin:16px 0 4px; font-size:1.03rem; color:var(--primary);">圖 2｜AF 門診／急診臨床處置判斷邏輯決策樹</h3>
-        <div class="svg-diagram-wrap">
-          <svg viewBox="0 0 920 426" role="img" aria-label="AF 門診與急診臨床處置判斷邏輯決策樹">
-            <defs>
-              <marker id="dtArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
-              </marker>
-              <marker id="dtArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C" />
-              </marker>
-            </defs>
+        <h3 style="margin:16px 0 4px; font-size:1.03rem; color:var(--primary);">步驟三（微調 [R] 軌）｜mEHRA 症狀分級、TTE 指標與 Rate vs. Rhythm 分流</h3>
+        <p style="margin:0 0 6px; font-size:0.86rem; color:var(--muted);"><strong>門診微調 4 檢核：</strong>① 以 <strong>mEHRA 1–4 級</strong>量化症狀困擾度（2b 以上傾向 Rhythm）→ ② 以 TTE 查 LVEF（≤40% 禁 CCB）、左心房大小、瓣膜與可逆誘因（甲亢／感染／酒精）→ ③ 權衡 Rhythm vs. Rate → ④ Rate 先採 &lt;110 bpm（有症狀 &lt;80），並每 4–12 月重評。</p>
 
-            <!-- 頂端：確診 -->
-            <rect x="275" y="10" width="370" height="40" rx="10" fill="#701A75" />
-            <text x="460" y="35" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800">確診 AF（12 導程或單導程 ECG ≥ 30 秒）</text>
-            <line x1="460" y1="50" x2="460" y2="68" stroke="#475569" stroke-width="2" marker-end="url(#dtArr)" />
-
-            <!-- Step 0 判斷框 -->
-            <rect x="240" y="70" width="440" height="44" rx="22" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2.2" />
-            <text x="460" y="97" text-anchor="middle" fill="#7F1D1D" font-size="12.5" font-weight="800">Step 0：血行動力學不穩定？（休克／肺水腫／缺血胸痛／意識變）</text>
-
-            <!-- 左分支：急症 DCCV -->
-            <path d="M 240 92 L 152 92 L 152 132" fill="none" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#dtArrRed)" />
-            <rect x="176" y="79" width="40" height="19" rx="5" fill="#B91C1C" />
-            <text x="196" y="92" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">是</text>
-
-            <rect x="18" y="135" width="268" height="72" rx="9" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2" />
-            <text x="152" y="157" text-anchor="middle" fill="#7F1D1D" font-size="12.5" font-weight="800">立即同步直流電擊整流 (DCCV)</text>
-            <text x="152" y="177" text-anchor="middle" fill="#1F2937" font-size="11">&gt;24h (ESC) / ≥48h (ACC) 或不明者</text>
-            <text x="152" y="195" text-anchor="middle" fill="#1F2937" font-size="11">TEE 排除血栓或抗凝 ≥3 週；術後 ≥4 週</text>
-
-            <!-- 右／主分支：穩定三軌 -->
-            <path d="M 680 92 L 732 92 L 732 132" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#dtArr)" />
-            <rect x="690" y="79" width="38" height="19" rx="5" fill="#15803D" />
-            <text x="709" y="92" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">否</text>
-
-            <rect x="313" y="138" width="589" height="40" rx="9" fill="#EDF4F8" stroke="#1B4965" stroke-width="1.8" />
-            <text x="607" y="163" text-anchor="middle" fill="#123347" font-size="12.5" font-weight="800">啟動 AF-CARE（2024 ESC）/ ABC（2026 APHRS）三軌並行處置</text>
-
-            <!-- 三軌連接線 -->
-            <path d="M 607 178 L 607 200 M 159 200 L 761 200 M 159 200 L 159 220 M 460 200 L 460 220 M 761 200 L 761 220" fill="none" stroke="#475569" stroke-width="2" />
-            <line x1="159" y1="208" x2="159" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#dtArr)" />
-            <line x1="460" y1="208" x2="460" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#dtArr)" />
-            <line x1="761" y1="208" x2="761" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#dtArr)" />
-
-            <!-- Track 1: [A] 防中風 -->
-            <rect x="18" y="224" width="282" height="190" rx="10" fill="#FDF4FF" stroke="#701A75" stroke-width="2" />
-            <rect x="18" y="224" width="282" height="32" rx="10" fill="#701A75" />
-            <rect x="18" y="244" width="282" height="12" fill="#701A75" />
-            <text x="159" y="245" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">[A] 防中風抗凝路徑</text>
-
-            <rect x="30" y="266" width="258" height="38" rx="7" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="1.4" />
-            <text x="159" y="282" text-anchor="middle" fill="#4A044E" font-size="11.2" font-weight="700">機械瓣膜／中重度二尖瓣狹窄？</text>
-            <text x="159" y="297" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="700">是 → 唯一標準：Warfarin（禁 DOAC）</text>
-
-            <rect x="30" y="312" width="258" height="44" rx="7" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="1.4" />
-            <text x="159" y="330" text-anchor="middle" fill="#111827" font-size="11.2" font-weight="700">否 → CHA₂DS₂-VA / VASc 首選 DOAC</text>
-            <text x="159" y="347" text-anchor="middle" fill="#374151" font-size="10.8">CG CrCl 精準調量；禁忌／出血史評 LAAO</text>
-
-            <rect x="30" y="364" width="258" height="40" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4" />
-            <text x="159" y="381" text-anchor="middle" fill="#78350F" font-size="11" font-weight="700">HAS-BLED（2026 APHRS Class I）</text>
-            <text x="159" y="397" text-anchor="middle" fill="#78350F" font-size="10.6">修正可控因子＋加密追蹤，禁以高分停藥</text>
-
-            <!-- Track 2: [R] 心率 / 心律 -->
-            <rect x="313" y="224" width="294" height="190" rx="10" fill="#EDF4F8" stroke="#1B4965" stroke-width="2" />
-            <rect x="313" y="224" width="294" height="32" rx="10" fill="#1B4965" />
-            <rect x="313" y="244" width="294" height="12" fill="#1B4965" />
-            <text x="460" y="245" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">[R] 心率 vs. 心律控制分流</text>
-
-            <rect x="325" y="266" width="270" height="32" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4" />
-            <text x="460" y="286" text-anchor="middle" fill="#1E3A8A" font-size="11.2" font-weight="700">先穩心室率（LVEF ≤40% 嚴禁 Dilti/Vera）</text>
-
-            <rect x="325" y="305" width="270" height="52" rx="7" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.4" />
-            <text x="460" y="322" text-anchor="middle" fill="#0C4A6E" font-size="11.2" font-weight="800">Rhythm（陣發／≤12月／症狀重／HFrEF）</text>
-            <text x="460" y="338" text-anchor="middle" fill="#1F2937" font-size="10.7">無 SHD：Class Ic / Drone / 一線 PVI (Class I)</text>
-            <text x="460" y="352" text-anchor="middle" fill="#1F2937" font-size="10.7">HFrEF：僅 Amiodarone 或 HFrEF 消融</text>
-
-            <rect x="325" y="364" width="270" height="40" rx="7" fill="#F1F5F9" stroke="#475569" stroke-width="1.4" />
-            <text x="460" y="381" text-anchor="middle" fill="#0F172A" font-size="11.1" font-weight="800">Rate（無症狀／高齡／LA&gt;55／永久性）</text>
-            <text x="460" y="397" text-anchor="middle" fill="#334155" font-size="10.7">寬鬆 &lt;110 → 有症狀 &lt;80 → Ablate &amp; Pace</text>
-
-            <!-- Track 3: [C]+[E] 共病與動態追蹤 -->
-            <rect x="620" y="224" width="282" height="190" rx="10" fill="#E9F7F4" stroke="#1F7A6E" stroke-width="2" />
-            <rect x="620" y="224" width="282" height="32" rx="10" fill="#1F7A6E" />
-            <rect x="620" y="244" width="282" height="12" fill="#1F7A6E" />
-            <text x="761" y="245" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">[C]+[E] 上游共病與動態追蹤</text>
-
-            <rect x="632" y="266" width="258" height="38" rx="7" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4" />
-            <text x="761" y="282" text-anchor="middle" fill="#134E4A" font-size="11.1" font-weight="700">血壓 &lt;130/80・減重 ≥10%・限酒戒酒</text>
-            <text x="761" y="297" text-anchor="middle" fill="#374151" font-size="10.6">LEGACY 減重降低復發與電燒失敗率</text>
-
-            <rect x="632" y="312" width="258" height="44" rx="7" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4" />
-            <text x="761" y="329" text-anchor="middle" fill="#134E4A" font-size="11.1" font-weight="700">OSA・心衰 GDMT・控糖・運動戒菸</text>
-            <text x="761" y="346" text-anchor="middle" fill="#374151" font-size="10.6">2026 APHRS：心理健康與失智預防</text>
-
-            <rect x="632" y="364" width="258" height="40" rx="7" fill="#FFFFFF" stroke="#1F7A6E" stroke-width="1.4" />
-            <text x="761" y="381" text-anchor="middle" fill="#134E4A" font-size="11" font-weight="700">動態重評（每 4–12 月）</text>
-            <text x="761" y="397" text-anchor="middle" fill="#374151" font-size="10.6">CrCl ÷ 10 月查腎、Hb、風險分數與多重用藥</text>
-          </svg>
-        </div>
+        <details class="nhi-details proto-details" style="margin-top:6px; margin-bottom:10px;">
+          <summary>
+            <span>📊 mEHRA 1–4 症狀分級速查（歐洲心律學會症狀嚴重度｜2a vs. 2b 為升級節律關鍵分水嶺）</span>
+            <span class="nhi-toggle-hint" aria-hidden="true"></span>
+          </summary>
+          <div class="nhi-details-body">
+            <div class="table-scroll-wrap">
+              <table class="cmp-table" aria-label="mEHRA 1 至 4 症狀嚴重度分級速查表">
+                <thead>
+                  <tr>
+                    <th style="width:14%;">mEHRA 分級</th>
+                    <th style="width:16%;">症狀程度</th>
+                    <th style="width:32%;">對日常生活影響</th>
+                    <th style="width:38%;">臨床處置意義</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>1 級</strong></td><td>無症狀</td><td>完全無不適。</td><td>多數採 Rate Control（除非早期 AF ≤12 月高風險或疑似 HFrEF/TIC）。</td></tr>
+                  <tr><td><strong>2a 級</strong></td><td>輕微症狀</td><td>日常活動不受影響，<strong>病人不覺得困擾</strong>。</td><td>妥善 Rate Control（目標 &lt;110 bpm）多數已足夠。</td></tr>
+                  <tr><td><strong>2b 級</strong></td><td>中度症狀</td><td>日常活動可進行，但<strong>病人明顯覺得困擾</strong>。</td><td><strong>關鍵分水嶺！</strong>建議積極討論 <strong>Rhythm Control（AAD 或 PVI 消融）</strong>。</td></tr>
+                  <tr><td><strong>3 級</strong></td><td>嚴重症狀</td><td><strong>日常活動已受影響</strong>（心悸、喘、倦怠）。</td><td>積極 Rhythm Control 或轉介電燒評估。</td></tr>
+                  <tr><td><strong>4 級</strong></td><td>失能性症狀</td><td><strong>無法進行正常日常活動</strong>。</td><td>高度優先介入（Rhythm／消融；難治過快不適節律控制者考慮 Ablate &amp; Pace）。</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
 
         <div class="table-scroll-wrap">
 <table class="cmp-table" aria-label="Rate Control 與 Rhythm Control 臨床傾向比較">
@@ -2426,7 +2438,8 @@
                   <tr><td><strong>ICH / GI</strong></td><td>Intracranial Hemorrhage / Gastrointestinal</td><td>顱內出血／腸胃道</td></tr>
                   <tr><td><strong>AF-CARE / ABC</strong></td><td>ESC 2024 Integrated Pathway / APHRS Atrial fibrillation Better Care</td><td>整合性心房顫動照護路徑（共病控制、防中風、控症狀與追蹤）</td></tr>
                   <tr><td><strong>CHA₂DS₂-VA(Sc) / HAS-BLED</strong></td><td>Stroke Risk Score / Bleeding Risk Score</td><td>中風風險評分（ESC 2024 移除女性 S；APHRS 保留）／出血風險評分</td></tr>
-                  <tr><td><strong>EHRA / ESC / ACC / AHA / HRS</strong></td><td>European Heart Rhythm Assoc. / European Soc. of Cardiology / American College of Cardiology / Heart Assoc. / Heart Rhythm Soc.</td><td>歐美心臟與心律醫學會</td></tr>
+                  <tr><td><strong>EHRA / mEHRA</strong></td><td>European Heart Rhythm Assoc. / Modified EHRA Symptom Scale</td><td>歐洲心律醫學會（ESC 心律分會）；亦指 <strong>mEHRA 1–4 症狀分級</strong>（<strong>≥2b</strong> 為升級 Rhythm Control／消融關鍵分水嶺）</td></tr>
+                  <tr><td><strong>ESC / ACC / AHA / HRS</strong></td><td>European Soc. of Cardiology / American College of Cardiology / Heart Assoc. / Heart Rhythm Soc.</td><td>歐美心臟與心律醫學會</td></tr>
                   <tr><td><strong>APHRS / THRS / TSOC / TFDA</strong></td><td>Asia Pacific / Taiwan Heart Rhythm Soc. / Taiwan Soc. of Cardiology / Taiwan FDA</td><td>亞太心律學會／台灣心律醫學會／台灣心臟學會／衛福部食藥署</td></tr>
                 </tbody>
               </table>
@@ -2569,7 +2582,7 @@
         </tbody>
       </table>
       <div style="font-size:9.6pt; line-height:1.42; margin-top:4pt; padding:4pt 6pt; border:1pt solid #94A3B8; border-radius:4pt; background:#F8FAFC;">
-        <strong>實作速查｜</strong>① <strong>4S-DDAF：</strong>&lt;6 分通常不抗凝；6 分–24h 視中風史與高分個別 SDM（NOAH/ARTESiA）；≥24h 傾向抗凝。　② <strong>PIP 口袋用藥（無 SHD 陣發 AF）：</strong>首劑須院內 ECG 監測，服前 30 分先給 AV 阻斷劑，Flecainide 200/300 mg 或 Propafenone 450/600 mg（24h 限 1 次）。　③ <strong>擇期 DCCV：</strong>&gt;24h(ESC)/≥48h(ACC) 須抗凝 ≥3 週或 TEE 排除血栓，轉復後抗凝 ≥4 週。
+        <strong>實作速查｜</strong>① <strong>4S-DDAF：</strong>&lt;6 分通常不抗凝；6 分–24h 視中風史與高分個別 SDM（NOAH/ARTESiA）；≥24h 傾向抗凝。　② <strong>PIP 口袋用藥（無 SHD 陣發 AF）：</strong>首劑須院內 ECG 監測，服前 30 分先給 AV 阻斷劑，Flecainide 200/300 mg 或 Propafenone 450/600 mg（24h 限 1 次）。　③ <strong>擇期 DCCV：</strong>&gt;24h(ESC)/≥48h(ACC) 須抗凝 ≥3 週或 TEE 排除血栓，轉復後抗凝 ≥4 週。　④ <strong>mEHRA 症狀分級：</strong>1 無症狀、2a 不困擾、<strong>≥2b 明顯困擾（升級 Rhythm／消融分水嶺）</strong>、3–4 影響日常活動。
       </div>
     </div>
 
