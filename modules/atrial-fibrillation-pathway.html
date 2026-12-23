@@ -749,6 +749,14 @@
       content: "點擊收合 ▴";
     }
 
+    .nhi-details.proto-details .nhi-toggle-hint::before {
+      content: "點擊展開 ▾";
+    }
+
+    .nhi-details.proto-details[open] .nhi-toggle-hint::before {
+      content: "點擊收合 ▴";
+    }
+
     .nhi-details-body {
       padding: 10px 14px 14px;
       border-top: 1px solid var(--border);
@@ -773,7 +781,7 @@
     .svg-diagram-wrap svg {
       display: block;
       width: 100%;
-      min-width: 720px;
+      min-width: 680px;
       height: auto;
       font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
     }
@@ -1299,7 +1307,7 @@
 
         <h3 style="margin:16px 0 4px; font-size:1.03rem; color:var(--primary);">圖 1｜AF 臨床分型進展軸 × 對應治療與台灣健保路徑</h3>
         <div class="svg-diagram-wrap">
-          <svg viewBox="0 0 920 356" role="img" aria-label="AF 臨床分型進展軸與對應治療健保路徑圖">
+          <svg viewBox="0 0 920 364" role="img" aria-label="AF 臨床分型進展軸與對應治療健保路徑圖">
             <defs>
               <linearGradient id="afProgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#0369A1" />
@@ -1422,9 +1430,10 @@
             <text x="837" y="262" text-anchor="middle" fill="#1F2937" font-size="11">短期抗凝並持續追蹤</text>
             <text x="837" y="279" text-anchor="middle" fill="#134E4A" font-size="10.5" font-weight="700">防日後復發漏抗凝</text>
 
-            <!-- 底部全寬鐵則橫條 -->
-            <rect x="12" y="308" width="896" height="38" rx="9" fill="#701A75" />
-            <text x="460" y="331" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">鐵則：不論哪一臨床分型（含消融成功後），抗凝保護永遠獨立依 CHA₂DS₂-VA / CHA₂DS₂-VASc 分數決定；上游共病 [C] 可減緩進展</text>
+            <!-- 底部全寬鐵則橫條（兩行排版避免窄螢幕裁切） -->
+            <rect x="12" y="306" width="896" height="48" rx="9" fill="#701A75" />
+            <text x="460" y="326" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">鐵則：不論哪一臨床分型（含消融成功後），抗凝保護永遠獨立依 CHA₂DS₂-VA / CHA₂DS₂-VASc 分數決定</text>
+            <text x="460" y="344" text-anchor="middle" fill="#F5D0FE" font-size="11.5" font-weight="600">上游共病控制 [C] 與早期節律介入（≤12 個月）可減緩心房基質重塑進展</text>
           </svg>
           <p class="svg-caption">註：初診 AF（First-diagnosed）是指首次經 ECG 確診，尚未依發作持續時間歸類之狀態；手機或窄螢幕可左右滑動檢視完整圖表。</p>
         </div>
@@ -1629,6 +1638,64 @@
         <div class="match-banner" id="rrBanner">
           尚未勾選分流條件。勾選上方臨床特徵後，系統將即時提示 Rhythm vs. Rate Control 傾向與建議下一步。
         </div>
+
+        <details class="nhi-details proto-details">
+          <summary>
+            <span>📖 進階實作速查：4S-DDAF 亞臨床 AF 分層、擇期 DCCV 與術後 POAF 處置</span>
+            <span class="nhi-toggle-hint" aria-hidden="true"></span>
+          </summary>
+          <div class="nhi-details-body">
+            <p style="margin:0 0 6px; font-weight:700; color:var(--primary); font-size:0.9rem;">1. 4S-DDAF 亞臨床 AF 分層處置（2026 APHRS Part II Class IIa × NOAH-AFNET 6 / ARTESiA）</p>
+            <p style="margin:0 0 6px; font-size:0.86rem; color:var(--muted);">四項評估維度：<strong>Strip</strong>（檢視心電圖/EGM 波形排除偽影並確認最長發作時長）、<strong>Symptoms</strong>（有症狀即屬臨床 AF）、<strong>Stroke</strong>（既往缺血性中風／TIA 史）、<strong>Score</strong>（CHA₂DS₂-VASc 分數 × 出血風險）。</p>
+            <div class="table-scroll-wrap">
+              <table class="cmp-table" aria-label="4S-DDAF 亞臨床 AF 分層抗凝處置表">
+                <thead>
+                  <tr>
+                    <th style="width:20%;">最長發作時長</th>
+                    <th style="width:36%;">中風／出血風險實證</th>
+                    <th style="width:44%;">建議門診處置</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>&lt; 6 分鐘</strong></td>
+                    <td>血栓風險極低，缺乏抗凝淨效益。</td>
+                    <td>通常<strong>不啟用 OAC</strong>；定期監測裝置紀錄，留意是否進展為較長發作。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6 分鐘 – 24 小時</strong></td>
+                    <td>NOAH-AFNET 6 / ARTESiA 顯示抗凝可降缺血性中風，但伴隨重大出血上升。</td>
+                    <td><strong>個別化 SDM：</strong>若具既往中風史、高 CHA₂DS₂-VASc（如 ≥4）且低出血風險可考慮 OAC；否則密切追蹤 AF 負荷與分數變化。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>≥ 24 小時</strong></td>
+                    <td>血栓風險接近臨床 AF。</td>
+                    <td>具明確中風危險因子且出血風險可接受時，<strong>傾向啟動口服抗凝 (OAC)</strong>。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-2" style="margin-top:12px;">
+              <div class="box">
+                <h4>2. 擇期 DCCV（非急症持續性 AF 轉復流程）</h4>
+                <ul class="compact-list">
+                  <li><strong>轉復前抗凝門檻：</strong>發作 <strong>&gt;24 小時</strong>（2024 ESC；2023 ACC/AHA 為 ≥48 小時）或時間不明者，須完整抗凝 <strong>≥3 週</strong>（DOAC 確認高依從性或 Warfarin INR 持續 ≥2.0）或 <strong>TEE／心臟 CT</strong> 排除左心耳血栓。</li>
+                  <li><strong>術前 AAD 預備：</strong>必要時預先給予 Amiodarone、Flecainide、Propafenone 或 Dronedarone，提升轉復成功率並降低早期復發。</li>
+                  <li><strong>轉復後抗凝鐵則：</strong>因心房頓抑 (atrial stunning)，<strong>無論分數高低皆須維持抗凝至少 4 週</strong>，之後再依分數決定長期續用。</li>
+                </ul>
+              </div>
+              <div class="box">
+                <h4>3. 次發性／術後 POAF 處置與長期追蹤</h4>
+                <ul class="compact-list">
+                  <li><strong>優先矯正急性誘因：</strong>補齊電解質（K⁺、Mg²⁺）、治療甲亢、敗血症、貧血、缺氧及術後疼痛。</li>
+                  <li><strong>心室率控制：</strong>急性期優先選用 Beta-blocker（HFrEF 禁用 Non-DHP CCB）；血行動力學不穩定或症狀嚴重者短期併用 Amiodarone 或 DCCV。</li>
+                  <li><strong>短期抗凝與長期追蹤：</strong>POAF 持續 <strong>≥24–48 小時</strong>且高血栓／低出血風險時，與外科共商短期抗凝；5 年內臨床 AF 復發率高，應納入長期 ECG 與風險重評。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
       </article>
 
       <!-- ② 藥物治療 vs. 非藥物處置選擇 -->
@@ -1730,6 +1797,21 @@
             </ul>
           </div>
         </div>
+
+        <details class="nhi-details proto-details">
+          <summary>
+            <span>💊 口袋用藥 Pill-in-the-Pocket (PIP) 安全處方條件與單次劑量</span>
+            <span class="nhi-toggle-hint" aria-hidden="true"></span>
+          </summary>
+          <div class="nhi-details-body">
+            <ul class="compact-list">
+              <li><strong>適用對象：</strong>發作不頻繁、有症狀但血行動力學穩定之陣發性 AF，且<strong>確定無結構性心臟病 (No SHD)</strong>（無 CAD、LVEF 正常、無顯著 LVH、無高度房室傳導阻滯或病竇症候群）。</li>
+              <li><strong>院內首劑驗證鐵則：</strong><strong>首次給藥必須於院內心電圖監測下執行</strong>（確認無 QRS 過寬、QT 延長、嚴重心搏過緩或 1:1 心房撲動），通過後才可處方回家備用。</li>
+              <li><strong>給藥前置保護：</strong>每次服用 Class Ic 藥物前<strong>至少 30 分鐘須先服短效房室結阻斷劑</strong>（如 Beta-blocker 或 Diltiazem／Verapamil），預防轉換為 1:1 快速心房撲動；<strong>24 小時內不可重複服用</strong>。</li>
+              <li><strong>標準單次口服劑量：</strong><strong>Flecainide</strong> <code>200 mg</code>（體重 &lt;70 kg）或 <code>300 mg</code>（≥70 kg）；或 <strong>Propafenone</strong> <code>450 mg</code>（&lt;70 kg）或 <code>600 mg</code>（≥70 kg）。</li>
+            </ul>
+          </div>
+        </details>
 
         <h3 style="margin:16px 0 6px; font-size:1.03rem; color:var(--primary);">C. 門診 DOAC 劑量與選藥試算器（依 Cockcroft-Gault CrCl 與台灣健保規範）</h3>
         <p style="margin:0 0 8px; font-size:0.88rem; color:var(--muted);">所有欄位預設空白／未勾選。請依病患實際數值輸入（注意：DOAC 劑量須以 <strong>Cockcroft-Gault CrCl</strong> 而非 eGFR 計算，且切勿無實證依據自行低劑量處方）。</p>
@@ -2305,6 +2387,53 @@
         </table>
 </div>
 
+        <details class="nhi-details proto-details" style="margin-bottom:12px;">
+          <summary>
+            <span>🔤 本頁常見臨床縮寫與專有名詞對照表（Glossary）</span>
+            <span class="nhi-toggle-hint" aria-hidden="true"></span>
+          </summary>
+          <div class="nhi-details-body">
+            <div class="table-scroll-wrap">
+              <table class="cmp-table" aria-label="本頁常見臨床縮寫與專有名詞對照表">
+                <thead>
+                  <tr>
+                    <th style="width:20%;">縮寫</th>
+                    <th style="width:38%;">英文全名</th>
+                    <th style="width:42%;">中文說明與臨床意義</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>AF / NVAF</strong></td><td>Atrial Fibrillation / Non-Valvular AF</td><td>心房顫動／非瓣膜性心房顫動（排除機械瓣膜與中重度二尖瓣狹窄）</td></tr>
+                  <tr><td><strong>DDAF / AHRE</strong></td><td>Device-Detected AF / Atrial High-Rate Episode</td><td>裝置偵測之亞臨床 AF／心律器偵測之心房高頻率發作</td></tr>
+                  <tr><td><strong>POAF</strong></td><td>Post-Operative Atrial Fibrillation</td><td>術後心房顫動（心臟或非心臟手術後發生）</td></tr>
+                  <tr><td><strong>4S-DDAF</strong></td><td>Strip, Symptoms, Stroke, Score</td><td>2026 APHRS 評估亞臨床 AF 四步驟架構</td></tr>
+                  <tr><td><strong>AAD / PIP</strong></td><td>Antiarrhythmic Drug / Pill-in-the-Pocket</td><td>抗心律不整藥／口袋用藥（陣發性無 SHD 之單次口服轉復）</td></tr>
+                  <tr><td><strong>DCCV</strong></td><td>Direct Current Cardioversion</td><td>同步直流電擊整流</td></tr>
+                  <tr><td><strong>PVI / RFA</strong></td><td>Pulmonary Vein Isolation / Radiofrequency Ablation</td><td>肺靜脈隔離術／射頻電燒消融術</td></tr>
+                  <tr><td><strong>Cryo / PFA</strong></td><td>Cryoballoon / Pulsed Field Ablation</td><td>冷凍球囊消融／脈衝場消融（非熱能電穿孔）</td></tr>
+                  <tr><td><strong>LAAO</strong></td><td>Left Atrial Appendage Occlusion</td><td>左心耳封堵術（不適長期抗凝者之替代處置）</td></tr>
+                  <tr><td><strong>AVNA / CRT / CSP</strong></td><td>AV Node Ablation / Cardiac Resynchronization / Conduction System Pacing</td><td>房室結消融／心臟再同步化治療／傳導系統起搏（Ablate &amp; Pace）</td></tr>
+                  <tr><td><strong>SHD / CAD / LVH</strong></td><td>Structural Heart Disease / Coronary Artery Disease / Left Ventricular Hypertrophy</td><td>結構性心臟病／冠狀動脈疾病／左心室肥厚（影響 Class Ic 安全性）</td></tr>
+                  <tr><td><strong>LVEF / HFrEF / HFmrEF</strong></td><td>Left Ventricular Ejection Fraction / Heart Failure with Reduced or Mildly Reduced EF</td><td>左心室射出分率／收縮性心衰 (≤40%)／輕度減低心衰 (41–49%)</td></tr>
+                  <tr><td><strong>LA / TIC / VHD / MS</strong></td><td>Left Atrium / Tachycardia-Induced Cardiomyopathy / Valvular Heart Disease / Mitral Stenosis</td><td>左心房／頻脈誘發心肌病變／瓣膜性心臟病／二尖瓣狹窄</td></tr>
+                  <tr><td><strong>TTE / TEE</strong></td><td>Transthoracic / Transesophageal Echocardiography</td><td>經胸前／經食道心臟超音波（TEE 用於排除左心耳血栓）</td></tr>
+                  <tr><td><strong>OSA / PSG / GDMT</strong></td><td>Obstructive Sleep Apnea / Polysomnography / Guideline-Directed Medical Therapy</td><td>阻塞性睡眠呼吸中止症／睡眠生理檢查／指引導向藥物治療</td></tr>
+                  <tr><td><strong>OAC / DOAC / VKA</strong></td><td>Oral Anticoagulant / Direct OAC / Vitamin K Antagonist</td><td>口服抗凝血劑／直接口服抗凝劑（NOAC）／維生素 K 拮抗劑 (Warfarin)</td></tr>
+                  <tr><td><strong>INR / TTR</strong></td><td>International Normalized Ratio / Time in Therapeutic Range</td><td>國際標準化比值／目標範圍內時間（Warfarin 控制品質，≥70% 佳）</td></tr>
+                  <tr><td><strong>CG CrCl / CKD</strong></td><td>Cockcroft-Gault Creatinine Clearance / Chronic Kidney Disease</td><td>CG 肌酸酐清除率（DOAC 調量基準）／慢性腎臟病</td></tr>
+                  <tr><td><strong>P-gp / CYP3A4</strong></td><td>P-glycoprotein / Cytochrome P450 3A4</td><td>藥物外排幫浦／肝臟代謝酵素（影響 DOAC 血中濃度）</td></tr>
+                  <tr><td><strong>PPI / NSAIDs</strong></td><td>Proton Pump Inhibitor / Non-Steroidal Anti-Inflammatory Drugs</td><td>質子幫浦抑制劑（護胃降 GI 出血）／非類固醇消炎止痛藥</td></tr>
+                  <tr><td><strong>ICH / GI</strong></td><td>Intracranial Hemorrhage / Gastrointestinal</td><td>顱內出血／腸胃道</td></tr>
+                  <tr><td><strong>AF-CARE / ABC</strong></td><td>ESC 2024 Integrated Pathway / APHRS Atrial fibrillation Better Care</td><td>整合性心房顫動照護路徑（共病控制、防中風、控症狀與追蹤）</td></tr>
+                  <tr><td><strong>CHA₂DS₂-VA(Sc) / HAS-BLED</strong></td><td>Stroke Risk Score / Bleeding Risk Score</td><td>中風風險評分（ESC 2024 移除女性 S；APHRS 保留）／出血風險評分</td></tr>
+                  <tr><td><strong>EHRA / ESC / ACC / AHA / HRS</strong></td><td>European Heart Rhythm Assoc. / European Soc. of Cardiology / American College of Cardiology / Heart Assoc. / Heart Rhythm Soc.</td><td>歐美心臟與心律醫學會</td></tr>
+                  <tr><td><strong>APHRS / THRS / TSOC / TFDA</strong></td><td>Asia Pacific / Taiwan Heart Rhythm Soc. / Taiwan Soc. of Cardiology / Taiwan FDA</td><td>亞太心律學會／台灣心律醫學會／台灣心臟學會／衛福部食藥署</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
         <div class="callout-info" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
           <span><strong>門診決策完成：</strong>可列印完整版 A4 醫師臨床路徑速查手冊（不限 2 頁，完整收錄 DOAC 分層、P-gp、健保條文、特殊族群與台灣／亞太異同）留存或隨病歷追蹤，或切換至「病患 SDM 頁面」與病患共同勾選列印。</span>
           <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 臨床速查</button>
@@ -2439,6 +2568,9 @@
           <tr><td><strong>次發性 / POAF</strong></td><td>術後、甲亢、敗血症等誘發</td><td>先矯正誘因；POAF ≥24–48h 評估短期抗凝並長期追蹤。</td></tr>
         </tbody>
       </table>
+      <div style="font-size:9.6pt; line-height:1.42; margin-top:4pt; padding:4pt 6pt; border:1pt solid #94A3B8; border-radius:4pt; background:#F8FAFC;">
+        <strong>實作速查｜</strong>① <strong>4S-DDAF：</strong>&lt;6 分通常不抗凝；6 分–24h 視中風史與高分個別 SDM（NOAH/ARTESiA）；≥24h 傾向抗凝。　② <strong>PIP 口袋用藥（無 SHD 陣發 AF）：</strong>首劑須院內 ECG 監測，服前 30 分先給 AV 阻斷劑，Flecainide 200/300 mg 或 Propafenone 450/600 mg（24h 限 1 次）。　③ <strong>擇期 DCCV：</strong>&gt;24h(ESC)/≥48h(ACC) 須抗凝 ≥3 週或 TEE 排除血栓，轉復後抗凝 ≥4 週。
+      </div>
     </div>
 
     <div class="ps-block ps-allow-break">
@@ -2788,6 +2920,19 @@
           <tr><td>第 12 個月</td><td>CrCl ____ (Scr ___)</td><td>Hb ___ / ALT ___</td><td></td><td></td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="ps-block ps-allow-break">
+      <div class="ps-block-title">
+        <span>附錄：常見臨床縮寫速查（Glossary）</span>
+      </div>
+      <div style="font-size:9.3pt; line-height:1.46; color:#1F2937;">
+        <strong>分型偵測：</strong>AF 心房顫動｜NVAF 非瓣膜性 AF｜DDAF 裝置偵測亞臨床 AF｜AHRE 心房高頻率發作｜POAF 術後 AF｜4S-DDAF (Strip, Symptoms, Stroke, Score)。<br />
+        <strong>治療介入：</strong>AAD 抗心律不整藥｜PIP 口袋用藥 (Pill-in-the-Pocket)｜DCCV 同步直流電擊整流｜PVI 肺靜脈隔離｜RFA 射頻電燒｜Cryo 冷凍球囊｜PFA 脈衝場消融｜LAAO 左心耳封堵術｜AVNA 房室結消融｜CRT 再同步化｜CSP 傳導系統起搏。<br />
+        <strong>結構檢查：</strong>SHD 結構性心臟病｜CAD 冠心病｜LVEF 左心室射出分率｜HFrEF ≤40% / HFmrEF 41–49%｜LA 左心房｜LVH 左心室肥厚｜TIC 頻脈誘發心肌病變｜VHD 瓣膜病｜MS 二尖瓣狹窄｜TTE/TEE 經胸前/經食道心超｜OSA 睡眠呼吸中止｜GDMT 指引導向藥物治療。<br />
+        <strong>抗凝藥理：</strong>OAC 口服抗凝劑｜DOAC 直接口服抗凝劑｜VKA Warfarin｜INR/TTR 凝血比值/目標時間比例｜CG CrCl 肌酸酐清除率｜P-gp 外排幫浦｜PPI 質子幫浦抑制劑｜NSAIDs 非類固醇止痛藥｜ICH 顱內出血｜GI 腸胃道。<br />
+        <strong>學會評分：</strong>ESC 歐洲心臟學會｜ACC/AHA/HRS 美國學會｜APHRS 亞太心律學會｜THRS/TSOC 台灣心律／心臟學會｜TFDA 食藥署｜EHRA 歐洲心律學會／症狀分級。
+      </div>
     </div>
 
     <div class="ps-footer">
