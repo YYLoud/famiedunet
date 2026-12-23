@@ -719,6 +719,32 @@
       grid-column: 1 / -1;
     }
 
+    .svg-diagram-wrap {
+      margin: 12px 0;
+      padding: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    .svg-diagram-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    }
+
+    .svg-caption {
+      margin: 6px 2px 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     .site-footer {
       text-align: center;
       color: var(--muted);
@@ -1200,7 +1226,7 @@
 
     <main class="main-content">
       <section class="hero">
-        <span class="hero-badge">2024 ESC AF-CARE × 2023 ACC/AHA × TSOC/THRS × Choosing Wisely｜診斷流程與治療 SDM</span>
+        <span class="hero-badge">2024 ESC AF-CARE × 2023 ACC/AHA × 2026 APHRS × TSOC/THRS × Choosing Wisely｜診斷流程與治療 SDM</span>
         <h1>心房顫動 (AF)：診斷流程與治療醫病共享決策 (SDM)</h1>
         <div class="hero-kpi">
           <div class="kpi-pill">心電圖（≥30 秒不規則且無 P 波）正式確診</div>
@@ -1222,7 +1248,7 @@
           <div class="flow-card">
             <span class="flow-step">步驟 1｜篩檢與警覺</span>
             <strong>症狀、把脈與穿戴警示</strong>
-            心悸、喘、頭暈或疲倦，建議 ≥65 歲門診把握機會把脈；智慧手錶／血壓計出現心律不整警示時須就醫確認，<strong>不能單靠手錶確診</strong>。
+            心悸、喘、頭暈或疲倦，建議 ≥65 歲門診把握機會把脈；2026 亞太指引肯定 <strong>≥75 歲或 ≥65 歲併危險因子／睡眠呼吸中止</strong>善用穿戴裝置輔助偵測，但仍須由醫師檢視心電圖波形與發作時間長短正式確診，<strong>不能單靠手錶確診</strong>。
           </div>
           <div class="flow-card">
             <span class="flow-step">步驟 2｜心電圖確診</span>
@@ -1241,35 +1267,108 @@
           </div>
         </div>
 
+        <h3 style="margin:16px 0 4px; font-size:1.03rem; color:var(--primary);">一次看懂：心房顫動常見「4＋1 類型」與照護方向</h3>
+        <div class="svg-diagram-wrap">
+          <svg viewBox="0 0 880 286" role="img" aria-label="心房顫動常見4加1類型白話視覺階梯圖">
+            <defs>
+              <marker id="ptArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+
+            <!-- 頂部：＋1 亞臨床型 -->
+            <rect x="70" y="10" width="740" height="40" rx="20" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+            <text x="440" y="35" text-anchor="middle" fill="#78350F" font-size="13" font-weight="800">＋1　無症狀／智慧手錶偵測型（亞臨床 AF）：須找醫師做心電圖確認波形與時間，不單靠手錶用藥</text>
+
+            <!-- 4 階梯類型卡 -->
+            <!-- Card 1: 陣發性 -->
+            <rect x="16" y="64" width="200" height="152" rx="12" fill="#E0F2FE" stroke="#0369A1" stroke-width="2" />
+            <text x="116" y="88" text-anchor="middle" fill="#0C4A6E" font-size="16" font-weight="800">陣發性 (3A)</text>
+            <rect x="72" y="96" width="88" height="22" rx="11" fill="#0369A1" />
+            <text x="116" y="111" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">≤ 7 天內自停</text>
+            <path d="M36 142 L54 142 L58 128 L64 154 L70 142 L84 142 L87 134 L91 148 L95 132 L100 150 L105 142 L125 142 L130 128 L136 154 L142 142 L162 142 L167 128 L173 154 L179 142 L196 142" fill="none" stroke="#0369A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="116" y="176" text-anchor="middle" fill="#1F2937" font-size="12.5" font-weight="700">偶爾亂跳、自己停</text>
+            <text x="116" y="198" text-anchor="middle" fill="#0C4A6E" font-size="11.5">討論藥物或第一線電燒</text>
+
+            <line x1="216" y1="140" x2="229" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#ptArr)" />
+
+            <!-- Card 2: 持續性 -->
+            <rect x="232" y="64" width="200" height="152" rx="12" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2" />
+            <text x="332" y="88" text-anchor="middle" fill="#4C1D95" font-size="16" font-weight="800">持續性 (3B)</text>
+            <rect x="288" y="96" width="88" height="22" rx="11" fill="#6D28D9" />
+            <text x="332" y="111" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">持續 &gt; 7 天</text>
+            <path d="M252 142 L262 132 L268 152 L274 128 L280 148 L288 136 L295 154 L303 130 L310 148 L319 135 L326 152 L334 128 L342 149 L351 134 L360 154 L368 130 L377 148 L386 134 L394 152 L404 142 L412 142" fill="none" stroke="#6D28D9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="332" y="176" text-anchor="middle" fill="#1F2937" font-size="12.5" font-weight="700">連續亂跳停不下來</text>
+            <text x="332" y="198" text-anchor="middle" fill="#4C1D95" font-size="11.5">穩心跳＋藥物／轉復／電燒</text>
+
+            <line x1="432" y1="140" x2="445" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#ptArr)" />
+
+            <!-- Card 3: 長期持續性 -->
+            <rect x="448" y="64" width="200" height="152" rx="12" fill="#FCE7F3" stroke="#9D174D" stroke-width="2" />
+            <text x="548" y="88" text-anchor="middle" fill="#831843" font-size="16" font-weight="800">長期持續性 (3C)</text>
+            <rect x="504" y="96" width="88" height="22" rx="11" fill="#9D174D" />
+            <text x="548" y="111" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">持續 ≥ 1 年</text>
+            <path d="M468 142 L476 130 L482 154 L489 133 L496 150 L504 128 L511 152 L519 134 L527 151 L534 129 L542 152 L550 132 L558 153 L565 130 L573 151 L581 133 L589 152 L597 129 L605 150 L614 132 L622 152 L628 142" fill="none" stroke="#9D174D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="548" y="176" text-anchor="middle" fill="#1F2937" font-size="12.5" font-weight="700">亂跳已超過一年</text>
+            <text x="548" y="198" text-anchor="middle" fill="#831843" font-size="11.5">依心房大小商議拉回或控速</text>
+
+            <line x1="648" y1="140" x2="661" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#ptArr)" />
+
+            <!-- Card 4: 永久性 -->
+            <rect x="664" y="64" width="200" height="152" rx="12" fill="#E2E8F0" stroke="#334155" stroke-width="2" />
+            <text x="764" y="88" text-anchor="middle" fill="#0F172A" font-size="16" font-weight="800">永久性 (第 4 期)</text>
+            <rect x="718" y="96" width="92" height="22" rx="11" fill="#334155" />
+            <text x="764" y="111" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">和平共處</text>
+            <path d="M684 142 L698 134 L710 150 L724 136 L736 148 L750 135 L764 149 L778 136 L792 148 L806 135 L820 149 L834 136 L844 142" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="764" y="176" text-anchor="middle" fill="#1F2937" font-size="12.5" font-weight="700">醫病共識不強求轉回</text>
+            <text x="764" y="198" text-anchor="middle" fill="#0F172A" font-size="11.5">專心控心跳不飆快 (&lt;110)</text>
+
+            <!-- 底部全寬護盾橫條 -->
+            <rect x="16" y="230" width="848" height="44" rx="10" fill="#701A75" />
+            <text x="440" y="257" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">🛡️ 不論哪一型，「評估預防中風」與「護心生活（控壓／減重／戒酒）」都是共同第一步！</text>
+          </svg>
+          <p class="svg-caption">註：發作初期且還沒做過分類者稱「初診型」。手機可左右滑動檢視完整圖解。</p>
+        </div>
+
         <div class="table-scroll-wrap">
-<table class="cmp-table" aria-label="2023 ACC/AHA 心房顫動疾病進程分期">
+<table class="cmp-table" aria-label="心房顫動常見類型與病程分期對照表">
           <thead>
             <tr>
-              <th style="width:22%;">2023 ACC/AHA 分期</th>
-              <th style="width:42%;">臨床定義</th>
+              <th style="width:24%;">類型／分期</th>
+              <th style="width:40%;">白話定義</th>
               <th style="width:36%;">照護與追蹤重點</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>第 1 期：高風險 (At Risk)</strong></td>
-              <td>尚未發病，但具高血壓、肥胖、糖尿病、睡眠呼吸中止或心衰竭等危險因子。</td>
-              <td>控制三高、減重與戒酒，作初級預防。</td>
+              <td><strong>第 1–2 期：高風險／前期</strong></td>
+              <td>尚未確診，但有高血壓、肥胖、睡眠呼吸中止，或左心房擴大。</td>
+              <td>控制三高、減重與戒酒，定期追蹤心電圖作初級預防。</td>
             </tr>
             <tr>
-              <td><strong>第 2 期：前期 (Pre-AF)</strong></td>
-              <td>心臟超音波或監測發現左心房擴大、頻繁心房早期收縮或心房高頻率發作。</td>
-              <td>強化共病治療並定期安排心電圖追蹤。</td>
+              <td><strong>陣發性 AF（3A）</strong></td>
+              <td>發作 <strong>≤ 7 天內</strong>自行停止，或經藥物／電擊轉回正常。</td>
+              <td>全面評估防中風；有症狀可討論藥物或<strong>第一線導管消融</strong>（冷凍球囊健保自付差額適用）。</td>
             </tr>
             <tr>
-              <td><strong>第 3 期：臨床 AF</strong><br />（3A 陣發 / 3B 持續 / 3C 長期持續）</td>
-              <td>已由心電圖確診：<strong>3A 陣發性</strong>（≤7 天內自行停止）、<strong>3B 持續性</strong>（&gt;7 天或需電擊／藥物轉復）、<strong>3C 長期持續性</strong>（&gt;1 年）。</td>
-              <td>全面啟動防中風評估、症狀控制（心率／節律）與生活介入。</td>
+              <td><strong>持續性 AF（3B）</strong></td>
+              <td>連續發作 <strong>&gt; 7 天</strong>，通常須靠藥物或電擊才會恢復。</td>
+              <td>穩住心跳並依發病時間討論早期節律控制或消融（3D 電燒／PFA）。</td>
             </tr>
             <tr>
-              <td><strong>第 4 期：永久性 AF</strong></td>
-              <td>醫病經過共同討論後，決定<strong>不再嘗試恢復正常竇性心律</strong>。</td>
-              <td>專注長期心跳速率控制與持續預防中風。</td>
+              <td><strong>長期持續性 AF（3C）</strong></td>
+              <td>連續亂跳 <strong>≥ 1 年</strong>，但仍想嘗試恢復正常節律。</td>
+              <td>心房變化較大，由心律專科評估進階消融或改採控速策略。</td>
+            </tr>
+            <tr>
+              <td><strong>永久性 AF（第 4 期）</strong></td>
+              <td>醫病共同討論後，決定<strong>不再強求拉回正常節律</strong>。</td>
+              <td>專注長期控制心跳不飆快（目標 &lt;110 次／分）並持續防中風。</td>
+            </tr>
+            <tr>
+              <td><strong>無症狀／穿戴偵測型</strong></td>
+              <td>智慧手錶、血壓計或心律器偵測到疑似異常（亞臨床 AF）。</td>
+              <td>不自行買藥或停藥；帶紀錄找醫師確認心電圖波形與發作長度。</td>
             </tr>
           </tbody>
         </table>
@@ -1551,8 +1650,8 @@
 
           <div class="s-card" id="lifeCard-T">
             <div>
-              <h4>T｜控糖、規律作息與提神飲品注意</h4>
-              <p style="margin:0; font-size:0.89rem;">穩定血糖與充足睡眠；研究顯示每日 1–2 杯適量無糖黑咖啡多數安全，但<strong>應避免高濃度能量飲料與熬夜過勞</strong>。</p>
+              <h4>T｜控糖、規律作息、減壓與護腦</h4>
+              <p style="margin:0; font-size:0.89rem;">穩定血糖與充足睡眠；每日 1–2 杯適量無糖黑咖啡多數安全，但<strong>應避免高濃度能量飲料與熬夜過勞</strong>；留意壓力與情緒照護，穩定控病亦有助保護記憶與認知功能。</p>
             </div>
             <label class="goal-toggle"><input type="checkbox" id="life-T" onchange="toggleLife('T')" /><span>我願意優先落實</span></label>
           </div>
@@ -1594,7 +1693,7 @@
       </article>
 
       <footer class="site-footer">
-        參考資料：2024 ESC/EACTS 心房顫動治療指引（AF-CARE）、2023 ACC/AHA/ACCP/HRS 心房顫動診治指引、台灣心臟學會 (TSOC) 暨中華民國心律醫學會 (THRS) 相關指引共識及健保藥品與特材給付規定、ACC/HRS Choosing Wisely 明智選擇原則暨台灣醫策會「聰明就醫 5 問 × SDM」架構｜本工具僅供醫病共享決策與衛教參考，實際診斷與處方請遵照醫師指示。
+        參考資料：2024 ESC/EACTS 心房顫動治療指引（AF-CARE）、2023 ACC/AHA/ACCP/HRS 心房顫動診治指引、2026 APHRS 亞太心房顫動指引、台灣心臟學會 (TSOC) 暨中華民國心律醫學會 (THRS) 相關指引共識及健保藥品與特材給付規定、ACC/HRS Choosing Wisely 明智選擇原則暨台灣醫策會「聰明就醫 5 問 × SDM」架構｜本工具僅供醫病共享決策與衛教參考，實際診斷與處方請遵照醫師指示。
       </footer>
     </main>
   </div>
@@ -1775,7 +1874,7 @@
       </div>
 
       <div class="ps-footer">
-        出處：2024 ESC/EACTS 心房顫動指引、2023 ACC/AHA/ACCP/HRS 指引、TSOC/THRS 指引暨健保給付規範、ACC/HRS Choosing Wisely × 醫策會聰明就醫 5 問｜僅供醫療衛教參考，請遵照醫師指示服藥與回診。
+        出處：2024 ESC/EACTS、2023 ACC/AHA/ACCP/HRS、2026 APHRS 亞太心房顫動指引、TSOC/THRS 指引暨健保給付規範、ACC/HRS Choosing Wisely × 醫策會聰明就醫 5 問｜僅供醫療衛教參考。
       </div>
     </div>
   </section>
