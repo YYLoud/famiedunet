@@ -367,6 +367,20 @@
       background: #F4FBF9;
     }
 
+    .topic-card.just-visited {
+      box-shadow: 0 0 0 3px var(--card-accent, var(--primary)), 0 6px 18px rgba(18, 51, 71, 0.16);
+      animation: cardReturnPulse 1.8s ease-out forwards;
+    }
+
+    @keyframes cardReturnPulse {
+      0% {
+        box-shadow: 0 0 0 4px var(--card-accent, var(--primary)), 0 8px 22px rgba(18, 51, 71, 0.2);
+      }
+      100% {
+        box-shadow: var(--shadow);
+      }
+    }
+
     .card-top {
       display: flex;
       align-items: center;
@@ -640,7 +654,7 @@
         <h1>家醫科病患衛教中心</h1>
         <p>依門診常見情境快速選單｜實證衛教 × 營養建議 × 醫病共享決策 SDM × A4 重點列印</p>
       </div>
-      <a class="btn-print-hub" href="print-hub.html">🖨️ 批次複選列印中心</a>
+      <a class="btn-print-hub" href="print-hub.html" onclick="saveHomeState(event, '')">🖨️ 批次複選列印中心</a>
     </header>
 
     <section id="quickBar" class="quick-bar" aria-label="診間快速搜尋與篩選">
@@ -688,7 +702,7 @@
     <span id="trayText" style="font-size:0.9rem;font-weight:700;">已加入 0 份待印衛教單</span>
     <div class="tray-actions">
       <button type="button" class="btn-tray-clear" onclick="clearQueue()">清除</button>
-      <a id="trayGoBtn" class="btn-tray-go" href="print-hub.html">🖨️ 前往批次列印 →</a>
+      <a id="trayGoBtn" class="btn-tray-go" href="print-hub.html" onclick="saveHomeState(event, '')">🖨️ 前往批次列印 →</a>
     </div>
   </div>
 
@@ -1450,7 +1464,7 @@
       const inQueue = printQueue.includes(item.id);
       const styleAttr = ' style="--card-accent:' + item.themeColor + ';--card-dark:' + item.themeDark + ';--card-soft:' + item.themeSoft + ';"';
       return (
-        '<article class="topic-card ' + (inQueue ? 'queued' : '') + '"' + styleAttr + '>' +
+        '<article class="topic-card ' + (inQueue ? 'queued' : '') + '" data-topic-id="' + item.id + '"' + styleAttr + '>' +
           '<div>' +
             '<div class="card-top">' +
               '<span class="' + getTypeBadgeClass(item.type) + '">' + item.type + '</span>' +
@@ -1460,7 +1474,7 @@
             '<div class="topic-summary">' + item.lifestyle + '</div>' +
           '</div>' +
           '<div class="card-actions">' +
-            '<a class="btn-open" href="' + item.href + '">開啟衛教 →</a>' +
+            '<a class="btn-open" href="' + item.href + '" onclick="saveHomeState(event, \'' + item.id + '\')">開啟衛教 →</a>' +
             '<button type="button" class="btn-queue ' + (inQueue ? 'added' : '') + '" onclick="toggleQueue(\'' + item.id + '\')">' +
               (inQueue ? '✓ 已加入待印' : '＋ 加入待印') +
             '</button>' +
@@ -1566,11 +1580,91 @@
       }
     });
 
+    const HOME_STATE_KEY = "fmEduHomeReturnState";
+
+    function saveHomeState(event, topicId) {
+      if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0)) {
+        return;
+      }
+      try {
+        sessionStorage.setItem(HOME_STATE_KEY, JSON.stringify({
+          scrollY: Math.round(window.scrollY || window.pageYOffset || 0),
+          topicId: topicId || "",
+          group: activeGroup,
+          type: activeType,
+          query: (document.getElementById("searchInput").value || ""),
+          queue: printQueue.slice()
+        }));
+      } catch (e) {}
+    }
+
+    function consumeHomeState() {
+      try {
+        const raw = sessionStorage.getItem(HOME_STATE_KEY);
+        if (!raw) return null;
+        sessionStorage.removeItem(HOME_STATE_KEY);
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return null;
+        const validGroup = CLINICAL_GROUPS.some((g) => g.id === parsed.group) ? parsed.group : "全部";
+        const validType = CONTENT_TYPES.includes(parsed.type) ? parsed.type : "全部類型";
+        const validIds = new Set(TOPICS.map((t) => t.id));
+        const validQueue = Array.isArray(parsed.queue)
+          ? Array.from(new Set(parsed.queue.filter((id) => validIds.has(id))))
+          : [];
+        return {
+          scrollY: Number(parsed.scrollY) || 0,
+          topicId: typeof parsed.topicId === "string" && validIds.has(parsed.topicId) ? parsed.topicId : "",
+          group: validGroup,
+          type: validType,
+          query: typeof parsed.query === "string" ? parsed.query : "",
+          queue: validQueue
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function restoreHomeScroll(state) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const targetY = Math.min(Math.max(0, Number(state.scrollY) || 0), maxY);
+        const root = document.documentElement;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(0, targetY);
+        root.style.scrollBehavior = "";
+        if (state.topicId) {
+          const card = document.querySelector('.topic-card[data-topic-id="' + state.topicId + '"]');
+          if (card) {
+            card.classList.add("just-visited");
+            setTimeout(() => card.classList.remove("just-visited"), 1900);
+          }
+        }
+      }));
+    }
+
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) {
+        try {
+          sessionStorage.removeItem(HOME_STATE_KEY);
+        } catch (err) {}
+      }
+    });
+
     setQuickBarCollapsed(quickBarCollapsed, false);
+    const returnState = consumeHomeState();
+    if (returnState) {
+      activeGroup = returnState.group;
+      activeType = returnState.type;
+      document.getElementById("searchInput").value = returnState.query;
+      printQueue = returnState.queue;
+    }
     renderGroupPills();
     renderTypePills();
     applyFilters();
     renderTray();
+    if (returnState) {
+      restoreHomeScroll(returnState);
+    }
   </script>
 </body>
 </html>
