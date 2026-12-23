@@ -1138,6 +1138,70 @@
       }
     }
 
+    /* 實證量化護心效益區塊 */
+    .benefit-box {
+      margin-top: 14px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .benefit-head {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 8px 0 10px;
+    }
+    .benefit-kpi {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 4px solid var(--primary);
+      border-radius: 9px;
+      padding: 10px 9px;
+      text-align: center;
+    }
+    .benefit-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+    .benefit-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .benefit-notes {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      line-height: 1.58;
+    }
+    .benefit-notes li {
+      margin-bottom: 4px;
+    }
+    .benefit-cite {
+      margin-top: 7px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .ps-benefit-strip {
+      margin-top: 6pt;
+      padding: 5pt 7pt;
+      background: var(--primary-soft);
+      border: 1pt solid var(--primary);
+      border-radius: 5pt;
+      font-size: 11pt;
+      line-height: 1.42;
+    }
+
     /* iPad 與手機觸控與響應式強化 */
     button, a, label, input, select {
       touch-action: manipulation;
@@ -1217,8 +1281,14 @@
       .table-wrap table {
         min-width: 520px;
       }
+      .benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     @media screen and (max-width: 600px) {
+      .benefit-grid {
+        grid-template-columns: 1fr;
+      }
       html {
         font-size: 16px;
       }
@@ -1465,6 +1535,33 @@
             </div>
             <div class="organ-desc">視網膜病變、動脈硬化</div>
           </div>
+        </div>
+
+        <div class="benefit-box">
+          <div class="benefit-head">❤️ 實證數據：收縮壓每降 10 mmHg，能減少多少心血管風險？</div>
+          <div class="benefit-grid">
+            <div class="benefit-kpi">
+              <div class="benefit-val">腦中風 ↓ 27%</div>
+              <div class="benefit-label">每降 10 mmHg 收縮壓，中風少近 3 成</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">心臟衰竭 ↓ 28%</div>
+              <div class="benefit-label">顯著減輕心臟負荷與肥大風險</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">心血管事件 ↓ 20%</div>
+              <div class="benefit-label">重大心血管事件少 2 成・冠心病 ↓ 17%</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">全因死亡 ↓ 13%</div>
+              <div class="benefit-label">長期穩控血壓，實質延長健康餘命</div>
+            </div>
+          </div>
+          <ul class="benefit-notes">
+            <li><strong>就算只降 5 mmHg 也有明顯保護：</strong>大型個體統合分析（BPLTTC, <em>Lancet</em> 2021）證實，收縮壓每降 <strong>5 mmHg</strong> 即可降低重大心血管事件約 <strong>10%</strong>，不論原本有無心血管病史或基線血壓高低皆有一致效益。</li>
+            <li><strong>合併代謝症候群更要先穩住血壓：</strong>代謝症候群使心血管風險增約 <strong>2 倍</strong>（Mottillo et al., <em>JACC</em> 2010）；韓國近千萬人世代研究（Park et al., <em>Ann Intern Med</em> 2019）發現，成功<strong>脫離代謝症候群</strong>可降重大心血管事件 <strong>15%</strong>，其中「改善血壓」對降風險的單項貢獻最大。</li>
+          </ul>
+          <div class="benefit-cite">實證來源：Ettehad et al., <em>Lancet</em> 2016（61 萬人）；BPLTTC, <em>Lancet</em> 2021（34 萬人）；Mottillo et al., <em>JACC</em> 2010；Park et al., <em>Ann Intern Med</em> 2019。</div>
         </div>
       </article>
 
@@ -1747,6 +1844,7 @@
         <div class="ps-reminder">
           <strong>量前 5 準備：</strong>① 靜坐休息 5 分鐘 ② 雙腳平放不翹腳 ③ 壓脈帶與心臟同高 ④ 前 30 分鐘不喝咖啡茶酒、不抽菸、不憋尿 ⑤ 手臂放桌面不說話。
         </div>
+        <div class="ps-benefit-strip"><strong>❤️ 控壓護心實證：</strong>收縮壓每降 <strong>10 mmHg</strong>，腦中風 ↓ <strong>27%</strong>、心衰竭 ↓ <strong>28%</strong>、重大心血管事件 ↓ <strong>20%</strong>、死亡率 ↓ <strong>13%</strong>（每降 5 mmHg 事件亦 ↓ 10%；脫離代謝症候群以穩壓貢獻最大）。</div>
       </div>
 
       <!-- 2. ★ S-ABCDE 非藥物清單 -->

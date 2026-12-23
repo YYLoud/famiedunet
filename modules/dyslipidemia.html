@@ -1080,6 +1080,70 @@
       }
     }
 
+    /* 實證量化護心效益區塊 */
+    .benefit-box {
+      margin-top: 14px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .benefit-head {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 8px 0 10px;
+    }
+    .benefit-kpi {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 4px solid var(--primary);
+      border-radius: 9px;
+      padding: 10px 9px;
+      text-align: center;
+    }
+    .benefit-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+    .benefit-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .benefit-notes {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      line-height: 1.58;
+    }
+    .benefit-notes li {
+      margin-bottom: 4px;
+    }
+    .benefit-cite {
+      margin-top: 7px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .ps-benefit-strip {
+      margin-top: 6pt;
+      padding: 5pt 7pt;
+      background: var(--primary-soft);
+      border: 1pt solid var(--primary);
+      border-radius: 5pt;
+      font-size: 11pt;
+      line-height: 1.42;
+    }
+
     /* iPad 與手機觸控與響應式強化 */
     button, a, label, input, select {
       touch-action: manipulation;
@@ -1159,8 +1223,14 @@
       .table-wrap table {
         min-width: 520px;
       }
+      .benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     @media screen and (max-width: 600px) {
+      .benefit-grid {
+        grid-template-columns: 1fr;
+      }
       html {
         font-size: 16px;
       }
@@ -1417,6 +1487,33 @@
             </div>
             <div class="organ-desc">TG ≥ 500 mg/dL 易誘發急性胰臟炎</div>
           </div>
+        </div>
+
+        <div class="benefit-box">
+          <div class="benefit-head">❤️ 實證數據：壞膽固醇 (LDL-C) 每降約 40 mg/dL，能減少多少風險？</div>
+          <div class="benefit-grid">
+            <div class="benefit-kpi">
+              <div class="benefit-val">血管事件 ↓ 22%</div>
+              <div class="benefit-label">每降 1 mmol/L（約 39–40 mg/dL）</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">冠心病死亡 ↓ 20%</div>
+              <div class="benefit-label">穩定動脈硬化斑塊、預防破裂阻塞</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">全因死亡 ↓ 10%</div>
+              <div class="benefit-label">越早控制達標、長期保護越顯著</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">無保護下限門檻</div>
+              <div class="benefit-label">更積極再多降約 20，缺血性中風再 ↓ 16%</div>
+            </div>
+          </div>
+          <ul class="benefit-notes">
+            <li><strong>壞膽固醇「越低越穩」：</strong>CTT 協作組 17 萬人大型統合分析（<em>Lancet</em> 2010）證實，LDL-C 每降低 <strong>1.0 mmol/L（約 38.7 mg/dL）</strong>，心梗、中風、支架手術與冠心病死亡合計風險穩定下降 <strong>22%</strong>；進一步積極降脂（再多降約 20 mg/dL）還可再降冠心病事件 13%、血管再通術 19% 與缺血性中風 16%，且無明顯保護下限。</li>
+            <li><strong>合併代謝症候群與三高風險加乘：</strong>若同時伴隨腹部肥胖、高血壓、高血糖與高三酸甘油酯／低好膽固醇（代謝症候群），心血管風險約增 <strong>2 倍</strong>（Mottillo et al., <em>JACC</em> 2010）；成功脫離代謝症候群可降重大心血管事件 <strong>15%</strong>（Park et al., <em>Ann Intern Med</em> 2019），三高同步達標護心效益更加倍。</li>
+          </ul>
+          <div class="benefit-cite">實證來源：CTT Collaboration, <em>Lancet</em> 2010（26 項試驗、17 萬人）；Mottillo et al., <em>JACC</em> 2010；Park et al., <em>Ann Intern Med</em> 2019。</div>
         </div>
       </article>
 
@@ -1730,6 +1827,7 @@
           <div class="ps-4-item"><strong>HDL-C 好膽固醇：</strong>血管清道夫。建議男 ≥ 40、女 ≥ 50（運動與戒菸可提升）。</div>
           <div class="ps-4-item"><strong>風險越嚴格：</strong>糖尿病、腎病或曾心梗／中風者，壞膽固醇必須控制到更低！</div>
         </div>
+        <div class="ps-benefit-strip"><strong>❤️ 降脂護心實證：</strong>壞膽固醇 (LDL-C) 每降約 <strong>40 mg/dL</strong>（1 mmol/L），重大血管事件 ↓ <strong>22%</strong>、冠心病死亡 ↓ <strong>20%</strong>、死亡率 ↓ <strong>10%</strong>（無保護下限）；合併代謝症候群或三高者同步達標更關鍵！</div>
       </div>
 
       <!-- 2. ★ 6 大非藥物生活處方 -->

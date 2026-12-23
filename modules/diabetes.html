@@ -1031,6 +1031,70 @@
       }
     }
 
+    /* 實證量化護心效益區塊 */
+    .benefit-box {
+      margin-top: 14px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .benefit-head {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 8px 0 10px;
+    }
+    .benefit-kpi {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 4px solid var(--primary);
+      border-radius: 9px;
+      padding: 10px 9px;
+      text-align: center;
+    }
+    .benefit-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+    .benefit-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .benefit-notes {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      line-height: 1.58;
+    }
+    .benefit-notes li {
+      margin-bottom: 4px;
+    }
+    .benefit-cite {
+      margin-top: 7px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .ps-benefit-strip {
+      margin-top: 6pt;
+      padding: 5pt 7pt;
+      background: var(--primary-soft);
+      border: 1pt solid var(--primary);
+      border-radius: 5pt;
+      font-size: 11pt;
+      line-height: 1.42;
+    }
+
     /* iPad 與手機觸控與響應式強化 */
     button, a, label, input, select {
       touch-action: manipulation;
@@ -1110,8 +1174,14 @@
       .table-wrap table {
         min-width: 520px;
       }
+      .benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     @media screen and (max-width: 600px) {
+      .benefit-grid {
+        grid-template-columns: 1fr;
+      }
       html {
         font-size: 16px;
       }
@@ -1351,6 +1421,33 @@
             </div>
             <div class="organ-desc">冠心病、心肌梗塞、心衰竭與腦中風</div>
           </div>
+        </div>
+
+        <div class="benefit-box">
+          <div class="benefit-head">❤️ 實證數據：控好血糖與「三高整合達標」，能減少多少風險？</div>
+          <div class="benefit-grid">
+            <div class="benefit-kpi">
+              <div class="benefit-val">眼腎併發症 ↓ 37%</div>
+              <div class="benefit-label">HbA1c 每降 1%，小血管保護最顯著</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">心肌梗塞 ↓ 14%–15%</div>
+              <div class="benefit-label">HbA1c 降約 0.9%–1% 之實證效益</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">心血管事件 ↓ 59%</div>
+              <div class="benefit-label">三高＋蛋白尿整合強化控制（Steno-2）</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">平均延壽 7.9 年</div>
+              <div class="benefit-label">首次心血管事件延後 8.1 年（21 年追蹤）</div>
+            </div>
+          </div>
+          <ul class="benefit-notes">
+            <li><strong>控糖護眼腎，三高並管才防中風：</strong>四大隨機試驗統合（CONTROL, <em>Diabetologia</em> 2009）顯示，單純強化控糖（HbA1c 平均多降 0.88%）可降重大心血管事件 <strong>9%</strong>、心梗 <strong>15%</strong>，但短期防中風效果有限；唯有<strong>同時管好血糖、血壓與膽固醇</strong>，才能獲得最大護心護腦保護。</li>
+            <li><strong>五項因子全達標，風險幾乎回歸常人：</strong>瑞典國家糖尿病登錄研究（Rawshani et al., <em>NEJM</em> 2018）證實，第 2 型糖友若將 <strong>HbA1c、血壓、LDL-C、蛋白尿與不吸菸</strong> 5 項全達標，心梗、中風與死亡風險幾乎可降至與無糖尿病者相近；若合併代謝症候群，成功逆轉脫離亦可降低重大心血管事件 <strong>15%</strong>（Park et al., <em>Ann Intern Med</em> 2019）。</li>
+          </ul>
+          <div class="benefit-cite">實證來源：UKPDS 35, <em>BMJ</em> 2000；CONTROL, <em>Diabetologia</em> 2009；Steno-2, <em>NEJM</em> 2008 / <em>Diabetologia</em> 2016；Rawshani et al., <em>NEJM</em> 2018；Park et al., <em>Ann Intern Med</em> 2019。</div>
         </div>
       </article>
 
@@ -1618,6 +1715,7 @@
           <div class="ps-211-item"><strong>211 餐盤比例：</strong>每餐 <strong>2 份蔬菜</strong> ＋ <strong>1 份豆魚蛋肉</strong> ＋ <strong>1 份全穀澱粉</strong>。</div>
           <div class="ps-211-item"><strong>進食順序口訣：</strong><strong>水 → 菜 → 肉/豆 → 飯</strong>（平緩餐後血糖上升）。</div>
         </div>
+        <div class="ps-benefit-strip"><strong>❤️ 控糖與三高整合實證：</strong>HbA1c 每降 <strong>1%</strong>，眼腎小血管併發症 ↓ <strong>37%</strong>、心梗 ↓ 約 <strong>15%</strong>；若<strong>同時控好血糖、血壓、膽固醇與蛋白尿</strong>，心血管事件可 ↓ <strong>59%</strong>、平均延壽 <strong>7.9 年</strong>（Steno-2）。</div>
       </div>
 
       <!-- 2. ★ 6 大非藥物清單 -->
