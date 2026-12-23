@@ -1078,6 +1078,9 @@
         <div class="sidebar-actions">
           <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
           <a class="btn btn-home" href="diabetes.html">← 糖尿病總覽</a>
+          <a class="btn btn-home" href="diabetes-insulin-sickday.html">→ 胰島素與生病日</a>
+          <a class="btn btn-home" href="diabetes-nutrition.html">→ 個人化控糖營養</a>
+          <a class="btn btn-home" href="diabetes-exercise.html">→ 糖尿病安全運動</a>
           <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
         </div>
       </div>
@@ -1187,6 +1190,11 @@
           </table>
         </div>
 
+        <div class="callout-info" style="margin-bottom:14px;">
+          <strong>🤰 懷孕／妊娠糖尿病（T1D 懷孕／T2D 懷孕／GDM）專屬 CGM 目標（ADA 2025）：</strong>
+          目標血糖區間縮窄為 <strong>63–140 mg/dL</strong>；<strong>TIR &gt; 70%</strong>（第 2 型懷孕或妊娠糖尿病建議更嚴格達 <strong>&gt; 90%</strong>）、<strong>TBR &lt; 63 mg/dL 須 &lt; 4%</strong>、<strong>&lt; 54 mg/dL 須 &lt; 1%</strong>、<strong>TAR &gt; 140 mg/dL 須 &lt; 25%</strong>。懷孕期間請與婦產科暨新陳代謝科團隊密集追蹤。
+        </div>
+
         <div class="calc-panel">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <strong style="color:var(--primary-dark);">🩺 診間即時 AGP 判讀輔助器（可只填部分欄位，留白不計算）</strong>
@@ -1199,6 +1207,7 @@
                 <option value="">-- 請選擇族群 --</option>
                 <option value="adult">一般成人（TIR &gt; 70%、TBR &lt; 4%）</option>
                 <option value="older">高齡／共病／高風險（TIR &gt; 50%、TBR &lt; 1%）</option>
+                <option value="pregnancy">懷孕／妊娠糖尿病（目標區間 63–140、TIR &gt; 70%）</option>
               </select>
             </div>
             <div class="field-group">
@@ -1398,7 +1407,7 @@
           <div class="info-card">
             <h3>🩹 貼片防脫落與皮膚照護</h3>
             <ul>
-              <li><strong>貼前清潔：</strong>選脂肪較豐厚、避開疤痕與側睡易壓位置之<strong>上手臂背側</strong>，用酒精棉片清潔待完全乾燥再貼（勿先擦乳液）。</li>
+              <li><strong>貼前清潔與暖機：</strong>選脂肪較豐厚、避開疤痕與側睡易壓位置之<strong>上手臂背側</strong>，用酒精棉片清潔待完全乾燥再貼（勿先擦乳液）。啟用後通常有約 <strong>60 分鐘暖機時間</strong>；若貼片提前脫落或異常，請保留外盒批號洽原廠客服協助處理。</li>
               <li><strong>洗澡與防脫：</strong>日常淋浴防潑水沒問題，但應<strong>避免長時間泡熱水澡、三溫暖或高水壓直沖</strong>；穿脫緊身衣或運動流汗多可加貼透氣保護貼。</li>
               <li><strong>皮膚過敏：</strong>每次更換建議左右手臂輪流；若貼處出現劇癢、起水泡或滲液，應先取下並洽詢醫療團隊。</li>
             </ul>
@@ -1415,8 +1424,8 @@
         <div class="callout-danger" style="margin-top:0;">
           <strong>🚨 緊急處理：真正低血糖（&lt; 70 mg/dL）請嚴格執行「15-15 法則」＋指尖複驗！</strong>
           <ul style="margin:6px 0 0;padding-left:18px;">
-            <li><strong>第 1 步（補 15 克純糖）：</strong>意識清醒時立刻吃 3–4 顆葡萄糖錠、1 小瓶含糖乳酸飲或半杯含糖果汁（約 120–150 mL；勿先拿高油巧克力救急）。</li>
-            <li><strong>第 2 步（15 分鐘後「用指尖血糖複驗」）：</strong>因為 CGM 有 5–15 分鐘生理延遲，剛補糖時 CGM 可能還在顯示上升前的低值；<strong>務必用指尖血糖確認是否已回升至 &gt; 70 mg/dL</strong>，若仍 &lt; 70 再補 15 克並聯絡醫護。</li>
+            <li><strong>第 1 步（補 15 克純糖）：</strong>意識清醒時立刻吃 3–4 顆葡萄糖錠、1 小瓶含糖乳酸飲或半杯含糖果汁（約 120–150 mL；勿先拿高油巧克力救急）。<strong>⚠️ 若服用 Acarbose（醣祿），方糖／蔗糖無效，須改吃純葡萄糖錠／液或蜂蜜／牛奶！</strong></li>
+            <li><strong>第 2 步（15 分鐘後「用指尖血糖複驗」）：</strong>因為 CGM 有 5–15 分鐘生理延遲，剛補糖時 CGM 可能還在顯示上升前的低值；<strong>務必用指尖血糖確認是否已回升至 &gt; 70 mg/dL</strong>，若仍 &lt; 70 再補 15 克並聯絡醫護；回升後若距正餐還久，補一小份複合點心（如鮮奶或蘇打餅）。</li>
             <li><strong>意識不清／無法吞嚥／高血糖酮酸風險：</strong>切勿強行灌食，立即撥打 119；若持續高血糖 &gt; 250–300 mg/dL 合併嘔吐腹痛呼吸急促，亦須立即就醫。</li>
           </ul>
         </div>
@@ -1494,6 +1503,7 @@
             </tr>
           </tbody>
         </table>
+        <div style="font-size:10pt; margin-top:4pt; color:#1F2937;">※ 懷孕／妊娠糖尿病專屬標準（ADA 2025）：目標區間 <strong>63–140 mg/dL</strong>（TIR &gt; 70%、T2D/GDM 建議 &gt; 90%）、&lt; 63 須 &lt; 4%、&lt; 54 須 &lt; 1%、&gt; 140 須 &lt; 25%。</div>
       </div>
 
       <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
@@ -1567,7 +1577,7 @@
       </div>
 
       <div class="ps-danger-box">
-        <strong>🚨 低血糖 15-15 急救與警訊：</strong>真低血糖（&lt; 70）且清醒者立即補 <strong>15 克速效糖</strong>，<strong>15 分鐘後以指尖血糖複驗</strong>（勿只看延遲的 CGM）；若意識不清切勿灌食並撥打 119。
+        <strong>🚨 低血糖 15-15 急救與警訊：</strong>真低血糖（&lt; 70）且清醒者立即補 <strong>15 克速效糖</strong>（<strong>服 Acarbose／醣祿須用純葡萄糖／蜂蜜／牛奶</strong>），<strong>15 分鐘後以指尖血糖複驗</strong>（勿只看延遲的 CGM）；若意識不清切勿灌食並撥打 119。
       </div>
 
       <div class="ps-footer">
@@ -1600,11 +1610,14 @@
       }
 
       const isOlder = profile === "older";
+      const isPregnancy = profile === "pregnancy";
       const tirTarget = isOlder ? 50 : 70;
       const tbr70Limit = isOlder ? 1 : 4;
       const tbr54Limit = isOlder ? 0.5 : 1;
       const tar180Limit = isOlder ? 50 : 25;
-      const profileLabel = isOlder ? "高齡／高風險標準" : (profile === "adult" ? "一般成人標準" : "預設成人標準（建議選取上方評估族群）");
+      const profileLabel = isPregnancy
+        ? "懷孕／妊娠糖尿病標準（區間 63–140 mg/dL）"
+        : (isOlder ? "高齡／高風險標準" : (profile === "adult" ? "一般成人標準" : "預設成人標準（建議選取上方評估族群）"));
 
       const findings = [];
       const shortParts = [];
@@ -1625,11 +1638,12 @@
       const tbr54Val = tbr54Raw !== "" ? parseFloat(tbr54Raw) : null;
       if (tbr70Val !== null || tbr54Val !== null) {
         const lowExceeded = (tbr70Val !== null && tbr70Val >= tbr70Limit) || (tbr54Val !== null && tbr54Val >= tbr54Limit);
+        const lowLabel = isPregnancy ? "< 63（依報告填入）" : "< 70";
         const lowText = [
-          tbr70Val !== null ? "< 70 為 " + tbr70Val + "%（目標 < " + tbr70Limit + "%）" : "",
+          tbr70Val !== null ? lowLabel + " 為 " + tbr70Val + "%（目標 < " + tbr70Limit + "%）" : "",
           tbr54Val !== null ? "< 54 為 " + tbr54Val + "%（" + (isOlder ? "趨近 0%" : "目標 < 1%") + "）" : ""
         ].filter(Boolean).join("；");
-        shortParts.push("TBR " + [tbr70Val !== null ? "<70:" + tbr70Val + "%" : "", tbr54Val !== null ? "<54:" + tbr54Val + "%" : ""].filter(Boolean).join("/"));
+        shortParts.push("TBR " + [tbr70Val !== null ? (isPregnancy ? "<63:" : "<70:") + tbr70Val + "%" : "", tbr54Val !== null ? "<54:" + tbr54Val + "%" : ""].filter(Boolean).join("/"));
         if (lowExceeded) {
           severity = "danger";
           findings.push("🚨 <strong>Step 2 低血糖超標（優先處置！）：</strong>" + lowText + "。應<strong>優先尋找夜間／餐前低血糖或壓迫假警報，先安全減調易致低血糖藥物</strong>，勿先追高降糖藥。");
@@ -1652,7 +1666,14 @@
       if (tirRaw !== "") {
         const tirVal = parseFloat(tirRaw);
         shortParts.push("TIR " + tirVal + "%");
-        if (tirVal > tirTarget) {
+        if (isPregnancy) {
+          if (tirVal > 70) {
+            findings.push("✅ <strong>Step 4 懷孕 TIR 達標（" + tirVal + "% &gt; 70%）：</strong>符合 T1D 懷孕目標；若為 T2D 懷孕或 GDM 建議朝 &gt; 90% 優化。");
+          } else {
+            if (severity === "ok") severity = "warn";
+            findings.push("📌 <strong>Step 4 懷孕 TIR 尚未達標（" + tirVal + "%，目標 &gt; 70%；T2D/GDM &gt; 90%）：</strong>請以 63–140 mg/dL 區間與婦產科／新代科團隊共同檢視。");
+          }
+        } else if (tirVal > tirTarget) {
           findings.push("✅ <strong>Step 4 TIR 達標（" + tirVal + "% &gt; " + tirTarget + "%）：</strong>維持良好控制。");
         } else {
           if (severity === "ok") severity = "warn";
@@ -1662,10 +1683,11 @@
 
       if (tar180Raw !== "") {
         const tarVal = parseFloat(tar180Raw);
-        shortParts.push("TAR>180 " + tarVal + "%");
+        const tarLabel = isPregnancy ? "TAR>140" : "TAR>180";
+        shortParts.push(tarLabel + " " + tarVal + "%");
         if (tarVal >= tar180Limit) {
           if (severity === "ok") severity = "warn";
-          findings.push("📌 <strong>高血糖比例偏高（TAR &gt; 180 為 " + tarVal + "%，目標 &lt; " + tar180Limit + "%）：</strong>重點檢視餐後 1–2 小時尖峰或空腹基礎段。");
+          findings.push("📌 <strong>高血糖比例偏高（" + (isPregnancy ? "TAR &gt; 140（依報告填入）" : "TAR &gt; 180") + " 為 " + tarVal + "%，目標 &lt; " + tar180Limit + "%）：</strong>重點檢視餐後 1–2 小時尖峰或空腹基礎段。");
         }
       }
 

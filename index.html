@@ -680,7 +680,7 @@
           />
         </div>
         <div class="search-meta-actions">
-          <div class="result-meta" id="resultCount">顯示 36 / 36 個主題</div>
+          <div class="result-meta" id="resultCount">顯示 38 / 38 個主題</div>
           <button id="toggleQuickBarBtn" type="button" class="btn-collapse-bar" aria-expanded="true" aria-controls="filterRows" onclick="toggleQuickBar()">▲ 收合</button>
         </div>
       </div>
@@ -709,7 +709,7 @@
   <script>
     const CLINICAL_GROUPS = [
       { id: "全部", title: "全部臨床群組", sub: "" },
-      { id: "metabolic", title: "🩺 三高與心血管代謝", sub: "代謝症候群（總覽／飲食／運動／保健品）、高血壓、高血脂與降血脂 SDM、心房顫動 SDM、痛風、糖尿病、控糖營養、運動與 CGM" },
+      { id: "metabolic", title: "🩺 三高與心血管代謝", sub: "代謝症候群、高血壓、高血脂與降血脂 SDM、心房顫動 SDM、痛風，以及完整糖尿病共照網（總覽／營養／運動／CGM／胰島素與生病日／護足口腔心理）" },
       { id: "obesity", title: "⚖️ 體重管理與肥胖照護", sub: "2026 台灣成人肥胖指引：非藥物減重、藥物 SDM、門診初診評估與 GLP-1 腸泌素實證指南" },
       { id: "renal-gi", title: "🫘 腎臟泌尿與肝膽腸胃", sub: "慢性腎臟病總覽、分期營養、護腎藥物 SDM、脂肪肝、大腸鏡清腸與無痛內視鏡 SDM" },
       { id: "bone", title: "🦴 骨關節與高齡照護", sub: "骨質疏鬆與骨密度缺乏 SDM、肌少症診療與高齡個人化防跌增肌運動處方（VIVIFRAIL × OTAGO × FaME）" },
@@ -912,6 +912,40 @@
         themeDark: "#251F75",
         themeSoft: "#EEF2FF",
         href: "modules/diabetes-exercise.html"
+      },
+      {
+        id: "diabetes-insulin-sickday",
+        group: "metabolic",
+        title: "糖尿病胰島素注射、保存與生病日應變",
+        shortAbbr: "胰島素 / 生病日",
+        abbr: "Insulin Pen Rotation Storage Sick-Day DKA HHS eDKA Acarbose Baqsimi",
+        category: "內分泌與代謝",
+        type: "疾病衛教",
+        guideline: "DAROC / ADA 2025 / 台灣仿單",
+        lifestyle: "筆針 6 步驟、腹部輪替圖、台灣筆針保存天數（28/42/56 天）、漏打查詢、SADMANS 與 DKA/HHS 警訊。",
+        keywords: ["胰島素", "筆針", "注射", "輪替", "脂肪增生", "保存", "28天", "42天", "56天", "Tresiba", "Toujeo", "Lantus", "NovoMix", "Ryzodeg", "Soliqua", "漏打", "生病日", "Sick-Day", "SADMANS", "DKA", "HHS", "eDKA", "Acarbose", "醣祿", "Baqsimi", "鼻噴升糖素"],
+        status: "live",
+        themeColor: "#3730A3",
+        themeDark: "#251F75",
+        themeSoft: "#EEF2FF",
+        href: "modules/diabetes-insulin-sickday.html"
+      },
+      {
+        id: "diabetes-selfcare",
+        group: "metabolic",
+        title: "糖尿病足部、口腔與心理調適（共照護照）",
+        shortAbbr: "護足 / 洗牙 / 心理",
+        abbr: "Diabetes Foot Oral Dental Coping DDS-2 Driving Travel Passport",
+        category: "內分泌與代謝",
+        type: "疾病衛教",
+        guideline: "國健署《糖尿病與我》/ ADCES7",
+        lifestyle: "護足 7 守則與自檢、健保每 90 天洗牙、控糖壓力 DDS-2 自評、開車 ≥ 90 與旅遊準備、年度護照表。",
+        keywords: ["足部", "護足", "趾縫", "雞眼", "牙周病", "洗牙", "90天", "健保洗牙", "心理調適", "控糖倦怠", "DDS-2", "開車", "旅遊", "共照網", "年度檢查"],
+        status: "live",
+        themeColor: "#3730A3",
+        themeDark: "#251F75",
+        themeSoft: "#EEF2FF",
+        href: "modules/diabetes-selfcare.html"
       },
       {
         id: "metabolic-syndrome",

@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>糖尿病足部、口腔照護與心理調適（共照年度護照）｜DAROC ＆ 國健署指引</title>
+  <style>
+    :root {
+      --primary: #3730A3;
+      --primary-dark: #251F75;
+      --primary-soft: #EEF2FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(55, 48, 163, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 18px; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: auto;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-brand { border-bottom: 1px solid #E5E7EB; padding-bottom: 10px; }
+    .sidebar-brand h2 { margin: 0 0 2px; font-size: 1.05rem; color: var(--primary); }
+    .sidebar-brand span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover { background: var(--primary-soft); color: var(--primary); }
+    .nav-link.active { background: var(--primary-soft); color: var(--primary); border-left-color: var(--primary); font-weight: 700; }
+    .nav-link.lifestyle-link { color: var(--lifestyle); }
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active { background: var(--lifestyle-soft); color: var(--lifestyle); border-left-color: var(--lifestyle); }
+
+    .sidebar-actions { border-top: 1px solid #E5E7EB; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: #F3F4F6; }
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(55, 48, 163, 0.25);
+    }
+    .btn-print:hover { background: var(--primary-dark); }
+    .btn-print-inline { width: auto; padding: 7px 14px; font-size: 0.85rem; }
+    .btn-home { width: 100%; color: var(--primary); border-color: var(--border); background: #FFFFFF; }
+    .btn-home:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .btn-sm { min-height: 44px; padding: 6px 12px; font-size: 0.82rem; }
+
+    .main-content { flex: 1; min-width: 0; padding: 18px 0 42px; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #4338CA 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 1.52rem; line-height: 1.28; }
+    .hero-kpi { display: flex; flex-wrap: wrap; gap: 8px; }
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+    .lifestyle-focus .section-header { border-bottom-color: rgba(42, 157, 143, 0.3); }
+    .section-title { margin: 0; font-size: 1.22rem; color: var(--primary); }
+    .lifestyle-focus .section-title { color: var(--lifestyle); }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .tag.lifestyle { background: var(--lifestyle); color: #FFFFFF; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .info-card ul { margin: 0; padding-left: 18px; font-size: 0.88rem; }
+    .info-card li { margin-bottom: 4px; }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-badge.warn { background: var(--warn-soft); color: var(--warn); }
+
+    .calc-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .inline-checks { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .inline-check {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 7px 12px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .inline-check.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+    .inline-check input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); flex-shrink: 0; cursor: pointer; }
+
+    .dds-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-group label { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 7px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .result-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary);
+      border-left: 5px solid var(--primary);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+    }
+    .result-box.warn { border-color: var(--warn); background: #FFFBEB; }
+    .result-box.danger { border-color: var(--danger); background: #FEF2F2; }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .data-table th, .data-table td { border-bottom: 1px solid #E5E7EB; padding: 9px 10px; text-align: left; vertical-align: top; }
+    .data-table th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #C7D2FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .goal-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .goal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .goal-card:hover { border-color: var(--lifestyle-accent); background: #F6FCFA; }
+    .goal-card.selected { border: 2px solid var(--lifestyle); background: var(--lifestyle-soft); }
+    .goal-card input[type="checkbox"] { width: 24px; height: 24px; min-width: 24px; margin-top: 2px; accent-color: var(--lifestyle); cursor: pointer; }
+    .goal-title { font-weight: 700; font-size: 0.94rem; color: var(--lifestyle); margin-bottom: 3px; }
+    .goal-desc { font-size: 0.84rem; color: var(--muted); }
+
+    .site-footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding-top: 6px; }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= */
+    .print-sheet { display: none; background: #FFFFFF; color: #000000; text-align: left; }
+    .ps-page-1 { break-after: page; page-break-after: always; }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 6pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+    .ps-title { margin: 0 0 2pt; font-size: 19pt; font-weight: 800; color: var(--primary); line-height: 1.22; }
+    .ps-sub { font-size: 10.5pt; color: #1F2937; }
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 5pt 9pt;
+      font-size: 11pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 6pt 9pt;
+      margin-bottom: 8pt;
+      font-size: 11pt;
+      line-height: 1.42;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7pt 9.5pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .ps-block.ps-lifestyle { border: 2pt solid #1F7A6E; background: #F8FCFB; }
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 14.5pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+    .ps-block.ps-lifestyle .ps-block-title { color: #1F7A6E; }
+    .ps-block-sub { font-size: 10pt; font-weight: 600; color: #374151; }
+
+    .ps-list { margin: 0; padding-left: 16pt; font-size: 11.5pt; line-height: 1.44; }
+    .ps-list li { margin-bottom: 3pt; }
+
+    .ps-s-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6pt; }
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 5.5pt 8pt;
+      background: #FFFFFF;
+      font-size: 11pt;
+      line-height: 1.38;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .ps-s-item.ps-priority { border: 2.2pt solid #000000; background: #E9F7F4; }
+    .ps-s-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; margin-bottom: 2pt; gap: 4pt; }
+    .ps-badge {
+      font-size: 9.5pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 4pt;
+      margin-bottom: 8pt;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .ps-page-num { font-size: 11pt; font-weight: 700; color: #111827; }
+
+    .ps-log-table { width: 100%; border-collapse: collapse; font-size: 11pt; }
+    .ps-log-table th, .ps-log-table td { border: 1pt solid #374151; padding: 4pt 6pt; text-align: left; height: 30pt; }
+    .ps-log-table th { background: var(--primary-soft); font-weight: 700; height: 26pt; }
+
+    .ps-danger-box {
+      border: 1.8pt solid #B91C1C;
+      background: #FEF2F2;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      font-size: 11pt;
+      line-height: 1.4;
+      margin-bottom: 7pt;
+    }
+    .ps-footer { font-size: 10pt; color: #374151; border-top: 1pt solid #CBD5E1; padding-top: 4pt; }
+
+    @page { size: A4 portrait; margin: 15mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { background: #FFFFFF !important; color: #000000 !important; margin: 0 !important; padding: 0 !important; font-size: 13pt !important; line-height: 1.55 !important; }
+      .screen-only { display: none !important; }
+      .print-sheet { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    }
+
+    button, a, label, input, select { touch-action: manipulation; }
+
+    @media screen and (max-width: 860px) {
+      .layout-shell { flex-direction: column; padding: 0; gap: 0; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel { max-height: none; overflow: visible; flex-direction: column; align-items: stretch; padding: 0; border: 0; box-shadow: none; background: transparent; gap: 6px; }
+      .sidebar-brand { display: none; }
+      .nav-list { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; gap: 4px; padding-bottom: 2px; }
+      .nav-list::-webkit-scrollbar { display: none; }
+      .nav-link { white-space: nowrap; flex-shrink: 0; padding: 5px 9px; font-size: 0.8rem; border-left: 0; border-bottom: 3px solid transparent; }
+      .nav-link.active, .nav-link.lifestyle-link.active { border-left-color: transparent; border-bottom-color: currentColor; }
+      .sidebar-actions { border-top: 0; padding-top: 0; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; gap: 6px; }
+      .sidebar-actions::-webkit-scrollbar { display: none; }
+      .btn-print, .btn-home { width: auto; white-space: nowrap; flex-shrink: 0; padding: 6px 11px; font-size: 0.82rem; }
+      .main-content { padding: 14px 12px 36px; width: 100%; }
+      .section-card { scroll-margin-top: 118px; }
+      .grid-2, .grid-3, .dds-row, .goal-grid { grid-template-columns: 1fr; }
+      .table-wrap table { min-width: 520px; }
+    }
+
+    @media screen and (max-width: 600px) {
+      html { font-size: 16px; }
+      .sidebar { position: static; padding: 10px 12px; }
+      .section-card { scroll-margin-top: 14px; padding: 15px 14px; }
+      .hero { padding: 16px 15px; }
+      .hero h1 { font-size: 1.32rem; }
+      input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>護足・口腔・心理</h2>
+          <span>共照網年度自我照護</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#foot" data-section="foot">① 足部照護與自檢</a>
+          <a class="nav-link" href="#oral" data-section="oral">② 口腔牙周與洗牙</a>
+          <a class="nav-link" href="#coping" data-section="coping">③ 心理調適與壓力</a>
+          <a class="nav-link lifestyle-link" href="#lifestyle" data-section="lifestyle">④ ★ 開車旅遊與處方</a>
+          <a class="nav-link" href="#passport" data-section="passport">⑤ 年度共照追蹤護照</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <a class="btn btn-home" href="diabetes.html">← 糖尿病總覽</a>
+          <a class="btn btn-home" href="diabetes-insulin-sickday.html">→ 胰島素與生病日</a>
+          <a class="btn btn-home" href="diabetes-nutrition.html">→ 個人化控糖營養</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">共照網核心專篇｜國健署《糖尿病與我》＆ ADCES7 降低風險・健康調適</span>
+        <h1>糖尿病足部、口腔照護與心理調適（年度自我管理）</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">護足重點：<strong>天天鏡檢・乳液不塗趾縫</strong></div>
+          <div class="kpi-pill">牙周健保：<strong>每 90 天給付洗牙 1 次</strong></div>
+          <div class="kpi-pill">開車安全：<strong>上路前血糖 ≥ 90 mg/dL</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 足部照護 7 守則與風險自檢 -->
+      <article id="foot" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 糖尿病足部日常照護 7 守則與風險自檢</h2>
+          <span class="tag">預防勝於治療</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>日常清潔與保養（守則 1–4）</h3>
+            <ul>
+              <li><strong>① 天天檢查腳底：</strong>每天在明亮處用鏡子（或請家人協助）檢查腳底與趾縫是否有紅腫、水泡、破皮、滲液。</li>
+              <li><strong>② 溫水試溫：</strong>用溫水（&lt; 40°C）清潔，<strong>先用手肘或手背試水溫</strong>，切勿用麻木的雙腳去試溫度以免燙傷。</li>
+              <li><strong>③ 擦乾且趾縫禁乳液：</strong>洗後輕按吸乾趾縫水分；腳背腳跟乾燥可薄擦保濕乳液，但<strong>乳液絕對不塗趾縫</strong>（防潮濕滋生香港腳黴菌）。</li>
+              <li><strong>④ 指甲平剪：</strong>沿甲緣<strong>平行修剪</strong>並輕磨尖角，切勿剪過深或自己挖嵌甲。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>鞋襪與安全禁忌（守則 5–7）</h3>
+            <ul>
+              <li><strong>⑤ 牢記「四不禁忌」：</strong><strong>不赤腳走路</strong>（室內外皆然）、<strong>不自削雞眼／貼雞眼貼布</strong>、<strong>不用暖暖包／電毯／泡溫泉高溫烤腳</strong>、<strong>不穿夾腳拖或硬底尖頭鞋</strong>。</li>
+              <li><strong>⑥ 下午選寬楦包鞋：</strong>下午腳較腫時買寬楦氣墊包鞋＋<strong>淺色吸汗棉襪</strong>（方便一眼看到血漬滲液）；<strong>穿鞋前先伸手摸鞋內</strong>確認無小石頭異物。</li>
+              <li><strong>⑦ 小傷口速就醫：</strong>出現破皮水泡切勿塗偏方草藥或厚貼不透氣膠帶，立即回診處理。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="calc-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="color:var(--primary-dark);">🦶 足部高風險因子簡易自檢（預設全未勾，同步 A4 單）</strong>
+            <button type="button" class="btn btn-sm" onclick="clearFootRisk()">清空</button>
+          </div>
+          <div class="inline-checks">
+            <label class="inline-check"><input type="checkbox" class="foot-chk" onchange="evaluateFootRisk()" /><span>腳底或腳趾常覺得麻木、刺痛、像穿襪子感覺鈍</span></label>
+            <label class="inline-check"><input type="checkbox" class="foot-chk" onchange="evaluateFootRisk()" /><span>曾有足部潰瘍傷口難以癒合，或曾接受截肢</span></label>
+            <label class="inline-check"><input type="checkbox" class="foot-chk" onchange="evaluateFootRisk()" /><span>走路小腿易痠痛休息才緩解、腳冰冷發紫</span></label>
+            <label class="inline-check"><input type="checkbox" class="foot-chk" onchange="evaluateFootRisk()" /><span>腳趾明顯變形、厚繭雞眼、爪狀趾或灰指甲嵌甲</span></label>
+            <label class="inline-check"><input type="checkbox" class="foot-chk" onchange="evaluateFootRisk()" /><span>視力不佳（看不清自己腳底）或合併腎病變／長期吸菸</span></label>
+          </div>
+          <div id="footResultBox" class="result-box">
+            <strong>📋 追蹤頻率建議：</strong>目前勾選 0 項（低風險基準仍建議<strong>每年至少接受 1 次專業足部神經與血管篩檢</strong>）。若符合任 1 項請提高檢查頻率。
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 口腔牙周保健與每 90 天健保洗牙 -->
+      <article id="oral" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 口腔牙周保健與台灣健保每 90 天洗牙</h2>
+          <span class="tag">糖友專屬健保權益</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. 牙周病雙向惡化 <span class="pill-badge warn">相互影響</span></h3>
+            <ul>
+              <li>高血糖易引起牙齦發炎流血與牙周破壞；反過來，慢性牙周感染也會加劇胰島素阻抗。</li>
+              <li>研究顯示積極治療牙周病，有助改善 <strong>HbA1c 約 0.3%–0.4%</strong>！</li>
+            </ul>
+          </div>
+          <div class="info-card" style="background:var(--primary-soft); border-color:#C7D2FE;">
+            <h3>2. 每 90 天健保洗牙 <span class="pill-badge ok">健保給付</span></h3>
+            <ul>
+              <li>一般民眾為每半年 1 次，<strong>台灣健保放寬糖尿病患者每 90 天（每 3 個月）即可洗牙 1 次</strong>（仍須付院所掛號費與部分負擔）。</li>
+              <li>不確定上次日期時，直接請牙科櫃檯過健保卡查詢最準。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 看牙前 3 準備</h3>
+            <ul>
+              <li><strong>主動告知用藥：</strong>糖尿病、抗凝血藥或骨鬆注射藥。</li>
+              <li><strong>早上吃飽看診：</strong>規律服藥進食再看牙防緊張低血糖。</li>
+              <li><strong>紅旗速就醫：</strong>刷牙流血、口臭、牙齒搖動、臉頰紅腫發燒。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 心理調適（Healthy Coping） -->
+      <article id="coping" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 心理調適（Healthy Coping）：面對控糖倦怠與壓力</h2>
+          <span class="tag">照顧身心缺一不可</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>什麼是「糖尿病心理困擾（Diabetes Distress）」？</h3>
+            <ul>
+              <li>天天量血糖、算飲食、擔心併發症，感到煩躁、疲累或罪惡感是非常普遍且正常的反應——<strong>這不是你不夠努力，而是需要被支持</strong>。</li>
+              <li>長期壓力與失眠會刺激皮質醇分泌，直接推高空腹與餐後血糖。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>給糖友與家屬的 3 個減壓心法</h3>
+            <ul>
+              <li><strong>數字是「導航」，不是「考卷」：</strong>高了代表調整策略的線索，不是懲罰或責備自己的理由。</li>
+              <li><strong>一次只改 1 小步：</strong>先挑最有把握的 1–2 項習慣（如先戒含糖飲），做得到就有成就感。</li>
+              <li><strong>家屬正向陪伴：</strong>避免「控糖警察」式指責，改用一起散步、一起準備健康餐支持。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="calc-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="color:var(--primary-dark);">💙 2 題控糖壓力簡易自評（DDS-2 概念，預設未選，同步 A4 單）</strong>
+            <button type="button" class="btn btn-sm" onclick="clearDds()">清空</button>
+          </div>
+          <div class="dds-row">
+            <div class="field-group">
+              <label for="ddsQ1">1. 近 1 個月覺得「被糖尿病日常生活要求壓得喘不過氣」？</label>
+              <select id="ddsQ1" class="field-select" onchange="evaluateDds()">
+                <option value="">-- 請選擇感受程度 --</option>
+                <option value="1">1 分｜完全沒有困擾</option>
+                <option value="2">2 分｜輕微困擾</option>
+                <option value="3">3 分｜中度困擾</option>
+                <option value="4">4 分｜有點嚴重</option>
+                <option value="5">5 分｜相當嚴重</option>
+                <option value="6">6 分｜非常嚴重</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="ddsQ2">2. 近 1 個月覺得「不管怎麼努力，控糖好像都做不好／失敗」？</label>
+              <select id="ddsQ2" class="field-select" onchange="evaluateDds()">
+                <option value="">-- 請選擇感受程度 --</option>
+                <option value="1">1 分｜完全沒有困擾</option>
+                <option value="2">2 分｜輕微困擾</option>
+                <option value="3">3 分｜中度困擾</option>
+                <option value="4">4 分｜有點嚴重</option>
+                <option value="5">5 分｜相當嚴重</option>
+                <option value="6">6 分｜非常嚴重</option>
+              </select>
+            </div>
+          </div>
+          <div id="ddsResultBox" class="result-box">
+            <strong>📋 自評提示：</strong>若兩題平均 ≥ 3 分，代表可能已有明顯控糖倦怠，建議回診主動與醫師或衛教師討論簡化處方與支持資源。
+          </div>
+        </div>
+
+        <div class="info-card" style="margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <span style="font-size:0.88rem;"><strong>同時有長期失眠或睡眠中斷？</strong>穩定睡眠能明顯改善隔日胰島素阻抗。</span>
+          <a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="insomnia-cbti.html">失眠 CBT-I 自療指引 →</a>
+        </div>
+      </article>
+
+      <!-- ④ ★ 開車旅遊實務與個人共照行動處方 -->
+      <article id="lifestyle" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 開車安全、出國旅遊與我的共照行動處方</h2>
+          <span class="tag lifestyle">把安全帶進日常</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="info-card">
+            <h3>🚗 開車安全 3 原則（胰島素／SU 必守）</h3>
+            <ul>
+              <li><strong>① 上路前先測血糖：</strong>建議 <strong>≥ 90 mg/dL</strong> 才開車；若 &lt; 90 先吃 15g 點心等回穩。</li>
+              <li><strong>② 駕駛座旁備糖：</strong>伸手可及處放葡萄糖錠／果汁（勿放後車廂）。</li>
+              <li><strong>③ 遇低血糖立即靠邊：</strong>立刻停靠安全處熄火、拔鑰匙、補 15g 糖，等血糖穩定 <strong>30–45 分鐘</strong>再恢復駕駛。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>✈️ 出國旅遊 4 大行前準備</h3>
+            <ul>
+              <li><strong>① 藥量備 1.5–2 倍：</strong>口服藥、試紙、針頭、CGM 備品多帶防延誤。</li>
+              <li><strong>② 隨身手提禁託運：</strong>胰島素與感測器放隨身包，貨艙過冷會結冰失效。</li>
+              <li><strong>③ 中英文診斷書藥單：</strong>通過安檢與海關查驗更順暢。</li>
+              <li><strong>④ 跨時區先規劃：</strong>出發前 <strong>2–4 週</strong>與醫師確認調藥與時差換算。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="goal-toolbar">
+          <span style="font-weight:700; color:var(--lifestyle);">勾選本次優先實踐的共照自我管理目標（預設全不勾，同步印於 A4 單）：</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="goalCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearGoals()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="goal-S1">
+            <input id="goal-S1" class="sc-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">1. 每晚照鏡檢查腳底，乳液絕不塗趾縫</div>
+              <div class="goal-desc">手肘試溫洗腳、平剪指甲、不赤腳也不自削雞眼。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-S2">
+            <input id="goal-S2" class="sc-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">2. 預約健保每 90 天一次洗牙與牙周檢查</div>
+              <div class="goal-desc">主動告知糖尿病用藥，飯後看診防低血糖。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-S3">
+            <input id="goal-S3" class="sc-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">3. 安排今年尚未完成的眼底／UACR／足檢</div>
+              <div class="goal-desc">對照第 5 章年度護照表，把缺漏項目排入下次追蹤。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-S4">
+            <input id="goal-S4" class="sc-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">4. 規劃流感、肺鏈（PCV20/21）等疫苗</div>
+              <div class="goal-desc">降低重症住院與感染引發高血糖急症之風險。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-S5">
+            <input id="goal-S5" class="sc-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">5. 把血糖數字當導航，卡關時主動求助</div>
+              <div class="goal-desc">感覺累了就跟醫師／衛教師討論簡化處方或家屬陪伴方式。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-S6">
+            <input id="goal-S6" class="sc-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">6. 開車前測 ≥ 90、旅遊藥品隨身不託運</div>
+              <div class="goal-desc">車內常備急救糖；長途旅行提前 2–4 週諮詢調藥。</div>
+            </div>
+          </label>
+        </div>
+      </article>
+
+      <!-- ⑤ 共照網每季 vs 年度追蹤護照 -->
+      <article id="passport" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 共照網「每季 vs 年度」追蹤護照與跨科資源</h2>
+          <span class="tag">定期檢視不漏項</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">追蹤週期</th>
+                <th style="width:42%;">共照網核心項目</th>
+                <th style="width:40%;">目標與照護重點</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>每 3 個月</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（每季回診）</span></td>
+                <td>血壓、體重／腰圍、<strong>HbA1c</strong>、居家血糖紀錄檢視、用藥順從與低血糖評估、<strong>健保洗牙（每 90 天）</strong></td>
+                <td>HbA1c 一般 &lt; 7.0%（個人化）、BP &lt; 130/80 mmHg；調整飲食運動障礙。</td>
+              </tr>
+              <tr>
+                <td><strong>每 1 年</strong><br /><span style="font-size:0.78rem;color:var(--muted);">（年度總檢）</span></td>
+                <td><strong>散瞳眼底檢查</strong>、<strong>UACR ＋ eGFR</strong>、<strong>空腹血脂（LDL-C）</strong>、<strong>足部單絲神經／血管檢查</strong>、<strong>成人疫苗盤點</strong>、戒菸與心理支持評估</td>
+                <td>LDL-C 一般 &lt; 100（高風險 &lt; 70／極高 &lt; 55）；高風險足部每 3–6 月追蹤。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-info" style="margin-top:0;">
+          <strong>跨科整合衛教快捷入口：</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            <a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="diabetes.html">糖尿病總覽 →</a>
+            <a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="adult-vaccines.html">成人與慢性病疫苗 →</a>
+            <a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="smoking-cessation.html">戒菸藥物衛教 →</a>
+            <a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="ckd.html">慢性腎臟病總覽 →</a>
+            <a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="insomnia-cbti.html">失眠 CBT-I 指引 →</a>
+          </div>
+        </div>
+
+        <div style="text-align:right; margin-top:14px;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 護照單</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：衛福部國健署《糖尿病與我》、中華民國糖尿病學會 (DAROC) 臨床照護指引、ADCES7 自我照顧行為暨台灣健保給付規定｜僅供衛教參考，個別檢查與治療請遵照醫師指示。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="糖尿病足部口腔心理與年度護照 A4 重點單">
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">糖尿病護足、口腔、心理與年度護照</h1>
+          <div class="ps-sub">依國健署《糖尿病與我》＆ ADCES7 共照標準編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          日常安全關鍵：<br />
+          <strong>趾縫禁乳液・90 天洗牙・≥90 開車</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <strong>本次自評摘要：</strong><span id="psSelfcareSummary">足部風險：尚未勾選（建議每年專業足檢 1 次）｜控糖壓力自評：尚未填寫。</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、護足 7 守則與台灣健保每 90 天洗牙重點</span>
+          <span class="ps-block-sub">預防潰瘍截肢與牙周惡化</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>足部清潔：</strong>① 天天用鏡看腳底趾縫；② 溫水 &lt;40°C 先用<strong>手肘試溫</strong>；③ 洗後擦乾且<strong>乳液絕對不塗趾縫</strong>；④ 指甲<strong>平剪</strong>勿挖嵌甲。</li>
+          <li><strong>四不禁忌與鞋襪：</strong>不赤腳、不自削雞眼／貼雞眼貼布、不用暖暖包／電毯／泡溫泉烤腳、不穿夾腳拖；下午買寬楦氣墊包鞋＋淺色棉襪，穿前伸手摸鞋內異物。</li>
+          <li><strong>口腔保健：</strong>台灣健保給付糖尿病友<strong>每 90 天（3 個月）洗牙 1 次</strong>（付掛號費／部分負擔）；看牙前告知用藥，早上吃飽服藥後就診防低血糖。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 本次優先實踐的共照自我管理目標</span>
+          <span class="ps-block-sub" id="psGoalSummary">可勾選欲優先實踐之項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-S1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 天天鏡檢腳底・趾縫禁乳液</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>手肘試溫、平剪指甲、不赤腳。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-S2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 預約每 90 天健保洗牙</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>主動告知用藥，飯後看診防低血糖。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-S3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 補齊年度 6 大共照檢查</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>眼底、UACR、足部、血脂等不漏項。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-S4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 規劃流感／肺鏈等成人疫苗</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>降低重症感染與血糖飆升風險。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-S5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 把數字當導航、卡關主動求助</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>感覺控糖倦怠時與團隊討論簡化方案。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-S6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 開車 ≥ 90・旅遊藥品手提</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>車內備糖；跨時區提前 2–4 週調藥。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>糖尿病共照自我管理｜心理調適、行車旅遊與年度護照表</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、心理調適、開車與出國旅遊速查</span></div>
+        <ul class="ps-list">
+          <li><strong>心理調適：</strong>控糖壓力與倦怠很常見，數字是「調整線索」而非考卷；家屬多陪伴鼓勵、避免責備，睡眠穩定也有助控糖。</li>
+          <li><strong>開車 3 原則（胰島素／SU）：</strong>上路前測血糖 <strong>≥ 90 mg/dL</strong>；駕駛座旁備 15g 糖；低血糖立刻靠邊熄火補糖、等穩定 <strong>30–45 分鐘</strong>再開。</li>
+          <li><strong>旅遊 4 準備：</strong>藥量備 <strong>1.5–2 倍</strong>、胰島素／CGM <strong>隨身手提禁託運</strong>、備中英文診斷書藥單、跨時區提前 <strong>2–4 週</strong>問醫師。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、我的年度共照網 6 大檢查紀錄護照（回診請攜帶）</span></div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:28%;">年度必查項目</th>
+              <th style="width:20%;">建議頻率</th>
+              <th style="width:22%;">上次完成日期</th>
+              <th style="width:30%;">結果／下次預約日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>☐ 散瞳眼底檢查／攝影</td><td>每年 1 次</td><td></td><td></td></tr>
+            <tr><td>☐ 尿白蛋白 UACR ＋ eGFR</td><td>每年 1 次</td><td></td><td></td></tr>
+            <tr><td>☐ 足部單絲神經／血管檢查</td><td>每年 1 次（高風險 3–6 月）</td><td></td><td></td></tr>
+            <tr><td>☐ 空腹血脂（LDL-C）</td><td>每年 1 次（調藥密追蹤）</td><td></td><td></td></tr>
+            <tr><td>☐ 牙周檢查／健保洗牙</td><td><strong>每 90 天 1 次</strong></td><td></td><td></td></tr>
+            <tr><td>☐ 成人疫苗（流感／肺鏈等）</td><td>每年／依風險盤點</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-danger-box">
+        <strong>🚨 足部與口腔急診警訊：</strong>若出現<strong>腳部傷口紅腫熱痛發黑、流膿發燒、腳趾冰冷劇痛</strong>，或<strong>牙齦／臉頰明顯腫脹發燒吞嚥困難</strong>，切勿拖延敷偏方，請立即就醫！
+      </div>
+
+      <div class="ps-footer">
+        依據：衛福部國健署《糖尿病與我》、DAROC 臨床照護指引、ADCES7 暨台灣健保給付規定｜僅供衛教參考，個別檢查與治療請遵醫囑。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let footSummaryText = "足部風險：尚未勾選（建議每年專業足檢 1 次）";
+    let ddsSummaryText = "控糖壓力自評：尚未填寫";
+
+    function updateSelfcareSummary() {
+      document.getElementById("psSelfcareSummary").textContent = footSummaryText + "｜" + ddsSummaryText + "。";
+    }
+
+    function evaluateFootRisk() {
+      const chks = document.querySelectorAll(".foot-chk");
+      let count = 0;
+      chks.forEach((chk) => {
+        const lbl = chk.closest(".inline-check");
+        if (lbl) lbl.classList.toggle("selected", chk.checked);
+        if (chk.checked) count += 1;
+      });
+      const box = document.getElementById("footResultBox");
+      if (count === 0) {
+        box.className = "result-box";
+        box.innerHTML = "<strong>📋 追蹤頻率建議：</strong>目前勾選 0 項（低風險基準仍建議<strong>每年至少接受 1 次專業足部神經與血管篩檢</strong>）。若符合任 1 項請提高檢查頻率。";
+        footSummaryText = "足部風險：低風險（0 項，每年專業足檢 1 次）";
+      } else if (count >= 2) {
+        box.className = "result-box danger";
+        box.innerHTML = "<strong>🔴 中高風險（符合 " + count + " 項）：</strong>強烈建議<strong>每 3–6 個月接受專業足部檢查</strong>，日常務必落實鏡檢、絕不赤腳、穿著寬楦保護鞋，有微小傷口立即就醫！";
+        footSummaryText = "足部風險：中高風險（" + count + " 項，建議每 3–6 月足檢）";
+      } else {
+        box.className = "result-box warn";
+        box.innerHTML = "<strong>🟡 注意風險（符合 1 項）：</strong>建議與醫師討論提高至<strong>每 6 個月足檢 1 次</strong>，並加強每日檢查腳底與鞋內異物。";
+        footSummaryText = "足部風險：注意風險（1 項，建議每 6 月足檢）";
+      }
+      updateSelfcareSummary();
+    }
+
+    function clearFootRisk() {
+      document.querySelectorAll(".foot-chk").forEach((chk) => { chk.checked = false; });
+      evaluateFootRisk();
+    }
+
+    function evaluateDds() {
+      const q1Raw = document.getElementById("ddsQ1").value;
+      const q2Raw = document.getElementById("ddsQ2").value;
+      const box = document.getElementById("ddsResultBox");
+      if (q1Raw === "" || q2Raw === "") {
+        box.className = "result-box";
+        box.innerHTML = "<strong>📋 自評提示：</strong>請完成上方兩題選項（若兩題平均 ≥ 3 分，建議回診主動與醫師或衛教師討論簡化處方與支持資源）。";
+        ddsSummaryText = "控糖壓力自評：尚未填寫";
+        updateSelfcareSummary();
+        return;
+      }
+      const avg = (parseInt(q1Raw, 10) + parseInt(q2Raw, 10)) / 2;
+      if (avg >= 3) {
+        box.className = "result-box warn";
+        box.innerHTML = "<strong>💛 平均 " + avg.toFixed(1) + " 分（明顯控糖困擾／倦怠）：</strong>這很常見，請別獨自硬撐！回診時請主動告訴醫師或衛教師「我最近覺得有點累」，一起評估<strong>簡化用藥、放鬆測糖目標或安排心理與病友支持資源</strong>。";
+        ddsSummaryText = "控糖壓力平均 " + avg.toFixed(1) + " 分（建議回診討論減壓支持）";
+      } else {
+        box.className = "result-box";
+        box.innerHTML = "<strong>🟢 平均 " + avg.toFixed(1) + " 分（目前壓力調適良好）：</strong>請繼續維持「數字是導航」的正向心態，若有生活劇烈變動或情緒低落，隨時歡迎與醫療團隊分享。";
+        ddsSummaryText = "控糖壓力平均 " + avg.toFixed(1) + " 分（調適良好）";
+      }
+      updateSelfcareSummary();
+    }
+
+    function clearDds() {
+      document.getElementById("ddsQ1").value = "";
+      document.getElementById("ddsQ2").value = "";
+      evaluateDds();
+    }
+
+    function syncGoals() {
+      let count = 0;
+      document.querySelectorAll(".sc-goal-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("goal-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) count += 1;
+      });
+      document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "已勾選 " + count + " 項優先目標（黑粗框標示）"
+        : "可勾選欲優先實踐之項目";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".sc-goal-chk").forEach((chk) => { chk.checked = false; });
+      syncGoals();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links).map((l) => document.getElementById(l.dataset.section)).filter(Boolean);
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+        sections.forEach((sec) => observer.observe(sec));
+      }
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetToTwoPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          el.style.zoom = String(Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000));
+        }
+      });
+      if (prevStyle) sheet.setAttribute("style", prevStyle);
+      else sheet.removeAttribute("style");
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => { el.style.zoom = ""; });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    syncGoals();
+  </script>
+</body>
+</html>
