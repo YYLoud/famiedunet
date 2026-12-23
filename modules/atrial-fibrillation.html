@@ -733,7 +733,7 @@
     .svg-diagram-wrap svg {
       display: block;
       width: 100%;
-      min-width: 640px;
+      min-width: 0;
       height: auto;
       font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
     }
@@ -743,6 +743,74 @@
       font-size: 0.8rem;
       color: var(--muted);
       font-weight: 600;
+    }
+
+    .glossary-details {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .glossary-details summary {
+      cursor: pointer;
+      padding: 13px 16px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+    }
+
+    .glossary-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .glossary-details summary::after {
+      content: "＋ 展開";
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    .glossary-details[open] summary::after {
+      content: "－ 收合";
+    }
+
+    .glossary-details[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 14px 16px;
+    }
+
+    .glossary-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #F8FAFC;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .glossary-item strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
     }
 
     .site-footer {
@@ -1079,7 +1147,7 @@
         padding: 14px 12px 36px;
         width: 100%;
       }
-      .grid-2, .grid-3, .grid-4, .check-grid, .med-grid, .life-grid, .cw-grid {
+      .grid-2, .grid-3, .grid-4, .check-grid, .med-grid, .life-grid, .cw-grid, .glossary-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1193,6 +1261,9 @@
         width: 100%;
         min-width: 0;
       }
+      .svg-diagram-wrap svg {
+        min-width: 600px;
+      }
     }
   </style>
 </head>
@@ -1205,7 +1276,7 @@
       <div class="sidebar-panel">
         <div class="sidebar-brand">
           <h2>心房顫動 SDM</h2>
-          <span>ESC AF-CARE × TSOC/THRS</span>
+          <span>AF-CARE × 2026 APHRS × SDM</span>
         </div>
 
         <nav class="nav-list" id="sideNav">
@@ -1389,7 +1460,7 @@
           <h2 class="section-title">② 中風風險評估與「預防中風」共享決策 (SDM)</h2>
           <span class="tag">AF-CARE [A] 防中風</span>
         </div>
-        <p style="margin-top:0;">心房顫動治療的第一優先是預防腦中風。2024 歐洲指引 (ESC) 改採<strong>無性別差異的 CHA₂DS₂-VA 分數（滿分 8 分）</strong>；台灣健保與美國 2023 指引條文亦常參照傳統 <strong>CHA₂DS₂-VASc（女性另加 1 分）</strong>，臨床上只要非性別危險因子達 1 分以上即須評估保護。</p>
+        <p style="margin-top:0;">心房顫動治療的第一優先是預防腦中風。2024 歐洲指引 (ESC) 改採<strong>無性別差異的 CHA₂DS₂-VA 分數（滿分 8 分）</strong>；台灣健保、美國 2023 及 2026 亞太指引 (APHRS) 條文亦常參照傳統 <strong>CHA₂DS₂-VASc（女性另加 1 分）</strong>，臨床上只要非性別危險因子達 1 分以上即須評估保護。</p>
 
         <p style="margin:10px 0 4px; font-weight:700; color:var(--primary);">步驟一：即時 CHA₂DS₂-VA 中風風險計算（請依病況勾選，預設全不勾）：</p>
         <div class="check-grid">
@@ -1508,7 +1579,7 @@
           <h2 class="section-title">③ 心跳速率 vs. 心律節律控制 SDM 與個人偏好</h2>
           <span class="tag">AF-CARE [R] 減輕症狀</span>
         </div>
-        <p style="margin-top:0;">防中風決策完成後，第二軸要決定如何讓心臟跳得更舒服、保護心臟功能：是要<strong>「控制心跳不要太快（Rate Control）」</strong>，還是積極<strong>「把亂掉的節律拉回正常（Rhythm Control）」</strong>？兩者長期可相輔相成。</p>
+        <p style="margin-top:0;">防中風決策完成後，第二軸要決定如何讓心臟跳得更舒服、保護心臟功能：是要<strong>「控制心跳不要太快（Rate Control）」</strong>，還是積極<strong>「把亂掉的節律拉回正常（Rhythm Control）」</strong>？兩者長期可相輔相成。若心悸、喘或疲倦已<strong>明顯困擾日常生活</strong>，就很值得與醫師討論積極恢復正常心律或心導管消融。</p>
 
         <div class="med-grid">
           <div class="med-card" id="opt-rate">
@@ -1554,7 +1625,7 @@
               <h3>策略 C｜心導管消融術 (電燒/冷凍/PFA)</h3>
               <div class="med-meta">肺靜脈隔離｜維持正常節律成功率高於單用藥物</div>
               <p><strong>適合與優勢：</strong>有症狀的<strong>陣發性 AF 可作第一線治療</strong>；合併心衰竭 (HFrEF) 更有助改善心功能與存活率。</p>
-              <p><strong>台灣 3 種技術與給付：</strong>① <strong>傳統 3D 射頻電燒</strong>（符條件健保給付基本導管，壓力／高密度導管自付差額）；② <strong>冷凍球囊</strong>（陣發性 AF 自付差額；左心房 &gt;55 mm 或重度二尖瓣病變不適用）；③ <strong>脈衝場消融 (PFA)</strong>（非熱能、減少食道與神經傷害，健保自付差額）。</p>
+              <p><strong>台灣 3 種技術與給付：</strong>① <strong>傳統 3D 射頻電燒</strong>（符條件健保給付基本導管，壓力／高密度導管自付差額）；② <strong>冷凍球囊</strong>（陣發性 AF 自付差額；左心房 &gt;55 mm 或重度二尖瓣病變不適用）；③ <strong>脈衝場消融 (PFA)</strong>（非熱能、減少食道與神經傷害，健保自付差額）。<strong>術後至少 2–3 個月必續用抗凝血劑</strong>，長期能否停藥仍完全依中風風險分數決定。</p>
             </div>
             <label class="goal-toggle">
               <input type="checkbox" id="pick-ablation" onchange="updateAfSdm()" />
@@ -1668,7 +1739,7 @@
               <li><strong>絕不自行停藥或減量：</strong>忘記吃藥若離下次還久可補吃；快到下次時間則跳過，<strong>切勿一次吃兩倍藥量</strong>。</li>
               <li><strong>拔牙／內視鏡／手術前先告知：</strong>DOAC 術前通常須依腎功能提前停藥 1–2 天以上，<strong>務必先問原處方醫師</strong>，不可擅自停太久或不停藥。</li>
               <li><strong>避開出血交互作用：</strong>勿自行購買消炎止痛藥 (NSAIDs)、不明中草藥或高劑量活血保健品（如銀杏、高劑量魚油／納豆／紅麴併用前須詢問醫師）。</li>
-              <li><strong>定期動態重評 [E]：</strong>每 6–12 個月抽血追蹤腎功能 (CrCl)、血紅素與肝功能，並隨年齡及新共病重算中風與出血風險。</li>
+              <li><strong>定期動態重評 [E]：</strong>每 6–12 個月抽血追蹤腎功能 (CrCl)、血紅素與肝功能，並隨年齡及新共病重算中風與出血風險；若腎功能偏弱或出血風險較高，醫師可能安排每 1–3 個月提早追蹤。</li>
             </ul>
           </div>
 
@@ -1688,6 +1759,29 @@
         </div>
       </article>
 
+      <details class="glossary-details">
+        <summary>🔤 診間與報告常見英文名詞白話小字典（點此展開查閱）</summary>
+        <div class="glossary-grid">
+          <div class="glossary-item"><strong>AF / AFib（心房顫動）</strong>心臟上方的心房電訊號亂掉、發抖，容易讓血塊堆積而增加腦中風風險。</div>
+          <div class="glossary-item"><strong>AF-CARE（四步整合照護）</strong>歐洲 2024 指引口訣：控共病 (C)、防中風 (A)、減症狀 (R)、定期重評 (E)。</div>
+          <div class="glossary-item"><strong>ECG / Holter（心電圖／24 小時紀錄）</strong>確認心房顫動必備的正規檢查；Holter 是隨身背 1–2 天捕捉偶發亂跳。</div>
+          <div class="glossary-item"><strong>TSH（甲狀腺刺激素）</strong>抽血檢查甲狀腺是否亢進或低下，排除可逆轉的心律不整原因。</div>
+          <div class="glossary-item"><strong>CrCl / eGFR（腎功能指數）</strong>代表腎臟排藥能力；抗凝血劑要吃哪種劑量，常須依此數值精準調整。</div>
+          <div class="glossary-item"><strong>TTE / LVEF（心臟超音波／收縮力）</strong>看心臟大小、瓣膜與左心室泵血比例，協助挑選安全藥物。</div>
+          <div class="glossary-item"><strong>HFrEF（收縮力偏弱心衰竭）</strong>左心室泵血功能較低（LVEF ≤40%），須避開會讓心跳更無力的特定藥。</div>
+          <div class="glossary-item"><strong>CHA₂DS₂-VA(Sc)（中風風險分數）</strong>依年齡、高血壓、糖尿病、心衰、中風史等算分，決定是否需要防中風抗凝藥。</div>
+          <div class="glossary-item"><strong>HAS-BLED（出血風險評估）</strong>用來提醒醫師幫您把血壓、止痛藥、飲酒等出血因素控好，並非直接停藥依據。</div>
+          <div class="glossary-item"><strong>DOAC（直接口服抗凝血劑）</strong>新一代口服防中風藥，腦出血風險較傳統藥低，且不用定期抽血驗 INR。</div>
+          <div class="glossary-item"><strong>INR（凝血指數）</strong>服用傳統 Warfarin 時需定期抽血確認的數值，多數人目標維持在 2.0–3.0。</div>
+          <div class="glossary-item"><strong>LAAO（左心耳封堵術）</strong>微創心導管把容易長血塊的左心耳封起來，適合無法長期吃抗凝藥的高風險者。</div>
+          <div class="glossary-item"><strong>AAD（抗心律不整藥物）</strong>用來幫助心臟恢復或維持正常規則跳動的口服藥物。</div>
+          <div class="glossary-item"><strong>PFA / 冷凍球囊（新式消融技術）</strong>透過電場脈衝或低溫阻斷異常放電的心導管技術，減少周邊組織傷害。</div>
+          <div class="glossary-item"><strong>OSA（睡眠呼吸中止症）</strong>睡覺嚴重打呼、反覆缺氧，會讓心房顫動更容易復發，檢查治療有幫助。</div>
+          <div class="glossary-item"><strong>NSAIDs（消炎止痛藥）</strong>常見非類固醇止痛藥，與抗凝血劑併用會明顯增加腸胃道出血風險。</div>
+          <div class="glossary-item"><strong>FAST（中風緊急辨識）</strong>臉歪 (Face)、手腳無力 (Arm)、口齒不清 (Speech)，快記時間 (Time) 立即打 119。</div>
+        </div>
+      </details>
+
       <footer class="site-footer">
         參考資料：2024 ESC/EACTS 心房顫動治療指引（AF-CARE）、2023 ACC/AHA/ACCP/HRS 心房顫動診治指引、2026 APHRS 亞太心房顫動指引、台灣心臟學會 (TSOC) 暨中華民國心律醫學會 (THRS) 相關指引共識及健保藥品與特材給付規定、ACC/HRS Choosing Wisely 明智選擇原則暨台灣醫策會「聰明就醫 5 問 × SDM」架構｜本工具僅供醫病共享決策與衛教參考，實際診斷與處方請遵照醫師指示。
       </footer>
@@ -1703,7 +1797,7 @@
       <header class="ps-header">
         <div>
           <h1 class="ps-title">心房顫動 (AF) 診斷與治療共享決策 (SDM) 單</h1>
-          <div class="ps-sub">依據 2024 ESC AF-CARE × 2023 ACC/AHA × TSOC/THRS × Choosing Wisely｜通用決策單（第 1 頁／共 2 頁）</div>
+          <div class="ps-sub">依據 2024 ESC AF-CARE × 2023 ACC/AHA × 2026 APHRS × TSOC/THRS × Choosing Wisely｜通用決策單（第 1 頁／共 2 頁）</div>
         </div>
         <div class="ps-target-box">
           AF-CARE 四步驟<br />
@@ -1774,7 +1868,7 @@
               <td id="ps-chk-ablation">☐</td>
               <td><strong>控症狀｜心導管消融術</strong><br />3D 電燒／冷凍／PFA</td>
               <td>健保／部分<br />自付差額</td>
-              <td><strong>陣發性 AF 可作第一線治療</strong>；3D 射頻基本導管健保給付，特殊導管／冷凍球囊／PFA 採自付差額。<strong>術後仍須依分數評估續用抗凝藥！</strong></td>
+              <td><strong>陣發性 AF 可作第一線治療</strong>；3D 射頻基本導管健保給付，特殊導管／冷凍球囊／PFA 採自付差額。<strong>術後至少 2–3 個月必服抗凝，長期仍依中風分數決定！</strong></td>
             </tr>
           </tbody>
         </table>
@@ -1816,8 +1910,8 @@
             <div>完全戒菸；嚴重打呼／嗜睡應檢查睡眠呼吸中止症。</div>
           </div>
           <div class="ps-s-item" id="ps-item-T">
-            <div class="ps-s-head"><span><span id="ps-mark-T">☐</span> T 控糖作息少能量飲</span><span class="ps-badge" id="ps-badge-T" style="display:none;">優先目標</span></div>
-            <div>控血糖、睡眠足；適量無糖咖啡多安全，避能量飲與熬夜。</div>
+            <div class="ps-s-head"><span><span id="ps-mark-T">☐</span> T 控糖作息減壓護腦</span><span class="ps-badge" id="ps-badge-T" style="display:none;">優先目標</span></div>
+            <div>控血糖、睡眠足、避能量飲與熬夜；穩控病況亦助護記憶。</div>
           </div>
         </div>
       </div>
@@ -2018,7 +2112,7 @@
           nhiNote = "健保給付 Warfarin；DOAC 明確排除嚴重瓣膜性心房顫動。";
         } else if (score >= 2) {
           escRec = "2024 ESC 強烈建議使用口服抗凝血劑（<strong>Class I，優先選 DOAC</strong>）。";
-          nhiNote = "多數高風險因子（如 ≥75 歲、中風史、心衰、65–74 歲併高血壓/糖尿病/冠心病）符合台灣健保 DOAC 給付規範（須確認 CrCl ≥15 mL/min）。";
+          nhiNote = "多數高風險因子（如 ≥75 歲、中風史、心衰、65–74 歲併高血壓/糖尿病/冠心病；部分藥品如拜瑞妥 Rivaroxaban 涵蓋 50–64 歲併三高/冠心病）符合台灣健保 DOAC 給付規範（須確認 CrCl ≥15 mL/min）。";
         } else if (score === 1) {
           escRec = "2024 ESC 建議醫病共同討論並考慮使用抗凝血劑（<strong>Class IIa</strong>），權衡出血風險與個人意願。";
           nhiNote = "健保針對單一風險因子依年齡及合併高血壓/糖尿病/冠心病/心衰條文審核，須由醫師核對最新給付條件。";
