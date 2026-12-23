@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高齡個人化運動處方系統（運動指導者版）｜VIVIFRAIL × OTAGO × FaME</title>
+  <style>
+    :root {
+      --primary: #6B21A8;
+      --primary-dark: #4C1D95;
+      --primary-soft: #F5F3FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --info: #0369A1;
+      --info-soft: #E0F2FE;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(76, 29, 149, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 18px; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a, label, input, select, textarea { touch-action: manipulation; }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 245px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      height: auto;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 9px;
+    }
+    .sidebar-brand .role-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #D8B4FE;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.02rem;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+    .sidebar-brand span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      line-height: 1.3;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover { background: var(--primary-soft); color: var(--primary); }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+    }
+    .nav-link.lifestyle-link:hover { background: var(--lifestyle-soft); color: var(--lifestyle); }
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .source-toggle-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 10px;
+      min-height: 44px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .source-toggle-box input {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin: 1px 0 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    body.show-sources .source-toggle-box {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1.5px solid transparent;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.25;
+      transition: all 0.15s ease;
+    }
+    .btn-print { background: var(--primary); color: #FFFFFF; width: 100%; }
+    .btn-print:hover { background: var(--primary-dark); }
+    .btn-manual {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border-color: var(--primary);
+      width: 100%;
+    }
+    .btn-manual:hover { background: var(--primary-soft); }
+    .btn-trainee {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-color: var(--lifestyle);
+      width: 100%;
+    }
+    .btn-trainee:hover { background: #CCFBF1; }
+    .btn-home {
+      background: #F1F5F9;
+      color: var(--text);
+      border-color: #CBD5E1;
+      width: 100%;
+    }
+    .btn-home:hover { background: #E2E8F0; }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: #F1F5F9; }
+    .btn-sm { min-height: 44px; padding: 6px 12px; font-size: 0.82rem; }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 48px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #7E22CE 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero-banner h1 { margin: 0 0 6px; font-size: 1.48rem; line-height: 1.3; }
+    .hero-banner p { margin: 0; font-size: 0.92rem; opacity: 0.95; }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+    }
+    .section-card.lifestyle-section {
+      border: 2px solid var(--lifestyle);
+      background: #FFFFFF;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .lifestyle-section .section-header { border-bottom-color: var(--lifestyle-soft); }
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+    .lifestyle-section .section-title { color: var(--lifestyle); }
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #D8B4FE;
+      white-space: nowrap;
+    }
+    .lifestyle-section .tag {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-color: #99F6E4;
+    }
+
+    /* 文獻引用標註（預設隱藏，勾選左側「顯示原始資料來源」展開） */
+    .source-cite {
+      display: none;
+      margin-top: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      border-left: 3px solid var(--primary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.45;
+    }
+    span.source-cite {
+      margin: 0 0 0 4px;
+      padding: 1px 6px;
+      border-left: 0;
+      border: 1px solid #CBD5E1;
+      vertical-align: middle;
+    }
+    body.show-sources div.source-cite,
+    body.show-sources p.source-cite { display: block; }
+    body.show-sources span.source-cite { display: inline-block; }
+
+    #referencesCard { display: none; }
+    body.show-sources #referencesCard { display: block; }
+    .ref-list {
+      margin: 8px 0 0;
+      padding-left: 22px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .ref-list li { margin-bottom: 6px; }
+
+    /* 提示框 */
+    .callout {
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+      border-left: 5px solid var(--primary);
+      background: var(--primary-soft);
+    }
+    .callout-danger {
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+      border: 1.5px solid #FCA5A5;
+      border-left: 5px solid var(--danger);
+      background: var(--danger-soft);
+      color: #7F1D1D;
+    }
+    .callout-warn {
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+      border: 1.5px solid #FCD34D;
+      border-left: 5px solid var(--warn);
+      background: var(--warn-soft);
+      color: #78350F;
+    }
+    .callout-ok {
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+      border: 1.5px solid #86EFAC;
+      border-left: 5px solid var(--ok);
+      background: var(--ok-soft);
+      color: #14532D;
+    }
+    .callout-info {
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+      border: 1.5px solid #7DD3FC;
+      border-left: 5px solid var(--info);
+      background: var(--info-soft);
+      color: #0C4A6E;
+    }
+
+    /* 篩檢核取方塊格線 */
+    .sub-heading {
+      margin: 16px 0 8px;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chk-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      min-height: 44px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 9px;
+      background: #FFFFFF;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chk-card:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .chk-card.checked-danger { border-color: var(--danger); background: var(--danger-soft); font-weight: 700; color: #7F1D1D; }
+    .chk-card.checked-warn { border-color: var(--warn); background: var(--warn-soft); font-weight: 700; color: #78350F; }
+    .chk-card input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* 表格 */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #FFFFFF;
+    }
+    table.data-table th, table.data-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+    table.data-table tr:last-child td { border-bottom: 0; }
+
+    /* 評估表單 */
+    .eval-tier-box {
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #F8FAFC;
+    }
+    .eval-tier-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tier-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-group label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(107, 33, 168, 0.14);
+    }
+
+    .result-banner {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .result-banner.is-locked {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .result-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 6px 0 8px;
+    }
+    .res-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .res-pill.risk { background: var(--danger); }
+    .res-pill.ok { background: var(--ok); }
+    .res-pill.warn { background: var(--warn); }
+    .res-pill.teal { background: var(--lifestyle); }
+
+    /* 訓練目的選擇卡 */
+    .goal-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .goal-pick-card {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 13px 14px;
+      min-height: 44px;
+      border-radius: 11px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: inherit;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .goal-pick-card:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .goal-pick-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 3px 10px rgba(107, 33, 168, 0.14);
+    }
+    .goal-pick-title { font-size: 0.94rem; font-weight: 800; color: var(--primary-dark); }
+    .goal-pick-fit { font-size: 0.8rem; font-weight: 700; color: var(--lifestyle); }
+    .goal-pick-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .goal-pick-meta {
+      margin-top: auto;
+      padding-top: 5px;
+      font-size: 0.76rem;
+      color: #475569;
+      border-top: 1px dashed #CBD5E1;
+    }
+
+    /* 控制列 */
+    .control-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      margin-bottom: 14px;
+    }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .switch-row input { width: 20px; height: 20px; min-width: 20px; accent-color: var(--primary); }
+
+    /* 7 天週排程 */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(92px, 1fr));
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+    .day-cell {
+      border: 1.5px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 8px 6px;
+      background: #FFFFFF;
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+    .day-cell.is-wheel { background: var(--primary-soft); border-color: #C084FC; }
+    .day-cell.is-walk { background: var(--lifestyle-soft); border-color: #5EEAD4; }
+    .day-cell.is-rest { background: #F8FAFC; color: var(--muted); }
+    .day-cell strong { display: block; font-size: 0.82rem; color: var(--text); margin-bottom: 3px; }
+
+    /* 分享連結列 */
+    .share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 13px 15px;
+      border-radius: 11px;
+      background: var(--lifestyle-soft);
+      border: 1.5px solid var(--lifestyle);
+      margin: 14px 0;
+    }
+    .share-bar .share-info { flex: 1; min-width: 230px; font-size: 0.86rem; }
+    .copy-feedback { font-size: 0.8rem; font-weight: 700; color: var(--ok); }
+
+    /* 動作庫卡片 */
+    .domain-group-title {
+      margin: 16px 0 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+      font-weight: 800;
+      border-left: 5px solid var(--primary);
+    }
+    .ex-card {
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      background: #FFFFFF;
+    }
+    .ex-card.is-selected {
+      border-color: var(--primary);
+      background: #FDFBFF;
+    }
+    .ex-card.is-locked-floor {
+      border-color: #FCA5A5;
+      background: #FFF5F5;
+      opacity: 0.85;
+    }
+    .ex-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .ex-head input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .ex-head-info { flex: 1; min-width: 0; }
+    .ex-name { font-size: 0.96rem; font-weight: 800; color: var(--text); }
+    .ex-en { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-left: 4px; }
+    .ex-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .src-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: #1E293B;
+    }
+    .src-tag.v { background: #DBEAFE; color: #1E40AF; }
+    .src-tag.o { background: #DCFCE7; color: #166534; }
+    .src-tag.f { background: #FCE7F3; color: #9D174D; }
+    .ex-dose {
+      margin-top: 5px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 4px 9px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .ex-details {
+      margin-top: 8px;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 7px;
+      font-size: 0.84rem;
+    }
+    .ex-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .ex-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .ex-subbox {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .ex-subbox strong { display: block; font-size: 0.78rem; color: var(--primary-dark); margin-bottom: 2px; }
+    .ex-subbox.warn { background: #FFFBEB; border-color: #FDE68A; }
+    .ex-subbox.warn strong { color: var(--warn); }
+
+    /* 第四章 翡翠綠優先目標卡片 */
+    .priority-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      min-height: 44px;
+      border: 1.5px solid #99F6E4;
+      border-radius: 10px;
+      background: var(--lifestyle-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .goal-card:hover { border-color: var(--lifestyle); }
+    .goal-card.selected {
+      border-color: var(--lifestyle);
+      background: #CCFBF1;
+      box-shadow: 0 2px 8px rgba(31, 122, 110, 0.16);
+    }
+    .goal-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+    .goal-title { font-size: 0.9rem; font-weight: 800; color: #134E4A; line-height: 1.35; }
+    .goal-desc { font-size: 0.8rem; color: #1F2937; line-height: 1.45; margin-top: 2px; }
+
+    /* 三層量化目標框 */
+    .targets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .target-box {
+      border: 1.5px solid #99F6E4;
+      border-top: 4px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: #F0FDFA;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+    .target-box h4 { margin: 0 0 5px; font-size: 0.9rem; color: var(--lifestyle); }
+
+    .site-footer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 14px 10px 4px;
+      line-height: 1.55;
+    }
+
+    /* =========================================================
+       視圖二：預設 2 頁 A4 評估處方單 (.print-sheet)
+       相容 print-hub.html 批次擷取
+       ========================================================= */
+    .print-sheet { display: none; }
+    .ps-page-1 { break-after: page; page-break-after: always; }
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10pt;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 7pt;
+      margin-bottom: 9pt;
+    }
+    .ps-title { margin: 0 0 2pt; font-size: 18pt; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
+    .ps-sub { font-size: 10.5pt; color: #374151; }
+    .ps-target-box {
+      border: 1.5pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 5pt 9pt;
+      font-size: 10.5pt;
+      line-height: 1.35;
+      min-width: 155pt;
+      text-align: left;
+    }
+    .ps-patient-bar {
+      background: #F3F4F6;
+      border: 1pt solid #9CA3AF;
+      border-radius: 5pt;
+      padding: 5pt 9pt;
+      font-size: 11.5pt;
+      margin-bottom: 8pt;
+      line-height: 1.45;
+    }
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5pt solid var(--primary);
+      padding-bottom: 4pt;
+      margin-bottom: 9pt;
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .ps-page-num { font-size: 10.5pt; color: #374151; font-weight: 600; }
+    .ps-block {
+      border: 1pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 8pt 10pt;
+      margin-bottom: 9pt;
+    }
+    .ps-block.ps-lifestyle {
+      border: 1.5pt solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+    .ps-block-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 5pt;
+      border-bottom: 0.75pt solid #CBD5E1;
+      padding-bottom: 3pt;
+    }
+    .ps-block.ps-lifestyle .ps-block-title { color: var(--lifestyle); border-bottom-color: #99F6E4; }
+    .ps-block-sub { font-size: 10pt; font-weight: 600; color: #374151; }
+    .ps-list { margin: 0; padding-left: 16pt; font-size: 11.5pt; line-height: 1.48; }
+    .ps-list li { margin-bottom: 2.5pt; }
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5pt;
+    }
+    .ps-s-item {
+      border: 1pt solid #64748B;
+      background: #FFFFFF;
+      border-radius: 5pt;
+      padding: 5pt 7pt;
+      font-size: 10.5pt;
+      line-height: 1.38;
+    }
+    .ps-s-item.ps-priority {
+      border: 2pt solid #000000;
+      background: #FFFFFF;
+    }
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+    }
+    .ps-badge {
+      font-size: 8.5pt;
+      font-weight: 800;
+      border: 1pt solid #000000;
+      padding: 0 4pt;
+      border-radius: 3pt;
+      background: #FFFFFF;
+      color: #000000;
+    }
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+    }
+    .ps-log-table th, .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5pt;
+      text-align: left;
+      height: 28pt;
+      vertical-align: middle;
+    }
+    .ps-log-table th { background: var(--primary-soft); font-weight: 700; height: 22pt; }
+    .ps-footer { font-size: 9.5pt; color: #374151; margin-top: 6pt; line-height: 1.4; }
+
+    /* =========================================================
+       視圖三：完整指導者教案列印 (.full-manual-print)
+       ========================================================= */
+    .full-manual-print { display: none; }
+    .fm-cover {
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 8pt;
+      margin-bottom: 12pt;
+    }
+    .fm-cover h1 { margin: 0 0 4pt; font-size: 20pt; color: var(--primary-dark); }
+    .fm-ex-card {
+      border: 1.2pt solid #374151;
+      border-radius: 6pt;
+      padding: 9pt 11pt;
+      margin-bottom: 10pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .fm-ex-card h3 { margin: 0 0 3pt; font-size: 13.5pt; color: var(--primary-dark); }
+    .fm-ex-meta { font-size: 10.5pt; color: #111827; font-weight: 700; margin-bottom: 4pt; background: var(--primary-soft); padding: 3pt 6pt; border-radius: 3pt; }
+    .fm-ex-body { font-size: 10.5pt; line-height: 1.45; }
+    .fm-ex-body p { margin: 3pt 0; }
+    .fm-cite { font-size: 9pt; color: #374151; border-top: 0.75pt dashed #94A3B8; padding-top: 3pt; margin-top: 4pt; }
+
+    @page { size: A4 portrait; margin: 15mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.5 !important;
+      }
+      .screen-only { display: none !important; }
+      .print-sheet { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      body.print-full-manual .print-sheet { display: none !important; }
+      body.print-full-manual .full-manual-print { display: block !important; width: 100% !important; }
+    }
+
+    /* 響應式：iPad 與手機（限定於 @media screen） */
+    @media screen and (max-width: 860px) {
+      .layout-shell { flex-direction: column; padding: 0; gap: 0; }
+      .sidebar {
+        width: 100%;
+        max-height: none;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 6px;
+      }
+      .sidebar-brand { display: none; }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+      }
+      .nav-list::-webkit-scrollbar { display: none; }
+      .nav-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+        font-size: 0.82rem;
+        padding: 6px 10px;
+      }
+      .nav-link.active, .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .sidebar-actions::-webkit-scrollbar { display: none; }
+      .sidebar-actions .btn { width: auto; white-space: nowrap; flex-shrink: 0; font-size: 0.8rem; padding: 6px 11px; }
+      .source-toggle-box { padding: 5px 9px; font-size: 0.78rem; }
+      .main-content { padding: 14px 12px 36px; width: 100%; }
+      .section-card { scroll-margin-top: 118px; padding: 16px 15px; }
+      .table-wrap table { min-width: 520px; }
+    }
+    @media screen and (max-width: 600px) {
+      html { font-size: 16px; }
+      .sidebar { position: static; }
+      .field-input, .field-select, textarea { font-size: 16px; }
+      .hero-banner h1 { font-size: 1.28rem; }
+      .week-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-only layout-shell">
+    <!-- 左側固定導覽列 -->
+    <aside class="sidebar" aria-label="章節導覽與操作">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <span class="role-pill">🩺 運動指導者版</span>
+          <h2>高齡個人化運動處方</h2>
+          <span>VIVIFRAIL × OTAGO × FaME</span>
+        </div>
+
+        <nav class="nav-list">
+          <a class="nav-link active" href="#safety" data-section="safety">① 安全篩檢與系統選用</a>
+          <a class="nav-link" href="#assessment" data-section="assessment">② 3 層彈性評估分級</a>
+          <a class="nav-link" href="#builder" data-section="builder">③ 目的選擇與課表組裝</a>
+          <a class="nav-link lifestyle-link" href="#progression" data-section="progression">④ ★ 進階與跨領域防跌</a>
+          <a class="nav-link" href="#followup" data-section="followup">⑤ 追蹤時程與停止警訊</a>
+        </nav>
+
+        <label class="source-toggle-box" for="toggleSources">
+          <input id="toggleSources" type="checkbox" onchange="toggleSourceCitations()" />
+          <span>顯示原始資料來源<br /><small style="font-weight:600;color:var(--muted);">（研究文獻引用標註）</small></span>
+        </label>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 2 頁評估處方單</button>
+          <button class="btn btn-manual" type="button" onclick="printFullManual()">📘 列印完整指導者教案</button>
+          <a class="btn btn-trainee" id="sideTraineeLink" href="senior-exercise-trainee.html">👤 切換受訓者手冊</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側主內容區 -->
+    <main class="main-content">
+      <header class="hero-banner">
+        <span class="hero-kicker">實證高齡整合運動處方系統｜醫療／物理治療／指導員專用</span>
+        <h1>高齡個人化運動處方系統（運動指導者版）</h1>
+        <p>整合 VIVIFRAIL 衰弱多面向訓練、OTAGO（2024 更新版）居家防跌與 FaME 動態平衡護骨起身三大實證方案。先完成安全閘門與彈性評估，即可依訓練目的自動組裝課表並一鍵帶入「受訓者個人化手冊」。</p>
+      </header>
+
+      <!-- ① 安全篩檢與三系統選用指南 -->
+      <article id="safety" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 運動前安全篩檢與三系統選用指南</h2>
+          <span class="tag">硬性安全閘門</span>
+        </div>
+
+        <p style="margin-top:0;font-size:0.9rem;">開始任何高齡運動評估或開立課表前，請先完成以下禁忌症與地板起身安全篩檢（預設全部未勾選）。</p>
+
+        <h3 class="sub-heading">⛔ 絕對禁忌症（勾選任 1 項 → 鎖定課表，須轉介醫師評估）
+          <span class="source-cite">[2] VIVIFRAIL E-Book, p. 8–9; [1] 設計指南</span>
+        </h3>
+        <div class="check-grid" id="absContraGrid"></div>
+        <div id="absContraAlert" class="callout-danger" style="display:none;"></div>
+
+        <h3 class="sub-heading">⚠️ 紅旗與相對禁忌（勾選任 1 項 → 須先經醫師／物理治療師核可）
+          <span class="source-cite">[2] p. 8–9; [4] Otago 2024 Guide, pp. 11–13</span>
+        </h3>
+        <div class="check-grid" id="relContraGrid"></div>
+        <div id="relContraAlert" class="callout-warn" style="display:none;"></div>
+
+        <h3 class="sub-heading">🧱 地板起身與俯臥／跪姿獨立安全篩檢（FaME）
+          <span class="source-cite">[6] FaME HEP (2020), pp. 43–45, SB2, SB8</span>
+        </h3>
+        <div class="check-grid" id="floorContraGrid"></div>
+        <div id="floorContraAlert" class="callout-info" style="display:none;"></div>
+
+        <h3 class="sub-heading">📊 三大實證系統核心定位對照表</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">系統</th>
+                <th style="width:24%;">核心定位與實證亮點</th>
+                <th style="width:23%;">代表評估工具</th>
+                <th style="width:35%;">獨特強項與互補價值</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VIVIFRAIL</strong><span class="source-cite">[1][2]</span></td>
+                <td>≥70 歲衰弱至健壯全光譜多面向體能（A–E-FIT）</td>
+                <td>SPPB（0–12 分）或 6 公尺步速 ＋ 4 項跌倒風險篩檢</td>
+                <td>含台灣國健署繁中版、12 週輪狀圖、30RM/20RM/15RM 負荷測試、B+/C+ 週 4 天防跌強化與 9 大停止警訊</td>
+              </tr>
+              <tr>
+                <td><strong>OTAGO (OEP)</strong><span class="source-cite">[3][4]</span></td>
+                <td>居家個人化防跌（4 項 RCT 證實降跌倒與傷害 <strong>35%</strong>）</td>
+                <td>2024 STEADI：30 秒坐站常模、四階段平衡、TUG（≥12s）</td>
+                <td>≥80 歲與曾跌倒者效益最高；5 項下肢踝沙包肌力＋12 項平衡 A–D 分級＋步行計畫與 52 週家訪／電訪時程</td>
+              </tr>
+              <tr>
+                <td><strong>FaME</strong><span class="source-cite">[5][6][7]</span></td>
+                <td>動態平衡、上背防駝護骨、代償跨步與安全下地板起身</td>
+                <td>雙軸：5 次坐站（L1–4）× 四項平衡（L1–4）＋ 地板篩檢</td>
+                <td>細緻 5 階支撐退進階（每階 ≥2 週）、幾乎全動作附坐姿替代、彈力帶上背/手腕、鐘面弓步、5 步驟起身與骨盆底肌</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="source-cite">文獻依據：[1] Izquierdo et al. VIVIFRAIL 繁中指南與各級護照；[2] VIVIFRAIL E-Book (2017)；[3] Campbell &amp; Robertson (2003), Table 2；[4] CDC/UNC Otago 3rd ed. (2024)；[5] LLT FaME Manual 3 App. 5；[6] FaME HEP (2020)；[7] NHS Leaflet 25866。</div>
+      </article>
+
+      <!-- ② 3 層彈性評估與自動分級引擎 -->
+      <article id="assessment" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 3 層彈性評估與自動分級引擎（免全測）</h2>
+          <span class="tag">任填 1 項即可出課表</span>
+        </div>
+
+        <p style="margin-top:0;font-size:0.9rem;">實務上無須把三套量表全部做完！本系統採<strong>「有測哪項就填哪項」</strong>原則，未填項目留空完全不影響出課表；若同時填寫多項，系統會自動採<strong>「安全保守原則（取較低能力階）」</strong>交叉判讀。</p>
+
+        <!-- Tier 1 -->
+        <div class="eval-tier-box">
+          <h3><span class="tier-badge">第 1 層</span> 極速門診模式（1–2 分鐘，擇一即可）</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="clinicalTierInput">臨床功能觀察快速分級</label>
+              <select id="clinicalTierInput" class="field-select" onchange="recomputeAll()">
+                <option value="">-- 未選／依下方客觀測驗 --</option>
+                <option value="A">A 級（失能）：多數無法自行起身／坐輪椅或臥床</option>
+                <option value="B">B 級（衰弱）：行走困難或需輔具、明顯不穩</option>
+                <option value="C">C 級（衰弱前期）：可獨走但易喘或微不穩</option>
+                <option value="D">D 級（健康）：獨立自主、行動自如</option>
+                <option value="E">E-FIT 級（健壯）：規律運動、具負重訓練能力</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="walk6mInput">6 公尺正常步速秒數（VIVIFRAIL 替代評估）</label>
+              <input id="walk6mInput" class="field-input" type="number" step="0.1" min="2" max="60" placeholder="例如：7.2（秒）" oninput="recomputeAll()" />
+            </div>
+            <div class="field-group">
+              <label for="fallHistSelect">近 1 年跌倒史</label>
+              <select id="fallHistSelect" class="field-select" onchange="recomputeAll()">
+                <option value="">-- 請選擇 --</option>
+                <option value="0">無跌倒</option>
+                <option value="1">跌倒 1 次（無就醫）</option>
+                <option value="2">跌倒 ≥ 2 次 或 1 次因跌倒就醫（高風險）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="cogSelect">認知功能（失智篩檢）</label>
+              <select id="cogSelect" class="field-select" onchange="recomputeAll()">
+                <option value="">-- 請選擇 --</option>
+                <option value="0">正常／輕微健忘</option>
+                <option value="1">中度認知退化／已確診失智（高跌倒風險）</option>
+              </select>
+            </div>
+          </div>
+          <div class="source-cite">[1] VIVIFRAIL 設計指南（6m 步速切點：&gt;12s A級、7.5–12s B級、6.0–7.4s C級、&lt;6s D級；近一年 ≥2 次跌倒或 1 次就醫、6m &gt;7.5s 或中度認知退化屬高跌倒風險）。</div>
+        </div>
+
+        <!-- Tier 2 Route A: VIVIFRAIL SPPB -->
+        <div class="eval-tier-box">
+          <h3><span class="tier-badge">第 2 層・路線 A</span> VIVIFRAIL：SPPB 簡易體能狀況量表（0–12 分）</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="sppbBalSelect">平衡測試（0–4 分）</label>
+              <select id="sppbBalSelect" class="field-select" onchange="recomputeAll()">
+                <option value="">-- 未施測 --</option>
+                <option value="0">0 分：併腳站 &lt; 10 秒</option>
+                <option value="1">1 分：可併腳 10 秒，半直線 &lt; 10 秒</option>
+                <option value="2">2 分：可半直線 10 秒，直線 &lt; 3 秒</option>
+                <option value="3">3 分：直線站 3–9 秒</option>
+                <option value="4">4 分：直線站滿 10 秒</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sppbWalk4mInput">4 公尺步行最短秒數（0–4 分）</label>
+              <input id="sppbWalk4mInput" class="field-input" type="number" step="0.01" min="1.5" max="40" placeholder="秒數（或留空）" oninput="recomputeAll()" />
+            </div>
+            <div class="field-group">
+              <label for="chair5xInput">5 次椅子起身秒數（同時適用 FaME）</label>
+              <input id="chair5xInput" class="field-input" type="number" step="0.1" min="3" max="180" placeholder="秒數（無法起立免填）" oninput="recomputeAll()" />
+            </div>
+            <div class="field-group">
+              <label for="sppbDirectInput">或直接輸入已知 SPPB 總分（0–12）</label>
+              <input id="sppbDirectInput" class="field-input" type="number" step="1" min="0" max="12" placeholder="0–12" oninput="recomputeAll()" />
+            </div>
+          </div>
+          <div class="source-cite">[1] 設計指南 p. 5–10；[2] E-Book：SPPB 0–3=A、4–6=B、7–9=C、10–12=D；4m &lt;4.82s(4)、4.82–6.20(3)、6.21–8.70(2)、&gt;8.70(1)；5次坐站 &lt;11.19s(4)、11.20–13.69(3)、13.70–16.69(2)、16.70–59(1)。</div>
+        </div>
+
+        <!-- Tier 2 Route B & C: OTAGO 2024 & FaME -->
+        <div class="eval-tier-box">
+          <h3><span class="tier-badge">第 2 層・路線 B / C</span> OTAGO（2024 STEADI）與 FaME 四階段平衡</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="ageBandSelect">年齡層（供 30 秒坐站常模比對）</label>
+              <select id="ageBandSelect" class="field-select" onchange="recomputeAll()">
+                <option value="">-- 未填 --</option>
+                <option value="60-64">60–64 歲</option>
+                <option value="65-69">65–69 歲</option>
+                <option value="70-74">70–74 歲</option>
+                <option value="75-79">75–79 歲</option>
+                <option value="80-84">80–84 歲</option>
+                <option value="85-89">85–89 歲</option>
+                <option value="90-94">90–94 歲</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sexSelect">生理性別</label>
+              <select id="sexSelect" class="field-select" onchange="recomputeAll()">
+                <option value="">-- 未填 --</option>
+                <option value="M">男性</option>
+                <option value="F">女性</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="chair30sInput">30 秒坐站次數（OTAGO 2024）</label>
+              <input id="chair30sInput" class="field-input" type="number" step="1" min="0" max="40" placeholder="次" oninput="recomputeAll()" />
+            </div>
+            <div class="field-group">
+              <label for="balance4StageSelect">四階段平衡最高通過階（各 10 秒）</label>
+              <select id="balance4StageSelect" class="field-select" onchange="recomputeAll()">
+                <option value="">-- 未施測 --</option>
+                <option value="1">僅通過或未達 Stage 1：雙腳併攏站（L1）</option>
+                <option value="2">Stage 2：半前後腳站 10 秒（L2）</option>
+                <option value="3">Stage 3：前後腳一直線站 10 秒（L3）</option>
+                <option value="4">Stage 4：單腳站 10 秒（L4）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="tugInput">TUG 計時起走秒數（3 公尺往返）</label>
+              <input id="tugInput" class="field-input" type="number" step="0.1" min="3" max="120" placeholder="秒數" oninput="recomputeAll()" />
+            </div>
+            <div class="field-group">
+              <label for="chair5xHandsSelect">FaME 5 次坐站需扶手／逾 2 分鐘？</label>
+              <select id="chair5xHandsSelect" class="field-select" onchange="recomputeAll()">
+                <option value="">-- 未填 --</option>
+                <option value="1">是，需用手撐或 &gt; 120 秒（肌力 L1）</option>
+                <option value="0">否，可抱胸獨立完成</option>
+              </select>
+            </div>
+          </div>
+          <div class="source-cite">[4] CDC/UNC Otago 2024 Guide, pp. 21–24（30 秒坐站低於平均切點、Stage 3 直線未滿 10s 或 TUG ≥12s 屬高跌倒風險）；[6] FaME HEP, pp. 72–76（5 次坐站雙軸分級：L1 需撐/&gt;2分、L2 1–2分、L3 &lt;1分、L4 &lt;30秒）。</div>
+        </div>
+
+        <!-- 評估即時結果 -->
+        <div id="evalResultBanner" class="result-banner">
+          <div style="font-weight:800;font-size:0.96rem;color:var(--primary-dark);">📋 綜合評估判讀結果</div>
+          <div id="evalBadges" class="result-badges"></div>
+          <div id="evalSummaryText" style="font-size:0.88rem;line-height:1.55;">尚未輸入評估指標。請填寫第 1 層或第 2 層任一項目，系統將自動產生安全保守分級與建議起點。</div>
+        </div>
+
+        <div style="margin-top:10px;text-align:right;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetAllAssessment()">清空所有評估與勾選</button>
+        </div>
+      </article>
+
+      <!-- ③ 訓練目的選擇、課表組裝與手動微調 -->
+      <article id="builder" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 訓練目的選擇、智慧課表組裝與手動微調</h2>
+          <span class="tag">精選每次 30–45 分不堆疊</span>
+        </div>
+
+        <p style="margin-top:0;font-size:0.89rem;">請依個案<strong>最痛點的需求與器材條件</strong>選擇一種訓練目的（系統會精選動作、避免過長堆疊）：</p>
+        <div class="goal-picker-grid" id="goalPickerGrid"></div>
+
+        <div class="control-bar">
+          <div class="field-group">
+            <label for="overrideTierSelect">手動覆寫功能等級（選填）</label>
+            <select id="overrideTierSelect" class="field-select" onchange="recomputeAll(true)">
+              <option value="">-- 依評估自動決定 --</option>
+              <option value="A">A 級（失能）</option>
+              <option value="B">B 級（衰弱）</option>
+              <option value="C">C 級（衰弱前期）</option>
+              <option value="D">D 級（健康）</option>
+              <option value="E">E-FIT 級（健壯槓鈴）</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="weekPhaseSelect">訓練週期階段</label>
+            <select id="weekPhaseSelect" class="field-select" onchange="recomputeAll(true)">
+              <option value="">-- 預設第 1–6 週（初始期） --</option>
+              <option value="1">第 1–6 週（初始適應期）</option>
+              <option value="7">第 7–12 週（進階強化期）</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="supportLevelSelect">預設手部支撐階（FaME 5 階）</label>
+            <select id="supportLevelSelect" class="field-select" onchange="recomputeAll(true)">
+              <option value="">-- 依分級自動建議 --</option>
+              <option value="2H">雙手扶支撐（2H 最安全）</option>
+              <option value="1H">單手扶支撐（1H）</option>
+              <option value="2F">雙手指尖輕觸（2F）</option>
+              <option value="1F">單手指尖輕觸（1F）</option>
+              <option value="NS">無支撐（NS，旁保留穩固物）</option>
+            </select>
+          </div>
+          <div class="field-group" style="justify-content:flex-end;">
+            <label class="switch-row" for="seatedModeChk">
+              <input id="seatedModeChk" type="checkbox" onchange="recomputeAll(false)" />
+              <span>🪑 啟用「坐姿替代模式」</span>
+            </label>
+          </div>
+        </div>
+        <div class="source-cite">[5] LLT FaME Manual 3, App. 5（5 階支撐與每頁 Seated alternative 坐姿替代版）；[1] VIVIFRAIL（第 1–6 週 vs 第 7–12 週升級）。</div>
+
+        <!-- 一鍵同步至受訓者手冊 -->
+        <div class="share-bar">
+          <div class="share-info">
+            <strong style="color:var(--lifestyle);">🔗 同步交付「受訓者個人化手冊」：</strong><br />
+            將目前的分級、目的、週期、支撐階與手動微調動作一鍵打包為專屬連結，直接於診間平板開啟或傳給家屬。
+            <div id="copyFeedback" class="copy-feedback"></div>
+          </div>
+          <a id="openTraineeBtn" class="btn btn-trainee" style="width:auto;" href="senior-exercise-trainee.html">👤 開啟受訓者專屬課表 →</a>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyTraineeLink()">📋 複製專屬連結</button>
+        </div>
+
+        <h3 class="sub-heading">📅 建議 7 天每週排程 <span id="scheduleNote" style="font-size:0.82rem;color:var(--muted);font-weight:600;"></span></h3>
+        <div id="weekScheduleBox" class="table-wrap" style="padding:10px;background:#F8FAFC;">
+          <div id="weekGrid" class="week-grid"></div>
+        </div>
+        <div class="source-cite">[1] VIVIFRAIL 護照 A（週 5 輪狀圖）、B/C/D/E-FIT（週 3 輪狀圖＋2 步行）、B+/C+（週 4 輪狀圖＋1 步行）；[3][4] OTAGO（肌力隔日休、平衡 ≥3 次/週、步行 ≥2 次/週）；[6] FaME HEP。</div>
+
+        <h3 class="sub-heading">
+          <span>🏋️ 已組裝動作清單（可手動勾選增減・點開看指導口令與常見錯誤）</span>
+          <span id="selectedExCount" class="tag">已選 0 項</span>
+        </h3>
+        <div id="exerciseListHost"></div>
+      </article>
+
+      <!-- ④ ★ 負荷測試、進階準則與跨領域防跌處方（翡翠綠） -->
+      <article id="progression" class="section-card lifestyle-section">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 負荷測試、進階準則與跨領域防跌處方</h2>
+          <span class="tag">實證安全升級與整合照護</span>
+        </div>
+
+        <div class="targets-grid">
+          <div class="target-box">
+            <h4>💧 VIVIFRAIL 水瓶／槓鈴負荷法</h4>
+            <strong>A–D 級（30RM）：</strong>500 ml 水瓶調至能「有點費力」連舉 30 下，訓練做 12 下×3 組（休 1 分）；<strong>第 6 週重測加水</strong>。<br />
+            <strong>E-FIT（20RM → 15RM）：</strong>W1–6 做 10 下×3 組（保留 <strong>RIR 8–10 下</strong>）；W7–12 升級 8 下×3 組（<strong>RIR 6–8 下</strong>）。
+            <div class="source-cite">[1] 設計指南與 E-FIT 護照；[2] E-Book</div>
+          </div>
+          <div class="target-box">
+            <h4>⚖️ OTAGO（2024）沙袋進階法</h4>
+            <strong>起始重量：</strong>≥80 歲建議 <strong>1–2 kg（2–4 磅）</strong>，以各腿疲勞前可穩做 8–10 下為準。<br />
+            <strong>升級順序：</strong>慢速全關節（舉 2–3s／放 4–5s），先從 <code>1×10 → 2×10</code> 穩定完成後再加沙袋重量。
+            <div class="source-cite">[3] Table 4；[4] 2024 PT Guide, pp. 25–30</div>
+          </div>
+          <div class="target-box">
+            <h4>🪜 FaME 支撐降階與安全線</h4>
+            <strong>每階 ≥ 2 週：</strong>雙手 → 單手 → 雙手指尖 → 單手指尖 → 不扶，須維持正確姿勢滿 2 週才減支撐。<br />
+            <strong>前置條件：</strong>先練熟「提踵」數週才練踮腳走；先練熟「勾腳尖」數週才練腳跟走。
+            <div class="source-cite">[5] App. 5, pp. 48, 61, 63；[6] Stop here</div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading" style="color:var(--lifestyle);">高跌倒風險／衰弱跨領域整合處方（勾選項目即時同步至 A4 評估處方單）
+          <span id="goalCountBadge" class="tag" style="background:var(--lifestyle-soft);color:var(--lifestyle);border-color:#99F6E4;">已選 0 項</span>
+        </h3>
+        <div class="priority-grid">
+          <label class="goal-card" for="goal-P1">
+            <input id="goal-P1" class="p-goal-chk" type="checkbox" onchange="syncPriorities()" />
+            <div>
+              <div class="goal-title">1. 蛋白質與運動後營養介入</div>
+              <div class="goal-desc">以 MNA 篩檢衰弱者；營養不良者每日蛋白質 1.2–1.5 g/kg（無重度腎病禁忌），於運動後補充效益最佳。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-P2">
+            <input id="goal-P2" class="p-goal-chk" type="checkbox" onchange="syncPriorities()" />
+            <div>
+              <div class="goal-title">2. 維生素 D 與鈣劑評估</div>
+              <div class="goal-desc">缺乏者（&lt;20–30 ng/ml）且無禁忌時，評估每日補充維生素 D ≥ 800 IU 搭配足量鈣質。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-P3">
+            <input id="goal-P3" class="p-goal-chk" type="checkbox" onchange="syncPriorities()" />
+            <div>
+              <div class="goal-title">3. STOPP/START 跌倒藥物檢視</div>
+              <div class="goal-desc">檢視降壓藥（姿勢性低血壓）、降糖藥（低血糖）、鎮靜安眠與多重用藥，降低醫源性跌倒。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-P4">
+            <input id="goal-P4" class="p-goal-chk" type="checkbox" onchange="syncPriorities()" />
+            <div>
+              <div class="goal-title">4. 居家防跌改造與鞋具檢核</div>
+              <div class="goal-desc">移除滑動小地毯與電線、浴室裝扶手止滑墊、夜間照明充足、穿著合腳包覆防滑平底鞋。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-P5">
+            <input id="goal-P5" class="p-goal-chk" type="checkbox" onchange="syncPriorities()" />
+            <div>
+              <div class="goal-title">5. 骨鬆次級防骨折與視力評估</div>
+              <div class="goal-desc">整合 DXA 骨密檢查與治療（參閱《骨鬆 SDM》），提醒配戴處方眼鏡、留意白內障或眩暈。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-P6">
+            <input id="goal-P6" class="p-goal-chk" type="checkbox" onchange="syncPriorities()" />
+            <div>
+              <div class="goal-title">6. 整合性老年評估（CGA）轉介</div>
+              <div class="goal-desc">針對 B+/C+ 或中度認知退化者安排 CGA、照護者衛教與社區團體課程轉介。</div>
+            </div>
+          </label>
+        </div>
+        <div class="source-cite">[1] VIVIFRAIL 設計指南 pp. 23–24（B+/C+ 跨領域處置：維生素 D ≥800 IU、MNA/蛋白質 1.2–1.5 g/kg、STOPP/START、CGA）；[2] E-Book；[3] Campbell &amp; Robertson (2003), p. 16。</div>
+      </article>
+
+      <!-- ⑤ 追蹤訪視時程與 9 大立即停止警訊 -->
+      <article id="followup" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 追蹤訪視時程與 9 大立即停止警訊</h2>
+          <span class="tag">安全監測與重測排程</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:19%;">系統</th>
+                <th style="width:36%;">訪視／聯絡追蹤節奏</th>
+                <th style="width:27%;">重測時點與指標</th>
+                <th style="width:18%;">維持銜接</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VIVIFRAIL</strong><span class="source-cite">[1][2]</span></td>
+                <td>標準 12 週（每週 5 天，共 60 節）；每週以 3 級自覺費力日記回饋</td>
+                <td><strong>第 6 週</strong>重測水量／槓鈴重並升級步行；<strong>第 12 週</strong>重測 SPPB / 6m</td>
+                <td>視結果升階護照（如 B→C→D）</td>
+              </tr>
+              <tr>
+                <td><strong>OTAGO (2024)</strong><span class="source-cite">[4]</span></td>
+                <td>52 週至少 <strong>7 次家訪</strong>（前 8 週內 4 次密集＋第 6、9、12 月），未訪視月電話追蹤</td>
+                <td>基準及第 <strong>3、6、9、12 月</strong>重測 30 秒坐站、四階段平衡、TUG</td>
+                <td>目標累積 ≥50 小時；僅家訪時升級處方</td>
+              </tr>
+              <tr>
+                <td><strong>FaME</strong><span class="source-cite">[6][7]</span></td>
+                <td>24 週每週 1 次小班團課（上限 16 人）＋居家 HEP 同步練習</td>
+                <td>每階支撐穩練 ≥2 週進階；回診前守「Stop here」線</td>
+                <td>24 週後銜接社區維持班</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-danger">
+          <strong>🚨 9 大運動不耐受立即停止警訊（出現任 1 項立即停止並安排醫師評估）：</strong>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 14px;margin-top:6px;">
+            <div>① 呼吸困難</div>
+            <div>② 胸痛或胸悶</div>
+            <div>③ 心悸／心跳過快</div>
+            <div>④ 頭暈或意識喪失</div>
+            <div>⑤ 運動中無法舒適交談</div>
+            <div>⑥ 極度疲勞</div>
+            <div>⑦ 嘴唇發紫或指甲發紺</div>
+            <div>⑧ 噁心</div>
+            <div>⑨ 皮膚蒼白、濕冷</div>
+          </div>
+          <div style="margin-top:6px;"><strong>無痛原則（No-pain rule）：</strong>出現持續加劇之關節或肌肉劇痛即應停止；生病中斷者重啟前須重新評估調整。</div>
+          <div class="source-cite">[2] VIVIFRAIL E-Book (9 intolerance signs &amp; no-pain rule)；[4] Otago 2024 Patient Guide (stop signs &amp; return after illness)。</div>
+        </div>
+      </article>
+
+      <!-- 參考文獻（勾選顯示原始資料來源時出現） -->
+      <article id="referencesCard" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">📚 原始資料來源與研究文獻引用清單</h2>
+          <span class="tag">Vancouver 格式</span>
+        </div>
+        <ol class="ref-list" id="referencesList"></ol>
+      </article>
+
+      <footer class="site-footer">
+        通用版臨床運動處方輔助系統｜整合 VIVIFRAIL、OTAGO（2024 更新版）與 FaME 實證指引｜實際訓練處方與醫療禁忌判斷請由合格醫師、物理治療師或認證指導員執行。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：預設 2 頁 A4 評估處方單 (.print-sheet)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="高齡個人化運動評估與處方 2 頁 A4 單">
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">高齡個人化運動處方與評估紀錄單（指導者版）</h1>
+          <div class="ps-sub">VIVIFRAIL × OTAGO (2024) × FaME 整合系統｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          目前綜合分級：<br />
+          <strong id="psTierBox">尚未完成評估</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <strong>篩檢與評估摘要：</strong><span id="psEvalLine">絕對禁忌：無／紅旗：無｜SPPB：__｜6m：__s｜30s坐站：__次｜5x坐站：__s｜平衡：L__｜TUG：__s</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、處方設定與安全狀態</span>
+          <span class="ps-block-sub" id="psGoalLabel">訓練目的：尚未選擇</span>
+        </div>
+        <ul class="ps-list" id="psPrescriptionMeta">
+          <li>週期階段：第 1–6 週｜預設支撐階：自動建議｜坐姿替代：否</li>
+        </ul>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、本次開立動作處方清單</span>
+          <span class="ps-block-sub" id="psExCount">共 0 項動作</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:28%;">動作名稱</th>
+              <th style="width:14%;">來源</th>
+              <th style="width:32%;">劑量／支撐設定</th>
+              <th style="width:26%;">重點安全提醒</th>
+            </tr>
+          </thead>
+          <tbody id="psExTableBody">
+            <tr><td colspan="4" style="text-align:center;color:#374151;">尚未選取動作（請於網頁完成評估與目的選擇後列印）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>高齡個人化運動處方單（指導者版）｜跨領域防跌與追蹤紀錄</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>三、★ 跨領域防跌與衰弱整合處置優先項目</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選欲優先執行之項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-P1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 蛋白質與運動後營養</span><span class="ps-badge" style="display:none;">優先執行</span></div>
+            <div>MNA 篩檢；營養不良者每日 1.2–1.5 g/kg（留意 CKD），運動後補充。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-P2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 維生素 D 與鈣劑評估</span><span class="ps-badge" style="display:none;">優先執行</span></div>
+            <div>缺乏者評估每日補充維生素 D ≥ 800 IU＋足量鈣質。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-P3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> STOPP/START 藥物檢視</span><span class="ps-badge" style="display:none;">優先執行</span></div>
+            <div>留意降壓／降糖／鎮靜藥物導致頭暈、低血壓或低血糖。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-P4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 居家防跌改造與鞋具</span><span class="ps-badge" style="display:none;">優先執行</span></div>
+            <div>移除地毯電線、裝扶手止滑墊、明亮照明與包覆防滑鞋。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-P5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 骨鬆防骨折與視力評估</span><span class="ps-badge" style="display:none;">優先執行</span></div>
+            <div>整合 DXA 檢查／治療與視力、眩暈評估。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-P6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 整合性老年評估 (CGA)</span><span class="ps-badge" style="display:none;">優先執行</span></div>
+            <div>高風險／認知退化者轉介 CGA 與照護者衛教。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-block" style="border:1.5pt solid #B91C1C;background:#FEF2F2;">
+        <div class="ps-block-title" style="color:#B91C1C;"><span>四、9 大立即停止警訊與進階鐵則</span></div>
+        <ul class="ps-list">
+          <li><strong>立即停止就醫：</strong>呼吸困難、胸痛／胸悶、心悸、頭暈／昏厥、無法舒適交談、極度疲勞、唇甲發紺、噁心、皮膚蒼白濕冷，或持續劇烈關節痛。</li>
+          <li><strong>實證進階門檻：</strong>FaME 每一支撐階穩練 ≥2 週；OTAGO <code>1×10→2×10</code> 後再加沙袋；VIVIFRAIL 第 6 週重測水瓶／槓鈴重。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title"><span>五、訪視／重測追蹤紀錄表</span><span class="ps-block-sub">OTAGO 52 週／VIVIFRAIL 12 週／FaME 24 週</span></div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">時點</th>
+              <th style="width:14%;">日期</th>
+              <th style="width:16%;">形式</th>
+              <th style="width:28%;">關鍵重測（SPPB / 30s坐站 / TUG）</th>
+              <th style="width:26%;">進退階調整／跌倒紀錄</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>基準 / W1</td><td></td><td>☐家訪 ☐門診</td><td></td><td></td></tr>
+            <tr><td>W2–4</td><td></td><td>☐家訪 ☐電訪</td><td></td><td></td></tr>
+            <tr><td>W6 / W8</td><td></td><td>☐家訪 ☐門診</td><td></td><td></td></tr>
+            <tr><td>第 3 個月</td><td></td><td>☐家訪 ☐門診</td><td></td><td></td></tr>
+            <tr><td>第 6 個月</td><td></td><td>☐家訪 ☐門診</td><td></td><td></td></tr>
+            <tr><td>第 12 個月</td><td></td><td>☐家訪 ☐門診</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ps-footer">依據：VIVIFRAIL 設計指南與護照 [1][2]、Otago Exercise Programme (2003/2024) [3][4]、FaME Manual 3 &amp; HEP (2020) [5][6][7]。</div>
+    </div>
+  </section>
+
+  <!-- 視圖三：完整指導者教案列印 -->
+  <section id="fullManualPrint" class="full-manual-print" aria-label="完整運動指導者教案列印"></section>
+
+  <script>
+    /* =========================================================
+       實證文獻清單 [1]-[7]（已核對專案 PDF 原始檔案封面與頁次）
+       ========================================================= */
+    const REFERENCES = [
+      "Izquierdo M, Casas-Herrero A, Zambom-Ferraresi F, Martínez-Velilla N, Alonso-Bouzón C, Rodríguez-Mañas L, on behalf of VIVIFRAIL. 長者活力體能訓練方案設計指南（預防衰弱與跌倒風險之多種類體能訓練方案）& Passports A, B, B+, C, C+, D, E-FIT & Training Wheels. VIVIFRAIL Project.",
+      "Izquierdo M, et al. Multi-Component Physical Exercise Program VIVIFRAIL: A Practical Guide for Prescribing a Multi-Component Physical Training Program to Prevent Weakness and Falls in People over 70 (E-Book). VIVIFRAIL; 2017.",
+      "Campbell AJ, Robertson MC. Otago Exercise Programme to Prevent Falls in Older Adults: A Home-Based, Individually Tailored Strength and Balance Retraining Programme. Dunedin, New Zealand: Otago Medical School, University of Otago; March 2003. (Meta-analysis: Robertson MC, Campbell AJ, Gardner MM, Devlin N. J Am Geriatr Soc. 2002;50(5):905–911.)",
+      "Centers for Disease Control and Prevention (CDC), NCIPC & University of North Carolina (UNC). Tools to Implement the Otago Exercise Program: A Program to Reduce Falls, 3rd ed. (April 2024 Update) & Patient Exercise Guide (April 2024 Revision).",
+      "Later Life Training (LLT). Falls Management Exercise (FaME) Programme — Manual 3 Resources, Appendix 5: Exercises (Dynamic Balance & Strengthening: OEP and FaME Teaching Instructions, Progressions, and Seated Alternatives), pp. 36–73.",
+      "Cambridgeshire County Council & Peterborough City Council. The FaME Programme: Home Based Strength and Balance Exercise Programme (Revised January 2020), pp. 1–78.",
+      "Torbay and South Devon NHS Foundation Trust. Falls Management Exercise (FaME) Programme — Patient Information Leaflet (Ref. 25866)."
+    ];
+
+    const ABS_CONTRA = [
+      "急性心肌梗塞（近 3–6 個月）或不穩定型心絞痛",
+      "控制不良的心房或心室心律不整",
+      "剝離性主動脈瘤",
+      "嚴重主動脈瓣狹窄",
+      "急性心內膜炎或心包膜炎",
+      "控制不良的高血壓（> 180/100 mmHg）",
+      "急性血栓性栓塞症",
+      "急性或嚴重心衰竭",
+      "急性或嚴重呼吸衰竭",
+      "控制不良的姿勢性低血壓",
+      "急性代償不全糖尿病或控制不良低血糖",
+      "過去 1 個月內發生骨折（禁肌力訓練）",
+      "其他醫師判定不適合運動之狀況"
+    ];
+
+    const REL_CONTRA = [
+      "近 6 個月曾有胸痛、昏厥或意識喪失",
+      "近 6 個月內曾非預期體重減輕 > 10%",
+      "過去 3 個月內曾發生骨折",
+      "急性感染或慢性病急性惡化期",
+      "嚴重功能受限（Barthel Index < 20）",
+      "眩暈、嚴重視力缺損或顯著骨關節急性發炎"
+    ];
+
+    const FLOOR_CONTRA = [
+      "心臟疾病難以平躺或從地板起身",
+      "確診骨質疏鬆症（須避開不適當脊椎屈曲負荷）",
+      "嚴重背部、髖部或膝部關節炎難以跪地／平躺"
+    ];
+
+    /* 5 大訓練目的（與受訓者版共用設計語意） */
+    const GOALS = [
+      {
+        id: "frailty",
+        title: "① 衰弱／失能復能與多面向體能",
+        fit: "最適合：體力明顯退化、坐輪椅／需輔具，或 ≥70 歲衰弱前期個案",
+        desc: "以 VIVIFRAIL 輪狀圖為骨架（肌力＋平衡＋柔軟度＋階梯步行），第 1–6 / 7–12 週自動升級。",
+        meta: "主軸：VIVIFRAIL｜器材：握力球、水瓶、毛巾（A 級加 500g 沙包）",
+        cite: "[1][2] VIVIFRAIL A–D 級輪狀圖與 12 週課表"
+      },
+      {
+        id: "fall",
+        title: "② 居家個人化防跌與下肢強化",
+        fit: "最適合：≥80 歲、曾跌倒、主要一個人在家練、只想單純防跌",
+        desc: "純下肢專攻：5 項肌力＋分級平衡＋步行計畫，動作最單純好記、免地板、居家順從度高。",
+        meta: "主軸：OTAGO (2024)｜器材：穩固椅＋可調式腳踝沙袋",
+        cite: "[3] Table 2, 4; [4] Otago 2024 Guide"
+      },
+      {
+        id: "bone",
+        title: "③ 動態平衡、防駝護骨與安全起身",
+        fit: "最適合：骨鬆／駝背、怕跌倒爬不起來、想練上肢／手腕／骨盆底肌",
+        desc: "彈力帶上背與手腕、鐘面代償跨步、單腳擺盪、骨盆底肌與 5 步驟下地板起身（依禁忌自動置換）。",
+        meta: "主軸：FaME｜器材：穩固椅＋彈力帶（通過篩檢加軟墊）",
+        cite: "[5] App. 5; [6] FaME HEP (2020)"
+      },
+      {
+        id: "comprehensive",
+        title: "④ 全人防跌增肌綜合課表（推薦）",
+        fit: "最適合：門診最常見，想同時增肌防衰弱、防跌與全身功能維持",
+        desc: "精選 30–45 分鐘不堆疊：VIVIFRAIL 週排程骨架＋OTAGO 下肢防跌＋2–3 招 FaME 上背彈力帶與伸展。",
+        meta: "主軸：三系統互補融合｜器材：穩固椅＋水瓶或沙袋＋彈力帶",
+        cite: "[1][3][4][5][6] 三系統互補精選整合"
+      },
+      {
+        id: "fit",
+        title: "⑤ 高體能健壯維持與進階肌力",
+        fit: "最適合：平常走路穩、已具規律運動習慣、想挑戰進階負重與雙重任務",
+        desc: "涵蓋槓鈴深蹲／弓箭步／划船彎舉（20RM→15RM）、樓梯 20 階、拍氣球雙重任務與進階倒退直線走。",
+        meta: "主軸：VIVIFRAIL D/E-FIT＋FaME L4｜器材：可調槓鈴、氣球",
+        cite: "[1] E-FIT 護照；[5][6] FaME L4 進階"
+      }
+    ];
+
+    const SUPPORT_LABEL = {
+      "2H": "雙手扶支撐",
+      "1H": "單手扶支撐",
+      "2F": "雙手指尖輕觸",
+      "1F": "單手指尖輕觸",
+      "NS": "無支撐（旁備穩固物）"
+    };
+
+    const TIER_RANK = { A: 1, B: 2, C: 3, D: 4, E: 5 };
+    const RANK_TIER = { 1: "A", 2: "B", 3: "C", 4: "D", 5: "E" };
+
+    /* 30 秒坐站低於平均（高跌倒風險）切點 — CDC/UNC Otago 2024 */
+    const CHAIR30_CUTOFF = {
+      M: { "60-64": 14, "65-69": 12, "70-74": 12, "75-79": 11, "80-84": 10, "85-89": 8, "90-94": 7 },
+      F: { "60-64": 12, "65-69": 11, "70-74": 10, "75-79": 10, "80-84": 9, "85-89": 8, "90-94": 4 }
+    };
+
+    /* 統一實證動作庫（34 項核心精選） */
+    const EXERCISES = [
+      // --- 暖身與關節活動 ---
+      { id: "W1", name: "運動前深呼吸準備", en: "Deep Breathing Prep", domain: "warmup", sources: ["O"], cite: "[4] Otago 2024 Patient Guide", equip: "免器材",
+        dose: () => "3 次慢深呼吸（鼻吸口吐）",
+        cues: "挺直站立或坐姿、雙腳與肩同寬，肩放鬆下沉。",
+        errors: "聳肩急喘或閉氣；頭暈者改坐姿。",
+        reg: "採坐姿背靠椅執行。", prog: "銜接踏步擺臂暖身。", seated: "坐姿挺直深呼吸 3 次。",
+        safety: "頭暈時先暫停休息。" },
+      { id: "W2", name: "踏步與擺臂暖身", en: "Circulation Boost March & Arm Swing", domain: "warmup", sources: ["F"], cite: "[6] FaME HEP, pp. 3–4", equip: "免器材／穩固椅",
+        dose: () => "踏步 1–2 分鐘至身體微溫",
+        cues: "腳尖先著地滾至腳跟；手肘微彎由肩膀自然前後擺動。",
+        errors: "僵硬鎖肘、低頭駝背或速度過快。",
+        reg: "改坐椅前緣原地踏步擺臂。", prog: "微幅提高膝蓋並配合擺臂。", seated: "坐椅前三分之一原地交替抬腳並擺臂。",
+        safety: "保持呼吸順暢、膝微彎不鎖死。" },
+      { id: "W3", name: "坐姿頭部轉動與頸部後縮", en: "Head Turns & Chin Tuck", domain: "warmup", sources: ["O"], cite: "[3] pp. 34–35; [4] Otago 2024", equip: "穩固椅",
+        dose: () => "左右轉頭各 5 次＋微收下巴 10 次",
+        cues: "2024 版改採坐姿執行以防頭暈；平視前方水平後縮做微雙下巴。",
+        errors: "快速甩頭或過度仰頭壓迫頸椎。",
+        reg: "縮小轉動幅度、動作放慢。", prog: "依舒適範圍維持 2 秒再回正。", seated: "原本即為坐姿執行。",
+        safety: "若頭暈立即停止並告知醫師。" },
+      { id: "W4", name: "軀幹旋轉與肩踝活動", en: "Trunk Twist, Shoulder & Ankle Mobility", domain: "warmup", sources: ["O", "F"], cite: "[3] pp. 36–38; [6] pp. 5–7", equip: "穩固椅",
+        dose: () => "肩繞環・側彎・轉腰・踝勾繃各 4–5 次",
+        cues: "骨盆固定微收腹，側彎如夾在兩片玻璃間，不往前傾。",
+        errors: "連同骨盆大幅甩動或膝蓋鎖死。",
+        reg: "改坐姿扶椅執行。", prog: "逐步放大舒適關節活動範圍。", seated: "坐姿挺直雙腳踩地完成所有關節活動。",
+        safety: "疼痛範圍內絕不硬拗。" },
+
+      // --- 下肢肌力 ---
+      { id: "L1", name: "坐姿前膝強化（伸直小腿）", en: "Front Knee Strength Seated", domain: "lower", sources: ["V", "O", "F"], cite: "[1] A級; [3] Table 4; [4]; [5] pp. 70–71; [6] S10", equip: "穩固椅＋腳踝沙袋",
+        dose: (s) => s.tier === "A" ? "12 下×3 組/腳（500g 沙包，無法負荷可取下）" : (s.str <= 1 ? "5–8 下×1 組/腳（無負重或 0.5 kg）" : (s.str === 2 ? "10 下×1 組/腳（0.5–1 kg）" : "10 下×2 組/腳（1–1.5 kg，穩定後再加重）")),
+        cues: "背靠椅背、小腿微內收超過 90°；輕聲數「1,2,3」上、「1,2,3–5」下。",
+        errors: "整隻大腿抬離椅面、鎖死膝蓋、憋氣或上身後仰。",
+        reg: "卸下踝沙袋空腳踢；膝痛者改做 L2 膝下毛巾等長收縮。", prog: "1×10 → 2×10 穩定後再增沙袋 0.5–1 kg。", seated: "原本即為坐姿執行。",
+        safety: "確認個案可自行穿脫沙袋；嚴禁憋氣。" },
+      { id: "L2", name: "膝下毛巾等長收縮（膝痛替代）", en: "Knee Brace Strength Seated", domain: "lower", sources: ["F"], cite: "[5] Manual 3 App. 5, pp. 72–73", equip: "毛巾捲＋穩固椅",
+        dose: () => "維持收縮 10 秒×5–10 次/腳",
+        cues: "毛巾捲墊於膝下，腳趾勾起輕壓毛巾感覺大腿前側緊繃，數出聲避免憋氣。",
+        errors: "腰背拱起或屏住呼吸。",
+        reg: "縮短維持時間至 5 秒。", prog: "逐步增至 10 秒並銜接 L1 前膝強化。", seated: "原本即為坐姿執行。",
+        safety: "專為膝關節不適者設計，無痛範圍操作。" },
+      { id: "L3", name: "站姿後膝強化（勾小腿）", en: "Back Knee Strength / Hamstring Curl", domain: "lower", sources: ["O", "F"], cite: "[3] Table 4; [4]; [6] S11", equip: "穩固椅背＋腳踝沙袋",
+        dose: (s) => s.str <= 1 ? "5–8 下×1 組/腳（免重或 0.5 kg）" : (s.str === 2 ? "10 下×1 組/腳（0.5–1 kg）" : "10 下×2 組/腳（1–1.5 kg）"),
+        cues: "雙手扶椅背站直，雙膝併齊不前頂，腳跟慢慢勾向臀部再慢放 4–5 秒。",
+        errors: "大腿往前甩或腰椎過度前凹。",
+        reg: "卸下沙袋、改扶兩椅或僅小幅度屈膝。", prog: "1×10 → 2×10 後再增加踝沙袋重量。", seated: "坐椅側邊或以彈力帶踩腳勾回替代。",
+        safety: "腿後肌易抽筋者動作放慢並適度補水。" },
+      { id: "L4", name: "站姿側髖強化（側抬腿）", en: "Side Hip / Hip Abductor", domain: "lower", sources: ["O", "F"], cite: "[3] Table 4; [4]; [6] S12", equip: "穩固椅＋腳踝沙袋",
+        dose: (s) => s.str <= 1 ? "5–8 下×1 組/腳（免重）" : (s.str === 2 ? "10 下×1 組/腳（0.5–1 kg）" : "10 下×2 組/腳（1–1.5 kg）"),
+        cues: "腿打直、腳尖朝前不外八，軀幹保持直立向側邊平抬。",
+        errors: "身體往對側傾斜借力或腳尖外轉。",
+        reg: "改為無負重小幅度側抬，或坐姿彈力帶推開雙膝（FaME S5）。", prog: "1×10 → 2×10 後再加沙袋重量。", seated: "坐姿彈力帶綁大腿上方雙膝往外推開（FaME S5）。",
+        safety: "強化臀中肌與髖關節穩定，防側向跌倒。" },
+      { id: "L5", name: "墊腳尖／提踵強化", en: "Calf Raises Strengtheners", domain: "lower", sources: ["O", "F"], cite: "[3] Table 4; [4]; [5] pp. 66–67; [6] S13", equip: "穩固椅／桌面",
+        dose: (s) => (s.tier === "D" || s.tier === "E") ? "10 下×2 組（無支撐）" : "5→10 下×1–2 組（" + SUPPORT_LABEL[s.sup] + "）",
+        cues: "重心落在第一、二趾球避免腳踝外翻；輕數「1,2,3」直上、「1,2,3」慢放。",
+        errors: "腳踝往外翻、膝蓋鎖死、身體前傾壓在椅背上。",
+        reg: "雙腳併攏降低難度、雙手扶穩或改坐姿提踵。", prog: "併腳→與髖同寬；減支撐（2H→1H→1F→NS）；2 組×10 下。", seated: "坐椅前緣雙腳平踩，原地抬高腳跟慢放。",
+        safety: "★ 前置條件：須先練熟此動作數週，才可進階「踮腳走」。" },
+      { id: "L6", name: "翹腳尖／勾腳尖強化", en: "Toe Raises Strengtheners", domain: "lower", sources: ["O", "F"], cite: "[3] Table 4; [4]; [5] pp. 68–69; [6] S14", equip: "穩固椅／桌面",
+        dose: (s) => (s.tier === "D" || s.tier === "E") ? "10 下×2 組（無支撐）" : "5→10 下×1–2 組（" + SUPPORT_LABEL[s.sup] + "）",
+        cues: "與提踵相反；軀幹直立臀部不往後翹，平穩勾起腳尖停頓後慢放。",
+        errors: "彎腰翹屁股借力、用力晃動或腳掌砰一聲砸地。",
+        reg: "改坐姿勾腳尖，或縮小上抬幅度。", prog: "減支撐（2H→1H→1F→NS）；2 組×10 下。", seated: "坐姿雙腳平踩於膝正下方，勾起腳尖慢放。",
+        safety: "★ 前置條件：須先練熟此動作數週，才可進階「腳跟走」。" },
+      { id: "L7", name: "坐站練習／輔助椅子起身", en: "Sit to Stand / Chair Stand", domain: "lower", sources: ["V", "O", "F"], cite: "[1] A/C/D; [3] Table 4; [4]; [5] pp. 50–51; [6] S8", equip: "穩固無扶手椅（靠牆）",
+        dose: (s) => {
+          if (s.tier === "A") return "輔助起身 12 下×3 組（休 1 分，人員協助手臂）";
+          if (s.tier === "B") return "5–10 下×1–2 組（雙手撐→單手撐）";
+          if (s.tier === "C") return "10–12 下×2–3 組（" + SUPPORT_LABEL[s.sup] + "）";
+          return "12 下×3 組（不扶手，穩立 1 秒慢坐）";
+        },
+        cues: "坐椅前三分之一、腳跟貼地微後移；膝後側先觸椅緣（safety check）再慢慢坐下。",
+        errors: "過度彎腰用下背拉起、膝蓋內夾、坐下前轉頭看椅子或起身頭暈。",
+        reg: "椅面加硬墊墊高、雙手撐椅，或僅做「壓腳跟微抬臀 1 吋停頓慢放」。", prog: "雙手撐→單手撐→不扶；1 組→2–3 組；進階接繞椅走（FaME B2a）。", seated: "改做壓腳跟微抬臀 1 吋練習，或起身前先原地踏步防姿勢性低血壓。",
+        safety: "起身頭暈者先做坐姿踏步暖身並留意血壓。" },
+      { id: "L8", name: "模擬坐下／微蹲", en: "Simulated Sitting / Knee Bends", domain: "lower", sources: ["V", "O", "F"], cite: "[1] B級; [3] Table 4; [4]; [5] pp. 38–39; [6] B3", equip: "桌前／身後放椅",
+        dose: (s) => s.tier === "B" ? "12 下×3 組（扶桌，休 1 分）" : "10 下×2–3 組（" + SUPPORT_LABEL[s.sup] + "）",
+        cues: "臀部微後推如欲坐下，膝蓋不超過腳尖、不內夾，臀不高低失衡不低於膝。",
+        errors: "膝蓋內八內夾、蹲太深或低頭駝背。",
+        reg: "縮小屈膝幅度並雙手扶穩桌面，或改坐椅起身（L7）。", prog: "減支撐→不扶→10下×3組→接踮腳上舉（FaME B3a）。", seated: "坐姿雙腳壓地微離椅面再慢坐。",
+        safety: "身後務必放置穩固椅子備用。" },
+      { id: "L9", name: "槓鈴深蹲（E-FIT 健壯組）", en: "Barbell Squat (E-FIT)", domain: "lower", sources: ["V"], cite: "[1] E-FIT Passport", equip: "可調槓鈴（至 30 kg）",
+        dose: (s) => s.week >= 7 ? "8 下×3 組（15RM，RIR 6–8 下，休 1 分）" : "10 下×3 組（20RM，RIR 8–10 下，休 1 分）",
+        cues: "背打直蹲至大腿平行地面，出力站起時吐氣。",
+        errors: "圓背塌腰、憋氣或負重過重導致 RIR 不足。",
+        reg: "改徒手微蹲或椅上坐站。", prog: "依 RIR 檢核微幅加重。", seated: "退回 L7 無槓鈴坐站練習。",
+        safety: "第 1 與第 7 週首節安排負荷測試日。" },
+      { id: "L10", name: "槓鈴弓箭步（E-FIT 健壯組）", en: "Barbell Lunge (E-FIT)", domain: "lower", sources: ["V"], cite: "[1] E-FIT Passport", equip: "可調槓鈴（或徒手）",
+        dose: (s) => s.week >= 7 ? "8 下×3 組（15RM，雙腿交替）" : "10 下×3 組（20RM，雙腿交替）",
+        cues: "前膝不超過腳尖、軀幹直立核心微收。",
+        errors: "步幅過短導致前膝過度前衝或骨盆歪斜。",
+        reg: "改空手弓箭步或扶椅鐘面弓步（B12）。", prog: "穩定達 RIR &gt;8/10 下後微增重量。", seated: "改坐姿單腳前點微屈。",
+        safety: "膝痛者立即減淺或暫停。" },
+
+      // --- 上肢／握力／上背姿勢 ---
+      { id: "U1", name: "擠壓握力球", en: "Squeezing a Ball", domain: "upper", sources: ["V"], cite: "[1] A/B 級護照", equip: "軟式握力球",
+        dose: () => "12 下×3 組/手（休 1 分）",
+        cues: "單手緊捏維持 2–3 秒再慢慢放開，換手重複；保持正常呼吸。",
+        errors: "憋氣用力或過度急促。",
+        reg: "換較軟球或減少每組次數至 8 下。", prog: "換阻力稍硬球體或改練扭毛巾（U3）。", seated: "原本即適合坐姿執行。",
+        safety: "有助改善手部握力與日常開罐能力。" },
+      { id: "U2", name: "舉水瓶（坐姿二頭彎舉）", en: "Lifting Bottles / Arm Curl", domain: "upper", sources: ["V"], cite: "[1] A–D 級護照; [2] E-Book", equip: "2 瓶 500 ml 水瓶",
+        dose: (s) => s.week >= 7 ? "12 下×3 組（第 6 週後重測加水量，休 1 分）" : "12 下×3 組（調至 30RM 有點費力水量，休 1 分）",
+        cues: "雙手握水瓶垂於身側，手肘貼近身體慢舉至肩高，吐氣上舉、吸氣慢放。",
+        errors: "聳肩甩腰借力或憋氣。",
+        reg: "減少瓶內水量至舒適可連做 30 下之重量。", prog: "第 6 週重測加水或改用彈力帶／輕啞鈴。", seated: "原本即為坐姿執行。",
+        safety: "手腕保持中立不彎折。" },
+      { id: "U3", name: "雙手扭毛巾", en: "Wringing a Towel", domain: "upper", sources: ["V"], cite: "[1] C/D 級護照", equip: "小毛巾 1 條",
+        dose: () => "12 下×3 組（維持 2–3 秒，休 1 分）",
+        cues: "雙手如擰乾濕毛巾用力反向扭轉維持 2–3 秒，交替方向。",
+        errors: "憋氣或聳肩。",
+        reg: "改用握力球（U1）或縮小扭力。", prog: "選用較厚實毛巾增加抓握面積。", seated: "原本即適合坐姿執行。",
+        safety: "手指關節急性發炎時暫緩。" },
+      { id: "U4", name: "彈力帶上背強化（防駝背）", en: "Upper Back Pull (Theraband)", domain: "upper", sources: ["F"], cite: "[6] FaME HEP, S1", equip: "彈力帶（Theraband）",
+        dose: (s) => s.str <= 1 ? "5–8 下×1 組（輕阻力）" : "8–10 下×1–2 組（上 3s・停 2–3s・下 5s）",
+        cues: "雙手掌心朝上輕握彈力帶（切勿纏繞手掌），水平往外拉開並夾緊兩側肩胛骨。",
+        errors: "彈力帶勒緊手掌、聳肩或圓背前傾。",
+        reg: "抓寬一點降低阻力或空手練習夾肩胛。", prog: "抓短增加張力或升級彈力帶阻力。", seated: "原本即為坐姿執行。",
+        safety: "強化上背肌群改善駝背姿勢。" },
+      { id: "U5", name: "彈力帶坐姿划船", en: "Seated Row (Theraband)", domain: "upper", sources: ["F"], cite: "[6] FaME HEP, S6", equip: "彈力帶",
+        dose: () => "8–10 下×1–2 組（上 3s・停 2–3s・下 5s）",
+        cues: "雙腿伸直或微彎、彈力帶穩繞腳底，挺胸手肘貼身往後拉，放鬆慢回。",
+        errors: "帶子未踩穩彈出臉部、身體過度後仰。",
+        reg: "膝微彎減短距離或改用輕阻力帶。", prog: "縮短帶長增加張力或做 2 組×10 下。", seated: "原本即為坐姿執行。",
+        safety: "開始前務必確認彈力帶穩固卡於足弓中央。" },
+      { id: "U6", name: "彈力帶胸推／抱樹", en: "Chest Press (Theraband)", domain: "upper", sources: ["F"], cite: "[6] FaME HEP, S7", equip: "彈力帶",
+        dose: () => "8–10 下×1–2 組（緩慢控制）",
+        cues: "彈力帶繞背後腋下，雙手往前平推並微交叉如抱大樹，手腕挺直。",
+        errors: "手腕折彎、聳肩或彈力帶滑至頸部。",
+        reg: "改做雙手徒手推牆（F4）。", prog: "增張力或搭配推牆伏地挺身。", seated: "原本即為坐姿執行。",
+        safety: "帶子須繞於肩胛骨下方穩固處。" },
+      { id: "U7", name: "彈力帶手腕與握力扭轉", en: "Wrist & Grip Twist (Theraband)", domain: "upper", sources: ["F"], cite: "[6] FaME HEP, S9", equip: "彈力帶",
+        dose: () => "左右手各 5 次（緩慢扭轉）",
+        cues: "將彈力帶捲成圓管，雙手緊握反向扭轉拉開，強化腕骨周圍肌群與抓握。",
+        errors: "過度甩動手腕造成不適。",
+        reg: "降低捲層厚度或改練軟球（U1）。", prog: "增加扭轉停留秒數至 3–5 秒。", seated: "原本即為坐姿執行。",
+        safety: "腕關節疼痛者於無痛角度操作。" },
+      { id: "U8", name: "槓鈴彎舉與划船（E-FIT 健壯組）", en: "Barbell Curl & Row (E-FIT)", domain: "upper", sources: ["V"], cite: "[1] E-FIT Passport", equip: "可調槓鈴",
+        dose: (s) => s.week >= 7 ? "各 8 下×3 組（15RM，RIR 6–8 下）" : "各 10 下×3 組（20RM，RIR 8–10 下）",
+        cues: "划船時微屈髖保持背平直；彎舉時手肘固定身側不搖晃。",
+        errors: "圓背拉槓、聳肩或憋氣。",
+        reg: "減重或改做 U2 水瓶＋U5 彈力帶划船。", prog: "依 RIR &gt;8/10 下微調槓片。", seated: "彎舉可坐姿執行，划船可改 U5。",
+        safety: "組間休息 1 分鐘。" },
+
+      // --- 動態平衡與雙重任務 ---
+      { id: "B1", name: "前後腳一直線站", en: "Tandem / Heel-Toe Stand", domain: "balance", sources: ["O", "F"], cite: "[3] Table 4; [4]; [6] B1", equip: "流理台／穩固椅",
+        dose: (s) => s.bal >= 2 ? "維持 10 秒，換腳重複（" + SUPPORT_LABEL[s.sup] + "）" : "維持 10 秒（雙手扶穩）",
+        cues: "一腳腳跟貼另一腳腳尖，目視前方、收腹挺直，雙腳均分體重。",
+        errors: "低頭看腳、骨盆扭轉或屏住呼吸。",
+        reg: "改為半前後腳站（Semi-tandem，足弓貼大拇趾側）。", prog: "減支撐（2H→1H→2F→1F→NS），維持 ≥2 週後再進階直線走。", seated: "坐椅前緣練習腳跟貼腳尖姿態並微移重心。",
+        safety: "感覺微晃（wobbly）屬正常平衡刺激，旁須有穩固物。" },
+      { id: "B2", name: "單腳站立平衡", en: "One Leg Stand", domain: "balance", sources: ["O", "V", "F"], cite: "[3] Table 4; [4]; [1] E-FIT; [5] p. 45; [6] B7", equip: "穩固椅／桌面",
+        dose: (s) => s.bal >= 4 ? "每腳 30 秒（不扶）" : (s.bal === 3 ? "每腳 10 秒（不扶，旁備椅）" : "每腳 5→10 秒（" + SUPPORT_LABEL[s.sup] + "）"),
+        cues: "支撐腳膝微彎不鎖死，兩側骨盆平齊；先扶穩再逐步減支撐。",
+        errors: "身體重壓支撐椅、抬腿腳往外歪或憋氣。",
+        reg: "站於兩椅之間，非支撐腳腳尖輕點地面協助平衡。", prog: "5s→10s→20s→30s；減支撐；進階接 B11 單腳擺盪或有人陪同下閉眼。", seated: "坐姿核心微收，單腳微抬離地數公分維持 5–10 秒。",
+        safety: "嚴禁閉眼獨練，閉眼進階須有旁人全程陪同。" },
+      { id: "B3", name: "側併步走", en: "Sideways Walking", domain: "balance", sources: ["O", "F"], cite: "[3] Table 4; [4]; [5] pp. 46–47; [6] B5", equip: "長桌／牆面／椅列",
+        dose: (s) => s.bal >= 3 ? "左右各 10 步×4 趟（不扶）" : "左右各 5→10 步×1–4 趟（" + SUPPORT_LABEL[s.sup] + "）",
+        cues: "面向支撐物，腳尖朝前不外八，移重心跨出再併腳，視線直視前方。",
+        errors: "腳尖外八增加膝蓋壓力、軀幹歪斜或跨步過急。",
+        reg: "縮小步幅先練單步，扶椅列雙手支撐。", prog: "1→2→4 趟；減支撐；步間加微蹲或側跨障礙物（FaME B5a）。", seated: "坐椅前緣左右各跨出 2 小步再併回。",
+        safety: "失衡時允許跨出恢復步。" },
+      { id: "B4", name: "倒退走", en: "Backwards Walking", domain: "balance", sources: ["O", "F"], cite: "[3] Table 4; [4]; [5] pp. 52–53; [6] B9", equip: "長桌／牆面",
+        dose: (s) => s.bal >= 4 ? "10 步×4 趟（不扶）" : "5→10 步×1–4 趟（" + SUPPORT_LABEL[s.sup] + "）",
+        cues: "側身站立單手扶流理台，目視前方絕不回頭；腳尖先點地滾至腳跟。",
+        errors: "邊走邊回頭看、跨步太大或身體後仰。",
+        reg: "站於兩椅之間或改用短步幅（一腳長）。", prog: "維持 10 步全程穩後再減支撐；轉身務必朝向支撐物。", seated: "坐椅前緣往後小踩 3 步再回原位。",
+        safety: "清除後方走道所有雜物與地毯。" },
+      { id: "B5", name: "8 字形行走轉身", en: "Walking in Figure 8", domain: "balance", sources: ["V", "O", "F"], cite: "[1] C/D; [3] Table 4; [4]; [5] pp. 56–57; [6] B6", equip: "2 個水瓶或椅子（距 ≥1 m）",
+        dose: (s) => s.tier === "C" || s.tier === "D" ? "2 圈×2–3 組（組間站休 10–60 秒）" : "先繞 1 圈停頓再繞 2 圈（" + SUPPORT_LABEL[s.sup] + "）",
+        cues: "維持平常步速、目視前方不緊盯椅子，繞回起點穩一下再轉向。",
+        errors: "轉彎過急失衡、只會順時針方向。",
+        reg: "兩圈之間手扶椅背停頓穩好再出發；於圓周放置輔具椅。", prog: "取消停頓→不扶椅→2 趟無支撐。", seated: "改做任兩項其他平衡動作之坐姿替代。",
+        safety: "轉身禁止原地軸轉（no pivot），須併腳小步轉。" },
+      { id: "B6", name: "前後腳一直線走", en: "Tandem Walking", domain: "balance", sources: ["V", "O", "F"], cite: "[1] A級; [3] Table 4; [4]; [6] B12", equip: "長桌／牆面",
+        dose: (s) => s.tier === "A" ? "15 步×3 組（扶牆／桌／家人，休 30 秒）" : (s.bal >= 4 ? "10 步×2 趟（不扶）" : "5→10 步×2–4 趟（" + SUPPORT_LABEL[s.sup] + "）"),
+        cues: "後腳尖抵前腳跟，直視前方，轉身時朝向支撐物。",
+        errors: "低頭看腳、急轉身或身體僵硬憋氣。",
+        reg: "兩腳保留一點橫向間距（半直線走）並扶穩。", prog: "縮窄間距→減支撐→不扶。", seated: "坐姿腳跟貼腳尖交替往前小步。",
+        safety: "A 級務必由家人或穩固家具輔助。" },
+      { id: "B7", name: "腳尖走與腳跟走", en: "Tip-Toe & Heel Walking", domain: "balance", sources: ["V", "O", "F"], cite: "[1] B級; [3] Table 4; [4]; [5] pp. 48–49; [6] B10–B11", equip: "長桌／扶手",
+        dose: (s) => s.tier === "B" ? "腳尖 7 步＋腳跟 7 步＝14 步×3 組（扶桌）" : (s.bal >= 4 ? "各 10 步×4 趟（不扶）" : "各 5→10 步×4 趟（" + SUPPORT_LABEL[s.sup] + "）"),
+        cues: "挺直軀幹目視前方；結束時先併腳再平穩放下腳跟／腳尖。",
+        errors: "腳跟走時臀部後翹撞擊腳跟、膝蓋鎖死。",
+        reg: "先練 L5/L6 原地提踵與勾腳尖，減為 3–5 小步。", prog: "減支撐→變換手勢→有人陪同閉眼。", seated: "坐姿前緣交替小步墊腳／腳跟移動 3 步。",
+        safety: "★ 前置條件：須先練熟 L5 提踵／L6 勾腳尖數週！" },
+      { id: "B8", name: "跨越障礙物", en: "Stepping Over Obstacles", domain: "balance", sources: ["V", "F"], cite: "[1] C級; [5] p. 60; [6] B5a/B8a", equip: "膠帶或軟拖鞋（模擬 ≤15 cm）",
+        dose: (s) => s.tier === "C" ? "每組跨 5 次×8 組（休 1 分，必要時扶桌）" : "單邊 1→2 次，左右各側練習",
+        cues: "側身扶椅，抬膝勾腳踝（背屈）清楚跨過障礙物，胸口挺直。",
+        errors: "腳尖勾到障礙物或過度前傾。",
+        reg: "移除實體物品改地面貼膠帶，先空跨熟悉動作。", prog: "左右雙側各 2 次→指尖→不扶。", seated: "坐姿交替抬膝模擬跨欄動作。",
+        safety: "初學者建議用軟紙捲或地面膠帶，避免絆倒。" },
+      { id: "B9", name: "上下樓梯訓練", en: "Stair Walking", domain: "balance", sources: ["V", "O", "F"], cite: "[1] D/E-FIT; [3] Table 4; [5] p. 58; [6] B4", equip: "具扶手之樓梯",
+        dose: (s) => s.tier === "E" ? (s.week >= 7 ? "20 階×5 組（休 1 分）" : "20 階×3 組（休 1 分）") : (s.tier === "D" ? "20 階×3 組（休 1 分）" : "每日數次累積至 14 階（扶扶手）"),
+        cues: "扶手僅作穩定，出力用大腿踩穩；先以好腳領先，眼睛看下方（勿低頭駝背）。",
+        errors: "雙手死拉扶手帶身體、彎腰或後腳踢階梯。",
+        reg: "每階雙腳併齊再上，好腳上、弱腳下。", prog: "改弱腳領先→交替上下→減少扶手依賴（進階須監護）。", seated: "改做 L7 坐站練習替代。",
+        safety: "不穩者務必由旁人陪同且單手握扶手。" },
+      { id: "B10", name: "倒退直線走（高難度）", en: "Heel-Toe Walk Backwards", domain: "balance", sources: ["O", "F"], cite: "[3] Table 4; [4]; [5] pp. 54–55; [6] B13", equip: "長桌／雙椅間",
+        dose: () => "5→10 步×2 趟（" + "須先確認具代償跨步能力" + "）",
+        cues: "重心仍在前腳與後腳趾之間時順勢後移，兩腳留微小間隙防踩腳。",
+        errors: "前腳跟鉤住後腳尖、轉身太急。",
+        reg: "改為後腳貼前腳旁（半直線）或兩椅間練習。", prog: "單手→指尖→不扶（最多 2 組×10 步）。", seated: "坐椅前緣練習腳跟貼另一腳尖後收 3 步。",
+        safety: "屬最高難度平衡動作，僅限 L3–L4 且旁人備護。" },
+      { id: "B11", name: "單腳擺盪（紅鶴擺盪）", en: "One-Legged Flamingo Swing", domain: "balance", sources: ["F"], cite: "[5] App. 5, p. 61; [6] B7a", equip: "穩固椅",
+        dose: () => "每腳 3→6 次受控擺盪",
+        cues: "側身單手扶椅，支撐腳微彎不鎖死，另一腿輕離地前後平穩擺動，軀幹維持不動。",
+        errors: "擺動過快、軀幹隨腿前後亂晃、支撐膝鎖死。",
+        reg: "縮小擺幅或腳尖輕滑地面不離地。", prog: "3→6 次；指尖→不扶（每階穩練 ≥2 週）。", seated: "改做任兩項坐姿平衡替代動作。",
+        safety: "專屬於動態平衡進階刺激。" },
+      { id: "B12", name: "鐘面前／側／斜向弓步（代償跨步）", en: "Clock-Face Compensatory Lunges", domain: "balance", sources: ["F"], cite: "[5] App. 5, pp. 62–63; [6] B8", equip: "穩固椅",
+        dose: () => "前・側・斜前・斜後各 1→2 次/腿（全鐘面）",
+        cues: "模擬公車急煞或不平路面失衡反應；跨半步屈膝（不超 90°）再推回中央，雙腳均分重心。",
+        errors: "跨太深、前膝過度超越腳尖或推回時鎖死膝蓋。",
+        reg: "先縮小至小半步、雙手扶穩或坐姿點步。", prog: "加大步長與推回速度→雙重弓步→每階 ≥2 週減支撐。", seated: "坐椅前緣模擬鐘面方向小步點地收回。",
+        safety: "膝痛者縮小深度，不超 90 度。" },
+      { id: "B13", name: "向上伸展踮腳平衡", en: "Upward Reach Balance", domain: "balance", sources: ["F"], cite: "[5] App. 5, p. 64; [6] B3a", equip: "穩固椅",
+        dose: () => "左右手各 3→6 次上舉踮腳",
+        cues: "單手扶椅、另一手貼耳上舉，同步提起雙腳跟；重心穩於第一、二趾球，慢放腳跟再放手。",
+        errors: "腳踝外翻、腰椎前凸過度後仰。",
+        reg: "改坐姿上舉不踮腳。", prog: "指尖→不扶並改雙手同時上舉（6 次）。", seated: "坐椅前緣單手扶椅面、另一手上舉同步微提腳跟。",
+        safety: "模擬日常伸手拿高櫃物品動作。" },
+      { id: "B14", name: "邊拍氣球邊走路（雙重任務）", en: "Walking While Touching a Balloon", domain: "balance", sources: ["V"], cite: "[1] D / E-FIT 護照", equip: "氣球 1 顆",
+        dose: () => "直線 10 步×3 組（休 30 秒）",
+        cues: "邊走直線邊用雙手輕拍氣球維持不落地，同步訓練專注與平衡。",
+        errors: "空間雜物絆腳或低頭過度奔跑。",
+        reg: "改原地坐或站姿互拍氣球。", prog: "拉長步行距離或變換輕拋高度。", seated: "坐姿雙手交替輕拍氣球。",
+        safety: "務必於寬敞平坦無障礙空間執行。" },
+
+      // --- 地板起身、核心護脊護髖與骨盆底 ---
+      { id: "F1", name: "安全下地板與起身 5 步驟", en: "Safe Floor Get-Down & Get-Up", domain: "floor", sources: ["F"], cite: "[6] FaME HEP, pp. 43–45", equip: "穩固扶手椅＋軟墊（可疊枕頭）", isFloor: true,
+        dose: () => "練習 1–2 趟（緩慢受控，起身後坐休數分鐘）",
+        cues: "面向扶手椅：①扶椅面 ②逐腳慢跪 ③逐手滑下 ④臀坐側地 ⑤側躺。起身依序反向，站起後坐回防暈眩。",
+        errors: "急促趴下或起身立即轉身行走導致姿勢性低血壓。",
+        reg: "椅前先疊數個穩固枕頭墊高高度，熟悉後逐個撤除。", prog: "獨立完成全程免枕頭輔助。", seated: "⚠️ 有地板禁忌者自動鎖定並改練 F4 替代。",
+        safety: "有心臟病、骨鬆或嚴重背／腿關節炎者未經評估禁自行練習！" },
+      { id: "F2", name: "四足跪姿核心與手腕承重（鳥狗式）", en: "All-Fours Core & Bird-Dog (SB1,3–6)", domain: "floor", sources: ["F"], cite: "[6] FaME HEP, SB1, SB3–SB6", equip: "運動軟墊", isFloor: true,
+        dose: () => "維持 5–10 秒，每側 5–8 次",
+        cues: "膝於髖下、腕於肩下，微縮腹（SB1）→單臂前滑／抬（SB3–4）→單腿後滑（SB5）→對側手腳同步（SB6）。",
+        errors: "塌腰拱背、憋氣或重心歪斜。",
+        reg: "僅練跪姿縮腹（SB1），或改練仰躺縮腹（F4 / SB2）。", prog: "逐步進階至對側手腳同時平抬（SB6）。", seated: "坐姿微收小腹維持 5–10 秒。",
+        safety: "強化核心與腕骨承重；手腕疼痛者改墊拳或轉 F4。" },
+      { id: "F3", name: "俯臥背伸展與側躺髖外展", en: "Prone Back Ext & Side-Lying Hip (SB9–14)", domain: "floor", sources: ["F"], cite: "[6] FaME HEP, SB9–SB14", equip: "運動軟墊＋枕頭", isFloor: true,
+        dose: () => "每式 5–8 下（維持 3–5 秒）",
+        cues: "俯臥輪流微抬單臂／單腿或雙手墊額微抬胸（強化脊椎骨與姿勢）；側躺屈膝／伸直側抬腿（強化髖骨）。",
+        errors: "猛甩頭頸、過度反折下背。",
+        reg: "腹部或胸部墊薄枕減幅，側躺改屈膝版（SB13）。", prog: "雙手放身側微抬胸（SB12）、伸直上腿側抬（SB14）。", seated: "改練坐姿彈力帶上背強化（U4）＋髖外展（L4）。",
+        safety: "具地板禁忌者自動置換為 F4。" },
+      { id: "F4", name: "仰躺縮腹＋站姿推牆（地板禁忌安全替代）", en: "Supine Tummy Pull & Wall Press (SB2, SB8)", domain: "floor", sources: ["F"], cite: "[6] FaME HEP, SB2, SB8", equip: "床面／牆面",
+        dose: () => "縮腹 5–10 秒×5–10 次；推牆 8–10 下×1–2 組",
+        cues: "仰躺屈膝微收下腹貼向床面（不憋氣）；站姿雙手推牆屈肘慢靠再推回，肩胛穩定。",
+        errors: "推牆時塌腰、聳肩或離牆過遠。",
+        reg: "站近牆面減輕負荷。", prog: "逐步往後退半步增加推牆角度。", seated: "縮腹可於坐椅執行，推牆亦改雙手推穩固桌面。",
+        safety: "專供骨鬆、心臟病或關節炎無法跪趴地面者安全強化核心與上肢。" },
+      { id: "F5", name: "骨盆底肌訓練（慢縮＋快縮）", en: "Pelvic Floor Exercises", domain: "floor", sources: ["F"], cite: "[6] FaME HEP, pp. 61–62", equip: "免器材（躺／坐／站）",
+        dose: () => "每日 ≥1 組：慢縮最長 10s（休 4s）×10 次 ＋ 快縮 1s×10 次",
+        cues: "如忍住排氣／排尿般輕柔上提，不夾緊大腿或憋氣；於咳嗽、起身、提物前預先收縮。",
+        errors: "用力憋氣或夾緊臀肌。",
+        reg: "先由躺姿開始，熟悉後改坐姿、站姿。", prog: "納入日常站姿功能動作前啟動。", seated: "原本即適合坐姿或躺姿練習。",
+        safety: "改善漏尿困擾與核心穩定度。" },
+
+      // --- 心肺步行與收操柔軟度 ---
+      { id: "C1", name: "個人化步行／快走（或慢跑）計畫", en: "Walking / Jogging Plan", domain: "cardio_stretch", sources: ["V", "O", "F"], cite: "[1] A–E-FIT; [3] p. 14; [4] Guide; [6] pp. 69–71", equip: "防滑平底鞋＋慣用輔具",
+        dose: (s) => {
+          if (s.tier === "A") return "僅在肌力提升後啟動：輔助走 5–10 秒×5 組 → 1–2 分鐘";
+          if (s.tugDelay) return "⚠️ TUG ≥12 秒：建議先練 4 週肌力平衡再啟動步行，或由室內 5–10 分起步";
+          if (s.tier === "B") return s.week >= 7 ? "8 分鐘×3 組（休 1 分，可交談微費力）" : "2–5 分鐘×5 組（休 1 分＋慢走 2 分緩和）";
+          if (s.tier === "C") return s.week >= 7 ? "15 分鐘×3 組（休 1 分）" : "10 分鐘×3 組（休 1 分＋慢走 2 分緩和）";
+          if (s.tier === "D") return s.week >= 7 ? "連續快走 30–45 分鐘" : "20 分鐘×2 組（休 1 分）";
+          return s.week >= 7 ? "連續 60 分鐘（每 10 分最後 3 分微加速）" : "15 分鐘×3 組（最後 5 分加快；太輕鬆改慢跑）";
+        },
+        cues: "前後各 2 分鐘原地踏步暖身收操；腳跟先著地再腳尖推蹬，目視前方不低頭。",
+        errors: "邊走邊聊天提重物（多重任務風險）、極端天氣外出。",
+        reg: "拆成多次 5–10 分鐘「活動點心」於室內安全走廊完成。", prog: "第 7 週依分級加倍時長，長期目標朝每週 150 分鐘邁進。", seated: "肌力極弱者先以坐姿踏步替代。",
+        safety: "戶外隨身攜帶手機、水與證件，穿防滑鞋戴處方眼鏡。" },
+      { id: "C2", name: "向上與椅上胸背手臂伸展", en: "Upward & Chair Arm/Chest Stretch", domain: "cardio_stretch", sources: ["V", "F"], cite: "[1] A–E-FIT; [6] pp. 64, 67", equip: "穩固椅",
+        dose: () => "維持 10–12 秒、放鬆 5 秒，3 次×3 組（或胸肌維持 10–20s）",
+        cues: "坐椅前緣雙手後抓椅背挺胸，及雙手互扣向上伸展；拉至微緊繃不痛，規律呼吸。",
+        errors: "猛拉彈震、閉氣或聳肩。",
+        reg: "縮小舉手高度至舒適角度。", prog: "逐步延長靜態停留至 15–20 秒。", seated: "原本即為坐姿執行。",
+        safety: "伸展永遠安排在肌力與心肺訓練之後。" },
+      { id: "C3", name: "坐姿腿後肌與小腿伸展", en: "Seated Leg / Hamstring & Calf Stretch", domain: "cardio_stretch", sources: ["V", "F"], cite: "[1] C/D/E-FIT; [6] pp. 63, 65", equip: "穩固椅",
+        dose: () => "兩腿交替 6 次×3 組（各維持 10–12 秒，休 5 秒）",
+        cues: "坐椅前緣一腿伸直腳跟點地、腳尖微勾，背打直由髖微微前傾感受大腿後側微繃。",
+        errors: "圓背硬壓、膝蓋鎖死或拉到發痛。",
+        reg: "減少前傾幅度。", prog: "逐步延長維持至 15–20 秒。", seated: "原本即為坐姿執行。",
+        safety: "協助維持步態步幅與預防小腿緊繃。" }
+    ];
+
+    const DOMAIN_META = [
+      { id: "warmup", title: "① 暖身與關節活動度（Warm-up & Mobility）" },
+      { id: "lower", title: "② 下肢肌力訓練（Lower-Limb Strength）" },
+      { id: "upper", title: "③ 上肢握力與防駝上背（Upper-Limb & Posture）" },
+      { id: "balance", title: "④ 動態平衡與雙重任務（Dynamic Balance）" },
+      { id: "floor", title: "⑤ 地板起身、核心護脊護髖與骨盆底（Floor & Core）" },
+      { id: "cardio_stretch", title: "⑥ 步行計畫與收操伸展（Walking & Stretching）" }
+    ];
+
+    /* 狀態 */
+    let state = {
+      absLocked: false,
+      relWarning: false,
+      floorContra: false,
+      goal: "",
+      computedTier: "",
+      tier: "",
+      bal: 2,
+      str: 2,
+      fallRisk: false,
+      tugDelay: false,
+      week: 1,
+      sup: "2H",
+      seated: false,
+      selectedIds: new Set(),
+      manualTouched: false
+    };
+
+    function initChecklists() {
+      const render = (id, list, cls) => {
+        const host = document.getElementById(id);
+        host.innerHTML = list.map((txt, idx) =>
+          '<label class="chk-card" for="' + cls + '-' + idx + '">' +
+            '<input id="' + cls + '-' + idx + '" class="' + cls + '-chk" type="checkbox" onchange="onSafetyChange(this, \'' + cls + '\')" />' +
+            '<span>' + txt + '</span>' +
+          '</label>'
+        ).join("");
+      };
+      render("absContraGrid", ABS_CONTRA, "abs");
+      render("relContraGrid", REL_CONTRA, "rel");
+      render("floorContraGrid", FLOOR_CONTRA, "floor");
+
+      const refList = document.getElementById("referencesList");
+      refList.innerHTML = REFERENCES.map((r) => "<li>" + r + "</li>").join("");
+
+      const goalGrid = document.getElementById("goalPickerGrid");
+      goalGrid.innerHTML = GOALS.map((g) =>
+        '<button type="button" class="goal-pick-card" data-goal="' + g.id + '" onclick="selectGoal(\'' + g.id + '\')">' +
+          '<div class="goal-pick-title">' + g.title + '</div>' +
+          '<div class="goal-pick-fit">' + g.fit + '</div>' +
+          '<div class="goal-pick-desc">' + g.desc + '</div>' +
+          '<div class="goal-pick-meta">' + g.meta + '</div>' +
+          '<span class="source-cite">' + g.cite + '</span>' +
+        '</button>'
+      ).join("");
+    }
+
+    function onSafetyChange(chk, cls) {
+      const card = chk.closest(".chk-card");
+      if (card) {
+        if (cls === "abs") card.classList.toggle("checked-danger", chk.checked);
+        else card.classList.toggle("checked-warn", chk.checked);
+      }
+      recomputeAll(true);
+    }
+
+    function selectGoal(goalId) {
+      state.goal = goalId;
+      state.manualTouched = false;
+      document.querySelectorAll(".goal-pick-card").forEach((c) => {
+        c.classList.toggle("selected", c.dataset.goal === goalId);
+      });
+      recomputeAll(true);
+    }
+
+    function toggleSourceCitations() {
+      const on = document.getElementById("toggleSources").checked;
+      document.body.classList.toggle("show-sources", on);
+    }
+
+    /* 3 層彈性評估：SPPB 分數換算 */
+    function scoreWalk4m(sec) {
+      if (sec < 4.82) return 4;
+      if (sec <= 6.20) return 3;
+      if (sec <= 8.70) return 2;
+      return 1;
+    }
+    function scoreChair5x(sec) {
+      if (sec < 11.19) return 4;
+      if (sec <= 13.69) return 3;
+      if (sec <= 16.69) return 2;
+      if (sec <= 59) return 1;
+      return 0;
+    }
+    function tierFromSppb(pts) {
+      if (pts <= 3) return "A";
+      if (pts <= 6) return "B";
+      if (pts <= 9) return "C";
+      return "D";
+    }
+    function tierFrom6m(sec) {
+      if (sec > 12) return "A";
+      if (sec >= 7.5) return "B";
+      if (sec >= 6.0) return "C";
+      return "D";
+    }
+
+    /* 依訓練目的 × 身體能力自動精選動作（每次約 30–45 分鐘） */
+    function buildRecommendedSet(s) {
+      const set = new Set();
+      // 固定暖身（精簡）
+      set.add("W1"); set.add("W2"); set.add("W3"); set.add("W4");
+
+      if (s.goal === "frailty") {
+        if (s.tier === "A") {
+          ["U1", "U2", "L1", "L7", "B6", "C1", "C2"].forEach((x) => set.add(x));
+        } else if (s.tier === "B") {
+          ["U1", "U2", "L8", "B7", "C1", "C2"].forEach((x) => set.add(x));
+        } else if (s.tier === "C") {
+          ["U3", "U2", "L7", "B8", "B5", "C1", "C2", "C3"].forEach((x) => set.add(x));
+        } else if (s.tier === "D") {
+          ["U3", "U2", "L7", "B9", "B14", "B5", "C1", "C2", "C3"].forEach((x) => set.add(x));
+        } else {
+          ["U8", "L9", "L10", "B9", "B14", "B2", "C1", "C2", "C3"].forEach((x) => set.add(x));
+        }
+      } else if (s.goal === "fall") {
+        ["L1", "L3", "L4", "L5", "L6", "L7", "L8", "C1", "C3"].forEach((x) => set.add(x));
+        if (s.bal <= 1) {
+          ["B1"].forEach((x) => set.add(x));
+        } else if (s.bal === 2) {
+          ["B1", "B2", "B3", "B4", "B5"].forEach((x) => set.add(x));
+        } else if (s.bal === 3) {
+          ["B2", "B3", "B5", "B6", "B7"].forEach((x) => set.add(x));
+        } else {
+          ["B2", "B3", "B4", "B6", "B7", "B9", "B10"].forEach((x) => set.add(x));
+        }
+      } else if (s.goal === "bone") {
+        ["U4", "U5", "U6", "U7", "L4", "L5", "L7", "B12", "B13", "F5", "C2", "C3"].forEach((x) => set.add(x));
+        if (s.bal >= 2) set.add("B11");
+        if (s.bal >= 3) set.add("B8");
+        if (s.floorContra) {
+          set.add("F4");
+        } else {
+          ["F1", "F2", "F3"].forEach((x) => set.add(x));
+        }
+      } else if (s.goal === "fit") {
+        ["L9", "L10", "U8", "U4", "B9", "B10", "B11", "B12", "B14", "B2", "F5", "C1", "C2", "C3"].forEach((x) => set.add(x));
+        if (!s.floorContra) { set.add("F2"); set.add("F3"); }
+        else set.add("F4");
+      } else {
+        // comprehensive（預設推薦融合：約 8–10 核心主動作，不堆疊）
+        set.add("L1"); set.add("L7"); set.add("U4"); set.add("C1"); set.add("C2"); set.add("C3");
+        if (s.tier === "A") {
+          set.add("U1"); set.add("U2"); set.add("B6");
+        } else if (s.tier === "B") {
+          set.add("L5"); set.add("L6"); set.add("U2"); set.add("B1"); set.add("B3");
+        } else if (s.tier === "C") {
+          set.add("L4"); set.add("L5"); set.add("U2"); set.add("B2"); set.add("B5"); set.add("B12");
+        } else if (s.tier === "D") {
+          set.add("L4"); set.add("L5"); set.add("B2"); set.add("B9"); set.add("B12"); set.add("B14"); set.add("F5");
+        } else {
+          set.add("L9"); set.add("U8"); set.add("B9"); set.add("B12"); set.add("B14"); set.add("F5");
+        }
+        if (s.floorContra) set.add("F4");
+      }
+      return set;
+    }
+
+    function defaultSupportForBal(bal, tier) {
+      if (tier === "A" || bal <= 1) return "2H";
+      if (tier === "B" || bal === 2) return "1H";
+      if (tier === "C" || bal === 3) return "1F";
+      return "NS";
+    }
+
+    function recomputeAll(autoRebuild) {
+      const absHits = Array.from(document.querySelectorAll(".abs-chk:checked")).length;
+      const relHits = Array.from(document.querySelectorAll(".rel-chk:checked")).length;
+      const floorHits = Array.from(document.querySelectorAll(".floor-chk:checked")).length;
+      state.absLocked = absHits > 0;
+      state.relWarning = relHits > 0;
+      state.floorContra = floorHits > 0;
+
+      const absAlert = document.getElementById("absContraAlert");
+      absAlert.style.display = state.absLocked ? "block" : "none";
+      absAlert.innerHTML = state.absLocked
+        ? "<strong>⛔ 已觸發 " + absHits + " 項絕對禁忌症：系統已鎖定課表開立！</strong>請暫停運動評估並轉介醫師完整診治，待急性問題解除後再重新評估。"
+        : "";
+
+      const relAlert = document.getElementById("relContraAlert");
+      relAlert.style.display = state.relWarning ? "block" : "none";
+      relAlert.innerHTML = state.relWarning
+        ? "<strong>⚠️ 勾選 " + relHits + " 項紅旗／相對禁忌：</strong>須先經醫師或物理治療師面診評估核可並個別調整強度，方可啟動運動。"
+        : "";
+
+      const floorAlert = document.getElementById("floorContraAlert");
+      floorAlert.style.display = state.floorContra ? "block" : "none";
+      floorAlert.innerHTML = state.floorContra
+        ? "<strong>🧱 已啟動地板保護模式：</strong>因勾選地板起身禁忌，系統已自動鎖定「安全下地板 5 步驟」與俯臥／跪姿動作，並置換為安全的「仰躺縮腹＋站姿推牆（F4）」。"
+        : "";
+
+      // 讀取 3 層彈性評估欄位
+      const clinTier = document.getElementById("clinicalTierInput").value;
+      const walk6m = parseFloat(document.getElementById("walk6mInput").value);
+      const fallHist = document.getElementById("fallHistSelect").value;
+      const cog = document.getElementById("cogSelect").value;
+
+      const sppbBalRaw = document.getElementById("sppbBalSelect").value;
+      const sppbWalk4m = parseFloat(document.getElementById("sppbWalk4mInput").value);
+      const chair5x = parseFloat(document.getElementById("chair5xInput").value);
+      const sppbDirectRaw = document.getElementById("sppbDirectInput").value;
+
+      const ageBand = document.getElementById("ageBandSelect").value;
+      const sex = document.getElementById("sexSelect").value;
+      const chair30sRaw = document.getElementById("chair30sInput").value;
+      const bal4Raw = document.getElementById("balance4StageSelect").value;
+      const tug = parseFloat(document.getElementById("tugInput").value);
+      const chair5xHands = document.getElementById("chair5xHandsSelect").value;
+
+      // 交叉保守判讀
+      const tierCandidates = [];
+      const notes = [];
+      let fallRisk = false;
+      let tugDelay = false;
+
+      if (clinTier) {
+        tierCandidates.push(clinTier);
+        notes.push("臨床快速分級：" + clinTier + " 級");
+      }
+      if (!isNaN(walk6m) && walk6m > 0) {
+        const wt = tierFrom6m(walk6m);
+        tierCandidates.push(wt);
+        notes.push("6m 步速 " + walk6m + "s → " + wt + " 級（" + (6 / walk6m).toFixed(2) + " m/s）");
+        if (walk6m > 7.5) fallRisk = true;
+      }
+
+      // SPPB
+      let sppbTotal = null;
+      if (sppbDirectRaw !== "") {
+        sppbTotal = parseInt(sppbDirectRaw, 10);
+      } else if (sppbBalRaw !== "" && !isNaN(sppbWalk4m) && !isNaN(chair5x)) {
+        sppbTotal = parseInt(sppbBalRaw, 10) + scoreWalk4m(sppbWalk4m) + scoreChair5x(chair5x);
+      }
+      if (sppbTotal !== null && !isNaN(sppbTotal)) {
+        const st = tierFromSppb(sppbTotal);
+        tierCandidates.push(st);
+        notes.push("SPPB 總分 " + sppbTotal + " → " + st + " 級");
+      }
+
+      // 30 秒坐站常模
+      let strLevel = null;
+      if (chair30sRaw !== "") {
+        const c30 = parseInt(chair30sRaw, 10);
+        if (ageBand && sex && CHAIR30_CUTOFF[sex] && CHAIR30_CUTOFF[sex][ageBand] !== undefined) {
+          const cut = CHAIR30_CUTOFF[sex][ageBand];
+          if (c30 < cut) {
+            fallRisk = true;
+            strLevel = c30 <= Math.max(4, cut - 5) ? 1 : 2;
+            notes.push("30s 坐站 " + c30 + " 次（低於常模 <" + cut + "，高跌倒風險）");
+          } else {
+            strLevel = c30 >= cut + 4 ? 4 : 3;
+            notes.push("30s 坐站 " + c30 + " 次（達常模 ≥" + cut + "）");
+          }
+        } else {
+          strLevel = c30 <= 6 ? 1 : (c30 <= 10 ? 2 : (c30 <= 14 ? 3 : 4));
+          notes.push("30s 坐站 " + c30 + " 次（補填年齡與性別可比對常模）");
+        }
+      }
+
+      // FaME 5x 坐站
+      if (chair5xHands === "1") {
+        strLevel = Math.min(strLevel || 4, 1);
+        notes.push("5x 坐站需扶手/逾 2 分 → 肌力 L1");
+      } else if (!isNaN(chair5x) && chair5x > 0) {
+        const fl = chair5x > 120 ? 1 : (chair5x >= 60 ? 2 : (chair5x >= 30 ? 3 : 4));
+        strLevel = strLevel !== null ? Math.min(strLevel, fl) : fl;
+        notes.push("5x 坐站 " + chair5x + "s → FaME 肌力 L" + fl);
+      }
+
+      // 平衡等級
+      let balLevel = null;
+      if (bal4Raw !== "") {
+        balLevel = parseInt(bal4Raw, 10);
+        notes.push("四階段平衡 → L" + balLevel);
+        if (balLevel < 3) fallRisk = true;
+      } else if (sppbBalRaw !== "") {
+        const sb = parseInt(sppbBalRaw, 10);
+        balLevel = sb <= 1 ? 1 : (sb <= 2 ? 2 : 3);
+        notes.push("由 SPPB 平衡換算 → 平衡 L" + balLevel);
+        if (sb < 4) fallRisk = true;
+      }
+
+      // TUG & 跌倒史 & 認知
+      if (!isNaN(tug) && tug > 0) {
+        if (tug > 20) {
+          fallRisk = true; tugDelay = true;
+          notes.push("TUG " + tug + "s（>20s 高跌倒風險，觸發 B+/C+）");
+        } else if (tug >= 12) {
+          fallRisk = true; tugDelay = true;
+          notes.push("TUG " + tug + "s（≥12s OTAGO 高跌倒風險，步行建議延後 4 週）");
+        } else {
+          notes.push("TUG " + tug + "s（<12s 良好）");
+        }
+      }
+      if (fallHist === "2") { fallRisk = true; notes.push("近 1 年跌倒 ≥2 次或 1 次就醫（高跌倒風險）"); }
+      if (cog === "1") { fallRisk = true; notes.push("中度認知退化（高跌倒風險）"); }
+
+      // 保守合併分級
+      let computedTier = "";
+      if (tierCandidates.length > 0) {
+        const minRank = Math.min(...tierCandidates.map((t) => TIER_RANK[t]));
+        computedTier = RANK_TIER[minRank];
+      } else if (balLevel !== null || strLevel !== null) {
+        const minAxis = Math.min(balLevel || 4, strLevel || 4);
+        computedTier = RANK_TIER[minAxis];
+      }
+
+      const overrideTier = document.getElementById("overrideTierSelect").value;
+      const finalTier = overrideTier || computedTier || (state.goal === "fit" ? "E" : (state.goal ? "C" : ""));
+
+      state.computedTier = computedTier;
+      state.tier = finalTier;
+      state.fallRisk = fallRisk;
+      state.tugDelay = tugDelay;
+      state.bal = balLevel || (finalTier === "A" ? 1 : (finalTier === "B" ? 2 : (finalTier === "C" ? 3 : 4)));
+      state.str = strLevel || (finalTier === "A" ? 1 : (finalTier === "B" ? 2 : (finalTier === "C" ? 3 : 4)));
+
+      const wkSel = document.getElementById("weekPhaseSelect").value;
+      state.week = wkSel ? parseInt(wkSel, 10) : 1;
+      const supSel = document.getElementById("supportLevelSelect").value;
+      state.sup = supSel || defaultSupportForBal(state.bal, finalTier || "C");
+      state.seated = document.getElementById("seatedModeChk").checked;
+
+      // 自動重組動作
+      if (!state.absLocked && finalTier && state.goal && (autoRebuild || !state.manualTouched)) {
+        state.selectedIds = buildRecommendedSet(state);
+      } else if (state.floorContra) {
+        state.selectedIds.delete("F1");
+        state.selectedIds.delete("F2");
+        state.selectedIds.delete("F3");
+        if (state.goal === "bone" || state.goal === "fit" || state.goal === "comprehensive") {
+          state.selectedIds.add("F4");
+        }
+      }
+
+      renderEvalBanner(notes);
+      renderSchedule();
+      renderExercises();
+      syncShareLink();
+      syncPrintSheets();
+    }
+
+    function renderEvalBanner(notes) {
+      const banner = document.getElementById("evalResultBanner");
+      const badges = document.getElementById("evalBadges");
+      const txt = document.getElementById("evalSummaryText");
+
+      if (state.absLocked) {
+        banner.classList.add("is-locked");
+        badges.innerHTML = '<span class="res-pill risk">⛔ 絕對禁忌：已鎖定課表</span>';
+        txt.textContent = "偵測到絕對禁忌症，基於受訓者安全，請先轉介醫師完整診治，不可直接交付運動處方。";
+        return;
+      }
+      banner.classList.remove("is-locked");
+
+      if (!state.tier) {
+        badges.innerHTML = "";
+        txt.textContent = "尚未輸入評估指標。請填寫第 1 層或第 2 層任一項目，或直接至第 ③ 章選擇訓練目的以檢視建議課表。";
+        return;
+      }
+
+      const displayTier = (state.fallRisk && (state.tier === "B" || state.tier === "C")) ? state.tier + "+" : state.tier;
+      const pillList = [];
+      pillList.push('<span class="res-pill">功能分級：' + displayTier + (displayTier === "E" ? "-FIT" : " 級") + '</span>');
+      pillList.push('<span class="res-pill teal">平衡 L' + state.bal + '｜肌力 L' + state.str + '</span>');
+      if (state.fallRisk) pillList.push('<span class="res-pill risk">⚠️ 合併高跌倒風險</span>');
+      else pillList.push('<span class="res-pill ok">低／一般跌倒風險</span>');
+      if (state.tugDelay) pillList.push('<span class="res-pill warn">步行建議延後 4 週</span>');
+      if (state.relWarning) pillList.push('<span class="res-pill warn">須先經醫師核可</span>');
+      badges.innerHTML = pillList.join("");
+
+      const extra = (state.fallRisk && (state.tier === "B" || state.tier === "C"))
+        ? "｜因合併跌倒風險，週排程自動強化為「<strong>4 天輪狀圖＋1 天步行</strong>」並建議勾選第 ④ 章跨領域防跌處方。"
+        : "";
+      txt.innerHTML = (notes.length ? "依據：" + notes.join("；") + "。" : "目前使用目的預設起點（可補填評估指標進行個人化校準）。") + extra;
+    }
+
+    function renderSchedule() {
+      const grid = document.getElementById("weekGrid");
+      const note = document.getElementById("scheduleNote");
+      if (state.absLocked || !state.tier || !state.goal) {
+        note.textContent = "";
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:8px;font-size:0.86rem;">完成安全篩檢、評估分級與目的選擇後顯示每週排程。</div>';
+        return;
+      }
+
+      const isPlus = state.fallRisk && (state.tier === "B" || state.tier === "C");
+      let days;
+      if (state.goal === "fall") {
+        note.textContent = "（OTAGO：肌力隔日休 3 天＋平衡 ≥3 天＋步行 ≥2 天）";
+        days = [
+          { d: "週一", c: "is-wheel", t: "暖身＋下肢肌力＋平衡（30分）" },
+          { d: "週二", c: "is-walk", t: state.tugDelay ? "輕鬆平衡練習（延後步行）" : "步行 30 分（或 3×10分）" },
+          { d: "週三", c: "is-wheel", t: "暖身＋下肢肌力＋平衡（30分）" },
+          { d: "週四", c: "is-walk", t: state.tugDelay ? "輕鬆平衡練習（延後步行）" : "步行 30 分（或 3×10分）" },
+          { d: "週五", c: "is-wheel", t: "暖身＋下肢肌力＋平衡（30分）" },
+          { d: "週六", c: "is-rest", t: "彈性步行或休息" },
+          { d: "週日", c: "is-rest", t: "休息日" }
+        ];
+      } else if (state.tier === "A") {
+        note.textContent = "（VIVIFRAIL A 級：每週 5 天輪狀圖；步行待肌力提升後啟動）";
+        days = ["週一","週二","週三","週四","週五"].map((d) => ({ d, c: "is-wheel", t: "全輪狀圖訓練（30–45分）" }))
+          .concat([{ d: "週六", c: "is-rest", t: "休息日" }, { d: "週日", c: "is-rest", t: "休息日" }]);
+      } else if (isPlus) {
+        note.textContent = "（VIVIFRAIL " + state.tier + "+ 高跌倒風險：強化為每週 4 天輪狀圖＋1 天步行）";
+        days = [
+          { d: "週一", c: "is-wheel", t: "肌力＋平衡＋伸展" },
+          { d: "週二", c: "is-wheel", t: "肌力＋平衡＋伸展" },
+          { d: "週三", c: "is-walk", t: "步行計畫（緩和 2 分）" },
+          { d: "週四", c: "is-wheel", t: "肌力＋平衡＋伸展" },
+          { d: "週五", c: "is-wheel", t: "肌力＋平衡＋伸展" },
+          { d: "週六", c: "is-rest", t: "休息日" },
+          { d: "週日", c: "is-rest", t: "休息日" }
+        ];
+      } else {
+        note.textContent = "（標準每週 5 天：3 天阻力平衡＋2 天步行／有氧）";
+        days = [
+          { d: "週一", c: "is-wheel", t: "肌力＋平衡＋伸展" },
+          { d: "週二", c: "is-walk", t: "步行／有氧計畫" },
+          { d: "週三", c: "is-wheel", t: "肌力＋平衡＋伸展" },
+          { d: "週四", c: "is-walk", t: "步行／有氧計畫" },
+          { d: "週五", c: "is-wheel", t: "肌力＋平衡＋伸展" },
+          { d: "週六", c: "is-rest", t: "彈性輕鬆活動" },
+          { d: "週日", c: "is-rest", t: "休息日" }
+        ];
+      }
+      grid.innerHTML = days.map((x) =>
+        '<div class="day-cell ' + x.c + '"><strong>' + x.d + '</strong><span>' + x.t + '</span></div>'
+      ).join("");
+    }
+
+    function srcTagHtml(srcs) {
+      return srcs.map((c) => {
+        if (c === "V") return '<span class="src-tag v">VIVIFRAIL</span>';
+        if (c === "O") return '<span class="src-tag o">OTAGO</span>';
+        return '<span class="src-tag f">FaME</span>';
+      }).join("");
+    }
+
+    function renderExercises() {
+      const host = document.getElementById("exerciseListHost");
+      const countTag = document.getElementById("selectedExCount");
+
+      if (state.absLocked) {
+        countTag.textContent = "已鎖定";
+        host.innerHTML = '<div class="callout-danger">因勾選絕對禁忌症，動作處方已鎖定。請先完成醫療評估。</div>';
+        return;
+      }
+
+      const activeCount = state.selectedIds.size;
+      countTag.textContent = "已選 " + activeCount + " 項";
+
+      let html = "";
+      DOMAIN_META.forEach((dm) => {
+        const list = EXERCISES.filter((e) => e.domain === dm.id);
+        html += '<div class="domain-group-title">' + dm.title + '</div>';
+        list.forEach((ex) => {
+          const lockedFloor = Boolean(ex.isFloor && state.floorContra);
+          const checked = !lockedFloor && state.selectedIds.has(ex.id);
+          const doseText = state.seated ? ("【坐姿替代】" + ex.seated) : ex.dose(state);
+          html +=
+            '<div class="ex-card ' + (checked ? "is-selected" : "") + (lockedFloor ? " is-locked-floor" : "") + '">' +
+              '<div class="ex-head">' +
+                '<input type="checkbox" id="exchk-' + ex.id + '" ' + (checked ? "checked " : "") + (lockedFloor ? "disabled " : "") + 'onchange="toggleEx(\'' + ex.id + '\', this.checked)" />' +
+                '<div class="ex-head-info">' +
+                  '<div class="ex-name">' + ex.id + '. ' + ex.name + '<span class="ex-en">' + ex.en + '</span></div>' +
+                  '<div class="ex-tags">' + srcTagHtml(ex.sources) +
+                    '<span class="src-tag">器材：' + ex.equip + '</span>' +
+                    (lockedFloor ? '<span class="src-tag" style="background:#FEE2E2;color:#991B1B;">⛔ 已依地板篩檢鎖定</span>' : '') +
+                  '</div>' +
+                  '<div class="ex-dose">' + doseText + '</div>' +
+                  '<span class="source-cite">' + ex.cite + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<details class="ex-details">' +
+                '<summary>展開指導口令、常見錯誤修正與退進階</summary>' +
+                '<div class="ex-detail-grid">' +
+                  '<div class="ex-subbox"><strong>🗣️ 教學口令</strong>' + ex.cues + '</div>' +
+                  '<div class="ex-subbox warn"><strong>⚠️ 常見錯誤與修正</strong>' + ex.errors + '</div>' +
+                  '<div class="ex-subbox"><strong>🔽 退階選項</strong>' + ex.reg + '</div>' +
+                  '<div class="ex-subbox"><strong>🔼 進階選項</strong>' + ex.prog + '</div>' +
+                  '<div class="ex-subbox"><strong>🪑 坐姿替代版</strong>' + ex.seated + '</div>' +
+                  '<div class="ex-subbox"><strong>🛡️ 安全提醒</strong>' + ex.safety + '</div>' +
+                '</div>' +
+              '</details>' +
+            '</div>';
+        });
+      });
+      host.innerHTML = html;
+    }
+
+    function toggleEx(id, on) {
+      state.manualTouched = true;
+      if (on) state.selectedIds.add(id);
+      else state.selectedIds.delete(id);
+      document.getElementById("selectedExCount").textContent = "已選 " + state.selectedIds.size + " 項";
+      const card = document.getElementById("exchk-" + id).closest(".ex-card");
+      if (card) card.classList.toggle("is-selected", on);
+      syncShareLink();
+      syncPrintSheets();
+    }
+
+    function buildTraineeUrl() {
+      const params = new URLSearchParams();
+      if (state.goal) params.set("goal", state.goal);
+      if (state.tier) params.set("tier", state.tier);
+      params.set("bal", String(state.bal));
+      params.set("str", String(state.str));
+      params.set("fall", state.fallRisk ? "1" : "0");
+      params.set("floor", state.floorContra ? "1" : "0");
+      params.set("week", String(state.week));
+      params.set("sup", state.sup);
+      params.set("seated", state.seated ? "1" : "0");
+      if (state.tugDelay) params.set("delay", "1");
+      if (state.selectedIds.size > 0) {
+        params.set("ex", Array.from(state.selectedIds).join(","));
+      }
+      return "senior-exercise-trainee.html?" + params.toString();
+    }
+
+    function syncShareLink() {
+      const url = buildTraineeUrl();
+      document.getElementById("openTraineeBtn").href = url;
+      document.getElementById("sideTraineeLink").href = url;
+    }
+
+    function copyTraineeLink() {
+      const absUrl = new URL(buildTraineeUrl(), window.location.href).href;
+      const fb = document.getElementById("copyFeedback");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(absUrl).then(() => {
+          fb.textContent = "✓ 已複製專屬課表連結，可直接貼給受訓者或家屬！";
+          setTimeout(() => { fb.textContent = ""; }, 3500);
+        }).catch(() => {
+          fb.textContent = "連結：" + absUrl;
+        });
+      } else {
+        fb.textContent = "連結：" + absUrl;
+      }
+    }
+
+    function syncPriorities() {
+      let count = 0;
+      document.querySelectorAll(".p-goal-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("goal-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) count++;
+      });
+      document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "已勾選 " + count + " 項優先執行項目（黑粗框標示）"
+        : "請勾選欲優先執行之項目";
+    }
+
+    function syncPrintSheets() {
+      const displayTier = state.absLocked
+        ? "⛔ 絕對禁忌鎖定"
+        : (state.tier ? ((state.fallRisk && (state.tier === "B" || state.tier === "C")) ? state.tier + "+ 級" : state.tier + (state.tier === "E" ? "-FIT 級" : " 級")) : "尚未完成評估");
+      document.getElementById("psTierBox").textContent = displayTier;
+
+      const goalObj = GOALS.find((g) => g.id === state.goal);
+      document.getElementById("psGoalLabel").textContent = "訓練目的：" + (goalObj ? goalObj.title : "尚未選擇");
+
+      const sppbVal = document.getElementById("sppbDirectInput").value || "—";
+      const w6 = document.getElementById("walk6mInput").value || "—";
+      const c30 = document.getElementById("chair30sInput").value || "—";
+      const c5 = document.getElementById("chair5xInput").value || "—";
+      const tug = document.getElementById("tugInput").value || "—";
+      document.getElementById("psEvalLine").textContent =
+        "絕對禁忌：" + (state.absLocked ? "有（鎖定）" : "無") +
+        "｜紅旗：" + (state.relWarning ? "有（需核可）" : "無") +
+        "｜地板禁忌：" + (state.floorContra ? "有" : "無") +
+        "｜SPPB：" + sppbVal + "｜6m：" + w6 + "s｜30s坐站：" + c30 + "次｜5x坐站：" + c5 + "s｜平衡：L" + state.bal + "｜TUG：" + tug + "s";
+
+      document.getElementById("psPrescriptionMeta").innerHTML =
+        "<li><strong>週期階段：</strong>第 " + (state.week >= 7 ? "7–12" : "1–6") + " 週｜<strong>預設支撐：</strong>" + SUPPORT_LABEL[state.sup] +
+        "｜<strong>坐姿替代：</strong>" + (state.seated ? "是" : "否") + "｜<strong>跌倒風險：</strong>" + (state.fallRisk ? "高風險" : "一般") + "</li>" +
+        (state.tugDelay ? "<li><strong>步行提示：</strong>TUG ≥ 12 秒，建議先練 4 週肌力平衡再啟動步行。</li>" : "");
+
+      const chosen = EXERCISES.filter((e) => state.selectedIds.has(e.id));
+      document.getElementById("psExCount").textContent = "共 " + chosen.length + " 項動作";
+      const tbody = document.getElementById("psExTableBody");
+      if (state.absLocked) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:#B91C1C;font-weight:700;">已觸發絕對禁忌症，請先轉介醫師評估，暫緩所有運動。</td></tr>';
+      } else if (chosen.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#374151;">尚未選取動作（請於網頁選擇目的與動作）</td></tr>';
+      } else {
+        tbody.innerHTML = chosen.map((ex) => {
+          const srcs = ex.sources.map((c) => c === "V" ? "VIVIFRAIL" : (c === "O" ? "OTAGO" : "FaME")).join("/");
+          const dose = state.seated ? ("坐姿替代：" + ex.seated) : ex.dose(state);
+          return "<tr><td><strong>" + ex.id + ". " + ex.name + "</strong></td><td>" + srcs + "</td><td>" + dose + "</td><td>" + ex.safety + "</td></tr>";
+        }).join("");
+      }
+    }
+
+    function printFullManual() {
+      const host = document.getElementById("fullManualPrint");
+      const chosen = EXERCISES.filter((e) => state.selectedIds.has(e.id));
+      const goalObj = GOALS.find((g) => g.id === state.goal);
+      const showSrc = document.getElementById("toggleSources").checked;
+
+      let html =
+        '<div class="fm-cover">' +
+          '<h1>完整運動指導者教案（VIVIFRAIL × OTAGO × FaME）</h1>' +
+          '<div style="font-size:11pt;color:#374151;">' +
+            '訓練目的：<strong>' + (goalObj ? goalObj.title : "全動作參考") + '</strong>｜' +
+            '功能分級：<strong>' + (state.tier || "未分級") + (state.fallRisk && (state.tier === "B" || state.tier === "C") ? "+" : "") + '</strong>｜' +
+            '週期：第 ' + (state.week >= 7 ? "7–12" : "1–6") + ' 週｜預設支撐：' + SUPPORT_LABEL[state.sup] +
+            '｜共 ' + chosen.length + ' 項動作' +
+          '</div>' +
+        '</div>';
+
+      if (state.absLocked) {
+        html += '<div class="fm-ex-card" style="border-color:#B91C1C;background:#FEF2F2;"><h3 style="color:#B91C1C;">⛔ 已觸發絕對禁忌症，請轉介醫師完整評估後再進行訓練。</h3></div>';
+      } else {
+        const list = chosen.length > 0 ? chosen : EXERCISES;
+        list.forEach((ex) => {
+          html +=
+            '<div class="fm-ex-card">' +
+              '<h3>' + ex.id + '. ' + ex.name + ' <span style="font-size:10pt;color:#475569;font-weight:600;">(' + ex.en + ')</span></h3>' +
+              '<div class="fm-ex-meta">劑量：' + (state.seated ? ("坐姿替代—" + ex.seated) : ex.dose(state)) + '｜器材：' + ex.equip + '</div>' +
+              '<div class="fm-ex-body">' +
+                '<p><strong>教學口令：</strong>' + ex.cues + '</p>' +
+                '<p><strong>常見錯誤修正：</strong>' + ex.errors + '</p>' +
+                '<p><strong>退階：</strong>' + ex.reg + ' ｜ <strong>進階：</strong>' + ex.prog + '</p>' +
+                '<p><strong>坐姿替代：</strong>' + ex.seated + ' ｜ <strong>安全：</strong>' + ex.safety + '</p>' +
+              '</div>' +
+              (showSrc ? '<div class="fm-cite">文獻出處：' + ex.cite + '</div>' : '') +
+            '</div>';
+        });
+      }
+
+      if (showSrc) {
+        html += '<div class="fm-ex-card"><h3>參考文獻</h3><ol style="font-size:9.5pt;line-height:1.45;margin:4pt 0 0;padding-left:16pt;">' +
+          REFERENCES.map((r) => '<li>' + r + '</li>').join("") + '</ol></div>';
+      }
+
+      host.innerHTML = html;
+      document.body.classList.add("print-full-manual");
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => document.body.classList.remove("print-full-manual"), 1200);
+      }, 60);
+    }
+
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("print-full-manual");
+      clearPrintSheetZoom();
+    });
+
+    function resetAllAssessment() {
+      document.querySelectorAll("input[type='checkbox']").forEach((c) => {
+        if (c.id === "toggleSources") return;
+        c.checked = false;
+        const card = c.closest(".chk-card, .goal-card");
+        if (card) card.classList.remove("checked-danger", "checked-warn", "selected");
+      });
+      document.querySelectorAll("input[type='number']").forEach((i) => { i.value = ""; });
+      document.querySelectorAll("select").forEach((s) => { s.value = ""; });
+      state.goal = "";
+      state.selectedIds = new Set();
+      state.manualTouched = false;
+      document.querySelectorAll(".goal-pick-card").forEach((c) => c.classList.remove("selected"));
+      syncPriorities();
+      recomputeAll(false);
+    }
+
+    function fitPrintSheetToTwoPages() {
+      if (document.body.classList.contains("print-full-manual")) return;
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.5;visibility:hidden;";
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          el.style.zoom = String(Math.max(0.7, Math.floor((safePagePx / rawH) * 1000) / 1000));
+        }
+      });
+      if (prevStyle) sheet.setAttribute("style", prevStyle);
+      else sheet.removeAttribute("style");
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links).map((l) => document.getElementById(l.dataset.section)).filter(Boolean);
+      const setActive = (id) => links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+        sections.forEach((sec) => obs.observe(sec));
+      }
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    initChecklists();
+    initScrollSpy();
+    syncPriorities();
+    recomputeAll(false);
+  </script>
+</body>
+</html>

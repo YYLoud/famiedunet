@@ -6,3 +6,8 @@ desktop.ini
 *.bak
 .vscode/
 .idea/
+
+# Large reference PDF folders (excluded from GitHub Pages repo)
+FaME/
+OTAGO/
+VIVIFRAIL/
