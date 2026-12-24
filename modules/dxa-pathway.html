@@ -1,0 +1,3502 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DXA 體組成與骨密度臨床路徑 (Clinical Pathway)｜AWGS 2025 × ISCD 2023 × 2025 台灣骨鬆指引</title>
+  <style>
+    /* =========================================================
+       共用 Design Tokens（高齡友善高對比 + 骨關節紫羅蘭梅主色）
+       ========================================================= */
+    :root {
+      --primary: #6B21A8;
+      --primary-dark: #4C1D95;
+      --primary-soft: #F5F3FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --indigo: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(76, 29, 149, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    label:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    button, a, label, input, select {
+      touch-action: manipulation;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: auto;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.04rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(107, 33, 168, 0.24);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .btn-lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .btn-lifestyle:hover {
+      background: #176157;
+      border-color: #176157;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+      font-size: 0.82rem;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: #FCA5A5;
+      background: #FFFFFF;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 46px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.48rem;
+      line-height: 1.3;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.32);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .sub-heading {
+      margin: 16px 0 6px;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .lifestyle-focus .sub-heading {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .muted-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    /* =========================================================
+       表單與輸入群組
+       ========================================================= */
+    .form-panel {
+      background: #F9FAFB;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .form-panel-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .num-input,
+    .sel-input {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .num-input:focus,
+    .sel-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(107, 33, 168, 0.14);
+    }
+
+    .num-input.auto-calc {
+      border-color: var(--primary);
+      background: #FCFAFF;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .preview-box {
+      background: var(--primary-soft);
+      border: 1.5px solid #DDD6FE;
+      border-radius: 9px;
+      padding: 8px 11px;
+      text-align: center;
+    }
+
+    .preview-box.teal {
+      background: var(--lifestyle-soft);
+      border-color: #99F6E4;
+    }
+
+    .preview-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .preview-val {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 1px;
+    }
+
+    .preview-box.teal .preview-val {
+      color: var(--lifestyle);
+    }
+
+    .preview-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sex-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sex-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 6px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sex-pill input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sex-pill.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* 核取卡片 */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-height: 46px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.45;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .check-item.ckd-item {
+      border-color: #FCD34D;
+      background: #FFFBEB;
+    }
+
+    .check-item.ckd-item.checked {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+      color: #78350F;
+    }
+
+    .check-item-wrap {
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .check-item-wrap.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .check-item-wrap .check-item {
+      border: 0;
+      background: transparent;
+    }
+
+    .sub-check-wrap {
+      display: none;
+      padding: 0 11px 9px 40px;
+      font-size: 0.82rem;
+      color: var(--indigo);
+      font-weight: 700;
+    }
+
+    .sub-check-wrap.visible {
+      display: block;
+    }
+
+    .sub-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .sub-check-label input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--indigo);
+      cursor: pointer;
+    }
+
+    .hidden-el {
+      display: none !important;
+    }
+
+    /* =========================================================
+       徽章、量尺條、即時判讀卡與提示框
+       ========================================================= */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1.5px solid transparent;
+      line-height: 1.4;
+    }
+
+    .badge-ok {
+      background: var(--ok-soft);
+      color: #14532D;
+      border-color: #86EFAC;
+    }
+
+    .badge-warn {
+      background: var(--warn-soft);
+      color: #78350F;
+      border-color: #FCD34D;
+    }
+
+    .badge-danger {
+      background: var(--danger-soft);
+      color: #7F1D1D;
+      border-color: #FCA5A5;
+    }
+
+    .badge-purple {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #C4B5FD;
+    }
+
+    .badge-indigo {
+      background: var(--indigo-soft);
+      color: #312E81;
+      border-color: #A5B4FC;
+    }
+
+    .badge-slate {
+      background: #F1F5F9;
+      color: #334155;
+      border-color: #CBD5E1;
+    }
+
+    .eval-card {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-left: 5px solid var(--primary);
+      border-radius: 11px;
+      padding: 15px;
+    }
+
+    .eval-card.teal {
+      border-left-color: var(--lifestyle);
+    }
+
+    .eval-card.amber {
+      border-left-color: var(--warn);
+    }
+
+    .eval-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .eval-card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .eval-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .metric-tile {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 8px 9px;
+    }
+
+    .metric-k {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .metric-v {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    /* 純 CSS 漸層量尺條 */
+    .gauge-wrap {
+      margin: 12px 0 18px;
+    }
+
+    .gauge-bar {
+      position: relative;
+      height: 12px;
+      width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: #E2E8F0;
+      border: 1px solid #CBD5E1;
+    }
+
+    .gauge-seg {
+      height: 100%;
+    }
+
+    .seg-red { background: #E11D48; }
+    .seg-amber { background: #F59E0B; }
+    .seg-green { background: #10B981; }
+    .seg-sky { background: #38BDF8; }
+
+    .gauge-pointer-track {
+      position: relative;
+      height: 24px;
+      margin-top: 2px;
+    }
+
+    .gauge-pointer {
+      position: absolute;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .gauge-arrow {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 7px solid #111827;
+    }
+
+    .gauge-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #111827;
+      background: #FFFFFF;
+      padding: 0 5px;
+      border-radius: 4px;
+      border: 1px solid #CBD5E1;
+      line-height: 1.35;
+    }
+
+    .callout-info,
+    .callout-warn,
+    .callout-danger,
+    .callout-ok {
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.87rem;
+      line-height: 1.58;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      color: var(--text);
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      color: #451A03;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      color: #450A0A;
+    }
+
+    .callout-ok {
+      background: var(--ok-soft);
+      border-left: 4px solid var(--ok);
+      color: #052E16;
+    }
+
+    /* 表格與折疊準則速查 */
+    .table-scroll-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      border-radius: 10px;
+      margin: 8px 0 4px;
+    }
+
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      background: #FFFFFF;
+    }
+
+    .cmp-table th,
+    .cmp-table td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cmp-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .nhi-details {
+      margin-top: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .nhi-details summary {
+      cursor: pointer;
+      min-height: 46px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .nhi-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .nhi-details summary:hover {
+      background: #EDE9FE;
+    }
+
+    .nhi-toggle-hint {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .nhi-toggle-hint::before {
+      content: "展開 ▾";
+    }
+
+    .nhi-details[open] .nhi-toggle-hint::before {
+      content: "收合 ▴";
+    }
+
+    .nhi-details-body {
+      padding: 12px 14px;
+      border-top: 1px solid #CBD5E1;
+      font-size: 0.85rem;
+      line-height: 1.58;
+    }
+
+    .compact-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      font-size: 0.88rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 5px;
+    }
+
+    /* 第 ④ 章非藥物處方卡片（固定翡翠綠） */
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-top: 10px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      background: #FAFFFE;
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.13);
+    }
+
+    .s-card h4 {
+      margin: 0 0 4px;
+      color: var(--lifestyle);
+      font-size: 0.96rem;
+    }
+
+    .s-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.84rem;
+      user-select: none;
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    /* SVG 流程圖 */
+    .svg-diagram-wrap {
+      margin: 10px 0 14px;
+      padding: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    .svg-diagram-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    }
+
+    .svg-caption {
+      margin: 6px 2px 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* 第 ⑥ 章整合報告與輸出工具列 */
+    .phenotype-banner {
+      border-radius: 11px;
+      padding: 14px 16px;
+      border: 2px solid #C4B5FD;
+      background: var(--primary-soft);
+      margin-bottom: 14px;
+    }
+
+    .phenotype-banner.is-red {
+      border-color: #FCA5A5;
+      background: var(--danger-soft);
+    }
+
+    .phenotype-banner.is-amber {
+      border-color: #FCD34D;
+      background: var(--warn-soft);
+    }
+
+    .phenotype-banner.is-ok {
+      border-color: #86EFAC;
+      background: var(--ok-soft);
+    }
+
+    .phenotype-banner-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 7px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .report-box {
+      background: #F9FAFB;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      line-height: 1.58;
+    }
+
+    .report-box.full {
+      grid-column: 1 / -1;
+    }
+
+    .report-box.lifestyle-box {
+      background: #F2FBF9;
+      border-color: var(--lifestyle-accent);
+    }
+
+    .report-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.94rem;
+      color: var(--primary-dark);
+    }
+
+    .report-box.lifestyle-box h4 {
+      color: var(--lifestyle);
+    }
+
+    .output-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #DDD6FE;
+      background: var(--primary-soft);
+      margin-top: 12px;
+    }
+
+    .chk-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 4px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chk-inline input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .link-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid var(--primary);
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      transition: background 0.15s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    .link-btn.primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .link-btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .link-btn.lifestyle {
+      background: var(--lifestyle);
+      border-color: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .link-btn.lifestyle:hover {
+      background: #176157;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      background: #111827;
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       A4 高齡友善 2 頁評估報告與處方列印單 (@media print)
+       （全數採 .ps-* 前綴以完全相容 print-hub.html 批次列印隔離）
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-appendix {
+      display: none;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 7pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 2pt;
+      font-size: 18pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.24;
+    }
+
+    .ps-sub {
+      font-size: 9.8pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 4pt 8pt;
+      font-size: 9.6pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 11pt;
+      color: var(--primary);
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 4pt;
+      margin-bottom: 7pt;
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 6.5pt 8.5pt;
+      margin-bottom: 7.5pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-allow-break {
+      break-inside: auto;
+      page-break-inside: auto;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 4.5pt;
+      font-size: 12.6pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-patient-bar {
+      background: #F8FAFC;
+      border: 1.2pt solid #374151;
+      border-radius: 5pt;
+      padding: 5.5pt 8pt;
+      margin-bottom: 7pt;
+      font-size: 10.6pt;
+      line-height: 1.48;
+    }
+
+    .ps-phenotype {
+      background: #F5F3FF;
+      border: 1.8pt solid var(--primary);
+      border-radius: 5pt;
+      padding: 5.5pt 8pt;
+      margin-bottom: 7pt;
+      font-size: 10.6pt;
+      line-height: 1.48;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 4.5pt 6.5pt;
+      background: #FFFFFF;
+      font-size: 10pt;
+      line-height: 1.36;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4pt;
+      font-weight: 800;
+      margin-bottom: 1pt;
+    }
+
+    .ps-badge {
+      font-size: 8.8pt;
+      padding: 1pt 4.5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.4pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 15pt;
+      font-size: 10.2pt;
+      line-height: 1.42;
+    }
+
+    .ps-list li {
+      margin-bottom: 3pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.8pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 3pt 4pt;
+      text-align: center;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 800;
+      height: 22pt;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 9.2pt;
+      line-height: 1.4;
+      color: #1F2937;
+      margin-top: 4pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.5 !important;
+      }
+
+      .screen-only,
+      .toast {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      body.print-include-criteria .ps-appendix {
+        display: block !important;
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+
+    /* =========================================================
+       iPad 與手機響應式標準（皆限定 @media screen 避免干擾列印）
+       ========================================================= */
+    @media screen and (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        max-height: none;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        max-height: none;
+        overflow: visible;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 6px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 4px;
+        padding-bottom: 2px;
+      }
+      .nav-list::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 5px 10px;
+        font-size: 0.82rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 6px;
+      }
+      .sidebar-actions::-webkit-scrollbar {
+        display: none;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .section-card {
+        scroll-margin-top: 118px;
+      }
+      .table-scroll-wrap table {
+        min-width: 520px;
+      }
+      .grid-4,
+      .grid-5,
+      .eval-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      html {
+        font-size: 16px;
+      }
+      .sidebar {
+        position: static;
+        padding: 10px 12px;
+      }
+      .section-card {
+        scroll-margin-top: 14px;
+        padding: 15px 14px;
+      }
+      .hero {
+        padding: 16px 15px;
+      }
+      .hero h1 {
+        font-size: 1.3rem;
+      }
+      .grid-2,
+      .grid-3,
+      .check-grid,
+      .life-grid,
+      .report-grid {
+        grid-template-columns: 1fr;
+      }
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px;
+        max-width: 100%;
+      }
+      .svg-diagram-wrap svg {
+        min-width: 620px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：DXA 臨床路徑診間操作介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>DXA 臨床路徑</h2>
+          <span>AWGS 2025 × ISCD 2023</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#sec-1" data-section="sec-1">① 流程與風險因子</a>
+          <a class="nav-link" href="#sec-2" data-section="sec-2">② 骨密與骨折風險</a>
+          <a class="nav-link" href="#sec-3" data-section="sec-3">③ 肌肉與體組成</a>
+          <a class="nav-link lifestyle-link" href="#sec-4" data-section="sec-4">④ ★ 營養運動處方</a>
+          <a class="nav-link" href="#sec-5" data-section="sec-5">⑤ 藥物與追蹤查核</a>
+          <a class="nav-link" href="#sec-6" data-section="sec-6">⑥ 整合報告與建議</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="printReport()">🖨️ 列印 A4 評估報告</button>
+          <a class="btn btn-home" href="osteoporosis.html">→ 骨鬆護骨生活指南</a>
+          <a class="btn btn-home" href="osteoporosis-sdm.html">→ 骨鬆藥物治療 SDM</a>
+          <a class="btn btn-home" href="sarcopenia.html">→ 肌少症增肌處方</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">AWGS 2025 × ISCD 2023 × 2025 台灣成人骨鬆指引 × 衛福部體位標準｜醫師臨床路徑 Clinical Pathway</span>
+        <h1>DXA 體組成與骨密度臨床路徑：跨系統判讀、風險分層與個人化處方報告</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">AWGS 2025 分齡切點（50–64 / ≥65 歲）</div>
+          <div class="kpi-pill">ISCD 2023 L1–L4 落差 ≥1.0 SD 品管</div>
+          <div class="kpi-pill">2025 台灣極高風險 7 準則 × T2DM 校正</div>
+          <div class="kpi-pill">整合臨床報告 × SOAP × 2 頁 A4 處方單</div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           ① Step 1：全局路徑圖、基本資料與臨床風險因子
+           ===================================================== -->
+      <article id="sec-1" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① Step 1｜全局臨床路徑圖、基本資料與臨床風險因子</h2>
+          <span class="tag">路徑起點與分層</span>
+        </div>
+
+        <p class="muted-note">依序完成 Step 1–5 輸入與勾選，系統將即時於 <strong>Step 6 整合產出跨系統表型報告、四階段處方建議、EMR 病歷摘要（SOAP）與 2 頁 A4 列印單</strong>。所有欄位預設空白，不帶入示範數值。</p>
+
+        <div class="svg-diagram-wrap">
+          <svg viewBox="0 0 920 350" role="img" aria-label="DXA 體組成與骨密度臨床路徑全局決策樹">
+            <defs>
+              <marker id="dxaArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+
+            <!-- Step 1 -->
+            <rect x="200" y="12" width="520" height="58" rx="10" fill="#6B21A8" />
+            <text x="460" y="36" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">Step 1｜基本資料、體位 (BMI / OSTAi / MOSTAi) 與臨床風險因子</text>
+            <text x="460" y="57" text-anchor="middle" fill="#F3E8FF" font-size="11.5" font-weight="600">骨折史・類固醇・T2DM / 胰島素・RA・CKD 3–5・跌倒・身高縮水・FRAX / TBS</text>
+
+            <!-- Branch lines to Step 2 & Step 3 -->
+            <path d="M 460 70 L 460 88 M 235 88 L 685 88" fill="none" stroke="#475569" stroke-width="2" />
+            <line x1="235" y1="88" x2="235" y2="104" stroke="#475569" stroke-width="2" marker-end="url(#dxaArr)" />
+            <line x1="685" y1="88" x2="685" y2="104" stroke="#475569" stroke-width="2" marker-end="url(#dxaArr)" />
+
+            <!-- Step 2: Bone -->
+            <rect x="22" y="108" width="426" height="84" rx="10" fill="#F5F3FF" stroke="#6B21A8" stroke-width="2" />
+            <rect x="22" y="108" width="426" height="27" rx="10" fill="#6B21A8" />
+            <rect x="22" y="124" width="426" height="11" fill="#6B21A8" />
+            <text x="235" y="126" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">Step 2｜骨骼密度品管與骨折風險（ISCD 2023 × 台灣 2025）</text>
+            <text x="235" y="153" text-anchor="middle" fill="#111827" font-size="11.3" font-weight="700">停經後／≥50 歲男採 T-score｜停經前／&lt;50 歲男採 Z-score</text>
+            <text x="235" y="172" text-anchor="middle" fill="#374151" font-size="11">L1–L4 落差 ≥1.0 SD 查核・T2DM −0.5 校正・VFA・極高風險 7 準則</text>
+
+            <!-- Step 3: Muscle + Fat -->
+            <rect x="472" y="108" width="426" height="84" rx="10" fill="#EEF2FF" stroke="#3730A3" stroke-width="2" />
+            <rect x="472" y="108" width="426" height="27" rx="10" fill="#3730A3" />
+            <rect x="472" y="124" width="426" height="11" fill="#3730A3" />
+            <text x="685" y="126" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">Step 3｜肌肉健康、體組成與代謝（AWGS 2025 × 衛福部）</text>
+            <text x="685" y="153" text-anchor="middle" fill="#111827" font-size="11.3" font-weight="700">分齡 50–64 / ≥65 歲：低肌肉量 (ASMI 或 ASM/BMI) ＋ 低握力確診</text>
+            <text x="685" y="172" text-anchor="middle" fill="#374151" font-size="11">體能為結果指標・FMI 防誤判肥胖・A/G 比率與 VAT 中心型堆積</text>
+
+            <!-- Merge lines to Step 4 & Step 5 -->
+            <path d="M 235 192 L 235 208 M 685 192 L 685 208 M 235 208 L 685 208" fill="none" stroke="#475569" stroke-width="2" />
+            <line x1="235" y1="208" x2="235" y2="224" stroke="#475569" stroke-width="2" marker-end="url(#dxaArr)" />
+            <line x1="685" y1="208" x2="685" y2="224" stroke="#475569" stroke-width="2" marker-end="url(#dxaArr)" />
+
+            <!-- Step 4: Lifestyle (Emerald) -->
+            <rect x="22" y="228" width="426" height="58" rx="10" fill="#E9F7F4" stroke="#1F7A6E" stroke-width="2" />
+            <text x="235" y="252" text-anchor="middle" fill="#1F7A6E" font-size="12.5" font-weight="800">Step 4 ★ 非藥物處方：營養・運動・脊椎防跌安全</text>
+            <text x="235" y="272" text-anchor="middle" fill="#1F2937" font-size="11">依體重換算蛋白（CKD 上限 &lt;1.3 g/kg）・鈣 1000–1200・Vit D・阻抗＋防跌</text>
+
+            <!-- Step 5: Workup & Meds -->
+            <rect x="472" y="228" width="426" height="58" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2" />
+            <text x="685" y="252" text-anchor="middle" fill="#92400E" font-size="12.5" font-weight="800">Step 5｜Workup・藥物策略・ISCD 追蹤與 6 項查核</text>
+            <text x="685" y="272" text-anchor="middle" fill="#1F2937" font-size="11">補測握力 / VFA / 抽血・Sequential vs 抗骨流失・同機型 LSC・健保對照</text>
+
+            <!-- Converge to Step 6 -->
+            <path d="M 235 286 L 235 299 M 685 286 L 685 299 M 235 299 L 685 299" fill="none" stroke="#475569" stroke-width="2" />
+            <line x1="460" y1="299" x2="460" y2="309" stroke="#475569" stroke-width="2" marker-end="url(#dxaArr)" />
+
+            <!-- Step 6: Report -->
+            <rect x="120" y="311" width="680" height="32" rx="8" fill="#111827" />
+            <text x="460" y="332" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">Step 6｜整合表型報告與建議輸出：複製完整中文報告 ／ EMR SOAP ／ 列印 2 頁 A4 評估報告單</text>
+          </svg>
+          <p class="svg-caption">圖 1：DXA 體組成與骨密度跨系統臨床路徑總覽（手機版可左右滑動檢視）。</p>
+        </div>
+
+        <div class="form-panel">
+          <div class="form-panel-title">
+            <span>基本資料與體位指標（所有欄位預設空白）</span>
+            <button type="button" class="btn btn-sm btn-danger-outline" onclick="clearAll()">🧹 清除全部數值與勾選</button>
+          </div>
+
+          <div class="grid-4">
+            <div class="field-group" role="radiogroup" aria-label="性別（必選）">
+              <span class="field-title">性別（必選）</span>
+              <div class="sex-row">
+                <label class="sex-pill" id="sex-pill-F">
+                  <input type="radio" name="sex" id="sex-F" value="F" onchange="onSexChange()" />
+                  <span>女性</span>
+                </label>
+                <label class="sex-pill" id="sex-pill-M">
+                  <input type="radio" name="sex" id="sex-M" value="M" onchange="onSexChange()" />
+                  <span>男性</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="age">年齡（歲）</label>
+              <input type="number" id="age" class="num-input" step="0.1" min="18" max="120" placeholder="例：55.3" oninput="recalculate()" />
+            </div>
+
+            <div class="field-group" id="menopause-wrap">
+              <label for="menopause">停經狀態（女性）</label>
+              <select id="menopause" class="sel-input" onchange="recalculate()">
+                <option value="">-- 請選擇 --</option>
+                <option value="post">停經後</option>
+                <option value="peri">停經過渡期</option>
+                <option value="pre">停經前</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="height">身高 (cm)</label>
+              <input type="number" id="height" class="num-input" step="0.1" min="100" max="230" placeholder="例：159.0" oninput="recalculate()" />
+            </div>
+
+            <div class="field-group">
+              <label for="weight">實測體重 (kg)</label>
+              <input type="number" id="weight" class="num-input" step="0.1" min="25" max="250" placeholder="例：46.5" oninput="recalculate()" />
+            </div>
+          </div>
+
+          <div class="preview-strip">
+            <div class="preview-box">
+              <div class="preview-label">BMI（台灣衛福部成人體位）</div>
+              <div class="preview-val" id="preview-bmi">--</div>
+              <div class="preview-sub" id="preview-bmi-cat">請輸入身高與體重</div>
+            </div>
+            <div class="preview-box">
+              <div class="preview-label" id="label-ostai">OSTAi（女）／MOSTAi（男）</div>
+              <div class="preview-val" id="preview-ostai">--</div>
+              <div class="preview-sub" id="preview-ostai-cat">請先選擇性別並輸入年齡與體重</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <div class="form-panel-title">
+            <span>臨床風險因子勾選（影響極高風險、T2DM 校正、CKD 蛋白上限、VFA 與健保初篩）</span>
+          </div>
+          <div class="check-grid">
+            <label class="check-item">
+              <input type="checkbox" id="rfRecentFx" onchange="recalculate()" />
+              <span>近 12 個月內脆弱性骨折（極高風險／健保次級預防）</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="rfMultiFx" onchange="recalculate()" />
+              <span>多發性脆弱性骨折（≥ 2 處）</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="rfOnTxFx" onchange="recalculate()" />
+              <span>接受骨鬆藥治療中仍發生骨折</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="rfSteroid" onchange="recalculate()" />
+              <span>長期使用類固醇（Prednisolone &gt;5 mg/d ≥3 月）</span>
+            </label>
+
+            <div class="check-item-wrap" id="wrap-t2dm">
+              <label class="check-item">
+                <input type="checkbox" id="rfT2DM" onchange="onT2DMChange()" />
+                <span>第 2 型糖尿病（T2DM；實測 T-score 減 0.5 校正）</span>
+              </label>
+              <div class="sub-check-wrap" id="wrap-insulin">
+                <label class="sub-check-label">
+                  <input type="checkbox" id="rfInsulin" onchange="recalculate()" />
+                  <span>使用胰島素治療（2025/03 健保初級預防條件）</span>
+                </label>
+              </div>
+            </div>
+
+            <label class="check-item">
+              <input type="checkbox" id="rfRA" onchange="recalculate()" />
+              <span>類風濕性關節炎（RA；健保初級預防條件）</span>
+            </label>
+            <label class="check-item ckd-item">
+              <input type="checkbox" id="rfCKD" onchange="recalculate()" />
+              <span>慢性腎臟病 CKD 3–5 期（未透析；啟動蛋白質上限警語）</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="rfFall" onchange="recalculate()" />
+              <span>高跌倒風險／傷害性跌倒史</span>
+            </label>
+            <label class="check-item" style="grid-column: 1 / -1;">
+              <input type="checkbox" id="rfHeightLoss" onchange="recalculate()" />
+              <span>歷史身高減少 ≥ 4 cm 或前瞻追蹤減少 ≥ 2 cm（VFA 側位脊椎骨折評估適應症）</span>
+            </label>
+          </div>
+
+          <div class="grid-3" style="margin-top: 12px;">
+            <div class="field-group">
+              <label for="fraxMajor">FRAX 10 年主要骨鬆骨折 (% ，選填)</label>
+              <input type="number" id="fraxMajor" class="num-input" step="0.1" min="0" max="100" placeholder="例：15.0" oninput="recalculate()" />
+            </div>
+            <div class="field-group">
+              <label for="fraxHip">FRAX 10 年髖部骨折 (% ，選填)</label>
+              <input type="number" id="fraxHip" class="num-input" step="0.1" min="0" max="100" placeholder="例：3.2" oninput="recalculate()" />
+            </div>
+            <div class="field-group">
+              <label for="tbsScore">骨小樑指數 TBS（選填）</label>
+              <input type="number" id="tbsScore" class="num-input" step="0.001" min="0.5" max="2.0" placeholder="例：1.280" oninput="recalculate()" />
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================
+           ② Step 2：骨骼密度品管與骨折風險分層
+           ===================================================== -->
+      <article id="sec-2" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② Step 2｜骨骼密度品管與骨折風險分層</h2>
+          <span class="tag">ISCD 2023 × 2025 台灣指引</span>
+        </div>
+
+        <div class="form-panel">
+          <div class="form-panel-title">正面腰椎各節 T-score（自動偵測 ISCD 相鄰節段落差 ≥ 1.0 SD）</div>
+          <div class="grid-4">
+            <div class="field-group"><label for="l1T">L1 T-score</label><input type="number" id="l1T" class="num-input" step="0.1" placeholder="例：-2.7" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="l2T">L2 T-score</label><input type="number" id="l2T" class="num-input" step="0.1" placeholder="例：-2.9" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="l3T">L3 T-score</label><input type="number" id="l3T" class="num-input" step="0.1" placeholder="例：-1.9" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="l4T">L4 T-score</label><input type="number" id="l4T" class="num-input" step="0.1" placeholder="例：-1.9" oninput="recalculate()" /></div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 10px;">
+            <div class="field-group"><label for="lumbarT">腰椎 L1–L4 總 T-score</label><input type="number" id="lumbarT" class="num-input" step="0.1" placeholder="例：-2.3" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="lumbarZ">腰椎 L1–L4 總 Z-score</label><input type="number" id="lumbarZ" class="num-input" step="0.1" placeholder="例：-0.7" oninput="recalculate()" /></div>
+          </div>
+
+          <div class="form-panel-title" style="margin-top: 14px;">雙側股骨與 1/3 橈骨（T-score / Z-score）</div>
+          <div class="grid-4">
+            <div class="field-group"><label for="fnLeftT">左股骨頸 T</label><input type="number" id="fnLeftT" class="num-input" step="0.1" placeholder="例：-0.7" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="fnLeftZ">左股骨頸 Z</label><input type="number" id="fnLeftZ" class="num-input" step="0.1" placeholder="例：1.4" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="fnRightT">右股骨頸 T</label><input type="number" id="fnRightT" class="num-input" step="0.1" placeholder="例：-1.0" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="fnRightZ">右股骨頸 Z</label><input type="number" id="fnRightZ" class="num-input" step="0.1" placeholder="例：1.1" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="thLeftT">左全髖 T</label><input type="number" id="thLeftT" class="num-input" step="0.1" placeholder="例：-0.3" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="thLeftZ">左全髖 Z</label><input type="number" id="thLeftZ" class="num-input" step="0.1" placeholder="例：0.9" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="thRightT">右全髖 T</label><input type="number" id="thRightT" class="num-input" step="0.1" placeholder="例：-0.8" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="thRightZ">右全髖 Z</label><input type="number" id="thRightZ" class="num-input" step="0.1" placeholder="例：0.4" oninput="recalculate()" /></div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 10px;">
+            <div class="field-group">
+              <label for="radiusT">1/3 橈骨 (33% Radius) T-score（選填）</label>
+              <input type="number" id="radiusT" class="num-input" step="0.1" placeholder="未測留空" oninput="recalculate()" />
+            </div>
+          </div>
+        </div>
+
+        <div id="card-bone" class="eval-card"></div>
+
+        <details class="nhi-details">
+          <summary>
+            <span>📖 準則速查：ISCD 2023 骨密品管規則與 LSC 精確度表</span>
+            <span class="nhi-toggle-hint" aria-hidden="true"></span>
+          </summary>
+          <div class="nhi-details-body">
+            <ul class="compact-list">
+              <li><strong>T-score 適用族群：</strong>停經後／過渡期女性、≥50 歲男性（參考資料庫：NHANES III 白人年輕女性 20–29 歲）。WHO 分級：正常 &gt; -1.0；骨量較低 -1.0 至 -2.5 之間；骨質疏鬆 ≤ -2.5。</li>
+              <li><strong>Z-score 適用族群：</strong>停經前女性、&lt;50 歲男性（Z ≤ -2.0 稱「低於同齡預期值」；不可單憑 BMD 診斷 50 歲以下男性骨鬆）。</li>
+              <li><strong>L1–L4 排除原則：</strong>若具骨刺、壓迫性骨折、血管鈣化或相鄰椎體 T-score 差 &gt; 1.0 SD，應檢視原始影像並排除異常節段重算（<strong>最少須保留 2 節可評估椎體</strong>）。禁止用於診斷之區域：全身 T-score、Ward's area、大轉子。</li>
+              <li><strong>33% 橈骨適應症：</strong>(1) 腰椎與髖部皆無法判讀；(2) 原發性副甲狀腺機能亢進；(3) 體重超過 DXA 檢查床上限。</li>
+              <li><strong>TBS 骨小樑切點：</strong>正常 &gt; 1.31｜部分退化 1.23–1.31｜微結構退化 ≤ 1.23。</li>
+              <li><strong>VFA 側位脊椎評估適應症：</strong>T-score &lt; -1.0 併以下任一：女 ≥70 歲／男 ≥80 歲、歷史身高減 ≥4 cm（或追蹤減 ≥2 cm）、自述未證實脊椎骨折、長期類固醇（≥5 mg/d ≥3 月）。</li>
+            </ul>
+            <div class="table-scroll-wrap">
+              <table class="cmp-table" aria-label="ISCD 最小顯著變化值 LSC 表">
+                <thead>
+                  <tr>
+                    <th>追蹤品管部位</th>
+                    <th>最低可接受精確度誤差 (CV)</th>
+                    <th>最小顯著變化值 (LSC, 95% CI)</th>
+                    <th>臨床追蹤規範</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>腰椎（Lumbar Spine）</strong></td>
+                    <td>1.9%</td>
+                    <td><strong>5.3%</strong></td>
+                    <td rowspan="3">追蹤必須使用<strong>同廠牌、同機型</strong>並比較絕對 BMD (g/cm²)；一般間隔 1–2 年。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>全髖（Total Hip）</strong></td>
+                    <td>1.8%</td>
+                    <td><strong>5.0%</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>股骨頸（Femoral Neck）</strong></td>
+                    <td>2.5%</td>
+                    <td><strong>6.9%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="nhi-details">
+          <summary>
+            <span>📖 準則速查：2025 台灣成人骨鬆極高風險 7 準則、T2DM 校正與健保擴大給付</span>
+            <span class="nhi-toggle-hint" aria-hidden="true"></span>
+          </summary>
+          <div class="nhi-details-body">
+            <p style="margin: 0 0 6px;"><strong>極高骨折風險（Very High Risk）7 大準則（符合任一即建議討論促造骨接續抗骨流失之 Sequential Therapy）：</strong></p>
+            <ol class="compact-list">
+              <li>最近 12 個月內發生骨鬆性骨折</li>
+              <li>接受骨鬆藥物治療期間仍發生骨折</li>
+              <li>多發性骨鬆性骨折（≥ 2 處）</li>
+              <li>服用對骨骼有害藥物期間發生骨折（如長期類固醇）</li>
+              <li>骨密度 <strong>T-score &lt; -3.0</strong></li>
+              <li>高跌倒風險或有傷害性跌倒病史（併低骨密）</li>
+              <li>台灣版 FRAX 10 年主要骨鬆骨折風險 <strong>&gt; 30%</strong> 或髖部骨折風險 <strong>&gt; 4.5%</strong></li>
+            </ol>
+            <p style="margin: 10px 0 4px;"><strong>第 2 型糖尿病（T2DM）校正：</strong>DXA 常高估骨強度，建議將實測 T-score 減 0.5 判讀（T &lt; -2.0 即考慮治療），或搭配 TBS &lt; 1.2／FRAX 年齡加 10 歲校正。</p>
+            <p style="margin: 6px 0 4px;"><strong>2025/03 台灣健保擴大給付摘要：</strong>① <strong>初級預防（未骨折）：</strong>T-score ≤ -2.5 併「使用胰島素之糖尿病」、「類風濕性關節炎 (RA)」或「長期類固醇（&gt;5 mg/d 逾 3 個月）」；② <strong>次級預防（已骨折）：</strong>脊椎、髖部外，擴大納入<strong>遠端橈骨（手腕）</strong>與<strong>近端肱骨（上臂）</strong>。實際申報資格與給付條文以<strong>健保署最新公告</strong>為準。</p>
+            <p style="margin: 6px 0 0;"><strong>簡易篩檢公式：</strong>女性 OSTAi = (體重 kg − 年齡) × 0.2（&lt;-1 高風險、-1～2 中風險、&gt;2 低風險）；男性 MOSTAi = 0.3 × 體重 kg − 0.1 × 年齡（≤11 建議安排 DXA）。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- =====================================================
+           ③ Step 3：肌肉健康、體組成與代謝風險判讀
+           ===================================================== -->
+      <article id="sec-3" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ Step 3｜肌肉健康、體組成與代謝風險判讀</h2>
+          <span class="tag">AWGS 2025 × 衛福部體位</span>
+        </div>
+
+        <div class="form-panel">
+          <div class="form-panel-title">DXA 全身組織重量與四肢肌肉量（克數輸入，自動換算指標）</div>
+          <div class="grid-4">
+            <div class="field-group"><label for="dxaTotalKg">DXA 總品質 (kg)</label><input type="number" id="dxaTotalKg" class="num-input" step="0.1" min="0" placeholder="例：48.0" oninput="onBodyCompRawInput()" /></div>
+            <div class="field-group"><label for="fatMassG">總脂肪重 (g)</label><input type="number" id="fatMassG" class="num-input" step="1" min="0" placeholder="例：16036" oninput="onBodyCompRawInput()" /></div>
+            <div class="field-group"><label for="leanMassG">總肌肉重 (g)</label><input type="number" id="leanMassG" class="num-input" step="1" min="0" placeholder="例：30216" oninput="onBodyCompRawInput()" /></div>
+            <div class="field-group"><label for="bmcG">骨礦鹽 BMC (g)</label><input type="number" id="bmcG" class="num-input" step="1" min="0" placeholder="例：1774" oninput="onBodyCompRawInput()" /></div>
+          </div>
+
+          <div class="grid-4" style="margin-top: 10px;">
+            <div class="field-group"><label for="armMuscle">手臂肌肉總量 (g)</label><input type="number" id="armMuscle" class="num-input" step="1" min="0" placeholder="例：2959" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="legMuscle">雙腿肌肉總量 (g)</label><input type="number" id="legMuscle" class="num-input" step="1" min="0" placeholder="例：8727" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="rightMuscle">全身右側肌肉 (g，選填)</label><input type="number" id="rightMuscle" class="num-input" step="1" min="0" placeholder="例：15266" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="leftMuscle">全身左側肌肉 (g，選填)</label><input type="number" id="leftMuscle" class="num-input" step="1" min="0" placeholder="例：14950" oninput="recalculate()" /></div>
+          </div>
+
+          <div class="preview-strip">
+            <div class="preview-box teal">
+              <div class="preview-label">四肢肌肉量 ASM (kg)</div>
+              <div class="preview-val" id="preview-asm">--</div>
+            </div>
+            <div class="preview-box teal">
+              <div class="preview-label">身高²校正 ASMI (kg/m²)</div>
+              <div class="preview-val" id="preview-asmi">--</div>
+            </div>
+            <div class="preview-box teal">
+              <div class="preview-label">BMI 校正 ASM / BMI</div>
+              <div class="preview-val" id="preview-asmbmi">--</div>
+            </div>
+            <div class="preview-box teal">
+              <div class="preview-label">脂肪量指數 FMI (kg/m²)</div>
+              <div class="preview-val" id="preview-fmi">--</div>
+            </div>
+          </div>
+
+          <div class="form-panel-title" style="margin-top: 14px;">體脂分布與內臟脂肪指標（輸入腰部 A / 臀部 G 自動計算 A/G 比率）</div>
+          <div class="grid-4">
+            <div class="field-group"><label for="tissueFatPct">組織 %脂肪 (Tissue)</label><input type="number" id="tissueFatPct" class="num-input" step="0.1" min="0" max="80" placeholder="例：34.7" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="bodyFatPct">全身體脂率 % (Total)</label><input type="number" id="bodyFatPct" class="num-input" step="0.1" min="0" max="80" placeholder="例：33.4" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="fatPercentile">同年齡百分位 (%)</label><input type="number" id="fatPercentile" class="num-input" step="1" min="0" max="100" placeholder="例：42" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="vatArea">內臟脂肪 VAT (cm²)</label><input type="number" id="vatArea" class="num-input" step="1" min="0" placeholder="選填" oninput="recalculate()" /></div>
+          </div>
+          <div class="grid-3" style="margin-top: 10px;">
+            <div class="field-group"><label for="androidFat">腰部脂肪 Android (%)</label><input type="number" id="androidFat" class="num-input" step="0.1" min="0" max="80" placeholder="例：36.1" oninput="onAGInput()" /></div>
+            <div class="field-group"><label for="gynoidFat">臀部脂肪 Gynoid (%)</label><input type="number" id="gynoidFat" class="num-input" step="0.1" min="0" max="80" placeholder="例：35.6" oninput="onAGInput()" /></div>
+            <div class="field-group"><label for="agRatio">A/G 比率（可自動算出）</label><input type="number" id="agRatio" class="num-input auto-calc" step="0.01" min="0" placeholder="例：1.01" oninput="recalculate()" /></div>
+          </div>
+
+          <div class="form-panel-title" style="margin-top: 14px;">肌力與體能結果指標（AWGS 2025，選填）</div>
+          <div class="grid-5">
+            <div class="field-group"><label for="gripStrength">慣用手握力 (kg)</label><input type="number" id="gripStrength" class="num-input" step="0.1" min="0" placeholder="待測留空" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="gaitSpeed">6m 步速 (m/s)</label><input type="number" id="gaitSpeed" class="num-input" step="0.01" min="0" placeholder="選填" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="chairStand">5 次起坐 (秒)</label><input type="number" id="chairStand" class="num-input" step="0.1" min="0" placeholder="選填" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="sppbScore">SPPB (0–12 分)</label><input type="number" id="sppbScore" class="num-input" step="1" min="0" max="12" placeholder="選填" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="calfCirc">小腿圍 (cm)</label><input type="number" id="calfCirc" class="num-input" step="0.1" min="0" placeholder="選填" oninput="recalculate()" /></div>
+          </div>
+        </div>
+
+        <div id="card-muscle" class="eval-card teal"></div>
+        <div id="card-fat" class="eval-card amber"></div>
+
+        <details class="nhi-details">
+          <summary>
+            <span>📖 準則速查：AWGS 2025 四大變革與完整分齡切點表</span>
+            <span class="nhi-toggle-hint" aria-hidden="true"></span>
+          </summary>
+          <div class="nhi-details-body">
+            <ol class="compact-list" style="margin-bottom: 10px;">
+              <li><strong>年齡層擴展：</strong>新增 <strong>50–64 歲</strong>中年族群切點，提早啟動肌肉健康促進。</li>
+              <li><strong>新增 BMI 校正指標：</strong>除 ASMI（ASM/身高²）外新增 <strong>ASM/BMI</strong>，減少過重／肥胖者低估肌少風險。</li>
+              <li><strong>體能表現改列結果指標（Outcome Measure）：</strong>6m 步速、5 次起坐與 SPPB 移出診斷要件，移除舊版「嚴重肌少症」分級。</li>
+              <li><strong>確診雙條件：</strong>同時符合「<strong>低肌肉量（ASMI 或 ASM/BMI 任一）＋ 低肌力（握力）</strong>」。</li>
+            </ol>
+            <div class="table-scroll-wrap">
+              <table class="cmp-table" aria-label="AWGS 2025 分齡切點表">
+                <thead>
+                  <tr>
+                    <th>評估項目 / 儀器</th>
+                    <th>50–64 歲（男 / 女）</th>
+                    <th>≥ 65 歲（男 / 女）</th>
+                    <th>臨床定位</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>DXA ASMI (kg/m²)</strong></td><td>&lt; 7.2 / &lt; 5.5</td><td>&lt; 7.0 / &lt; 5.4</td><td>低肌肉量診斷要件（本頁主要指標）</td></tr>
+                  <tr><td><strong>DXA ASM / BMI</strong></td><td>&lt; 0.80 / &lt; 0.55</td><td>&lt; 0.73 / &lt; 0.52</td><td>低肌肉量診斷要件（特別適用高 BMI 者）</td></tr>
+                  <tr><td><strong>BIA ASMI (kg/m²) *</strong></td><td>&lt; 7.6 / &lt; 5.7</td><td>&lt; 7.0 / &lt; 5.7</td><td>生物電阻法替代指標（對齊本站肌少症專頁）</td></tr>
+                  <tr><td><strong>握力 Handgrip (kg)</strong></td><td><strong>&lt; 34 / &lt; 20</strong></td><td><strong>&lt; 28 / &lt; 18</strong></td><td>低肌力核心診斷要件</td></tr>
+                  <tr><td><strong>6m 步速 / 起坐 / SPPB</strong></td><td>步速 &lt; 1.2 m/s</td><td>步速 &lt; 1.0 m/s｜起坐 ≥ 12s｜SPPB ≤ 9</td><td>結果評估指標（Outcome Measure，非診斷要件）</td></tr>
+                  <tr><td><strong>社區初篩</strong></td><td colspan="2">SARC-F ≥ 4｜SARC-CalF ≥ 11｜小腿圍 男 &lt; 34 cm / 女 &lt; 33 cm</td><td>個案發現（Case Finding）</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted-note" style="margin: 6px 0 0;">* 註：BIA 另提供 ASM/BMI 參考（50–64 歲男 &lt;0.90／女 &lt;0.63；≥65 歲男 &lt;0.83／女 &lt;0.57），與本站《<a href="sarcopenia.html" style="color:var(--primary-dark);font-weight:700;">肌少症診療建議與增肌處方</a>》一致；本路徑試算以 DXA 為主。</p>
+          </div>
+        </details>
+
+        <details class="nhi-details">
+          <summary>
+            <span>📖 準則速查：DXA 軟組織公式、FMI、A/G 與 VAT 判讀規範</span>
+            <span class="nhi-toggle-hint" aria-hidden="true"></span>
+          </summary>
+          <div class="nhi-details-body">
+            <ul class="compact-list">
+              <li><strong>台灣衛福部成人 BMI 標準：</strong>過輕 &lt; 18.5｜健康體位 18.5–23.9｜過重 24.0–26.9｜肥胖 ≥ 27.0 kg/m²。</li>
+              <li><strong>Tissue %Fat（組織體脂率）</strong>＝ 脂肪重 ÷（脂肪重 ＋ 肌肉重），不含骨礦鹽 BMC。</li>
+              <li><strong>Total %Fat（全身體脂率）</strong>＝ 脂肪重 ÷ 總品質（脂肪 ＋ 肌肉 ＋ BMC）。</li>
+              <li><strong>FFM（去脂體重）</strong>＝ 肌肉／瘦肉重 ＋ 骨礦鹽含量（BMC）。</li>
+              <li><strong>FMI（脂肪量指數＝脂肪重 kg ÷ 身高²）</strong>：不受肌肉量影響，可避免肌少症者因 %BF 偏高被誤判肥胖。NHANES 西方肥胖參考男 ≥9、女 ≥12–13 kg/m²（亞洲族群須整合評估）。</li>
+              <li><strong>A/G 比率（腰部／臀部脂肪比）：</strong>女性理想 &lt; 0.8（0.8–0.99 偏高注意、≥ 1.0 中心型堆積）；男性 ≤ 1.0 理想（&gt; 1.0 中心型堆積）。</li>
+              <li><strong>內臟脂肪 VAT：</strong>跨廠牌單位與演算法不同（GE Lunar 常用 g/cm³、Hologic 常用 cm²；一般 ≥ 100 cm² 注意、≥ 160 cm² 高代謝風險），無全球單一切點，追蹤須同廠牌。</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- =====================================================
+           ④ ★ Step 4：個人化非藥物處方（固定翡翠綠）
+           ===================================================== -->
+      <article id="sec-4" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ Step 4｜個人化非藥物處方：營養、運動與防跌安全</h2>
+          <span class="tag lifestyle">核心生活處方</span>
+        </div>
+
+        <div id="pathway-nutrition"></div>
+        <div id="pathway-exercise" style="margin-top: 12px;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;">
+          <h3 class="sub-heading" style="margin:0;">診間共同勾選：本次優先實踐 6 大生活目標（連動 Step 6 與 A4 列印單）</h3>
+          <button type="button" class="btn btn-sm" onclick="clearGoals()">全部清除</button>
+        </div>
+        <p class="muted-note" style="margin-top: 4px;">預設全部未勾選。與病患討論後勾選 1–3 項最可行目標，A4 列印單將自動以粗黑框與 <strong>☑ 優先目標</strong> 凸顯。</p>
+
+        <div class="life-grid">
+          <div class="s-card" id="goal-card-1">
+            <div>
+              <h4>1. 三餐均分優質蛋白質</h4>
+              <p>依體重與腎功能達標，早餐加入蛋、無糖豆漿或鮮奶，每餐均衡分配刺激肌肉合成。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="goal-1" onchange="syncGoals()" /><span>列為本次優先目標</span></label>
+          </div>
+          <div class="s-card" id="goal-card-2">
+            <div>
+              <h4>2. 補齊鈣質 1000–1200 mg＋維生素 D</h4>
+              <p>優先自乳品、板豆腐、小魚乾與深色蔬菜補鈣，搭配適度日曬與醫囑維生素 D 800–1000 IU。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="goal-2" onchange="syncGoals()" /><span>列為本次優先目標</span></label>
+          </div>
+          <div class="s-card" id="goal-card-3">
+            <div>
+              <h4>3. 每週 ≥ 2 次漸進式阻力訓練</h4>
+              <p>針對大腿、臀部與核心大肌群進行微痠負荷訓練（彈力帶、坐站、扶牆推），維持肌肉與骨強度。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="goal-3" onchange="syncGoals()" /><span>列為本次優先目標</span></label>
+          </div>
+          <div class="s-card" id="goal-card-4">
+            <div>
+              <h4>4. 平衡訓練與居家防跌改造</h4>
+              <p>加入單腳站（旁扶椅背）、腳跟腳尖走；浴室止滑墊與扶手、走道明亮無電線雜物。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="goal-4" onchange="syncGoals()" /><span>列為本次優先目標</span></label>
+          </div>
+          <div class="s-card" id="goal-card-5">
+            <div>
+              <h4>5. 護脊安全姿勢（避負重前屈扭轉）</h4>
+              <p>搬物採屈膝蹲下貼身抬起，避免仰臥起坐、彎腰硬拉與高速扭腰；保持挺胸中立位。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="goal-5" onchange="syncGoals()" /><span>列為本次優先目標</span></label>
+          </div>
+          <div class="s-card" id="goal-card-6">
+            <div>
+              <h4>6. 減腰圍控內臟脂肪、忌單純節食</h4>
+              <p>中心型脂肪偏高者採控糖油搭配運動；低體重或低肌肉量者切忌過度節食導致肌骨雙失。</p>
+            </div>
+            <label class="goal-toggle"><input type="checkbox" id="goal-6" onchange="syncGoals()" /><span>列為本次優先目標</span></label>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================
+           ⑤ Step 5：進階檢查、藥物治療策略與醫師簽發查核
+           ===================================================== -->
+      <article id="sec-5" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ Step 5｜進階檢查 Workup、藥物治療策略與醫師簽發查核</h2>
+          <span class="tag">處置決策與品管</span>
+        </div>
+
+        <div id="pathway-workup"></div>
+        <div id="pathway-meds" style="margin-top: 12px;"></div>
+
+        <div class="form-panel" style="margin-top: 14px;">
+          <div class="form-panel-title">
+            <span>醫師簽發報告前 6 項防呆查核清單（Checklist）</span>
+            <span class="badge badge-purple" id="checklist-progress">已完成 0 / 6</span>
+          </div>
+          <div class="check-grid">
+            <label class="check-item">
+              <input type="checkbox" class="doc-chk" id="doc-chk-1" onchange="updateChecklist()" />
+              <span><strong>1. 核對機型廠牌與定位品質：</strong>確認與前次追蹤為同廠牌機型（GE Lunar / Hologic），無金屬偽影或擺位歪斜。</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="doc-chk" id="doc-chk-2" onchange="updateChecklist()" />
+              <span><strong>2. 檢視 L1–L4 影像排除退化/骨刺：</strong>確認相鄰節段 T-score 差距是否 ≥ 1.0 SD，必要時排除異常節段（至少留 2 節）。</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="doc-chk" id="doc-chk-3" onchange="updateChecklist()" />
+              <span><strong>3. 確認 T/Z-score 適用族群：</strong>停經前女性與 &lt;50 歲男性採 Z-score（≤ -2.0 低於同齡預期），避免誤下骨鬆診斷。</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="doc-chk" id="doc-chk-4" onchange="updateChecklist()" />
+              <span><strong>4. 評估共病與藥物安全：</strong>核對 T2DM（減 0.5 校正）、CKD 3–5 期（蛋白上限警示）、RA 與長期類固醇。</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="doc-chk" id="doc-chk-5" onchange="updateChecklist()" />
+              <span><strong>5. 確認補測握力與 VFA 適應症：</strong>低肌肉量須補測握力確診肌少症；身高縮水 ≥4 cm 或高齡低骨量評估 VFA。</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="doc-chk" id="doc-chk-6" onchange="updateChecklist()" />
+              <span><strong>6. 跨系統整合判讀：</strong>同步整合「肌少＋骨鬆（Osteosarcopenia）＋中心型脂肪代謝」，避免單看 BMI 誤導處方。</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================
+           ⑥ Step 6：整合臨床報告與建議輸出
+           ===================================================== -->
+      <article id="sec-6" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑥ Step 6｜整合臨床報告與建議輸出</h2>
+          <span class="tag">報告統整與列印</span>
+        </div>
+
+        <div id="phenotype-banner" class="phenotype-banner"></div>
+        <div id="integrated-report"></div>
+
+        <div class="output-toolbar">
+          <button type="button" class="btn btn-lifestyle" onclick="copyChineseReport()">📋 複製完整中文報告與建議</button>
+          <button type="button" class="btn" onclick="copySOAPSummary()">📋 複製病歷摘要 (SOAP)</button>
+          <button type="button" class="btn btn-print" style="width:auto;" onclick="printReport()">🖨️ 列印 A4 評估報告單</button>
+          <label class="chk-inline">
+            <input type="checkbox" id="chk-print-criteria" onchange="syncAppendixFlag()" />
+            <span>附印醫師判讀準則附錄（+2 頁）</span>
+          </label>
+          <button type="button" class="btn btn-danger-outline" onclick="clearAll()">🧹 清除全部數值與勾選</button>
+        </div>
+
+        <div class="callout-info" style="margin-top: 14px;">
+          <strong style="color: var(--primary-dark);">🔗 延伸專題與相關臨床工具互連</strong>
+          <div class="link-btn-row">
+            <a class="link-btn" href="osteoporosis.html">📖 骨鬆與骨質缺乏護骨生活指南 →</a>
+            <a class="link-btn primary" href="osteoporosis-sdm.html">⚖️ 骨質疏鬆藥物治療 SDM →</a>
+            <a class="link-btn" href="sarcopenia.html">💪 肌少症增肌處方 →</a>
+            <a class="link-btn lifestyle" href="senior-exercise-trainee.html">👤 高齡受訓者運動手冊 →</a>
+            <a class="link-btn" href="senior-exercise-instructor.html">🩺 運動指導者處方系統 →</a>
+            <a class="link-btn" href="ckd-nutrition.html">🫘 慢性腎臟病分期營養 →</a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        主要指引出處：AWGS 2025 亞洲肌少症共識｜ISCD 2023 官方立場（Adult &amp; Body Composition）｜中華民國骨質疏鬆症學會《2025 台灣成人骨質疏鬆症防治之共識及指引》暨健保署給付規定｜衛生福利部國健署《成人健康體位標準》<br />
+        臨床決策輔助聲明：本工具僅供醫師判讀輔助與衛教參考，不取代完整臨床診療、影像判讀與專科判斷；實際健保給付資格請以健保署最新公告為準。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 高齡友善 2 頁評估報告與處方單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="DXA 體組成與骨密度臨床評估報告 A4 列印單">
+    <!-- 第 1 頁：受檢者資料、表型結論與三大系統判讀 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">DXA 體組成與骨密度臨床評估報告</h1>
+          <div class="ps-sub">AWGS 2025 × ISCD 2023 × 2025 台灣成人骨鬆指引 × 衛福部體位標準｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          評估日期：<span id="ps-date">____ / __ / __</span><br />
+          <strong id="ps-checklist-badge">防呆查核 0 / 6</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar" id="ps-patient-info">
+        <strong>受檢者基本資料：</strong>性別 ____ ｜ 年齡 ____ 歲 ｜ 停經狀態 ____ ｜ 身高 ____ cm ｜ 體重 ____ kg ｜ BMI ____ ｜ OSTAi/MOSTAi ____
+      </div>
+
+      <div class="ps-phenotype" id="ps-phenotype-box">
+        <strong>跨系統整合表型結論：</strong>等待輸入完整 DXA 與臨床數值。
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、三大系統結構化判讀摘要</span>
+          <span class="ps-block-sub">骨密 × 肌肉 × 脂肪代謝</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">評估系統</th>
+              <th style="width: 26%;">狀態分類</th>
+              <th style="width: 52%;">關鍵數值與品管提醒</th>
+            </tr>
+          </thead>
+          <tbody id="ps-systems-tbody">
+            <tr>
+              <td><strong>1. 肌肉健康<br />(AWGS 2025)</strong></td>
+              <td>待評估</td>
+              <td>ASM：____ kg｜ASMI：____ kg/m²｜ASM/BMI：____｜握力：____ kg｜體能（步速/起坐/SPPB）：____</td>
+            </tr>
+            <tr>
+              <td><strong>2. 骨骼密度<br />(ISCD / 台灣2025)</strong></td>
+              <td>待評估</td>
+              <td>最低 T/Z-score：____（部位：____）｜FRAX 主要/髖：____｜TBS：____｜風險提醒：無</td>
+            </tr>
+            <tr>
+              <td><strong>3. 脂肪與代謝<br />(衛福部 / ISCD)</strong></td>
+              <td>待評估</td>
+              <td>BMI：____｜組織%脂肪 / 全身%：____ / ____｜FMI：____｜A/G：____｜VAT：____</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>二、臨床風險因子與特殊警示紀錄</span>
+        </div>
+        <div id="ps-risk-summary" style="font-size: 10.2pt; line-height: 1.48;">尚未勾選臨床風險因子。</div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>三、腰椎各節段與雙側股骨骨密度明細</span>
+          <span class="ps-block-sub">同機型 LSC：腰椎 5.3% / 全髖 5.0% / 股骨頸 6.9%</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th>L1 T</th><th>L2 T</th><th>L3 T</th><th>L4 T</th><th>L1–L4 T / Z</th><th>1/3 橈骨 T</th>
+            </tr>
+          </thead>
+          <tbody id="ps-lumbar-tbody">
+            <tr><td>__</td><td>__</td><td>__</td><td>__</td><td>__ / __</td><td>__</td></tr>
+          </tbody>
+        </table>
+        <table class="ps-table" style="margin-top: 5pt;">
+          <thead>
+            <tr>
+              <th>左股骨頸 T / Z</th><th>右股骨頸 T / Z</th><th>左全髖 T / Z</th><th>右全髖 T / Z</th>
+            </tr>
+          </thead>
+          <tbody id="ps-hip-tbody">
+            <tr><td>__ / __</td><td>__ / __</td><td>__ / __</td><td>__ / __</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第 2 頁：個人化四階段建議、優先生活處方與縱向追蹤表 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>DXA 個人化臨床路徑建議與追蹤單</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>四、四階段個人化臨床行動建議</span>
+        </div>
+        <ul class="ps-list" id="ps-action-list">
+          <li><strong>步驟 1（檢查 Workup）：</strong>次發性骨鬆與代謝抽血建議 Ca、P、25(OH)D、PTH、TSH、eGFR、HbA1c、Lipids；若有低肌肉量請補測握力。</li>
+          <li><strong>步驟 2（營養處方）：</strong>鈣質 1000–1200 mg/天 ＋ 維生素 D 800–1000 IU/天；蛋白質目標依體重與腎功能個別調整。</li>
+          <li><strong>步驟 3（運動與防跌）：</strong>每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練與居家防跌。</li>
+          <li><strong>步驟 4（藥物與追蹤）：</strong>依風險分層與健保規範討論；建議 1–2 年以同廠牌同機型追蹤 DXA。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>五、★ 個人化生活處方優先目標（粗框 ☑ 為本次約定重點）</span>
+          <span class="ps-block-sub" id="ps-goal-summary">未勾選優先項</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-1"><div class="ps-s-head"><span><span id="ps-mark-1">☐</span> 1. 三餐均分優質蛋白質</span><span class="ps-badge" id="ps-badge-1" style="display:none;">優先目標</span></div><div>早餐加蛋／無糖豆漿／奶類，均分刺激合成。</div></div>
+          <div class="ps-s-item" id="ps-item-2"><div class="ps-s-head"><span><span id="ps-mark-2">☐</span> 2. 補齊鈣質＋維生素 D</span><span class="ps-badge" id="ps-badge-2" style="display:none;">優先目標</span></div><div>每日鈣 1000–1200 mg＋Vit D 800–1000 IU。</div></div>
+          <div class="ps-s-item" id="ps-item-3"><div class="ps-s-head"><span><span id="ps-mark-3">☐</span> 3. 每週 ≥2 次阻力訓練</span><span class="ps-badge" id="ps-badge-3" style="display:none;">優先目標</span></div><div>大肌群微痠負重訓練，維持肌力與骨密。</div></div>
+          <div class="ps-s-item" id="ps-item-4"><div class="ps-s-head"><span><span id="ps-mark-4">☐</span> 4. 平衡訓練與居家防跌</span><span class="ps-badge" id="ps-badge-4" style="display:none;">優先目標</span></div><div>單腳站練習、浴室止滑扶手與走道明亮。</div></div>
+          <div class="ps-s-item" id="ps-item-5"><div class="ps-s-head"><span><span id="ps-mark-5">☐</span> 5. 護脊安全姿勢</span><span class="ps-badge" id="ps-badge-5" style="display:none;">優先目標</span></div><div>避過度負重彎腰前屈、仰臥起坐與高速扭轉。</div></div>
+          <div class="ps-s-item" id="ps-item-6"><div class="ps-s-head"><span><span id="ps-mark-6">☐</span> 6. 控內臟脂肪、忌節食</span><span class="ps-badge" id="ps-badge-6" style="display:none;">優先目標</span></div><div>控糖油搭運動；低體重肌少者勿過度節食。</div></div>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>六、DXA 與肌力縱向追蹤紀錄表（追蹤請使用同廠牌、同機型）</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">追蹤日期</th>
+              <th style="width:15%;">機型 / 部位</th>
+              <th style="width:17%;">BMD (g/cm²)</th>
+              <th style="width:13%;">T / Z-score</th>
+              <th style="width:13%;">ASMI</th>
+              <th style="width:12%;">握力 (kg)</th>
+              <th style="width:14%;">體重 / A/G</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>七、門診備忘與回診計畫</span></div>
+        <div style="font-size: 10pt; line-height: 2.1; color: #1F2937;">
+          下次建議回診／追蹤項目：________________________________________________________<br />
+          骨鬆用藥／檢驗與轉介紀錄：________________________________________________________
+        </div>
+      </div>
+
+      <div class="ps-footer">
+        出處：AWGS 2025 共識｜ISCD 2023 Official Positions｜2025 台灣成人骨質疏鬆症防治指引暨健保署給付規定｜衛福部成人健康體位標準。<br />
+        聲明：本報告供臨床評估輔助與衛教參考，個別診斷、檢驗與用藥請遵照醫師專業判斷；實際健保給付資格以健保署最新公告為準。
+      </div>
+    </div>
+
+    <!-- 選配附錄：預設隱藏，不加 .ps-page-* 類別以確保 print-hub 恆維持 2 頁 A4 -->
+    <div class="ps-appendix">
+      <div class="ps-page-2-head">
+        <span>附錄：DXA 醫師判讀依據準則速查手冊</span>
+        <span class="ps-page-num">附錄</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>準則一：AWGS 2025 亞洲肌少症共識分齡切點</span></div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th>評估項目</th><th>50–64 歲（男 / 女）</th><th>≥ 65 歲（男 / 女）</th><th>臨床定位</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>DXA ASMI (kg/m²)</strong></td><td>&lt; 7.2 / &lt; 5.5</td><td>&lt; 7.0 / &lt; 5.4</td><td>低肌肉量診斷要件</td></tr>
+            <tr><td><strong>DXA ASM / BMI</strong></td><td>&lt; 0.80 / &lt; 0.55</td><td>&lt; 0.73 / &lt; 0.52</td><td>低肌肉量診斷要件（高 BMI 適用）</td></tr>
+            <tr><td><strong>BIA ASMI (kg/m²)</strong></td><td>&lt; 7.6 / &lt; 5.7</td><td>&lt; 7.0 / &lt; 5.7</td><td>生物電阻替代參考</td></tr>
+            <tr><td><strong>握力 Handgrip (kg)</strong></td><td>&lt; 34 / &lt; 20</td><td>&lt; 28 / &lt; 18</td><td>低肌力核心診斷要件</td></tr>
+            <tr><td><strong>步速 / 起坐 / SPPB</strong></td><td>步速 &lt; 1.2 m/s</td><td>步速 &lt; 1.0｜起坐 ≥ 12s｜SPPB ≤ 9</td><td>結果評估指標（非診斷要件）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>準則二：ISCD 2023 骨密品管與最小顯著變化值 (LSC)</span></div>
+        <ul class="ps-list">
+          <li><strong>T-score / Z-score：</strong>停經後／過渡期女與 ≥50 歲男採 T-score；停經前女與 &lt;50 歲男採 Z-score（≤ -2.0 低於同齡預期）。</li>
+          <li><strong>腰椎節段排除：</strong>相鄰椎體差 ≥ 1.0 SD 建議檢視影像排除異常椎體，最少保留 2 節。禁止用於診斷：全身 T、Ward's area、大轉子。</li>
+          <li><strong>LSC（95% CI）：</strong>腰椎 <strong>5.3%</strong>（CV 1.9%）｜全髖 <strong>5.0%</strong>（CV 1.8%）｜股骨頸 <strong>6.9%</strong>（CV 2.5%）。追蹤須同廠牌同機型比較絕對 BMD。</li>
+          <li><strong>VFA 適應症：</strong>T &lt; -1.0 併女 ≥70／男 ≥80、歷史身高減 ≥4 cm（追蹤 ≥2 cm）、未證實脊椎骨折史或長期類固醇。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>準則三：2025 台灣骨鬆極高風險 7 準則、T2DM 與健保給付</span></div>
+        <ul class="ps-list">
+          <li><strong>極高骨折風險：</strong>① 近 12 月骨折 ② 治療中仍骨折 ③ 多發性骨折 (≥2) ④ 害骨藥物期間骨折 ⑤ T-score &lt; -3.0 ⑥ 高跌倒風險併低骨密 ⑦ FRAX 主要 &gt;30% 或髖部 &gt;4.5%。→ 優先討論促造骨接續抗骨流失（Sequential Therapy）。</li>
+          <li><strong>T2DM 校正：</strong>實測 T-score 減 0.5 判讀（T &lt; -2.0 考慮治療）；TBS 正常 &gt;1.31、部分退化 1.23–1.31、退化 ≤1.23。</li>
+          <li><strong>2025/03 健保擴大重點：</strong>初級預防（T ≤ -2.5 併胰島素 DM／RA／長期類固醇）；次級預防納入遠端橈骨與近端肱骨（以健保署最新公告為準）。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>準則四：DXA 體組成公式與衛福部體位標準</span></div>
+        <ul class="ps-list">
+          <li><strong>BMI 標準：</strong>過輕 &lt;18.5｜健康 18.5–23.9｜過重 24.0–26.9｜肥胖 ≥27.0 kg/m²。</li>
+          <li><strong>體脂率分母：</strong>Tissue %Fat = 脂肪 ÷ (脂肪+肌肉)；Total %Fat = 脂肪 ÷ 總品質 (含 BMC)；FMI = 脂肪 kg ÷ 身高²（西方參考男 ≥9、女 ≥12–13）。</li>
+          <li><strong>中心型指標：</strong>A/G 女 ≥1.0、男 &gt;1.0 為中心型堆積；VAT 一般 ≥100 cm² 注意、≥160 cm² 高風險（跨廠牌不可直比）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    let lastEval = null;
+    let toastTimer = null;
+
+    const GOAL_LABELS = {
+      "1": "三餐均分優質蛋白質",
+      "2": "補齊鈣質 1000–1200 mg＋維生素 D",
+      "3": "每週 ≥ 2 次漸進式阻力訓練",
+      "4": "平衡訓練與居家防跌改造",
+      "5": "護脊安全姿勢（避負重前屈扭轉）",
+      "6": "減腰圍控內臟脂肪、忌單純節食"
+    };
+
+    function getNum(id) {
+      const el = document.getElementById(id);
+      if (!el || el.value.trim() === "") return null;
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) ? v : null;
+    }
+
+    function getChk(id) {
+      const el = document.getElementById(id);
+      return Boolean(el && el.checked);
+    }
+
+    function getSex() {
+      const f = document.getElementById("sex-F");
+      const m = document.getElementById("sex-M");
+      if (f && f.checked) return "F";
+      if (m && m.checked) return "M";
+      return "";
+    }
+
+    function setVal(id, v) {
+      const el = document.getElementById(id);
+      if (el) el.value = (v === null || v === undefined) ? "" : String(v);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function badgeHTML(text, level) {
+      const clsMap = {
+        ok: "badge-ok",
+        warn: "badge-warn",
+        danger: "badge-danger",
+        purple: "badge-purple",
+        indigo: "badge-indigo",
+        slate: "badge-slate"
+      };
+      return '<span class="badge ' + (clsMap[level] || "badge-slate") + '">' + text + '</span>';
+    }
+
+    function gaugeBarHTML(val, min, max, label, segs) {
+      const pct = ((Math.max(min, Math.min(max, val)) - min) / (max - min)) * 100;
+      const segHtml = segs.map((s) => '<div class="gauge-seg ' + s.c + '" style="width:' + s.w.toFixed(1) + '%"></div>').join("");
+      return (
+        '<div class="gauge-wrap">' +
+          '<div class="gauge-bar">' + segHtml + '</div>' +
+          '<div class="gauge-pointer-track">' +
+            '<div class="gauge-pointer" style="left:' + Math.max(4, Math.min(96, pct)).toFixed(1) + '%">' +
+              '<div class="gauge-arrow"></div>' +
+              '<span class="gauge-label">' + label + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function onSexChange() {
+      const sex = getSex();
+      document.getElementById("sex-pill-F").classList.toggle("checked", sex === "F");
+      document.getElementById("sex-pill-M").classList.toggle("checked", sex === "M");
+      const mWrap = document.getElementById("menopause-wrap");
+      mWrap.classList.toggle("hidden-el", sex === "M");
+      if (sex !== "F") setVal("menopause", "");
+      document.getElementById("label-ostai").textContent = sex === "F" ? "OSTAi（女性）" : (sex === "M" ? "MOSTAi（男性）" : "OSTAi（女）／MOSTAi（男）");
+      recalculate();
+    }
+
+    function onT2DMChange() {
+      const hasT2DM = getChk("rfT2DM");
+      document.getElementById("wrap-insulin").classList.toggle("visible", hasT2DM);
+      if (!hasT2DM) {
+        const ins = document.getElementById("rfInsulin");
+        if (ins) ins.checked = false;
+      }
+      recalculate();
+    }
+
+    function onBodyCompRawInput() {
+      const fatG = getNum("fatMassG");
+      const leanG = getNum("leanMassG");
+      const totalKg = getNum("dxaTotalKg");
+      if (fatG !== null && leanG !== null && (fatG + leanG) > 0) {
+        setVal("tissueFatPct", ((fatG / (fatG + leanG)) * 100).toFixed(1));
+      }
+      if (fatG !== null && totalKg !== null && totalKg > 0) {
+        setVal("bodyFatPct", ((fatG / (totalKg * 1000)) * 100).toFixed(1));
+      }
+      recalculate();
+    }
+
+    function onAGInput() {
+      const a = getNum("androidFat");
+      const g = getNum("gynoidFat");
+      if (a !== null && g !== null && g > 0) {
+        setVal("agRatio", (a / g).toFixed(2));
+      }
+      recalculate();
+    }
+
+    function syncCheckStyles() {
+      document.querySelectorAll(".check-item input[type='checkbox']").forEach((cb) => {
+        const item = cb.closest(".check-item");
+        if (item) item.classList.toggle("checked", cb.checked);
+      });
+      const wrapT2dm = document.getElementById("wrap-t2dm");
+      if (wrapT2dm) wrapT2dm.classList.toggle("checked", getChk("rfT2DM"));
+    }
+
+    function syncGoals() {
+      const selected = [];
+      for (let i = 1; i <= 6; i++) {
+        const id = String(i);
+        const cb = document.getElementById("goal-" + id);
+        const card = document.getElementById("goal-card-" + id);
+        const psItem = document.getElementById("ps-item-" + id);
+        const psMark = document.getElementById("ps-mark-" + id);
+        const psBadge = document.getElementById("ps-badge-" + id);
+        const checked = Boolean(cb && cb.checked);
+        if (card) card.classList.toggle("selected", checked);
+        if (psItem) psItem.classList.toggle("ps-priority", checked);
+        if (psMark) psMark.textContent = checked ? "☑" : "☐";
+        if (psBadge) psBadge.style.display = checked ? "inline-block" : "none";
+        if (checked) selected.push(GOAL_LABELS[id]);
+      }
+      const psSummary = document.getElementById("ps-goal-summary");
+      if (psSummary) {
+        psSummary.textContent = selected.length > 0 ? ("已選 " + selected.length + " 項優先目標") : "未勾選優先項";
+      }
+      if (lastEval) {
+        lastEval.selectedGoals = selected;
+        renderReportAndPrint(lastEval);
+      }
+    }
+
+    function clearGoals() {
+      for (let i = 1; i <= 6; i++) {
+        const cb = document.getElementById("goal-" + i);
+        if (cb) cb.checked = false;
+      }
+      syncGoals();
+      showToast("已清除生活優先目標勾選");
+    }
+
+    function updateChecklist() {
+      const boxes = document.querySelectorAll(".doc-chk");
+      const done = Array.from(boxes).filter((b) => b.checked).length;
+      const total = boxes.length;
+      const progText = "已完成 " + done + " / " + total;
+      document.getElementById("checklist-progress").textContent = progText;
+      document.getElementById("ps-checklist-badge").textContent = "防呆查核 " + done + " / " + total;
+      syncCheckStyles();
+      if (lastEval) {
+        lastEval.checklistDone = done;
+        lastEval.checklistTotal = total;
+        renderReportAndPrint(lastEval);
+      }
+    }
+
+    function syncAppendixFlag() {
+      const inc = getChk("chk-print-criteria");
+      document.body.classList.toggle("print-include-criteria", inc);
+    }
+
+    function clearAll() {
+      document.querySelectorAll("input[type='number']").forEach((el) => { el.value = ""; });
+      document.querySelectorAll("input[type='checkbox']").forEach((el) => { el.checked = false; });
+      document.querySelectorAll("input[type='radio']").forEach((el) => { el.checked = false; });
+      setVal("menopause", "");
+      document.getElementById("sex-pill-F").classList.remove("checked");
+      document.getElementById("sex-pill-M").classList.remove("checked");
+      document.getElementById("menopause-wrap").classList.remove("hidden-el");
+      document.getElementById("wrap-insulin").classList.remove("visible");
+      document.getElementById("label-ostai").textContent = "OSTAi（女）／MOSTAi（男）";
+      document.body.classList.remove("print-include-criteria");
+      syncGoals();
+      updateChecklist();
+      recalculate();
+      showToast("已清除全部數值與勾選");
+    }
+
+    function computeLumbarDiscrepancy(segs) {
+      const discrepancies = [];
+      for (let i = 0; i < 3; i++) {
+        if (segs[i].v !== null && segs[i + 1].v !== null) {
+          const diff = Math.abs(segs[i].v - segs[i + 1].v);
+          if (diff >= 1.0 - 1e-6) {
+            discrepancies.push({
+              idx: i,
+              diff,
+              text: segs[i].n + " (" + segs[i].v.toFixed(1) + ") 與 " + segs[i + 1].n + " (" + segs[i + 1].v.toFixed(1) + ") 差 " + diff.toFixed(1) + " SD"
+            });
+          }
+        }
+      }
+
+      const exclNotes = [];
+      const fmtSegs = (arr) => {
+        if (arr.length <= 1) return arr.map((x) => x.n).join("");
+        const nums = arr.map((x) => parseInt(x.n.slice(1), 10));
+        const isContig = nums.every((v, i) => i === 0 || v === nums[i - 1] + 1);
+        return isContig ? (arr[0].n + "–" + arr[arr.length - 1].n) : arr.map((x) => x.n).join("、");
+      };
+      if (discrepancies.length > 0) {
+        discrepancies.forEach((d) => {
+          const mean = (arr) => arr.reduce((s, x) => s + x.v, 0) / arr.length;
+          if (d.idx === 0) {
+            // L1 - L2 discrepancy: if L2-L4 has >= 2 valid segments, compare excluding L1
+            const rest = segs.slice(1).filter((s) => s.v !== null);
+            if (rest.length >= 2) {
+              const m = mean(rest);
+              const note = "若影像證實 L1 異常而改採 <strong>" + fmtSegs(rest) + "</strong>，平均 T-score 為 <strong>" + m.toFixed(1) + "</strong>" + (m <= -2.5 ? "（達 ≤ -2.5 骨質疏鬆標準）" : "");
+              if (!exclNotes.includes(note)) exclNotes.push(note);
+            }
+          } else if (d.idx === 1) {
+            // L2 - L3 discrepancy: compare L1-L2 vs L3-L4 when each has >= 2 segments
+            const g1 = segs.slice(0, 2).filter((s) => s.v !== null);
+            const g2 = segs.slice(2).filter((s) => s.v !== null);
+            if (g1.length >= 2 && g2.length >= 2) {
+              const m1 = mean(g1);
+              const m2 = mean(g2);
+              const lowG = m1 < m2 ? g1 : g2;
+              const lowM = Math.min(m1, m2);
+              const note = "若影像確認較高節段受退化影響而改採 <strong>" + fmtSegs(lowG) + "</strong>，平均 T-score 將降至 <strong>" + lowM.toFixed(1) + "</strong>" + (lowM <= -2.5 ? "（達 ≤ -2.5 骨質疏鬆標準）" : "");
+              if (!exclNotes.includes(note)) exclNotes.push(note);
+            }
+          } else if (d.idx === 2) {
+            // L3 - L4 discrepancy: if L1-L3 has >= 2 valid segments, compare excluding L4
+            const rest = segs.slice(0, 3).filter((s) => s.v !== null);
+            if (rest.length >= 2) {
+              const m = mean(rest);
+              const note = "若影像證實 L4 異常而改採 <strong>" + fmtSegs(rest) + "</strong>，平均 T-score 為 <strong>" + m.toFixed(1) + "</strong>" + (m <= -2.5 ? "（達 ≤ -2.5 骨質疏鬆標準）" : "");
+              if (!exclNotes.includes(note)) exclNotes.push(note);
+            }
+          }
+        });
+      }
+
+      return { discrepancies, exclNotes };
+    }
+
+    function recalculate() {
+      syncCheckStyles();
+
+      const sex = getSex();
+      const age = getNum("age");
+      const menopause = document.getElementById("menopause").value;
+      const heightCm = getNum("height");
+      const weightKg = getNum("weight");
+      const heightM = (heightCm !== null && heightCm > 0) ? (heightCm / 100) : null;
+
+      // BMI
+      const bmi = (weightKg !== null && heightM !== null) ? (weightKg / (heightM * heightM)) : null;
+      let bmiCat = { label: "未輸入", level: "slate", code: "none" };
+      if (bmi !== null) {
+        if (bmi < 18.5) bmiCat = { label: "過輕 (<18.5)", level: "warn", code: "under" };
+        else if (bmi < 24.0) bmiCat = { label: "健康 (18.5–23.9)", level: "ok", code: "normal" };
+        else if (bmi < 27.0) bmiCat = { label: "過重 (24.0–26.9)", level: "warn", code: "over" };
+        else bmiCat = { label: "肥胖 (≥27.0)", level: "danger", code: "obese" };
+      }
+      document.getElementById("preview-bmi").textContent = bmi !== null ? bmi.toFixed(1) : "--";
+      document.getElementById("preview-bmi-cat").textContent = bmi !== null ? bmiCat.label : "請輸入身高與體重";
+
+      // OSTAi / MOSTAi
+      let ostaiVal = null;
+      let ostaiLabel = "";
+      if (sex && weightKg !== null && age !== null) {
+        if (sex === "F") {
+          ostaiVal = (weightKg - age) * 0.2;
+          ostaiLabel = ostaiVal < -1 ? "高風險" : (ostaiVal <= 2 ? "中風險" : "低風險");
+        } else {
+          ostaiVal = 0.3 * weightKg - 0.1 * age;
+          ostaiLabel = ostaiVal <= 11 ? "高風險" : "低風險";
+        }
+      }
+      document.getElementById("preview-ostai").textContent = ostaiVal !== null ? ostaiVal.toFixed(1) : "--";
+      document.getElementById("preview-ostai-cat").textContent = ostaiVal !== null ? (ostaiLabel + (sex === "F" ? " (OSTAi)" : " (MOSTAi)")) : "請先選擇性別並輸入年齡與體重";
+
+      // Risk Factors
+      const rf = {
+        recentFx: getChk("rfRecentFx"),
+        multiFx: getChk("rfMultiFx"),
+        onTxFx: getChk("rfOnTxFx"),
+        steroid: getChk("rfSteroid"),
+        t2dm: getChk("rfT2DM"),
+        insulin: getChk("rfInsulin"),
+        ra: getChk("rfRA"),
+        ckd: getChk("rfCKD"),
+        fall: getChk("rfFall"),
+        heightLoss: getChk("rfHeightLoss")
+      };
+      const fraxMajor = getNum("fraxMajor");
+      const fraxHip = getNum("fraxHip");
+      const tbs = getNum("tbsScore");
+
+      // Muscle Calculations (AWGS 2025)
+      const armG = getNum("armMuscle");
+      const legG = getNum("legMuscle");
+      const asmKg = (armG !== null && legG !== null) ? ((armG + legG) / 1000) : null;
+      const asmi = (asmKg !== null && heightM !== null) ? (asmKg / (heightM * heightM)) : null;
+      const asmBmi = (asmKg !== null && bmi !== null && bmi > 0) ? (asmKg / bmi) : null;
+
+      const fatMassG = getNum("fatMassG");
+      const fmi = (fatMassG !== null && heightM !== null) ? ((fatMassG / 1000) / (heightM * heightM)) : null;
+
+      document.getElementById("preview-asm").textContent = asmKg !== null ? asmKg.toFixed(2) : "--";
+      document.getElementById("preview-asmi").textContent = asmi !== null ? asmi.toFixed(2) : "--";
+      document.getElementById("preview-asmbmi").textContent = asmBmi !== null ? asmBmi.toFixed(3) : "--";
+      document.getElementById("preview-fmi").textContent = fmi !== null ? fmi.toFixed(2) : "--";
+
+      const rightM = getNum("rightMuscle");
+      const leftM = getNum("leftMuscle");
+      const symDiffPct = (rightM !== null && leftM !== null && (rightM + leftM) > 0)
+        ? (Math.abs(rightM - leftM) / ((rightM + leftM) / 2)) * 100
+        : null;
+
+      const grip = getNum("gripStrength");
+      const gait = getNum("gaitSpeed");
+      const chair = getNum("chairStand");
+      const sppb = getNum("sppbScore");
+      const calf = getNum("calfCirc");
+
+      const isOlder65 = age !== null && age >= 65;
+      const isUnder50 = age !== null && age < 50;
+      const cut = sex ? {
+        asmi: isOlder65 ? (sex === "M" ? 7.0 : 5.4) : (sex === "M" ? 7.2 : 5.5),
+        asmBmi: isOlder65 ? (sex === "M" ? 0.73 : 0.52) : (sex === "M" ? 0.80 : 0.55),
+        grip: isOlder65 ? (sex === "M" ? 28 : 18) : (sex === "M" ? 34 : 20),
+        gait: isOlder65 ? 1.0 : 1.2,
+        chair: 12.0,
+        sppb: 9,
+        calf: sex === "M" ? 34 : 33
+      } : null;
+
+      const lowAsmi = (cut && asmi !== null) ? (asmi < cut.asmi) : null;
+      const lowAsmBmi = (cut && asmBmi !== null) ? (asmBmi < cut.asmBmi) : null;
+      const lowMass = (lowAsmi === true) || (lowAsmBmi === true);
+      const hasMassData = asmi !== null || asmBmi !== null;
+      const lowGrip = (cut && grip !== null) ? (grip < cut.grip) : null;
+      const lowPerf = cut ? ((gait !== null && gait < cut.gait) || (chair !== null && chair >= cut.chair) || (sppb !== null && sppb <= cut.sppb)) : false;
+
+      let muscleStatus = { label: "待輸入數值", level: "slate", detail: "請先於 Step 1 選擇性別，並於本步驟輸入手臂與雙腿肌肉克數。", isSarco: false, isLowMass: false };
+      if (!sex && (hasMassData || grip !== null)) {
+        muscleStatus = { label: "請先選擇性別", level: "warn", detail: "AWGS 2025 分齡切點需依性別與年齡區分，請先回 Step 1 選擇性別。", isSarco: false, isLowMass: false };
+      } else if (sex && hasMassData) {
+        if (lowMass && lowGrip === true) {
+          muscleStatus = { label: "確診肌少症（低肌肉量＋低肌力）", level: "danger", detail: "同時符合 AWGS 2025 低肌肉量與低握力診斷要件。", isSarco: true, isLowMass: true };
+        } else if (lowMass && lowGrip === null) {
+          muscleStatus = { label: "低肌肉量（待補測握力確診）", level: "warn", detail: "DXA 顯示四肢肌肉量低於切點；依 AWGS 2025 須補測握力以確認是否確診肌少症。", isSarco: false, isLowMass: true };
+        } else if (lowMass && lowGrip === false) {
+          muscleStatus = { label: "低肌肉量（握力維持）", level: "warn", detail: "肌肉量偏低但握力尚維持正常，建議及早啟動漸進式阻力訓練與足量蛋白質。", isSarco: false, isLowMass: true };
+        } else if (!lowMass && lowGrip === true) {
+          muscleStatus = { label: "疑似肌少症（低肌力）", level: "warn", detail: "肌肉量尚可但握力偏低，建議評估肌力流失原因並介入阻力訓練。", isSarco: false, isLowMass: false };
+        } else {
+          muscleStatus = { label: "肌肉量正常", level: "ok", detail: "四肢肌肉量符合 AWGS 2025 參考切點" + (lowGrip === false ? "，且握力正常。" : "。"), isSarco: false, isLowMass: false };
+        }
+      } else if (sex && !hasMassData && lowGrip === true) {
+        muscleStatus = { label: "低肌力（待補肌肉量評估）", level: "warn", detail: "握力低於分齡門檻；建議安排 DXA／BIA 四肢肌肉量並立即啟動增肌處方。", isSarco: false, isLowMass: false };
+      }
+
+      // Bone Calculations (ISCD 2023 + 2025 Taiwan)
+      const l1T = getNum("l1T"), l2T = getNum("l2T"), l3T = getNum("l3T"), l4T = getNum("l4T");
+      const lumbarT = getNum("lumbarT"), lumbarZ = getNum("lumbarZ");
+      const fnLeftT = getNum("fnLeftT"), fnRightT = getNum("fnRightT");
+      const thLeftT = getNum("thLeftT"), thRightT = getNum("thRightT");
+      const fnLeftZ = getNum("fnLeftZ"), fnRightZ = getNum("fnRightZ");
+      const thLeftZ = getNum("thLeftZ"), thRightZ = getNum("thRightZ");
+      const radiusT = getNum("radiusT");
+
+      let scoreMode = "unknown";
+      if (sex === "F") {
+        if (menopause === "post" || menopause === "peri") scoreMode = "T";
+        else if (menopause === "pre") scoreMode = "Z";
+        else if (age !== null && age < 50) scoreMode = "Z";
+        else if (age !== null && age >= 50) scoreMode = "T";
+      } else if (sex === "M") {
+        if (age !== null && age < 50) scoreMode = "Z";
+        else if (age !== null && age >= 50) scoreMode = "T";
+      }
+      const useTScore = scoreMode === "T";
+
+      const tList = [
+        { name: "腰椎 L1–L4", val: lumbarT },
+        { name: "左股骨頸", val: fnLeftT },
+        { name: "右股骨頸", val: fnRightT },
+        { name: "左全髖", val: thLeftT },
+        { name: "右全髖", val: thRightT },
+        { name: "1/3 橈骨", val: radiusT }
+      ].filter((x) => x.val !== null);
+      const lowestT = tList.length ? tList.reduce((m, c) => (c.val < m.val ? c : m), tList[0]) : null;
+
+      const zList = [
+        { name: "腰椎 L1–L4", val: lumbarZ },
+        { name: "左股骨頸", val: fnLeftZ },
+        { name: "右股骨頸", val: fnRightZ },
+        { name: "左全髖", val: thLeftZ },
+        { name: "右全髖", val: thRightZ }
+      ].filter((x) => x.val !== null);
+      const lowestZ = zList.length ? zList.reduce((m, c) => (c.val < m.val ? c : m), zList[0]) : null;
+
+      const segs = [{ n: "L1", v: l1T }, { n: "L2", v: l2T }, { n: "L3", v: l3T }, { n: "L4", v: l4T }];
+      const { discrepancies, exclNotes } = computeLumbarDiscrepancy(segs);
+
+      const t2dmAdjT = (rf.t2dm && lowestT !== null && useTScore) ? (lowestT.val - 0.5) : null;
+
+      // TBS classification
+      let tbsStatus = null;
+      if (tbs !== null) {
+        if (tbs > 1.31) tbsStatus = "微結構正常 (>1.31)";
+        else if (tbs >= 1.23) tbsStatus = "部分退化 (1.23–1.31)";
+        else tbsStatus = "微結構退化 (≤1.23)";
+      }
+
+      // Very High Risk (2025 Taiwan 7 criteria)
+      const veryHighReasons = [];
+      if (rf.recentFx) veryHighReasons.push("近 12 個月內骨折");
+      if (rf.onTxFx) veryHighReasons.push("接受骨鬆藥治療中仍骨折");
+      if (rf.multiFx) veryHighReasons.push("多發性脆弱性骨折");
+      if (rf.steroid && (rf.recentFx || rf.multiFx)) veryHighReasons.push("使用類固醇期間骨折");
+      if (useTScore && lowestT !== null && lowestT.val < -3.0) veryHighReasons.push("T-score < -3.0");
+      if (rf.fall && useTScore && lowestT !== null && lowestT.val <= -2.5) veryHighReasons.push("高跌倒風險併骨鬆");
+      if ((fraxMajor !== null && fraxMajor > 30) || (fraxHip !== null && fraxHip > 4.5)) veryHighReasons.push("FRAX 達超高風險 (>30% 或髖部 >4.5%)");
+      const isVeryHighRisk = veryHighReasons.length > 0;
+
+      // VFA Indication
+      const needVFA = (lowestT !== null && lowestT.val < -1.0) && (
+        rf.heightLoss || rf.steroid || rf.recentFx || rf.multiFx ||
+        (sex === "F" && age !== null && age >= 70) || (sex === "M" && age !== null && age >= 80)
+      );
+
+      // NHI 2025/03 Preliminary Check
+      const nhiNotes = [];
+      if (useTScore && lowestT !== null && lowestT.val <= -2.5 && (rf.insulin || rf.ra || rf.steroid)) {
+        nhiNotes.push("符合 2025/03 健保初級預防擴大條件參考（T ≤ -2.5 併胰島素 DM／RA／長期類固醇）");
+      }
+      if (rf.recentFx || rf.multiFx) {
+        nhiNotes.push("具脆弱性骨折史，建議核對 2025/03 健保次級預防給付條文（含脊椎、髖部、遠端橈骨、近端肱骨）");
+      }
+
+      let boneStatus = { label: "待輸入數值", level: "slate", isOsteo: false, isLowBone: false };
+      if (scoreMode === "unknown" && (lowestT !== null || lowestZ !== null)) {
+        boneStatus = { label: "請先設定性別與年齡／停經狀態", level: "warn", isOsteo: false, isLowBone: false };
+      } else if (scoreMode === "T" && lowestT !== null) {
+        const effT = t2dmAdjT !== null ? t2dmAdjT : lowestT.val;
+        if (lowestT.val <= -2.5) {
+          boneStatus = { label: isVeryHighRisk ? "骨質疏鬆症（極高骨折風險）" : "骨質疏鬆症", level: "danger", isOsteo: true, isLowBone: false };
+        } else if (lowestT.val <= -1.0) {
+          boneStatus = { label: (isVeryHighRisk || effT <= -2.5) ? "骨量較低（高／極高骨折風險）" : "骨量較低（Low Bone Mass）", level: isVeryHighRisk ? "danger" : "warn", isOsteo: false, isLowBone: true };
+        } else {
+          boneStatus = { label: "骨密度正常", level: "ok", isOsteo: false, isLowBone: false };
+        }
+      } else if (scoreMode === "Z" && lowestZ !== null) {
+        boneStatus = lowestZ.val <= -2.0
+          ? { label: "低於同齡預期值 (Z ≤ -2.0)", level: "danger", isOsteo: false, isLowBone: true }
+          : { label: "符合同齡預期範圍 (Z > -2.0)", level: "ok", isOsteo: false, isLowBone: false };
+      }
+
+      // Fat & Metabolic
+      const tissueFatPct = getNum("tissueFatPct");
+      const bodyFatPct = getNum("bodyFatPct");
+      const fatPercentile = getNum("fatPercentile");
+      const agRatio = getNum("agRatio");
+      const vatArea = getNum("vatArea");
+
+      let agCat = { label: "未輸入", level: "slate", isCentral: false };
+      if (agRatio !== null && sex) {
+        if (sex === "F") {
+          if (agRatio < 0.8) agCat = { label: "理想 (<0.8)", level: "ok", isCentral: false };
+          else if (agRatio < 1.0) agCat = { label: "偏高注意 (0.8–0.99)", level: "warn", isCentral: false };
+          else agCat = { label: "中心型堆積 (≥1.0)", level: "danger", isCentral: true };
+        } else {
+          if (agRatio <= 1.0) agCat = { label: "理想 (≤1.0)", level: "ok", isCentral: false };
+          else agCat = { label: "中心型堆積 (>1.0)", level: "danger", isCentral: true };
+        }
+      }
+
+      // Integrated Phenotypes
+      const hasAnyData = Boolean(sex || age !== null || bmi !== null || hasMassData || lowestT !== null || lowestZ !== null);
+      const phenotypes = [];
+      if (isVeryHighRisk) phenotypes.push({ tag: "極高骨折風險 (Very High Risk)", level: "danger" });
+      if (muscleStatus.isLowMass && (boneStatus.isOsteo || boneStatus.isLowBone)) phenotypes.push({ tag: "肌少骨質疏鬆傾向/症 (Osteosarcopenia)", level: "purple" });
+      if (muscleStatus.isLowMass && (bmiCat.code === "over" || bmiCat.code === "obese" || (vatArea !== null && vatArea >= 100))) phenotypes.push({ tag: "肌少性肥胖 (Sarcopenic Obesity)", level: "purple" });
+      if ((bmiCat.code === "under" || bmiCat.code === "normal") && muscleStatus.isLowMass && ((bodyFatPct !== null && sex && bodyFatPct >= (sex === "F" ? 32 : 22)) || agCat.isCentral)) phenotypes.push({ tag: "低體重高體脂／隱性肌少", level: "warn" });
+      if (discrepancies.length > 0) phenotypes.push({ tag: "腰椎節段異常落差警告 (ISCD ≥1.0 SD)", level: "warn" });
+      if (rf.t2dm) phenotypes.push({ tag: "T2DM 骨鬆風險低估校正提示", level: "indigo" });
+      if (phenotypes.length === 0) {
+        phenotypes.push({ tag: (hasMassData || lowestT !== null || lowestZ !== null) ? "體組成與骨質相對均衡" : (hasAnyData ? "尚待補齊 DXA 核心數值" : "等待輸入個案資料與 DXA 數值"), level: (hasMassData || lowestT !== null || lowestZ !== null) ? "ok" : "slate" });
+      }
+
+      const selectedGoals = [];
+      for (let i = 1; i <= 6; i++) {
+        if (getChk("goal-" + i)) selectedGoals.push(GOAL_LABELS[String(i)]);
+      }
+      const checklistBoxes = document.querySelectorAll(".doc-chk");
+      const checklistDone = Array.from(checklistBoxes).filter((b) => b.checked).length;
+
+      lastEval = {
+        sex, age, menopause, heightCm, weightKg, bmi, bmiCat, ostaiVal, ostaiLabel, rf, fraxMajor, fraxHip, tbs, tbsStatus,
+        asmKg, asmi, asmBmi, symDiffPct, grip, gait, chair, sppb, calf, cut, isOlder65, isUnder50, muscleStatus, lowGrip, lowPerf, hasMassData,
+        scoreMode, useTScore, segs, lumbarT, lumbarZ, fnLeftT, fnLeftZ, fnRightT, fnRightZ, thLeftT, thLeftZ, thRightT, thRightZ, radiusT,
+        lowestT, lowestZ, discrepancies, exclNotes, t2dmAdjT, isVeryHighRisk, veryHighReasons, needVFA, nhiNotes, boneStatus,
+        tissueFatPct, bodyFatPct, fatPercentile, fmi, agRatio, agCat, vatArea,
+        phenotypes, selectedGoals, checklistDone, checklistTotal: checklistBoxes.length
+      };
+
+      renderBoneCard(lastEval);
+      renderMuscleAndFatCards(lastEval);
+      renderPathwayActionPanels(lastEval);
+      renderReportAndPrint(lastEval);
+    }
+
+    function renderBoneCard(ev) {
+      const gauge = (ev.useTScore && ev.lowestT !== null)
+        ? gaugeBarHTML(ev.lowestT.val, -4.0, 1.0, "最低 T " + ev.lowestT.val.toFixed(1), [
+            { w: 30, c: "seg-red" }, { w: 30, c: "seg-amber" }, { w: 40, c: "seg-green" }
+          ])
+        : "";
+
+      let summaryText = "請輸入腰椎、雙側股骨或 1/3 橈骨數值以進行判讀。";
+      if (ev.scoreMode === "unknown" && (ev.lowestT !== null || ev.lowestZ !== null)) {
+        summaryText = "請先於 Step 1 選擇<strong>性別</strong>，並填入<strong>年齡</strong>（女性另選<strong>停經狀態</strong>），以正確分流 T-score 或 Z-score。";
+      } else if (ev.scoreMode === "T") {
+        summaryText = ev.lowestT !== null
+          ? "採 <strong>T-score</strong> 判讀：最低部位為 <strong>" + ev.lowestT.name + "（T-score " + ev.lowestT.val.toFixed(1) + "）</strong>。"
+          : "本個案適用 T-score 判讀，請輸入腰椎／股骨／橈骨 T-score。";
+      } else if (ev.scoreMode === "Z") {
+        summaryText = ev.lowestZ !== null
+          ? "停經前女性／&lt;50 歲男性採 <strong>Z-score</strong> 判讀：最低部位 <strong>" + ev.lowestZ.name + "（Z-score " + ev.lowestZ.val.toFixed(1) + "）</strong>。"
+          : "本個案適用 Z-score 判讀，請輸入腰椎／股骨 Z-score。";
+      }
+      if (ev.ostaiVal !== null) {
+        summaryText += "｜" + (ev.sex === "F" ? "OSTAi" : "MOSTAi") + "：<strong>" + ev.ostaiVal.toFixed(1) + "（" + ev.ostaiLabel + "）</strong>";
+      }
+
+      let alerts = "";
+      if (ev.discrepancies.length > 0) {
+        alerts += '<div class="callout-warn"><strong>⚠️ ISCD 腰椎節段落差警示：</strong>' +
+          ev.discrepancies.map((d) => d.text).join("；") +
+          "。建議檢視原始影像排除退化／骨刺或壓迫性骨折（最少保留 2 節）。" +
+          (ev.exclNotes.length ? " " + ev.exclNotes.join("；") + "。" : "") +
+          "</div>";
+      }
+      if (ev.t2dmAdjT !== null) {
+        alerts += '<div class="callout-info"><strong>T2DM 校正提示：</strong>實測最低 T-score (' + ev.lowestT.val.toFixed(1) + ") 減 0.5 校正後為 <strong>" + ev.t2dmAdjT.toFixed(1) + "</strong>（2025 台灣指引建議 T2DM 患者 T &lt; -2.0 即考慮治療）。</div>";
+      }
+      if (ev.tbsStatus) {
+        alerts += '<div class="callout-info"><strong>TBS 骨小樑微結構：</strong>' + ev.tbs.toFixed(3) + "（" + ev.tbsStatus + "）。</div>";
+      }
+      if (ev.needVFA) {
+        alerts += '<div class="callout-ok"><strong>VFA 側位脊椎評估適應症符合：</strong>建議加做側位 VFA 或胸腰椎側面 X 光，排除無症狀脊椎壓迫性骨折。</div>';
+      }
+      if (ev.isVeryHighRisk) {
+        alerts += '<div class="callout-danger"><strong>🚨 極高骨折風險（2025 台灣 7 準則）：</strong>' + ev.veryHighReasons.join("、") + "。建議優先討論促骨生長接續抗骨流失（Sequential Therapy）。</div>";
+      }
+      if (ev.nhiNotes.length > 0) {
+        alerts += '<div class="callout-warn"><strong>2025/03 健保給付初步對照：</strong>' + ev.nhiNotes.join("；") + "（實際資格以健保署最新公告為準）。</div>";
+      }
+
+      document.getElementById("card-bone").innerHTML =
+        '<div class="eval-card-head">' +
+          '<h3 class="eval-card-title">🦴 骨骼密度與骨折風險判讀卡</h3>' +
+          badgeHTML(ev.boneStatus.label, ev.boneStatus.level) +
+        '</div>' +
+        '<p style="margin:0;font-size:0.89rem;">' + summaryText + '</p>' +
+        gauge +
+        alerts;
+    }
+
+    function renderMuscleAndFatCards(ev) {
+      // Muscle Card
+      const asmiGauge = (ev.asmi !== null && ev.cut)
+        ? gaugeBarHTML(ev.asmi, ev.sex === "M" ? 4.5 : 3.5, ev.sex === "M" ? 9.5 : 7.5, "ASMI " + ev.asmi.toFixed(2), [
+            { w: ((ev.cut.asmi - (ev.sex === "M" ? 4.5 : 3.5)) / 5) * 100, c: "seg-red" },
+            { w: 100 - ((ev.cut.asmi - (ev.sex === "M" ? 4.5 : 3.5)) / 5) * 100, c: "seg-green" }
+          ])
+        : "";
+
+      const ageNote = (ev.isUnder50 && (ev.hasMassData || ev.grip !== null))
+        ? '<div class="callout-warn" style="margin-top:8px;">註：小於 50 歲族群 AWGS 2025 尚未定義常規篩檢切點，此處僅以 50–64 歲標準作為參考。</div>'
+        : "";
+
+      const perfLine = "<strong>體能結果指標（Outcome Measure，非診斷要件）：</strong>" +
+        "6m 步速 " + (ev.gait !== null ? ev.gait + " m/s" : "未測") +
+        "｜5 次起坐 " + (ev.chair !== null ? ev.chair + " 秒" : "未測") +
+        "｜SPPB " + (ev.sppb !== null ? ev.sppb + " 分" : "未測") +
+        "｜小腿圍 " + (ev.calf !== null ? ev.calf + " cm" : "未測") +
+        (ev.lowPerf ? ' <strong style="color:var(--danger);">（體能表現受限）</strong>' : "");
+
+      document.getElementById("card-muscle").innerHTML =
+        '<div class="eval-card-head">' +
+          '<h3 class="eval-card-title">💪 肌肉健康與肌少症判讀卡（AWGS 2025）</h3>' +
+          badgeHTML(ev.muscleStatus.label, ev.muscleStatus.level) +
+        '</div>' +
+        '<p style="margin:0;font-size:0.89rem;">' + ev.muscleStatus.detail + '</p>' +
+        ageNote +
+        asmiGauge +
+        '<div class="eval-metrics-grid">' +
+          '<div class="metric-tile"><div class="metric-k">ASMI ' + (ev.cut ? "(<" + ev.cut.asmi + ")" : "") + '</div><div class="metric-v">' + (ev.asmi !== null ? ev.asmi.toFixed(2) + " kg/m²" : "--") + '</div></div>' +
+          '<div class="metric-tile"><div class="metric-k">ASM/BMI ' + (ev.cut ? "(<" + ev.cut.asmBmi + ")" : "") + '</div><div class="metric-v">' + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + '</div></div>' +
+          '<div class="metric-tile"><div class="metric-k">握力 ' + (ev.cut ? "(<" + ev.cut.grip + " kg)" : "") + '</div><div class="metric-v">' + (ev.grip !== null ? ev.grip.toFixed(1) + " kg" : "待補測") + '</div></div>' +
+          '<div class="metric-tile"><div class="metric-k">左右肌肉對稱差</div><div class="metric-v">' + (ev.symDiffPct !== null ? ev.symDiffPct.toFixed(1) + "%" : "--") + '</div></div>' +
+        '</div>' +
+        '<p style="margin:9px 0 0;font-size:0.81rem;color:var(--muted);">' + perfLine + '</p>';
+
+      // Fat Card
+      const bmiGauge = ev.bmi !== null
+        ? gaugeBarHTML(ev.bmi, 14, 32, "BMI " + ev.bmi.toFixed(1), [
+            { w: 25, c: "seg-sky" }, { w: 30.5, c: "seg-green" }, { w: 16.7, c: "seg-amber" }, { w: 27.8, c: "seg-red" }
+          ])
+        : "";
+
+      let vatNote = "";
+      if (ev.vatArea !== null) {
+        if (ev.vatArea >= 160) vatNote = "（高代謝風險 ≥160）";
+        else if (ev.vatArea >= 100) vatNote = "（偏高注意 ≥100）";
+      }
+
+      document.getElementById("card-fat").innerHTML =
+        '<div class="eval-card-head">' +
+          '<h3 class="eval-card-title">⚖️ 脂肪、體位與代謝分佈卡（衛福部 × ISCD）</h3>' +
+          badgeHTML("BMI " + ev.bmiCat.label, ev.bmiCat.level) +
+        '</div>' +
+        bmiGauge +
+        '<div class="eval-metrics-grid">' +
+          '<div class="metric-tile"><div class="metric-k">組織 % / 全身 %</div><div class="metric-v">' + (ev.tissueFatPct ?? "--") + "% / " + (ev.bodyFatPct ?? "--") + '%</div></div>' +
+          '<div class="metric-tile"><div class="metric-k">FMI (kg/m²)</div><div class="metric-v">' + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + '</div></div>' +
+          '<div class="metric-tile"><div class="metric-k">A/G (' + ev.agCat.label + ')</div><div class="metric-v">' + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "--") + '</div></div>' +
+          '<div class="metric-tile"><div class="metric-k">VAT 內臟脂肪</div><div class="metric-v">' + (ev.vatArea !== null ? ev.vatArea + " cm² " + vatNote : "未測") + '</div></div>' +
+        '</div>' +
+        '<p style="margin:8px 0 0;font-size:0.79rem;color:var(--muted);">註：FMI 不受肌肉量影響，可避免肌少症者因 %BF 偏高被誤判肥胖（NHANES 西方參考男 ≥9、女 ≥12–13，亞洲族群須整合評估）；VAT 跨廠牌單位演算法不同，追蹤須同廠牌。</p>';
+    }
+
+    function buildActionData(ev) {
+      // 1. Workup
+      const workupItems = [];
+      if (ev.muscleStatus.isLowMass && ev.lowGrip === null) {
+        workupItems.push("補測慣用手握力以完成 AWGS 2025 肌少症確診，並記錄步速／5 次起坐作為追蹤基準。");
+      }
+      if (ev.discrepancies.length > 0) {
+        workupItems.push("檢視腰椎原始影像以排除骨刺、退化或壓迫性骨折，確認是否需排除異常節段重算。");
+      }
+      if (ev.needVFA) {
+        workupItems.push("安排側位脊椎骨折評估（VFA）或胸腰椎側面 X 光，排除無症狀脊椎壓迫性骨折。");
+      }
+      workupItems.push("次發性骨鬆與代謝抽血：建議檢視 Ca、P、25(OH)D、PTH、TSH、eGFR、HbA1c 與血脂（Lipid profile）。");
+
+      // 2. Nutrition (NEVER silently default weight to 50!)
+      let nutritionHeadline = "";
+      let nutritionDetail = "";
+      let nutritionIsCkd = false;
+      const isUnder65 = ev.age !== null ? (ev.age < 65) : null;
+
+      if (ev.rf.ckd) {
+        nutritionIsCkd = true;
+        if (ev.weightKg !== null) {
+          const cap = Math.round(ev.weightKg * 1.3);
+          nutritionHeadline = "CKD 3–5 期（未透析）蛋白質安全上限：避免超過 1.3 g/kg/d（依體重 " + ev.weightKg + " kg 換算上限 ≤ " + cap + " g/天）";
+        } else {
+          nutritionHeadline = "CKD 3–5 期（未透析）蛋白質安全上限：避免超過 1.3 g/kg/d（請於 Step 1 輸入實測體重以換算每日上限克數）";
+        }
+        nutritionDetail = "請勿套用一般高蛋白增肌處方，務必由腎臟科醫師與營養師個別化平衡護腎與保肌需求。";
+      } else {
+        const ruleStr = isUnder65 === null
+          ? "未滿 65 歲搭重訓 ≥1.6 g/kg/d；≥65 歲 1.2–1.59 g/kg/d"
+          : (isUnder65 ? "≥1.6 g/kg/d（<65 歲搭配重訓）" : "1.2–1.59 g/kg/d（≥65 歲）");
+
+        if (ev.weightKg === null) {
+          nutritionHeadline = "每日蛋白質建議公式（AWGS 2025）：" + ruleStr + "（請於 Step 1 輸入體重以自動換算每日與每餐克數）";
+          nutritionDetail = "建議平均分配於三餐，搭配漸進式阻力訓練以最大化肌肉蛋白合成。";
+        } else if (isUnder65 === null) {
+          const p64 = Math.round(ev.weightKg * 1.6);
+          const p65Low = Math.round(ev.weightKg * 1.2);
+          const p65High = Math.round(ev.weightKg * 1.59);
+          nutritionHeadline = "依體重 " + ev.weightKg + " kg 參考（請輸入年齡以精準分層）：<65 歲 ≥ " + p64 + " g/天；≥65 歲 " + p65Low + "–" + p65High + " g/天";
+          nutritionDetail = "平均分配於三餐，最大化肌肉蛋白合成。";
+        } else if (isUnder65) {
+          const pLow = Math.round(ev.weightKg * 1.6);
+          nutritionHeadline = "每日蛋白質建議（AWGS 2025，體重 " + ev.weightKg + " kg）：≥ " + pLow + " g/天（≥1.6 g/kg/d 搭配重訓）";
+          nutritionDetail = "平均分配於三餐，每餐約 ≥ " + Math.round(pLow / 3) + " g 優質蛋白質。";
+        } else {
+          const pLow = Math.round(ev.weightKg * 1.2);
+          const pHigh = Math.round(ev.weightKg * 1.59);
+          nutritionHeadline = "每日蛋白質建議（AWGS 2025，體重 " + ev.weightKg + " kg）：" + pLow + "–" + pHigh + " g/天（1.2–1.59 g/kg/d）";
+          nutritionDetail = "平均分配於三餐，每餐約 " + Math.round(pLow / 3) + " g 以上優質蛋白質。";
+        }
+      }
+      const noDietWarning = ((ev.bmiCat.code === "under" || ev.bmiCat.code === "normal") && ev.muscleStatus.isLowMass)
+        ? "體重偏輕或正常但肌肉量不足，切忌單純節食減重，以免加重肌肉與骨質流失。"
+        : "";
+
+      // 3. Exercise
+      const spineAlert = (ev.boneStatus.isOsteo || ev.isVeryHighRisk);
+
+      // 4. Meds & Follow-up
+      let medsText = "目前以生活型態介入（漸進式阻力訓練、足量蛋白質、鈣與維生素 D）與定期追蹤為主。";
+      let medsLevel = "ok";
+      if (ev.isVeryHighRisk) {
+        medsText = "極高骨折風險（Sequential Therapy）：依 2025 台灣指引，建議優先討論「促骨生長藥物（Romosozumab / Teriparatide）」再接續「抗骨流失藥物」之序貫治療策略。";
+        medsLevel = "danger";
+      } else if (ev.boneStatus.isOsteo || (ev.t2dmAdjT !== null && ev.t2dmAdjT <= -2.5)) {
+        medsText = "高骨折風險治療討論：建議與醫師討論啟動第一線「抗骨流失藥物」（雙磷酸鹽類、Denosumab 等），並核對 2025/03 健保給付條件。";
+        medsLevel = "warn";
+      }
+
+      return { workupItems, nutritionHeadline, nutritionDetail, nutritionIsCkd, noDietWarning, spineAlert, medsText, medsLevel };
+    }
+
+    function renderPathwayActionPanels(ev) {
+      const act = buildActionData(ev);
+
+      // Step 4 Nutrition & Exercise
+      const nutBoxClass = act.nutritionIsCkd ? "callout-warn" : "callout-ok";
+      document.getElementById("pathway-nutrition").innerHTML =
+        '<div class="' + nutBoxClass + '" style="margin-top:0;">' +
+          '<strong>' + (act.nutritionIsCkd ? "⚠️ " : "🍽️ ") + act.nutritionHeadline + '</strong><br />' +
+          act.nutritionDetail +
+          (act.nutritionIsCkd ? ' 建議同步參閱《<a href="ckd-nutrition.html" style="color:#78350F;font-weight:800;">慢性腎臟病分期營養建議</a>》。' : "") +
+          '<br /><strong>骨骼基礎營養：</strong>每日鈣質 <strong>1000–1200 mg</strong> ＋ 維生素 D <strong>800–1000 IU</strong>。' +
+          (act.noDietWarning ? '<br /><strong style="color:var(--danger);">體態策略提醒：' + act.noDietWarning + '</strong>' : "") +
+        '</div>';
+
+      document.getElementById("pathway-exercise").innerHTML =
+        '<div class="' + (act.spineAlert ? "callout-danger" : "callout-info") + '" style="margin-top:0;">' +
+          '<strong>🏋️ 運動處方與防跌安全：</strong>每週 ≥ 2 次漸進式阻力訓練（大肌群負重）＋ 中強度有氧運動 ＋ 平衡與核心訓練。' +
+          (act.spineAlert ? '<br /><strong>⚠️ 脊椎安全警語：</strong>本案具骨質疏鬆或極高骨折風險，應避免過度負重脊柱前屈（如仰臥起坐、彎腰搬重物）與高速扭轉動作，並強化居家防跌。' : "") +
+          '<br /><span style="font-size:0.82rem;">可搭配本站《<a href="senior-exercise-trainee.html" style="color:inherit;font-weight:800;">高齡個人化居家運動手冊</a>》或《<a href="senior-exercise-instructor.html" style="color:inherit;font-weight:800;">運動指導者處方系統</a>》安排個別化課表。</span>' +
+        '</div>';
+
+      // Step 5 Workup & Meds
+      document.getElementById("pathway-workup").innerHTML =
+        '<div class="callout-info" style="margin-top:0;">' +
+          '<strong style="color:var(--primary-dark);">🔍 建議門診確認與進階檢查清單（Workup）：</strong>' +
+          '<ul class="compact-list">' + act.workupItems.map((x) => "<li>" + x + "</li>").join("") + '</ul>' +
+        '</div>';
+
+      const medsCls = act.medsLevel === "danger" ? "callout-danger" : (act.medsLevel === "warn" ? "callout-warn" : "callout-ok");
+      document.getElementById("pathway-meds").innerHTML =
+        '<div class="' + medsCls + '" style="margin-top:0;">' +
+          '<strong>💊 藥物治療策略與健保分流：</strong>' + act.medsText +
+          '<br /><span style="font-size:0.82rem;">需與病患比較雙磷酸鹽、保骼麗、SERM 與促造骨藥物？請開啟《<a href="osteoporosis-sdm.html" style="color:inherit;font-weight:800;">骨質疏鬆藥物治療 SDM</a>》。</span>' +
+          '<br /><span style="font-size:0.82rem;"><strong>ISCD 追蹤品管：</strong>建議 1–2 年追蹤一次，務必使用<strong>同廠牌、同機型</strong> DXA；變化須大於 LSC（腰椎 5.3%、全髖 5.0%、股骨頸 6.9%）方具統計意義。</span>' +
+        '</div>';
+    }
+
+    function renderReportAndPrint(ev) {
+      const act = buildActionData(ev);
+      const sexLabel = ev.sex === "F" ? "女性" : (ev.sex === "M" ? "男性" : "____");
+      const menoLabel = ev.sex === "F"
+        ? (ev.menopause === "post" ? "停經後" : (ev.menopause === "peri" ? "停經過渡期" : (ev.menopause === "pre" ? "停經前" : "____")))
+        : "不適用";
+
+      // Phenotype banner (Step 6)
+      const hasDanger = ev.phenotypes.some((p) => p.level === "danger");
+      const hasWarn = ev.phenotypes.some((p) => p.level === "warn");
+      const hasOnlyOk = ev.phenotypes.every((p) => p.level === "ok");
+      const bannerEl = document.getElementById("phenotype-banner");
+      bannerEl.className = "phenotype-banner" + (hasDanger ? " is-red" : (hasWarn ? " is-amber" : (hasOnlyOk ? " is-ok" : "")));
+      bannerEl.innerHTML =
+        '<div class="phenotype-banner-title">跨系統整合表型警示結論（PHENOTYPE ALERT BANNER）</div>' +
+        '<div class="badge-row">' + ev.phenotypes.map((p) => badgeHTML(p.tag, p.level)).join("") + '</div>';
+
+      // Active risk factors list
+      const rfTags = [];
+      if (ev.rf.recentFx) rfTags.push("近 12 個月脆弱性骨折");
+      if (ev.rf.multiFx) rfTags.push("多發性脆弱性骨折 (≥2)");
+      if (ev.rf.onTxFx) rfTags.push("骨鬆藥治療中仍骨折");
+      if (ev.rf.steroid) rfTags.push("長期類固醇");
+      if (ev.rf.t2dm) rfTags.push("T2DM" + (ev.rf.insulin ? "（使用胰島素）" : ""));
+      if (ev.rf.ra) rfTags.push("類風濕性關節炎 (RA)");
+      if (ev.rf.ckd) rfTags.push("CKD 3–5 期未透析");
+      if (ev.rf.fall) rfTags.push("高跌倒風險／跌倒史");
+      if (ev.rf.heightLoss) rfTags.push("身高減少 ≥4 cm 或追蹤 ≥2 cm");
+
+      const boneMetricText = ev.useTScore && ev.lowestT !== null
+        ? ("最低 T-score " + ev.lowestT.val.toFixed(1) + "（" + ev.lowestT.name + "）" + (ev.t2dmAdjT !== null ? "；T2DM 校正 " + ev.t2dmAdjT.toFixed(1) : ""))
+        : (ev.scoreMode === "Z" && ev.lowestZ !== null ? ("最低 Z-score " + ev.lowestZ.val.toFixed(1) + "（" + ev.lowestZ.name + "）") : "尚未輸入足夠骨密數值");
+
+      // Step 6 Integrated Report Panel
+      document.getElementById("integrated-report").innerHTML =
+        '<div class="report-grid">' +
+          '<div class="report-box full">' +
+            '<h4>受檢者資料與臨床風險背景</h4>' +
+            '性別：<strong>' + sexLabel + '</strong>｜年齡：<strong>' + (ev.age ?? "____") + '</strong> 歲' +
+            (ev.sex === "F" ? ("｜停經狀態：<strong>" + menoLabel + "</strong>") : "") +
+            '｜身高：<strong>' + (ev.heightCm ?? "____") + '</strong> cm｜體重：<strong>' + (ev.weightKg ?? "____") + '</strong> kg｜BMI：<strong>' + (ev.bmi !== null ? ev.bmi.toFixed(1) : "____") + '</strong>（' + ev.bmiCat.label + '）' +
+            (ev.ostaiVal !== null ? ('｜' + (ev.sex === "F" ? "OSTAi" : "MOSTAi") + '：<strong>' + ev.ostaiVal.toFixed(1) + '（' + ev.ostaiLabel + '）</strong>') : "") +
+            '<br />風險因子：' + (rfTags.length ? rfTags.join("、") : "尚未勾選") +
+            (ev.fraxMajor !== null || ev.fraxHip !== null ? ('｜FRAX 主要/髖：' + (ev.fraxMajor ?? "--") + '% / ' + (ev.fraxHip ?? "--") + '%') : "") +
+            (ev.tbs !== null ? ('｜TBS：' + ev.tbs.toFixed(3)) : "") +
+          '</div>' +
+          '<div class="report-box">' +
+            '<h4>三大系統判讀總覽</h4>' +
+            '<ul class="compact-list">' +
+              '<li><strong>肌肉 (AWGS 2025)：</strong>' + ev.muscleStatus.label + '（ASMI ' + (ev.asmi !== null ? ev.asmi.toFixed(2) : "--") + '｜ASM/BMI ' + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + '｜握力 ' + (ev.grip !== null ? ev.grip.toFixed(1) + " kg" : "待測") + '）</li>' +
+              '<li><strong>骨骼 (ISCD/台灣2025)：</strong>' + ev.boneStatus.label + '（' + boneMetricText + '）</li>' +
+              '<li><strong>脂肪/代謝：</strong>BMI ' + ev.bmiCat.label + '｜組織%脂肪 ' + (ev.tissueFatPct ?? "--") + '% / 全身% ' + (ev.bodyFatPct ?? "--") + '%｜FMI ' + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + '｜A/G ' + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "--") + '（' + ev.agCat.label + '）</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div class="report-box lifestyle-box">' +
+            '<h4>診間優先目標與查核進度</h4>' +
+            '<div><strong>生活處方優先勾選：</strong>' + (ev.selectedGoals.length ? ev.selectedGoals.join("、") : "尚未勾選（可回 Step 4 選擇）") + '</div>' +
+            '<div style="margin-top:6px;"><strong>醫師簽發前防呆查核：</strong>已完成 <strong>' + ev.checklistDone + ' / ' + ev.checklistTotal + '</strong> 項</div>' +
+          '</div>' +
+          '<div class="report-box full">' +
+            '<h4>四階段個人化臨床路徑建議</h4>' +
+            '<ol class="compact-list">' +
+              '<li><strong>門診確認與檢查：</strong>' + act.workupItems.join(" ") + '</li>' +
+              '<li><strong>個人化營養處方：</strong>' + act.nutritionHeadline + '；鈣質 1000–1200 mg/天 ＋ 維生素 D 800–1000 IU/天。' + (act.noDietWarning ? (" " + act.noDietWarning) : "") + '</li>' +
+              '<li><strong>運動與防跌安全：</strong>每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練。' + (act.spineAlert ? " ⚠️ 避免過度負重脊柱前屈與高速扭轉，強化居家防跌。" : "") + '</li>' +
+              '<li><strong>藥物策略與追蹤：</strong>' + act.medsText + ' 建議 1–2 年同廠牌同機型追蹤 DXA（LSC：腰椎 5.3%、全髖 5.0%、股骨頸 6.9%）。</li>' +
+            '</ol>' +
+          '</div>' +
+        '</div>';
+
+      // Print Sheet Sync
+      const now = new Date();
+      document.getElementById("ps-date").textContent = now.getFullYear() + " / " + String(now.getMonth() + 1).padStart(2, "0") + " / " + String(now.getDate()).padStart(2, "0");
+
+      document.getElementById("ps-patient-info").innerHTML =
+        "<strong>受檢者基本資料：</strong>性別 " + sexLabel +
+        " ｜ 年齡 " + (ev.age ?? "____") + " 歲" +
+        (ev.sex === "F" ? (" ｜ 停經狀態 " + menoLabel) : "") +
+        " ｜ 身高 " + (ev.heightCm ?? "____") + " cm" +
+        " ｜ 體重 " + (ev.weightKg ?? "____") + " kg" +
+        " ｜ BMI " + (ev.bmi !== null ? ev.bmi.toFixed(1) : "____") +
+        " ｜ " + (ev.sex === "M" ? "MOSTAi " : "OSTAi ") + (ev.ostaiVal !== null ? ev.ostaiVal.toFixed(1) + " (" + ev.ostaiLabel + ")" : "____");
+
+      document.getElementById("ps-phenotype-box").innerHTML =
+        "<strong>跨系統整合表型結論：</strong>" + ev.phenotypes.map((p) => p.tag).join("　｜　");
+
+      const psBoneNote = boneMetricText +
+        (ev.discrepancies.length ? "；⚠ 腰椎落差≥1.0 SD：" + ev.discrepancies.map((d) => d.text).join("、") : "") +
+        (ev.needVFA ? "；符 VFA 適應症" : "") +
+        (ev.nhiNotes.length ? "；健保：" + ev.nhiNotes.join("、") : "");
+
+      document.getElementById("ps-systems-tbody").innerHTML =
+        "<tr><td><strong>1. 肌肉健康<br />(AWGS 2025)</strong></td><td><strong>" + ev.muscleStatus.label + "</strong></td><td>ASM：" + (ev.asmKg !== null ? ev.asmKg.toFixed(2) : "____") + " kg｜ASMI：" + (ev.asmi !== null ? ev.asmi.toFixed(2) : "____") + " kg/m²｜ASM/BMI：" + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "____") + "｜握力：" + (ev.grip !== null ? ev.grip.toFixed(1) + " kg" : "待補測") + "｜步速/起坐/SPPB：" + (ev.gait ?? "__") + " / " + (ev.chair ?? "__") + " / " + (ev.sppb ?? "__") + "</td></tr>" +
+        "<tr><td><strong>2. 骨骼密度<br />(ISCD / 台灣2025)</strong></td><td><strong>" + ev.boneStatus.label + "</strong></td><td>" + psBoneNote + "</td></tr>" +
+        "<tr><td><strong>3. 脂肪與代謝<br />(衛福部 / ISCD)</strong></td><td><strong>BMI " + ev.bmiCat.label + "</strong></td><td>組織%脂肪/全身%：" + (ev.tissueFatPct ?? "__") + "% / " + (ev.bodyFatPct ?? "__") + "%｜FMI：" + (ev.fmi !== null ? ev.fmi.toFixed(2) : "__") + "｜A/G：" + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "__") + "（" + ev.agCat.label + "）｜VAT：" + (ev.vatArea ?? "__") + "</td></tr>";
+
+      document.getElementById("ps-risk-summary").textContent =
+        "風險因子：" + (rfTags.length ? rfTags.join("、") : "無勾選") +
+        (ev.fraxMajor !== null || ev.fraxHip !== null ? ("　｜　FRAX 主要 " + (ev.fraxMajor ?? "__") + "% / 髖部 " + (ev.fraxHip ?? "__") + "%") : "") +
+        (ev.tbs !== null ? ("　｜　TBS " + ev.tbs.toFixed(3) + "（" + ev.tbsStatus + "）") : "");
+
+      const fmt = (v) => (v !== null ? v.toFixed(1) : "__");
+      document.getElementById("ps-lumbar-tbody").innerHTML =
+        "<tr><td>" + fmt(ev.segs[0].v) + "</td><td>" + fmt(ev.segs[1].v) + "</td><td>" + fmt(ev.segs[2].v) + "</td><td>" + fmt(ev.segs[3].v) + "</td><td>" + fmt(ev.lumbarT) + " / " + fmt(ev.lumbarZ) + "</td><td>" + fmt(ev.radiusT) + "</td></tr>";
+      document.getElementById("ps-hip-tbody").innerHTML =
+        "<tr><td>" + fmt(ev.fnLeftT) + " / " + fmt(ev.fnLeftZ) + "</td><td>" + fmt(ev.fnRightT) + " / " + fmt(ev.fnRightZ) + "</td><td>" + fmt(ev.thLeftT) + " / " + fmt(ev.thLeftZ) + "</td><td>" + fmt(ev.thRightT) + " / " + fmt(ev.thRightZ) + "</td></tr>";
+
+      document.getElementById("ps-action-list").innerHTML =
+        "<li><strong>步驟 1（檢查 Workup）：</strong>" + act.workupItems.join(" ") + "</li>" +
+        "<li><strong>步驟 2（營養處方）：</strong>" + act.nutritionHeadline + "；鈣質 1000–1200 mg/天 ＋ 維生素 D 800–1000 IU/天。" + (act.noDietWarning ? " " + act.noDietWarning : "") + "</li>" +
+        "<li><strong>步驟 3（運動與防跌）：</strong>每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練與居家防跌。" + (act.spineAlert ? " ⚠️ 避免過度負重脊柱前屈與高速扭轉動作。" : "") + "</li>" +
+        "<li><strong>步驟 4（藥物與追蹤）：</strong>" + act.medsText + " 1–2 年同廠牌同機型追蹤 DXA（LSC：腰椎 5.3%、全髖 5.0%、股骨頸 6.9%）。</li>";
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const fallback = () => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch (e) {
+          showToast("複製失敗，請改用列印功能");
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function copyChineseReport() {
+      if (!lastEval) return;
+      const ev = lastEval;
+      const act = buildActionData(ev);
+      const sexLabel = ev.sex === "F" ? "女性" : (ev.sex === "M" ? "男性" : "未填");
+      const boneLine = ev.useTScore && ev.lowestT !== null
+        ? ("採 T-score｜最低部位：" + ev.lowestT.name + " " + ev.lowestT.val.toFixed(1) + (ev.t2dmAdjT !== null ? "（T2DM 校正 " + ev.t2dmAdjT.toFixed(1) + "）" : ""))
+        : (ev.scoreMode === "Z" && ev.lowestZ !== null ? ("採 Z-score｜最低部位：" + ev.lowestZ.name + " " + ev.lowestZ.val.toFixed(1)) : "尚未輸入足夠骨密數值");
+
+      const lines = [
+        "【DXA 體組成與骨密度臨床路徑評估報告】",
+        "受檢者資料：" + (ev.age ?? "未填") + " 歲 " + sexLabel + "｜身高 " + (ev.heightCm ?? "未填") + " cm｜體重 " + (ev.weightKg ?? "未填") + " kg｜BMI " + (ev.bmi !== null ? ev.bmi.toFixed(1) : "未填") + "（" + ev.bmiCat.label + "）" + (ev.ostaiVal !== null ? ("｜" + (ev.sex === "F" ? "OSTAi" : "MOSTAi") + " " + ev.ostaiVal.toFixed(1) + "（" + ev.ostaiLabel + "）") : ""),
+        "",
+        "【跨系統表型結論】",
+        ev.phenotypes.map((p) => "・" + p.tag).join("\n"),
+        "",
+        "【三大系統判讀】",
+        "1. 肌肉健康（AWGS 2025）：" + ev.muscleStatus.label,
+        "   ASM " + (ev.asmKg !== null ? ev.asmKg.toFixed(2) : "--") + " kg｜ASMI " + (ev.asmi !== null ? ev.asmi.toFixed(2) : "--") + " kg/m²｜ASM/BMI " + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + "｜握力 " + (ev.grip !== null ? ev.grip.toFixed(1) + " kg" : "待補測"),
+        "2. 骨骼密度（ISCD 2023 / 2025 台灣指引）：" + ev.boneStatus.label,
+        "   " + boneLine + (ev.discrepancies.length ? "｜⚠ 腰椎落差 ≥1.0 SD：" + ev.discrepancies.map((d) => d.text).join("；") + (ev.exclNotes.length ? "。" + ev.exclNotes.join("；").replace(/<[^>]+>/g, "") : "") : ""),
+        "3. 脂肪與代謝：組織 %脂肪 " + (ev.tissueFatPct ?? "--") + "%｜全身 %脂肪 " + (ev.bodyFatPct ?? "--") + "%｜FMI " + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + " kg/m²｜A/G " + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "--") + "（" + ev.agCat.label + "）｜VAT " + (ev.vatArea ?? "未測"),
+        "",
+        "【四階段個人化臨床建議】",
+        "步驟 1（檢查 Workup）：" + act.workupItems.join(" "),
+        "步驟 2（營養處方）：" + act.nutritionHeadline + "；每日鈣質 1000–1200 mg ＋ 維生素 D 800–1000 IU。" + (act.noDietWarning ? " " + act.noDietWarning : ""),
+        "步驟 3（運動與防跌）：每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練與居家防跌。" + (act.spineAlert ? " ⚠️ 避免過度負重脊柱前屈與高速扭轉。" : ""),
+        "步驟 4（藥物與追蹤）：" + act.medsText + " 建議 1–2 年同廠牌同機型追蹤 DXA（LSC：腰椎 5.3%、全髖 5.0%、股骨頸 6.9%）。",
+        "",
+        "優先生活處方目標：" + (ev.selectedGoals.length ? ev.selectedGoals.join("、") : "尚未勾選"),
+        "醫師簽發前防呆查核：" + ev.checklistDone + " / " + ev.checklistTotal + " 項完成"
+      ];
+      copyTextToClipboard(lines.join("\n"), "已複製完整中文報告與建議至剪貼簿");
+    }
+
+    function copySOAPSummary() {
+      if (!lastEval) return;
+      const ev = lastEval;
+      const protSummary = ev.rf.ckd
+        ? ("CKD 3-5 protein caution (<1.3 g/kg/d" + (ev.weightKg !== null ? ", <=" + Math.round(ev.weightKg * 1.3) + " g/d" : "") + ", consult dietitian)")
+        : (ev.age === null
+          ? "Protein >=1.6 g/kg/d (<65y) or 1.2-1.59 g/kg/d (>=65y)"
+          : ("Protein " + (ev.age >= 65 ? "1.2-1.59" : ">=1.6") + " g/kg/d" + (ev.weightKg !== null ? (" (~" + Math.round(ev.weightKg * (ev.age >= 65 ? 1.2 : 1.6)) + " g/d+)") : "")));
+
+      const soap = [
+        "[DXA Body Composition & BMD Clinical Pathway Summary (SOAP)]",
+        "S/O: " + (ev.age ?? "--") + "y " + (ev.sex || "?") + ", Ht " + (ev.heightCm ?? "--") + " cm, Wt " + (ev.weightKg ?? "--") + " kg, BMI " + (ev.bmi !== null ? ev.bmi.toFixed(1) : "--") + " (" + ev.bmiCat.label + ")" + (ev.ostaiVal !== null ? (", " + (ev.sex === "F" ? "OSTAi " : "MOSTAi ") + ev.ostaiVal.toFixed(1)) : "") + ".",
+        "  - Muscle (AWGS 2025): ASMI " + (ev.asmi !== null ? ev.asmi.toFixed(2) : "--") + " kg/m2, ASM/BMI " + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + ", Grip " + (ev.grip ?? "N/A") + " kg => " + ev.muscleStatus.label + ".",
+        "  - Bone (ISCD/TW2025): " + (ev.useTScore && ev.lowestT !== null ? ("Lowest T-score " + ev.lowestT.val.toFixed(1) + " (" + ev.lowestT.name + ")") : (ev.scoreMode === "Z" && ev.lowestZ !== null ? ("Lowest Z-score " + ev.lowestZ.val.toFixed(1) + " (" + ev.lowestZ.name + ")") : "N/A")) + " => " + ev.boneStatus.label + (ev.discrepancies.length ? " [ISCD Alert: Lumbar adjacent diff >=1.0 SD]" : "") + (ev.t2dmAdjT !== null ? (" [T2DM adj T: " + ev.t2dmAdjT.toFixed(1) + "]") : ""),
+        "  - Fat/Metabolic: Tissue %Fat " + (ev.tissueFatPct ?? "--") + "%, Total %Fat " + (ev.bodyFatPct ?? "--") + "%, FMI " + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + ", A/G " + (ev.agRatio ?? "--") + " (" + ev.agCat.label + "), VAT " + (ev.vatArea ?? "N/A") + ".",
+        "A: " + ev.phenotypes.map((p) => p.tag).join("; ") + ".",
+        "P: 1) Workup: " + (ev.muscleStatus.isLowMass && ev.lowGrip === null ? "Check handgrip strength; " : "") + (ev.needVFA ? "Consider VFA; " : "") + (ev.discrepancies.length ? "Review L1-L4 image; " : "") + "Check Ca/P/25(OH)D/PTH/TSH/eGFR/HbA1c/Lipids.",
+        "   2) Nutrition: " + protSummary + "; Ca 1000-1200 mg + Vit D 800-1000 IU/d.",
+        "   3) Exercise & Meds: Progressive resistance >=2x/wk + balance" + ((ev.boneStatus.isOsteo || ev.isVeryHighRisk) ? " (spine-safe)" : "") + "; " + (ev.isVeryHighRisk ? "Discuss sequential therapy (anabolic -> antiresorptive)" : (ev.boneStatus.isOsteo ? "Discuss 1st-line antiresorptive & NHI criteria" : "Lifestyle & monitor")) + "; F/U same DXA scanner in 1-2 yrs."
+      ].join("\n");
+
+      copyTextToClipboard(soap, "已複製 SOAP 病歷摘要至剪貼簿");
+    }
+
+    function printReport() {
+      syncAppendixFlag();
+      window.print();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) setActive(entry.target.id);
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    window.addEventListener("beforeprint", syncAppendixFlag);
+
+    initScrollSpy();
+    syncGoals();
+    updateChecklist();
+    recalculate();
+  </script>
+</body>
+</html>
