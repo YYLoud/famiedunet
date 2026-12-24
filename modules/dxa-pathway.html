@@ -2321,7 +2321,7 @@
             <div class="field-group"><label for="tissueFatPct">組織 %脂肪 (Tissue)</label><input type="number" id="tissueFatPct" class="num-input" step="0.1" min="0" max="80" placeholder="例：34.7" oninput="recalculate()" /></div>
             <div class="field-group"><label for="bodyFatPct">全身體脂率 % (Total)</label><input type="number" id="bodyFatPct" class="num-input" step="0.1" min="0" max="80" placeholder="例：33.4" oninput="recalculate()" /></div>
             <div class="field-group"><label for="fatPercentile">同年齡百分位 (%)</label><input type="number" id="fatPercentile" class="num-input" step="1" min="0" max="100" placeholder="例：42" oninput="recalculate()" /></div>
-            <div class="field-group"><label for="vatArea">內臟脂肪 VAT (cm²)</label><input type="number" id="vatArea" class="num-input" step="1" min="0" placeholder="選填" oninput="recalculate()" /></div>
+            <div class="field-group"><label for="vatArea">內臟脂肪 VAT（僅限 Hologic 面積 cm²）</label><input type="number" id="vatArea" class="num-input" step="1" min="0" placeholder="僅填面積 cm²（選填）" title="本欄 ≥100 / ≥160 切點僅適用於 Hologic 橫斷面積 cm²；GE Lunar CoreScan 之質量 g 或體積 cm³ 請勿直接填入" oninput="recalculate()" /></div>
           </div>
           <div class="grid-3" style="margin-top: 10px;">
             <div class="field-group"><label for="androidFat">腰部脂肪 Android (%)</label><input type="number" id="androidFat" class="num-input" step="0.1" min="0" max="80" placeholder="例：36.1" oninput="onAGInput()" /></div>
@@ -3026,7 +3026,7 @@
         <ul class="ps-list">
           <li><strong>BMI 標準：</strong>過輕 &lt;18.5｜健康 18.5–23.9｜過重 24.0–26.9｜肥胖 ≥27.0 kg/m²。</li>
           <li><strong>體脂率分母：</strong>Tissue %Fat = 脂肪 ÷ (脂肪+肌肉)；Total %Fat = 脂肪 ÷ 總品質 (含 BMC)；FMI = 脂肪 kg ÷ 身高²（西方參考男 ≥9、女 ≥12–13）。</li>
-          <li><strong>中心型指標：</strong>A/G 女 ≥1.0、男 &gt;1.0 為中心型堆積；VAT：GE Lunar (CoreScan) 常用 g／cm³、Hologic 常用面積 cm²（≥100 注意、≥160 高風險；跨廠牌不可直比）。</li>
+          <li><strong>中心型指標：</strong>A/G 女 ≥1.0、男 &gt;1.0 為中心型堆積；VAT：GE Lunar (CoreScan) 常用質量 g 或體積 cm³、Hologic 常用面積 cm²（≥100 注意、≥160 高風險；跨廠牌不可直比）。</li>
         </ul>
       </div>
     </div>
@@ -4146,7 +4146,7 @@
           '<div class="metric-tile"><div class="metric-k">組織 % / 全身 %</div><div class="metric-v">' + (ev.tissueFatPct ?? "--") + "% / " + (ev.bodyFatPct ?? "--") + '%</div></div>' +
           '<div class="metric-tile"><div class="metric-k">FMI (kg/m²)</div><div class="metric-v">' + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + '</div></div>' +
           '<div class="metric-tile"><div class="metric-k">A/G (' + ev.agCat.label + ')</div><div class="metric-v">' + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "--") + '</div></div>' +
-          '<div class="metric-tile"><div class="metric-k">VAT 內臟脂肪</div><div class="metric-v">' + (ev.vatArea !== null ? ev.vatArea + " cm² " + vatNote : "未測") + '</div></div>' +
+          '<div class="metric-tile"><div class="metric-k">VAT 面積 (Hologic cm²)</div><div class="metric-v">' + (ev.vatArea !== null ? ev.vatArea + " cm² " + vatNote : "未測") + '</div></div>' +
         '</div>' +
         '<p style="margin:8px 0 0;font-size:0.79rem;color:var(--muted);">註：FMI 不受肌肉量影響，可避免肌少症者因 %BF 偏高被誤判肥胖（NHANES 西方參考男 ≥9、女 ≥12–13，亞洲族群須整合評估）；VAT 跨廠牌單位演算法不同，追蹤須同廠牌。</p>';
     }
