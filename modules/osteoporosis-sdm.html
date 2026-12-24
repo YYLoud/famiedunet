@@ -845,81 +845,96 @@
       }
     }
 
-    @media (max-width: 860px) {
-      .layout-shell {
-        flex-direction: column;
-        padding: 0;
-        gap: 0;
-      }
-      .sidebar {
-        width: 100%;
-        height: auto;
-        padding: 8px 12px;
-        background: rgba(255, 255, 255, 0.96);
-        border-bottom: 1px solid var(--border);
-        z-index: 50;
-      }
-      .sidebar-panel {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0;
-        border: 0;
-        box-shadow: none;
-        background: transparent;
-        gap: 8px;
-      }
-      .sidebar-brand {
-        display: none;
-      }
-      .nav-list {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 4px;
-      }
-      .nav-link {
-        padding: 5px 9px;
-        font-size: 0.8rem;
-        border-left: 0;
-        border-bottom: 3px solid transparent;
-      }
-      .nav-link.active,
-      .nav-link.lifestyle-link.active {
-        border-left-color: transparent;
-        border-bottom-color: currentColor;
-      }
-      .sidebar-actions {
-        border-top: 0;
-        padding-top: 0;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px;
-      }
-      .btn-print,
-      .btn-home {
-        width: auto;
-        padding: 6px 11px;
-        font-size: 0.82rem;
-      }
-      .main-content {
-        padding: 14px 12px 36px;
-        width: 100%;
-      }
-      .grid-2,
-      .grid-3,
-      .cond-grid,
-      .goal-grid,
-      .lean-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     /* iPad 與手機觸控與響應式強化 */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    label:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
     button, a, label, input, select {
       touch-action: manipulation;
+    }
+    .triage-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .triage-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 7px 9px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .triage-result {
+      background: #FFFFFF;
+      border: 1.2px solid #CBD5E1;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+    .triage-result.triage-ok {
+      border-left-color: var(--ok);
+      background: #F0FDF4;
+      border-color: #86EFAC;
+    }
+    .triage-result.triage-mild {
+      border-left-color: var(--lifestyle);
+      background: #F2FBF9;
+      border-color: #99D5CC;
+    }
+    .triage-result.triage-warn {
+      border-left-color: var(--warn);
+      background: #FFFBEB;
+      border-color: #FCD34D;
+    }
+    .triage-result.triage-high {
+      border-left-color: var(--danger);
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+    }
+    .inline-guide-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 8px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
+    .inline-guide-btn:hover {
+      background: #176056;
     }
     .sidebar {
       height: auto;
@@ -946,51 +961,100 @@
       margin-bottom: 12px;
     }
     @media screen and (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
       .sidebar {
+        width: 100%;
+        height: auto;
         max-height: none;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
       }
       .sidebar-panel {
         max-height: none;
         overflow: visible;
         flex-direction: column;
         align-items: stretch;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
         gap: 6px;
       }
+      .sidebar-brand {
+        display: none;
+      }
       .nav-list {
+        flex-direction: row;
         flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         width: 100%;
+        gap: 4px;
         padding-bottom: 2px;
       }
       .nav-list::-webkit-scrollbar {
         display: none;
       }
       .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
         white-space: nowrap;
         flex-shrink: 0;
       }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
       .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
         flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         width: 100%;
+        align-items: center;
+        gap: 6px;
       }
       .sidebar-actions::-webkit-scrollbar {
         display: none;
       }
       .btn-print,
       .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
         white-space: nowrap;
         flex-shrink: 0;
       }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
       .section-card {
         scroll-margin-top: 118px;
+      }
+      .grid-2,
+      .grid-3,
+      .triage-grid,
+      .cond-grid,
+      .goal-grid,
+      .lean-grid {
+        grid-template-columns: 1fr;
       }
       .table-scroll-wrap table,
       .table-wrap table {
@@ -1051,6 +1115,8 @@
 
         <div class="sidebar-actions">
           <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
+          <a class="btn btn-home" href="osteoporosis.html">← 骨質缺乏與護骨總覽</a>
+          <a class="btn btn-home" href="sarcopenia.html">→ 肌少症增肌處方</a>
           <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
         </div>
       </div>
@@ -1062,7 +1128,7 @@
         <h1>骨質疏鬆與骨密度缺乏治療選擇輔助單</h1>
         <div class="hero-kpi">
           <div class="kpi-pill">骨鬆診斷：<strong>DXA T-score ≤ -2.5</strong>（或曾低創傷骨折）</div>
-          <div class="kpi-pill">骨質缺乏：<strong>T-score -1.0 ～ -2.5</strong>（看 FRAX 風險）</div>
+          <div class="kpi-pill">骨質缺乏：<strong>-1.0 &gt; T-score &gt; -2.5</strong>（看 FRAX 20%／3%）</div>
           <div class="kpi-pill">所有人的基石：<strong>足量鈣＋維生素 D＋防跌負重運動</strong></div>
         </div>
       </section>
@@ -1073,35 +1139,67 @@
           <h2 class="section-title">① 認識問題與治療基石</h2>
           <span class="tag">SDM 第一步</span>
         </div>
-        <p style="margin-top:0;">檢查出「骨質缺乏（Osteopenia）」或「骨質疏鬆（Osteoporosis）」時，並非只有一種吃藥方式，也並非每個人都需要馬上打針。醫師會綜合雙能量 X 光骨密度儀（<strong>DXA T-score</strong>）、是否曾發生<strong>低創傷性骨折</strong>（例如站立高度跌倒就骨折）以及十年骨折風險（<strong>FRAX</strong>），與您一起決定最適合的護骨方案。</p>
+        <p style="margin-top:0;">檢查出「骨質缺乏（Osteopenia）」或「骨質疏鬆（Osteoporosis）」時，並非只有一種吃藥方式，也並非每個人都需要馬上打針。醫師會綜合<strong>中軸骨雙能量 X 光骨密度儀（DXA，腰椎與髖部）</strong>、是否曾發生<strong>低創傷性骨折</strong>以及十年骨折風險（<strong>FRAX：主要骨折 ≥ 20% 或髖部 ≥ 3% 為用藥門檻</strong>），與您一起決定護骨方案。</p>
 
         <div class="grid-3" style="margin-bottom:12px;">
           <div class="info-card">
-            <h3>1. 看懂 DXA T 值</h3>
+            <h3>1. 看懂 DXA T 值與 Z 值</h3>
             <ul>
-              <li><strong>≥ -1.0：</strong>骨密度正常。</li>
-              <li><strong>-1.0 ～ -2.5：</strong><strong>骨質缺乏</strong>（依骨折風險決定追蹤或用藥）。</li>
-              <li><strong>≤ -2.5：</strong><strong>骨質疏鬆症</strong>（建議積極治療）。</li>
+              <li><strong>停經後／≥ 50 歲男（看 T-score）：</strong>正常 ≥ -1.0；<strong>骨質缺乏 -1.0 &gt; T-score &gt; -2.5</strong>；<strong>骨鬆 ≤ -2.5</strong>。</li>
+              <li><strong>停經前／&lt; 50 歲男（看 Z-score）：</strong>≤ -2.0 為低於同齡預期值，須排查次發性原因。</li>
+              <li><strong>迷思提醒：</strong>藥局<strong>足跟超音波（QUS）僅供初篩</strong>，確診與健保審核須以中軸骨 DXA 為準。</li>
             </ul>
           </div>
           <div class="info-card">
             <h3>2. 不論用不用藥的共同基石</h3>
             <ul>
-              <li>每日總鈣質約 <strong>1,000–1,200 mg</strong>（優先從牛奶、板豆腐、小魚乾、深綠蔬菜攝取）。</li>
+              <li>每日總鈣質約 <strong>1,000–1,200 mg</strong>（含天然飲食，勿逾 1,500 mg 防結石；鈣片<strong>單次吸收上限約 500 mg</strong>，須分次吃）。</li>
               <li>維生素 D 約 <strong>800–1,000 IU/天</strong>（適度日曬與補充），缺鈣缺 D 時骨鬆藥也難發揮全力。</li>
             </ul>
           </div>
           <div class="info-card">
             <h3>3. 運動與用藥前牙科把關</h3>
             <ul>
-              <li>規律<strong>負重與阻力運動</strong>（健走、彈力帶、太極練平衡防跌），搭配足量<strong>蛋白質</strong>維持肌力。</li>
+              <li>規律<strong>負重與阻力運動</strong>（快走、登階、彈力帶、太極練平衡防跌），搭配足量<strong>蛋白質</strong>維持肌力。</li>
               <li>啟動雙磷酸鹽或 Denosumab 前，建議先完成<strong>拔牙或重大口腔手術</strong>並維持良好口腔衛生。</li>
             </ul>
           </div>
         </div>
 
-        <div class="callout-info">
-          <strong>💡 重要提醒：</strong>即使骨密度還在「骨質缺乏 (-1.0 ～ -2.5)」，只要曾經發生過脊椎壓迫性骨折或髖部骨折，臨床上即屬<strong>骨質疏鬆症</strong>高風險族群，建議直接進入藥物保護評估！
+        <div class="triage-panel">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <strong style="color:var(--primary-dark);">🔍 診間 DXA / FRAX 快速分流判讀（選填，預設空白）</strong>
+            <button type="button" class="btn btn-sm" onclick="clearSdmTriage()">清除數值</button>
+          </div>
+          <div class="triage-grid">
+            <div class="field-group">
+              <label for="sdmGroup">對象分層</label>
+              <select id="sdmGroup" class="field-select" onchange="evaluateSdmTriage()">
+                <option value="">-- 請選擇 --</option>
+                <option value="post">停經後／≥ 50 歲男（T-score）</option>
+                <option value="pre">停經前／&lt; 50 歲男（Z-score）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sdmScore">最低 T-score / Z-score</label>
+              <input id="sdmScore" class="field-input" type="number" step="0.1" min="-6" max="4" placeholder="如 -1.6" oninput="evaluateSdmTriage()" />
+            </div>
+            <div class="field-group">
+              <label for="sdmFraxMajor">FRAX 主要骨折 (%)</label>
+              <input id="sdmFraxMajor" class="field-input" type="number" step="0.1" min="0" max="100" placeholder="門檻 ≥ 20" oninput="evaluateSdmTriage()" />
+            </div>
+            <div class="field-group">
+              <label for="sdmFraxHip">FRAX 髖部骨折 (%)</label>
+              <input id="sdmFraxHip" class="field-input" type="number" step="0.1" min="0" max="100" placeholder="門檻 ≥ 3" oninput="evaluateSdmTriage()" />
+            </div>
+          </div>
+          <div id="sdmTriageBox" class="triage-result">
+            <strong>快速分流結果：</strong>尚未輸入數值（選填；輸入後可協助判斷是否先採非藥物護骨與追蹤，或直接進入第 ②～⑤ 章比較藥物）。
+          </div>
+        </div>
+
+        <div class="callout-info" style="margin-top:12px;">
+          <strong>💡 重要提醒：</strong>即使骨密度還在「骨質缺乏 (-1.0 &gt; T-score &gt; -2.5)」，只要曾經發生過脊椎、髖部、手腕（遠端橈骨）或上臂（近端肱骨）等低創傷性骨折，臨床上即屬<strong>骨質疏鬆症</strong>高風險族群，建議直接進入藥物保護評估！若無骨折且 FRAX 低於門檻，可優先詳閱《<a href="osteoporosis.html" style="color:var(--primary-dark);font-weight:700;">無須用藥護骨生活與追蹤指南</a>》。
         </div>
       </article>
 
@@ -1125,39 +1223,39 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. 非藥物基礎＋定期追蹤</strong></td>
+                <td><strong>1. 非藥物基礎＋追蹤</strong></td>
                 <td>低風險骨質缺乏且無骨折史者</td>
-                <td>補鈣、維生素 D、負重阻力運動與防跌，穩住骨質與肌力</td>
-                <td>每日生活落實；1–2 年追蹤 DXA</td>
+                <td>補鈣、維生素 D、蛋白質、負重阻力運動與防跌，穩住骨質與肌力</td>
+                <td>每日生活落實；依 T 值 1–2／3–5／5–10 年追蹤 DXA</td>
                 <td>若已確診骨鬆或高風險，單靠飲食運動骨折下降幅度不足</td>
               </tr>
               <tr>
-                <td><strong>2. 雙磷酸鹽類</strong><br /><span style="font-size:0.78rem;color:var(--muted);">福善美口服 / 骨力強點滴</span></td>
+                <td><strong>2. 雙磷酸鹽類</strong><br /><span style="font-size:0.78rem;color:var(--muted);">福善美口服 / 骨維壯季針 / 骨力強年點滴</span></td>
                 <td>多數骨鬆患者第一線（腎功能 eGFR ≥ 30–35）</td>
                 <td>實證降低<strong>脊椎約 40–70%、髖部約 40%</strong> 骨折風險</td>
-                <td>每週口服 1 顆，或每年靜脈點滴 1 次</td>
-                <td>口服須<strong>空腹配大量白開水、直立 30 分鐘</strong>防食道灼傷；點滴首劑偶見短暫發燒痠痛；滿 3–5 年可評估藥物假期；極罕見顎骨壞死 (ONJ)</td>
+                <td>每週口服 1 顆、每季靜脈針（骨維壯）或每年靜脈點滴（骨力強）</td>
+                <td>口服須<strong>空腹配白開水直立 30 分鐘</strong>防食道灼傷；用藥前須先矯正低血鈣；針劑首劑偶見短暫發燒痠痛；滿 3–5 年可評藥物假期；極罕見 ONJ</td>
               </tr>
               <tr>
                 <td><strong>3. Denosumab</strong><br /><span style="font-size:0.78rem;color:var(--muted);">保骼麗 Prolia</span></td>
                 <td>停經後／男性骨鬆；<strong>慢性腎臟病 (CKD) 亦可用</strong></td>
                 <td>強效抑制骨流失，持續提升骨密度，降脊椎約 68%、髖部約 40% 骨折</td>
                 <td>每 6 個月皮下注射 1 次</td>
-                <td><strong>⚠️ 絕對不可無故延遲或自行停針！</strong>停針超過時效會有「反彈效應」增高多發性脊椎骨折風險；停用須由醫師銜接藥物；極罕見 ONJ／低血鈣</td>
+                <td><strong>⚠️ 絕對不可延遲或自行停針！</strong>停針有「反彈效應」增高多發性脊椎骨折風險；<strong>晚期 CKD（4–5 期／透析）嚴重低血鈣風險較高，施打前必檢測並矯正血鈣與維生素 D</strong>；極罕見 ONJ</td>
               </tr>
               <tr>
                 <td><strong>4. SERM</strong><br /><span style="font-size:0.78rem;color:var(--muted);">Raloxifene 鈣穩等</span></td>
-                <td>停經後較年輕婦女（主要防脊椎骨折）</td>
+                <td>停經後較年輕婦女（<strong>停經前婦女不適用</strong>）</td>
                 <td>降低脊椎骨折風險約 30–50%，且有助降低侵襲性乳癌風險、不增加 ONJ</td>
                 <td>每日口服 1 顆（不限空腹）</td>
-                <td>對<strong>髖部骨折保護力有限</strong>；可能增加靜脈血栓風險與潮熱、小腿抽筋</td>
+                <td>對<strong>髖部骨折保護力有限</strong>；<strong>曾有深層靜脈栓塞／肺栓塞病史者禁用</strong>；偶見潮熱、小腿抽筋</td>
               </tr>
               <tr>
-                <td><strong>5. 促造骨藥物</strong><br /><span style="font-size:0.78rem;color:var(--muted);">Romosozumab 益穩挺 / Teriparatide</span></td>
+                <td><strong>5. 促造骨藥物</strong><br /><span style="font-size:0.78rem;color:var(--muted);">Romosozumab 益穩挺 / Teriparatide 骨穩</span></td>
                 <td><strong>極高骨折風險</strong>（T-score 極低或多發骨折）</td>
                 <td>直接促進新骨生成，短時間內大幅增加骨密度與防骨折力</td>
                 <td>益穩挺每月 1 次打 12 個月；骨穩每日 1 針打 18–24 個月</td>
-                <td>療程結束<strong>必須銜接抗骨流失藥物</strong>鎖住成果；Romosozumab 禁用於過去 1 年內心肌梗塞或中風者</td>
+                <td>療程結束<strong>必須銜接抗骨流失藥物</strong>；Romosozumab 禁用於過去 1 年內心肌梗塞或中風者；Teriparatide <strong>終身療程上限 18–24 個月</strong>，高血鈣或骨骼放射治療史須避免</td>
               </tr>
             </tbody>
           </table>
@@ -1165,7 +1263,7 @@
 
         <div class="callout-danger">
           <strong>🚨 兩個最重要的用藥安全紅線：</strong><br />
-          ① <strong>保骼麗（Denosumab）絕不能說停就停：</strong>若因故須停藥或改藥，務必提前回診由醫師安排接續藥物（如雙磷酸鹽），避免骨密度快速反彈流失。<br />
+          ① <strong>保骼麗（Denosumab）絕不能說停就停：</strong>若因故須停藥或改藥，務必提前回診由醫師安排接續藥物（如雙磷酸鹽），避免骨密度快速反彈流失；晚期 CKD 施打前務必確認血鈣與維生素 D。<br />
           ② <strong>顎骨壞死 (ONJ) 與非典型股骨骨折：</strong>發生率極低（萬分之幾以下），多與長期使用、拔牙植牙或口腔感染有關；看牙醫請主動告知正在使用骨鬆藥物，勿自行停藥也勿拖延牙科治療。
         </div>
       </article>
@@ -1174,7 +1272,7 @@
       <article id="cost" class="section-card">
         <div class="section-header">
           <h2 class="section-title">③ 台灣健保給付與自費費用差異</h2>
-          <span class="tag">給付門檻與荷包考量</span>
+          <span class="tag">2025/03 擴大給付與荷包考量</span>
         </div>
 
         <div class="table-wrap" style="margin-bottom:10px;">
@@ -1189,7 +1287,10 @@
             <tbody>
               <tr>
                 <td><strong>雙磷酸鹽類／Denosumab／SERM</strong></td>
-                <td>主要給付於<strong>已發生髖部／脊椎骨折</strong>之次級預防，或符合最新健保規定之<strong>高風險骨鬆患者</strong>（須附 DXA 報告並依 T-score／風險門檻審核）。</td>
+                <td>
+                  <strong>• 次級預防（已骨折）：</strong>脊椎、髖部，並自 <strong>2025/03 起新增遠端橈骨（手腕）與近端肱骨（上臂）</strong>骨鬆性骨折。<br />
+                  <strong>• 初級預防（未骨折，2025/03 擴大）：</strong>T-score ≤ -2.5 且合併 <strong>① 糖尿病使用胰島素、② 類風濕性關節炎、或 ③ 長期類固醇（&gt; 5 mg/天且超過 3 個月）</strong>。
+                </td>
                 <td><strong>單純「骨質缺乏」無骨折</strong>或未達健保規定時須自費；口服藥每月約數百至千餘元，半年針劑自費每針約數千至上萬元不等。</td>
               </tr>
               <tr>
@@ -1200,14 +1301,14 @@
               <tr>
                 <td><strong>維生素 D／鈣片保健品</strong></td>
                 <td>多數一般營養補充劑屬於自費日常保健（特定活性維生素 D 藥品依腎病等適應症開立）。</td>
-                <td>建議優先由天然飲食補鈣，不足再依藥師／醫師建議挑選合適劑量補充，勿過量避免結石。</td>
+                <td>建議優先由天然飲食補鈣（單次補鈣片勿逾 500 mg），不足再依藥師／醫師建議補充，避免過量增加結石風險。</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <div class="callout-warn">
-          <strong>⚠️ 健保與自費提醒：</strong>近年台灣健保已逐步放寬部分初級預防（尚未骨折但高風險）條件，實際是否符合健保給付與各院所自費藥價，請由主治醫師依據您的完整 DXA 報告與病史為您查詢試算。
+          <strong>⚠️ 健保與自費提醒：</strong>以上係整理自 2025 年 3 月台灣健保擴大給付重點，實際健保給付資格與各院所自費藥價，請以<strong>健保署最新公告與各醫療院所為準</strong>，由主治醫師依完整 DXA 報告與病史確認。
         </div>
       </article>
 
@@ -1222,7 +1323,7 @@
         <div class="cond-grid">
           <label class="cond-card" for="cond-ostpenia">
             <input id="cond-ostpenia" class="sdm-cond-chk" type="checkbox" onchange="updateBoneGuidance()" />
-            <span>檢查屬於「骨質缺乏 (-1.0 ～ -2.5)」且尚未骨折</span>
+            <span>檢查屬於「骨質缺乏 (-1.0 &gt; T-score &gt; -2.5)」且尚未骨折</span>
           </label>
           <label class="cond-card" for="cond-ostpor">
             <input id="cond-ostpor" class="sdm-cond-chk" type="checkbox" onchange="updateBoneGuidance()" />
@@ -1316,11 +1417,14 @@
           <span class="tag">帶進診間問醫師</span>
         </div>
 
-        <p style="margin-top:0;"><strong>您目前的決定傾向（單選，尚未決定也可以留白）：</strong></p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <p style="margin:0;"><strong>您目前的決定傾向（單選，尚未決定也可以留白）：</strong></p>
+          <button type="button" class="btn btn-sm" onclick="clearDecisionOnly()">清除本章選擇</button>
+        </div>
         <div class="lean-grid">
           <label class="lean-card" for="lean-1">
             <input id="lean-1" name="sdmLean" type="radio" value="傾向開始使用抗骨流失藥物（雙磷酸鹽或半年一次 Denosumab 保骼麗）" onchange="syncDecision()" />
-            <span><strong>傾向開始使用抗骨流失藥物</strong><br /><span style="font-size:0.82rem;color:var(--muted);">與醫師確認口服／半年針劑／年度點滴何者最適合</span></span>
+            <span><strong>傾向開始使用抗骨流失藥物</strong><br /><span style="font-size:0.82rem;color:var(--muted);">與醫師確認口服／每季／半年針劑／年度點滴何者最適合</span></span>
           </label>
           <label class="lean-card" for="lean-2">
             <input id="lean-2" name="sdmLean" type="radio" value="因骨折風險極高，想進一步評估是否適用促造骨藥物及後續銜接計畫" onchange="syncDecision()" />
@@ -1366,9 +1470,11 @@
       </article>
 
       <div class="info-card" style="margin-top:14px;border:1.5px solid #C084FC;background:var(--primary-soft);">
-        <h3 style="margin:0 0 6px;color:var(--primary-dark);">🏋️ 延伸專題：護骨防跌與高齡個人化運動處方（VIVIFRAIL × OTAGO × FaME）</h3>
-        <p style="margin:0 0 8px;font-size:0.9rem;">除了骨鬆藥物與鈣／維生素 D，負重、防駝上背與平衡防跌運動同樣關鍵（骨鬆者已內建地板安全篩檢自動置換）：</p>
+        <h3 style="margin:0 0 6px;color:var(--primary-dark);">🔗 延伸專題：護骨生活指南 × 肌少防跌 × 高齡個人化運動處方</h3>
+        <p style="margin:0 0 8px;font-size:0.9rem;">若您目前屬<strong>無須用藥的骨質缺乏</strong>，或想搭配增肌防跌與安全負重運動，建議同步參閱：</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="osteoporosis.html" style="display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border-radius:8px;background:#FFFFFF;color:var(--primary-dark);border:1.5px solid var(--primary);font-weight:700;text-decoration:none;font-size:0.88rem;">📖 骨質缺乏護骨生活與追蹤指南 →</a>
+          <a href="sarcopenia.html" style="display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border-radius:8px;background:#FFFFFF;color:var(--primary-dark);border:1.5px solid var(--primary);font-weight:700;text-decoration:none;font-size:0.88rem;">💪 肌少症增肌處方 →</a>
           <a href="senior-exercise-trainee.html" style="display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border-radius:8px;background:var(--lifestyle);color:#FFFFFF;font-weight:700;text-decoration:none;font-size:0.88rem;">👤 開啟受訓者個人化運動手冊 →</a>
           <a href="senior-exercise-instructor.html" style="display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border-radius:8px;background:var(--primary);color:#FFFFFF;font-weight:700;text-decoration:none;font-size:0.88rem;">🩺 開啟運動指導者處方系統 →</a>
         </div>
@@ -1398,7 +1504,8 @@
       </header>
 
       <div class="ps-patient-bar">
-        <span><strong>勾選之個人病況：</strong><span id="psCondText">尚未勾選（由醫師評估 DXA T-score、骨折史與 FRAX 風險）</span></span>
+        <div style="width:100%;"><strong>DXA / FRAX 分流結果：</strong><span id="psTriageLine">尚未填寫（建議由醫師評估中軸骨 DXA T/Z 值與 FRAX）</span></div>
+        <div style="width:100%;"><strong>勾選之個人病況：</strong><span id="psCondText">尚未勾選（由醫師評估 DXA T-score、骨折史與 FRAX 風險）</span></div>
       </div>
 
       <div class="ps-block" style="margin-bottom:0;">
@@ -1420,36 +1527,36 @@
             <tr>
               <td><strong>1. 非藥物基礎＋追蹤</strong></td>
               <td>低風險骨質缺乏且無骨折史</td>
-              <td>鈣 1,000–1,200 mg、D 800–1,000 IU 與阻力運動防跌</td>
-              <td>每日落實；1–2 年追蹤 DXA</td>
+              <td>鈣 1,000–1,200 mg（單次≤500 mg）、D 800–1,000 IU 與阻力負重運動</td>
+              <td>輕 5–10／中 3–5／重 1–2 年追蹤 DXA；每年量身高</td>
               <td>飲食與日常保健多為自費</td>
             </tr>
             <tr>
-              <td><strong>2. 雙磷酸鹽類</strong><br />口服／年度點滴</td>
+              <td><strong>2. 雙磷酸鹽類</strong><br />口服／季針／年點滴</td>
               <td>多數骨鬆患者一線（eGFR ≥ 30–35）</td>
               <td>降脊椎約 40–70%、髖部約 40% 骨折</td>
-              <td>口服須<strong>空腹配白開水直立 30 分</strong>；極罕見 ONJ</td>
-              <td>符合骨折／高風險門檻有健保；骨質缺乏多自費</td>
+              <td>口服須<strong>空腹直立 30 分</strong>；季針骨維壯／年點滴；用前矯正低血鈣；極罕見 ONJ</td>
+              <td>符合骨折（含手腕／上臂）或初級預防門檻有健保；餘自費</td>
             </tr>
             <tr>
               <td><strong>3. Denosumab</strong><br />保骼麗 Prolia</td>
-              <td>骨鬆（<strong>腎臟病 CKD 亦可用</strong>）</td>
+              <td>骨鬆（<strong>CKD 亦可用，晚期必防低血鈣</strong>）</td>
               <td>降脊椎約 68%、髖部約 40% 骨折</td>
-              <td>每 6 個月打 1 針；<strong>不可無故延遲或自行停針</strong>（防反彈骨折）</td>
+              <td>每 6 個月打 1 針；<strong>不可延遲或自行停針</strong>；晚期 CKD 用前必驗血鈣與 D</td>
               <td>符合健保門檻給付；未達門檻則自費</td>
             </tr>
             <tr>
               <td><strong>4. SERM</strong><br />鈣穩 Raloxifene</td>
-              <td>停經後較年輕婦女</td>
+              <td>停經後較年輕婦女（停經前不適用）</td>
               <td>降脊椎骨折約 30–50%，助降乳癌風險</td>
-              <td>每日口服 1 顆；對髖部保護有限；增靜脈血栓風險</td>
+              <td>每日口服 1 顆；對髖部保護有限；<strong>靜脈血栓／肺栓塞病史禁用</strong></td>
               <td>符合健保規範給付；餘自費</td>
             </tr>
             <tr>
               <td><strong>5. 促造骨藥物</strong><br />益穩挺 / 骨穩</td>
               <td>極高骨折風險／多發性骨折</td>
               <td>促進新骨生成，快速提升骨密度</td>
-              <td>療程 12–24 月結束<strong>必須銜接抗骨流失藥</strong>；益穩挺禁於近 1 年心肌梗塞/中風</td>
+              <td>療程結束<strong>須銜接抗骨流失藥</strong>；益穩挺禁近 1 年 MI/中風；骨穩終身限 18–24 月</td>
               <td>事前審查給付極嚴重骨鬆；未達條件自費負擔較高</td>
             </tr>
           </tbody>
@@ -1551,6 +1658,92 @@
   </section>
 
   <script>
+    function evaluateSdmTriage() {
+      const group = document.getElementById("sdmGroup").value;
+      const scoreRaw = document.getElementById("sdmScore").value.trim();
+      const majorRaw = document.getElementById("sdmFraxMajor").value.trim();
+      const hipRaw = document.getElementById("sdmFraxHip").value.trim();
+
+      const score = scoreRaw === "" ? null : parseFloat(scoreRaw);
+      const fraxMajor = majorRaw === "" ? null : parseFloat(majorRaw);
+      const fraxHip = hipRaw === "" ? null : parseFloat(hipRaw);
+
+      const box = document.getElementById("sdmTriageBox");
+      const psLine = document.getElementById("psTriageLine");
+
+      if (score === null && fraxMajor === null && fraxHip === null) {
+        box.className = "triage-result";
+        box.innerHTML = "<strong>快速分流結果：</strong>尚未輸入數值（選填；輸入後可協助判斷是否先採非藥物護骨與追蹤，或直接進入第 ②～⑤ 章比較藥物）。";
+        psLine.textContent = "尚未填寫（建議由醫師評估中軸骨 DXA T/Z 值與 FRAX）";
+        return;
+      }
+
+      if (group === "pre") {
+        if (score !== null && score <= -2.0) {
+          box.className = "triage-result triage-warn";
+          box.innerHTML = "<strong>Z-score " + score.toFixed(1) + "（低於同齡預期值）：</strong>停經前女性與 &lt; 50 歲男性不可直接用 T-score 診斷骨鬆，請優先由醫師排查次發性原因，並搭配 <a href='osteoporosis.html' style='color:var(--primary-dark);font-weight:700;'>《護骨生活與追蹤指南》</a> 落實鈣、維生素 D 與負重運動。";
+          psLine.textContent = "停經前／< 50 歲｜Z-score " + score.toFixed(1) + "（低於同齡預期值，須排查次發性原因）";
+        } else {
+          const zTxt = score !== null ? "Z-score " + score.toFixed(1) + "（符合同齡預期範圍）" : "待補 Z-score";
+          box.className = "triage-result triage-ok";
+          box.innerHTML = "<strong>" + zTxt + "：</strong>通常無須常規骨鬆用藥，建議持續 <a href='osteoporosis.html' style='color:var(--lifestyle);font-weight:700;'>護骨營養與負重運動 →</a>（如有低創傷骨折或長期類固醇仍請醫師評估）。";
+          psLine.textContent = "停經前／< 50 歲｜" + zTxt;
+        }
+        return;
+      }
+
+      const highFrax = (fraxMajor !== null && fraxMajor >= 20) || (fraxHip !== null && fraxHip >= 3);
+      const isOstpor = score !== null && score <= -2.5;
+      const fraxParts = [];
+      if (fraxMajor !== null) fraxParts.push("主要骨折 " + fraxMajor.toFixed(1) + "%");
+      if (fraxHip !== null) fraxParts.push("髖部 " + fraxHip.toFixed(1) + "%");
+      const fraxNote = fraxParts.length ? "（FRAX：" + fraxParts.join("、") + "）" : "";
+
+      if (isOstpor || highFrax) {
+        const why = [];
+        if (isOstpor) why.push("T-score " + score.toFixed(1) + " ≤ -2.5");
+        if (highFrax) why.push("FRAX 達治療門檻");
+        box.className = "triage-result triage-high";
+        box.innerHTML = "<strong>已達積極藥物治療評估門檻：</strong>" + why.join("、") + fraxNote + "。請續看下方第 ②～⑤ 章比較五大治療選項與健保／自費差異。";
+        psLine.textContent = why.join("、") + fraxNote + "｜建議進入藥物 SDM 評估";
+        return;
+      }
+
+      if (score === null) {
+        box.className = "triage-result triage-mild";
+        box.innerHTML = "<strong>FRAX 未達治療門檻</strong>" + fraxNote + "：建議補填中軸骨 DXA 最低 T-score 以判定追蹤間隔；無骨折者可先參考 <a href='osteoporosis.html' style='color:var(--lifestyle);font-weight:700;'>《無須用藥護骨生活與追蹤指南》→</a>";
+        psLine.textContent = "FRAX 未達門檻" + fraxNote + "（待補 DXA T-score）";
+        return;
+      }
+
+      if (score > -2.5 && score < -1.0) {
+        let tier = "輕度骨質缺乏";
+        let interval = "5–10 年";
+        if (score <= -2.0) {
+          tier = "重度／邊緣型骨質缺乏";
+          interval = "1–2 年";
+        } else if (score <= -1.5) {
+          tier = "中度骨質缺乏";
+          interval = "3–5 年";
+        }
+        box.className = "triage-result triage-mild";
+        box.innerHTML = "<strong>目前屬「" + tier + "」（T-score " + score.toFixed(1) + "）" + fraxNote + "：</strong>若確認無低創傷性骨折且無其他高風險因子，<strong>多數無須立即用藥</strong>，建議每 <strong>" + interval + "</strong> 追蹤 DXA（同院同機型）並每年量身高。<br /><a class='inline-guide-btn' href='osteoporosis.html'>📖 開啟無須用藥護骨生活與追蹤指南 →</a>";
+        psLine.textContent = tier + "｜T-score " + score.toFixed(1) + fraxNote + "｜無骨折建議每 " + interval + " 追蹤 DXA";
+      } else {
+        box.className = "triage-result triage-ok";
+        box.innerHTML = "<strong>骨密度正常（T-score " + score.toFixed(1) + "）" + fraxNote + "：</strong>若無骨折史與特殊風險，持續日常護骨生活即可（詳見 <a href='osteoporosis.html' style='color:var(--lifestyle);font-weight:700;'>《護骨生活與追蹤指南》→</a>）。";
+        psLine.textContent = "骨密度正常｜T-score " + score.toFixed(1) + fraxNote;
+      }
+    }
+
+    function clearSdmTriage() {
+      document.getElementById("sdmGroup").value = "";
+      document.getElementById("sdmScore").value = "";
+      document.getElementById("sdmFraxMajor").value = "";
+      document.getElementById("sdmFraxHip").value = "";
+      evaluateSdmTriage();
+    }
+
     function updateBoneGuidance() {
       const isOstpenia = document.getElementById("cond-ostpenia").checked;
       const isOstpor = document.getElementById("cond-ostpor").checked;
@@ -1599,31 +1792,58 @@
       const b3 = document.getElementById("val-B3").checked;
       const b4 = document.getElementById("val-B4").checked;
       const b5 = document.getElementById("val-B5").checked;
+      const b6 = document.getElementById("val-B6").checked;
 
       const hints = [];
-      if (isOstpenia && !isOstpor && b5) {
-        hints.push("若屬低骨折風險之「骨質缺乏」，可先與醫師計算 <strong>FRAX 風險</strong>，若未達治療門檻可先落實足量鈣質、維生素 D 與負重運動並定期追蹤。");
+      const printHints = [];
+
+      if (isOstpenia && isOstpor) {
+        hints.push("<strong>重要提醒：</strong>即使骨密度仍在骨質缺乏範圍，只要已達骨鬆或曾發生低創傷性骨折，臨床即屬骨鬆高風險，建議積極評估藥物保護。");
+        printHints.push("骨質缺乏但已骨折／達骨鬆門檻者，仍屬高風險須評估用藥。");
+      } else if (isOstpenia && !isOstpor) {
+        hints.push("屬於「骨質缺乏」且尚未骨折時，請先請醫師計算 <strong>FRAX 十年骨折風險</strong>（門檻：主要 ≥ 20% 或髖部 ≥ 3%）；若屬低風險多無須立即用藥，可優先落實營養、負重運動與分層追蹤（詳見 <a href='osteoporosis.html' style='color:var(--lifestyle);font-weight:700;'>《護骨生活與追蹤指南》</a>）。");
+        printHints.push("骨質缺乏未骨折者請先算 FRAX（≥20%／≥3%）；低風險可先非藥物護骨追蹤。");
+      } else if (!isOstpenia && !isOstpor && b5) {
+        hints.push("若想先從非藥物生活護骨開始，建議先請醫師確認 DXA 與 FRAX 是否屬低風險；確認無須用藥後可依 <a href='osteoporosis.html' style='color:var(--lifestyle);font-weight:700;'>《護骨生活與追蹤指南》</a> 落實每日補鈣、維生素 D、阻力運動與分層追蹤。");
+        printHints.push("想先生活護骨者，請醫師確認 FRAX 屬低風險後再執行分層追蹤。");
       }
-      if (isOstpor || b1) {
-        hints.push("已達骨鬆或重視強效防骨折時，可討論一線抗骨流失藥（<strong>雙磷酸鹽</strong>或 <strong>Denosumab 保骼麗</strong>），若屬極高風險可進一步評估<strong>促造骨藥物</strong>。");
+
+      if (isOstpor && b5) {
+        hints.push("已達骨質疏鬆或曾骨折時，鈣、維生素 D 與運動仍是必備基石，但單靠生活調整降骨折幅度有限，建議與醫師討論搭配藥物雙重保護。");
+        printHints.push("已達骨鬆或曾骨折者，單靠生活調整保護力有限，建議評估藥物。");
+      }
+
+      if (hasCv) {
+        hints.push("<strong>用藥安全提醒：</strong>過去 1 年內曾發生心肌梗塞或腦中風者，<strong>禁用 Romosozumab（益穩挺）</strong>，請與醫師討論其他安全護骨選項。");
+        printHints.push("近 1 年曾心肌梗塞／中風禁用益穩挺（Romosozumab）。");
+      }
+      if (hasCkd) {
+        hints.push("合併 eGFR &lt; 35 之慢性腎臟病時，雙磷酸鹽類通常須避用；<strong>Denosumab 保骼麗</strong>較不受腎功能限制，但晚期 CKD 須於打針前確認並矯正血鈣與維生素 D 以防嚴重低血鈣，且務必準時施打。");
+        printHints.push("CKD（eGFR<35）多避用雙磷酸鹽；保骼麗用前必驗血鈣與 D 防低血鈣。");
       }
       if (hasDental) {
         hints.push("因近期預計拔牙或植牙，建議<strong>先完成口腔牙科治療並待傷口癒合</strong>，再由醫師決定何時啟動雙磷酸鹽或 Denosumab（或評估不受 ONJ 影響的選項）。");
+        printHints.push("近期拔牙／植牙者建議先完成牙科處置再啟動抗骨流失藥。");
+      }
+      if (isOstpor || b1) {
+        hints.push("已達骨鬆或重視強效防骨折時，可討論一線抗骨流失藥（<strong>雙磷酸鹽</strong>或 <strong>Denosumab 保骼麗</strong>），若屬極高風險可進一步評估<strong>促造骨藥物</strong>。");
+        printHints.push("追求強效防骨折可評估雙磷酸鹽、保骼麗，極高風險考慮促造骨藥。");
       }
       if (hasGerd || b3) {
-        hints.push("因胃食道逆流或偏好免每週空腹服藥，較不適合每週口服雙磷酸鹽，可優先討論<strong>半年皮下注射 Denosumab 或年度靜脈點滴雙磷酸鹽</strong>。");
+        hints.push("因胃食道逆流或偏好免每週空腹服藥，較不適合每週口服雙磷酸鹽，可優先討論<strong>半年皮下注射 Denosumab、每季骨維壯或年度點滴骨力強</strong>。");
+        printHints.push("胃食道逆流或免空腹服藥可選半年／每季／年度針劑。");
       }
-      if (hasCkd) {
-        hints.push("因合併 eGFR &lt; 35 之慢性腎臟病，雙磷酸鹽類通常須避用，<strong>Denosumab 保骼麗</strong>較不受腎功能限制（須留意補鈣防低血鈣並準時施打）。");
-      }
-      if (hasCv) {
-        hints.push("提醒：過去 1 年內曾發生心肌梗塞或腦中風者，<strong>禁用 Romosozumab（益穩挺）</strong>，請與醫師討論其他安全護骨選項。");
+      if (b6) {
+        hints.push("您重視牙科、腸胃與血管安全：啟動抗骨流失藥前可先做牙科評估；有胃食道逆流避開口服雙磷酸鹽；有靜脈血栓病史須避用 <strong>SERM（鈣穩）</strong>；近 1 年心肌梗塞或中風須禁用<strong>益穩挺</strong>。");
+        printHints.push("重視安全：用藥前評估牙科，依腸胃、血栓與心血管史排除禁忌藥。");
       }
       if (b4) {
         hints.push("若擔心無法準時每半年打針或憂心停針反彈骨折，雙磷酸鹽（滿 3–5 年可評估藥物假期）較不具停藥急遽反彈風險；若用 Denosumab 則須嚴守每 6 個月施打並預留銜接計畫。");
+        printHints.push("擔心停針反彈者可比較雙磷酸鹽（可評藥物假期）與保骼麗銜接。");
       }
       if (b2) {
-        hints.push("費用方面可請醫師先檢核最新健保給付門檻；若為自費預防，可一併比較年度點滴、每週口服或半年針劑之長期預算。");
+        hints.push("費用方面可請醫師檢核 2025/03 擴大之健保給付條件（含初級預防三大族群與手腕／上臂骨折）；若需自費可比較口服、季針、年度點滴或半年針之長期預算。");
+        printHints.push("請醫師檢核健保給付資格（含初級預防新制）並比較自費預算。");
       }
 
       const suggestBox = document.getElementById("sdmSuggestBox");
@@ -1634,7 +1854,11 @@
       } else {
         suggestBox.innerHTML = "<strong>💬 建議優先與醫師討論的方向：</strong><ul style='margin:6px 0 0;padding-left:20px;'>" +
           hints.map((h) => "<li>" + h + "</li>").join("") + "</ul>";
-        psSuggest.innerHTML = hints.join(" ");
+        if (printHints.length <= 3) {
+          psSuggest.textContent = printHints.join(" ");
+        } else {
+          psSuggest.textContent = printHints.slice(0, 3).join(" ") + "（另 " + (printHints.length - 3) + " 項重點請見上方已勾選考量）";
+        }
       }
     }
 
@@ -1668,6 +1892,16 @@
       }
     }
 
+    function clearDecisionOnly() {
+      document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
+        r.checked = false;
+      });
+      document.querySelectorAll(".sdm-q-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      syncDecision();
+    }
+
     function clearBoneAll() {
       document.querySelectorAll(".sdm-cond-chk, .s-val-chk, .sdm-q-chk").forEach((chk) => {
         chk.checked = false;
@@ -1675,6 +1909,7 @@
       document.querySelectorAll('input[name="sdmLean"]').forEach((r) => {
         r.checked = false;
       });
+      clearSdmTriage();
       updateBoneGuidance();
       syncDecision();
     }
@@ -1712,6 +1947,7 @@
     }
 
     initScrollSpy();
+    evaluateSdmTriage();
     updateBoneGuidance();
     syncDecision();
     function fitPrintSheetToTwoPages() {

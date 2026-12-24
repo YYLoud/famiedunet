@@ -702,7 +702,8 @@
         <button type="button" class="btn-preset" onclick="applyPreset(['diabetes','ckd','ckd-nutrition'])">🫘 糖腎共照包</button>
         <button type="button" class="btn-preset" onclick="applyPreset(['ckd','ckd-nutrition','ckd-meds-sdm'])">💊 護腎進階包</button>
         <button type="button" class="btn-preset" onclick="applyPreset(['flu-vaccine-sdm','zoster-vaccine'])">💉 長者疫苗包</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['osteoporosis-sdm','sarcopenia'])">🦴 骨鬆＋肌少防跌包</button>
+        <button type="button" class="btn-preset" onclick="applyPreset(['osteoporosis','sarcopenia'])">🦴 骨質缺乏護骨＋肌少包</button>
+        <button type="button" class="btn-preset" onclick="applyPreset(['osteoporosis-sdm','sarcopenia'])">🦴 骨鬆用藥 SDM＋肌少包</button>
         <button type="button" class="btn-preset" onclick="applyPreset(['sarcopenia','senior-exercise-trainee'])">🏋️ 高齡肌少與防跌運動組</button>
         <button type="button" class="btn-preset" onclick="applyPreset(['osteoporosis-sdm','flu-vaccine-sdm','zoster-vaccine'])">🛡️ 骨鬆＋疫苗包</button>
         <button type="button" class="btn-preset" onclick="applyPreset(['obesity-lifestyle','obesity-sdm','glp1-guide'])">⚖️ 體重管理整合包</button>
@@ -805,7 +806,8 @@
       { id: "masld", group: "renal-gi", title: "脂肪肝 (MASLD) 護肝衛教", type: "疾病衛教", color: "#854D0E", href: "modules/masld.html", kw: "脂肪肝 減重 地中海飲食 FIB-4" },
       { id: "colonoscopy-prep-sdm", group: "renal-gi", title: "大腸鏡清腸藥物 SDM 與使用指導", type: "醫病共享決策 SDM", color: "#854D0E", href: "modules/colonoscopy-prep-sdm.html", kw: "大腸鏡 清腸 Fulisay 富利瀉 Bowklean 保可淨 GI Klean 腸見淨 低渣飲食 GLP-1 瘦瘦針 猛健樂 胰妥讚" },
       { id: "sedated-endoscopy-sdm", group: "renal-gi", title: "無痛（舒眠）胃鏡與大腸鏡 SDM", type: "醫病共享決策 SDM", color: "#854D0E", href: "modules/sedated-endoscopy-sdm.html", kw: "無痛 舒眠 胃鏡 大腸鏡 麻醉 Propofol OSA 禁水 陪同 GLP-1 瘦瘦針 猛健樂 胰妥讚 自費" },
-      { id: "osteoporosis-sdm", group: "bone", title: "骨質疏鬆與骨密度缺乏治療 SDM", type: "醫病共享決策 SDM", color: "#6B21A8", href: "modules/osteoporosis-sdm.html", kw: "骨鬆 骨質缺乏 保骼麗 雙磷酸鹽 益穩挺 鈣穩 DXA" },
+      { id: "osteoporosis", group: "bone", title: "骨質疏鬆與骨質缺乏：護骨生活與追蹤指南", type: "疾病衛教", color: "#6B21A8", href: "modules/osteoporosis.html", kw: "骨質缺乏 Osteopenia 骨鬆 DXA T-score Z-score 補鈣 維生素D 負重運動 追蹤" },
+      { id: "osteoporosis-sdm", group: "bone", title: "骨質疏鬆與骨密度缺乏治療 SDM", type: "醫病共享決策 SDM", color: "#6B21A8", href: "modules/osteoporosis-sdm.html", kw: "骨鬆 骨質缺乏 保骼麗 雙磷酸鹽 骨維壯 益穩挺 鈣穩 DXA 初級預防 手腕骨折 上臂骨折" },
       { id: "sarcopenia", group: "bone", title: "肌少症診療建議與增肌處方", type: "疾病衛教", color: "#6B21A8", href: "modules/sarcopenia.html", kw: "肌少症 AWGS 2025 50歲 SARC-F 小腿圍 握力 起立坐下 蛋白質 阻抗運動 防跌" },
       { id: "senior-exercise-trainee", group: "bone", title: "高齡個人化居家運動手冊（受訓者版）", type: "疾病衛教", color: "#6B21A8", href: "modules/senior-exercise-trainee.html", kw: "高齡運動 VIVIFRAIL OTAGO FaME 防跌 肌力 平衡 彈力帶 地板起身 坐姿 受訓者" },
       { id: "senior-exercise-instructor", group: "bone", title: "高齡個人化運動處方系統（運動指導者版）", type: "疾病衛教", color: "#6B21A8", href: "modules/senior-exercise-instructor.html", kw: "運動處方 指導者 物理治療 VIVIFRAIL OTAGO FaME SPPB TUG STEADI 30秒坐站 四階段平衡" },

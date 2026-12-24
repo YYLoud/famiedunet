@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>骨質疏鬆與骨質缺乏：DXA 判讀、護骨營養運動與追蹤指南｜TOA 臨床指引</title>
+  <style>
+    :root {
+      --primary: #6B21A8;
+      --primary-dark: #4C1D95;
+      --primary-soft: #F5F3FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(76, 29, 149, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    label:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    button, a, label, input, select {
+      touch-action: manipulation;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: auto;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(107, 33, 168, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #7E22CE 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.52rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 140px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .sub-heading {
+      margin: 14px 0 8px;
+      font-size: 1.04rem;
+      color: var(--lifestyle);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .info-card.lifestyle-card {
+      border-color: #99D5CC;
+      background: #F8FCFB;
+    }
+
+    .info-card.lifestyle-card h3 {
+      color: var(--lifestyle);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .metric-card {
+      background: #FFFFFF;
+      border: 1.5px solid #99D5CC;
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--lifestyle);
+      margin: 2px 0 3px;
+    }
+
+    .metric-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .data-table.lifestyle-table th {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #DDD6FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-lifestyle {
+      background: #F2FBF9;
+      border: 1px solid #99D5CC;
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.89rem;
+      margin-bottom: 12px;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* 互動步驟檢核 */
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .step-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .step-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* DXA / FRAX 互動判讀器 */
+    .calc-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .cond-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-height: 48px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .cond-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .cond-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .result-box {
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      border-left: 6px solid var(--primary);
+      background: #FFFFFF;
+      padding: 13px 15px;
+      font-size: 0.9rem;
+    }
+
+    .result-box.level-ok {
+      border-left-color: var(--ok);
+      background: #F0FDF4;
+      border-color: #86EFAC;
+    }
+
+    .result-box.level-mild {
+      border-left-color: var(--lifestyle);
+      background: #F2FBF9;
+      border-color: #99D5CC;
+    }
+
+    .result-box.level-warn {
+      border-left-color: var(--warn);
+      background: #FFFBEB;
+      border-color: #FCD34D;
+    }
+
+    .result-box.level-high {
+      border-left-color: var(--danger);
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+    }
+
+    .result-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    /* 生活目標勾選卡 */
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 0 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .link-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.86rem;
+    }
+
+    .link-btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .link-btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .link-btn-lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .link-btn-lifestyle:hover {
+      background: #176056;
+    }
+
+    .link-btn-outline {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+    }
+
+    .link-btn-outline:hover {
+      background: var(--primary-soft);
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁護骨處方列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 6pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 2pt;
+      font-size: 19pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .ps-sub {
+      font-size: 10.5pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 5pt 9pt;
+      font-size: 10.5pt;
+      text-align: right;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+
+    .ps-patient-bar {
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 6pt 9pt;
+      margin-bottom: 8pt;
+      font-size: 11.5pt;
+      line-height: 1.45;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7pt 9pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 14pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.8pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-table.ps-table-green th {
+      background: #E9F7F4;
+      color: #1F7A6E;
+    }
+
+    .ps-note {
+      margin-top: 5pt;
+      font-size: 10.5pt;
+      line-height: 1.4;
+      color: #111827;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+      font-size: 11pt;
+      line-height: 1.38;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 9.5pt;
+      padding: 0.5pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 8pt;
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 4pt 5.5pt;
+      text-align: left;
+      height: 32pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 24pt;
+    }
+
+    .ps-footer {
+      margin-top: 6pt;
+      font-size: 10pt;
+      color: #374151;
+      text-align: left;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    /* =========================================================
+       iPad 與手機響應式強化（僅限定於 @media screen）
+       ========================================================= */
+    @media screen and (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        max-height: none;
+        overflow: visible;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 6px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 4px;
+        padding-bottom: 2px;
+      }
+      .nav-list::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-link {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        align-items: center;
+        gap: 6px;
+      }
+      .sidebar-actions::-webkit-scrollbar {
+        display: none;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .section-card {
+        scroll-margin-top: 118px;
+      }
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .step-grid,
+      .calc-grid,
+      .cond-grid,
+      .goal-grid {
+        grid-template-columns: 1fr;
+      }
+      .table-wrap table {
+        min-width: 520px;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      html {
+        font-size: 16px;
+      }
+      .sidebar {
+        position: static;
+        padding: 10px 12px;
+      }
+      .section-card {
+        scroll-margin-top: 14px;
+        padding: 15px 14px;
+      }
+      .hero {
+        padding: 16px 15px;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間衛教互動介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>骨質疏鬆與骨質缺乏</h2>
+          <span>護骨生活與追蹤指南</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#dxa" data-section="dxa">① 正確檢查與看懂報告</a>
+          <a class="nav-link" href="#triage" data-section="triage">② DXA 與 FRAX 判讀</a>
+          <a class="nav-link" href="#followup" data-section="followup">③ 骨質缺乏追蹤計畫</a>
+          <a class="nav-link lifestyle-link" href="#lifestyle" data-section="lifestyle">④ ★ 護骨營養與運動</a>
+          <a class="nav-link" href="#redflags" data-section="redflags">⑤ 轉介用藥紅旗與互連</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 護骨單</button>
+          <a class="btn btn-home" href="osteoporosis-sdm.html">→ 骨鬆藥物治療 SDM</a>
+          <a class="btn btn-home" href="sarcopenia.html">→ 肌少症增肌處方</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">疾病衛教｜中華民國骨質疏鬆症學會 (TOA) 指引 × 護骨生活與追蹤</span>
+        <h1>骨質疏鬆與骨質缺乏：護骨生活與追蹤指南</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">骨質缺乏 (Osteopenia)：<strong>-1.0 &gt; T-score &gt; -2.5</strong></div>
+          <div class="kpi-pill">護骨鐵三角：<strong>鈣 1,000–1,200 mg ＋ 維生素 D 800–1,000 IU ＋ 負重阻力</strong></div>
+          <div class="kpi-pill">追蹤原則：<strong>依 T-score 分層追蹤 DXA ＋ 每年量身高</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 如何正確檢查與看懂骨密度報告 -->
+      <article id="dxa" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 如何正確檢查與看懂骨密度報告</h2>
+          <span class="tag">黃金標準與常見迷思</span>
+        </div>
+
+        <p style="margin-top:0;">拿到骨密度報告發現「紅字」或「骨質缺乏（Osteopenia）」不必過度恐慌，<strong>並非每一位骨質缺乏患者都需要立刻吃藥或打針</strong>。正確判讀報告、區分適用標準與骨折風險，是決定「護骨追蹤」或「啟動用藥」的第一步。</p>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. 認明「中軸骨 DXA」黃金標準</h3>
+            <ul>
+              <li>確診與健保審核須以<strong>中軸骨雙能量 X 光骨密度儀（DXA）</strong>同時量測<strong>腰椎與髖部／股骨頸</strong>為準。</li>
+              <li><strong>破除迷思：</strong>藥局、社區或健檢車常見的<strong>足跟超音波（QUS）僅供初篩</strong>，數值偏低時須再至醫院補做 DXA，不能作為診斷或開藥依據。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. T-score 與 Z-score（依年齡區分）</h3>
+            <ul>
+              <li><strong>停經後婦女與 ≥ 50 歲男性 → 看 T-score：</strong>正常 <strong>≥ -1.0</strong>；<strong>骨質缺乏</strong>介於 <strong>-1.0 &gt; T-score &gt; -2.5</strong>；<strong>骨質疏鬆 ≤ -2.5</strong>。</li>
+              <li><strong>停經前女性與 &lt; 50 歲男性 → 看 Z-score：</strong><strong>≤ -2.0</strong> 為「低於同齡預期值」，不可直接套用 T-score 診斷骨鬆，應先排查次發性原因。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 沒受重傷就骨折＝已屬骨鬆</h3>
+            <ul>
+              <li>只要曾發生<strong>低創傷性骨折</strong>（例如站立高度滑倒或輕微搬物即骨折），涵蓋<strong>脊椎、髖部、手腕（遠端橈骨）、上臂（近端肱骨）</strong>，即使 DXA 仍在骨質缺乏範圍，臨床仍視同骨質疏鬆高風險族群。</li>
+              <li>約三分之二的脊椎壓迫性骨折症狀不明顯，僅以<strong>變矮、駝背或輕微腰痠</strong>表現。</li>
+            </ul>
+          </div>
+        </div>
+
+        <p style="margin:12px 0 6px;font-size:0.88rem;font-weight:700;color:var(--primary-dark);">診間判讀步驟檢核（預設未勾選）：</p>
+        <div class="step-grid">
+          <label class="step-card" for="step-1">
+            <input id="step-1" class="step-chk" type="checkbox" onchange="syncSteps()" />
+            <span>已確認報告為「中軸骨 DXA」（腰椎／髖部），而非足跟超音波</span>
+          </label>
+          <label class="step-card" for="step-2">
+            <input id="step-2" class="step-chk" type="checkbox" onchange="syncSteps()" />
+            <span>已依年齡／停經狀態核對正確指標（T-score 或 Z-score）</span>
+          </label>
+          <label class="step-card" for="step-3">
+            <input id="step-3" class="step-chk" type="checkbox" onchange="syncSteps()" />
+            <span>已確認過去是否曾低創傷骨折，以及身高是否變矮 ≥ 4 公分</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- ② 診間即時 DXA ＆ FRAX 風險分流判讀器 -->
+      <article id="triage" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 診間即時 DXA ＆ FRAX 風險分流判讀器</h2>
+          <span class="tag">無須用藥 vs 藥物評估</span>
+        </div>
+
+        <p style="margin-top:0;">輸入您報告中<strong>腰椎或股骨頸／全髖部的最低數值</strong>（留白不預填），系統將即時協助判讀您目前的分類、建議 DXA 追蹤間隔，並同步帶入 A4 護骨處方單。</p>
+
+        <div class="calc-panel">
+          <div class="calc-grid">
+            <div class="field-group">
+              <label for="groupSelect">對象分層（決定採用 T-score 或 Z-score）</label>
+              <select id="groupSelect" class="field-select" onchange="evaluateBmd()">
+                <option value="">-- 請選擇對象 --</option>
+                <option value="post">停經後女性，或 ≥ 50 歲男性（判讀 T-score）</option>
+                <option value="pre">停經前女性，或 &lt; 50 歲男性（判讀 Z-score）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="scoreInput">最低 DXA 數值（T-score 或 Z-score）</label>
+              <input id="scoreInput" class="field-input" type="number" step="0.1" min="-6" max="4" placeholder="例如：-1.7" oninput="evaluateBmd()" />
+            </div>
+            <div class="field-group">
+              <label for="fraxMajorInput">FRAX 10 年主要骨鬆性骨折風險 %（選填）</label>
+              <input id="fraxMajorInput" class="field-input" type="number" step="0.1" min="0" max="100" placeholder="門檻 ≥ 20%" oninput="evaluateBmd()" />
+            </div>
+            <div class="field-group">
+              <label for="fraxHipInput">FRAX 10 年髖部骨折風險 %（選填）</label>
+              <input id="fraxHipInput" class="field-input" type="number" step="0.1" min="0" max="100" placeholder="門檻 ≥ 3%" oninput="evaluateBmd()" />
+            </div>
+          </div>
+
+          <div class="cond-grid">
+            <label class="cond-card" for="chkLowFx">
+              <input id="chkLowFx" type="checkbox" onchange="evaluateBmd()" />
+              <span>曾發生低創傷性骨折（脊椎、髖部、手腕遠端橈骨或上臂近端肱骨）</span>
+            </label>
+            <label class="cond-card" for="chkFastLoss">
+              <input id="chkFastLoss" type="checkbox" onchange="evaluateBmd()" />
+              <span>合併快速骨流失風險（剛停經數年內、長期類固醇 &gt; 5 mg/天、AI/ADT 荷爾蒙阻斷、甲狀腺亢進、低 BMI 或類風濕性關節炎）</span>
+            </label>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+            <button type="button" class="btn btn-sm" onclick="clearTriage()">清除數值</button>
+          </div>
+
+          <div id="triageResult" class="result-box">
+            <div class="result-title">尚未輸入數值</div>
+            <div>請選擇對象並輸入 DXA 最低 T-score 或 Z-score（或勾選上方骨折風險），系統將顯示分層判讀與建議追蹤間隔。</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 無須用藥 Osteopenia 患者的明確追蹤建議 -->
+      <article id="followup" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 無須用藥 Osteopenia 患者的明確追蹤建議</h2>
+          <span class="tag">別太密、也別忘記追蹤</span>
+        </div>
+
+        <p style="margin-top:0;">多數低風險「骨質缺乏」患者骨密度下降緩慢，<strong>並不需要每年重複照 DXA</strong>。依據 <em>Gourlay et al. (NEJM 2012)</em> 及 BHOF／ISCD／台灣骨鬆學會實證原則，建議採<strong>分層追蹤策略</strong>：</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:24%;">骨密度分層（T-score）</th>
+                <th style="width:26%;">無新增快速流失風險之族群</th>
+                <th style="width:20%;">建議 DXA 追蹤間隔</th>
+                <th style="width:30%;">臨床提醒與實務細節</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>輕度骨質缺乏</strong><br />-1.01 ～ -1.49</td>
+                <td>無骨折、FRAX 低風險且無類固醇等風險</td>
+                <td><strong>每 5–10 年</strong></td>
+                <td>實證顯示進展至骨鬆速度極緩（10% 轉換時間約 15 年以上），過度密集追蹤無額外好處。</td>
+              </tr>
+              <tr>
+                <td><strong>中度骨質缺乏</strong><br />-1.50 ～ -1.99</td>
+                <td>無骨折、FRAX 未達 20%／3%</td>
+                <td><strong>每 3–5 年</strong></td>
+                <td>期間持續執行第 ④ 章護骨營養與三維運動，並每年量身高、留意有無新增風險。</td>
+              </tr>
+              <tr>
+                <td><strong>重度／邊緣型骨質缺乏</strong><br />-2.00 ～ -2.49</td>
+                <td>接近骨鬆邊緣，或<strong>具快速骨流失因子*</strong></td>
+                <td><strong>每 1–2 年</strong></td>
+                <td>一旦降至 ≤ -2.5 或 FRAX 達門檻，即轉入藥物治療評估。<br /><span style="font-size:0.8rem;color:var(--muted);">*如剛停經初期、長期類固醇、AI/ADT、甲狀腺亢進、低 BMI。</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-info" style="margin-bottom:12px;">
+          <strong>📌 DXA 追蹤兩大實務原則：</strong><br />
+          ① <strong>儘量在同一家醫院、同一台儀器追蹤：</strong>不同廠牌機器數值存在誤差，醫師須比較 <strong>BMD 數值（g/cm²）</strong>是否超過該機器的最小顯著變化量（LSC），才能判斷是真的流失還是量測誤差。<br />
+          ② <strong>台灣健保給付說明：</strong>健保給付 DXA 僅限符合條件之高風險對象（原則上<strong>兩次須間隔 &gt; 1 年，終生最多 3 次</strong>）；一般預防性或未達給付門檻的定期追蹤多屬自費檢查。
+        </div>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. 每年量身高（抓出無聲骨折）</h3>
+            <ul>
+              <li>與年輕時最高身高相比<strong>變矮 ≥ 4 公分</strong>，或與前次門診量測相比<strong>變矮 ≥ 2 公分</strong>。</li>
+              <li>若同時出現新發背痛或明顯駝背，<strong>不必等下次 DXA</strong>，應立即安排胸腰椎 X 光排除脊椎壓迫性骨折。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>2. 每 1–2 年或風險改變時重算 FRAX</h3>
+            <ul>
+              <li>隨年齡增長或出現新風險（如開始使用類固醇、父母髖部骨折、體重明顯下降）時重新計算。</li>
+              <li>10 年主要骨鬆性骨折 <strong>≥ 20%</strong> 或髖部骨折 <strong>≥ 3%</strong> 即進入藥物評估。</li>
+              <li><em>註：FRAX 僅用於未治療者評估，不作服藥療效追蹤。</em></li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>3. 必要時抽血排除次發性流失</h3>
+            <ul>
+              <li>若年輕即骨質偏低、數值下降過快或懷疑次發性原因，醫師會安排抽血確認：</li>
+              <li><strong>25(OH)D</strong>（維生素 D，骨鬆照護常建議維持 <strong>≥ 30 ng/mL</strong>）、血鈣／磷、腎功能 eGFR、甲狀腺（TSH）、副甲狀腺（PTH）。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 非藥物護骨處方：明確營養與運動指南 -->
+      <article id="lifestyle" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 非藥物護骨處方：明確營養與運動指南</h2>
+          <span class="tag lifestyle">無須用藥者核心處方</span>
+        </div>
+
+        <div class="callout-lifestyle">
+          <strong>🌿 護骨不是只吃鈣片！</strong>無須用藥的骨質缺乏患者，真正的目標是<strong>「把骨本穩住不往下掉」＋「練出強壯肌力與平衡不跌倒」</strong>。請同步落實下方的定量營養目標與三維運動處方。
+        </div>
+
+        <h3 class="sub-heading">A. 明確護骨營養處方（四大定量目標）</h3>
+        <div class="grid-4" style="margin-bottom:12px;">
+          <div class="metric-card">
+            <div class="metric-label">每日總鈣質（飲食＋補充品）</div>
+            <div class="metric-value">1,000–1,200 mg</div>
+            <div class="metric-note">勿超過 1,500 mg/天，避免增加腎結石風險；優先從天然食物攝取。</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">每日維生素 D</div>
+            <div class="metric-value">800–1,000 IU</div>
+            <div class="metric-note">避開正午烈日，每日溫和日曬手臂／小腿 10–15 分鐘，搭飲食或 D3 補充。</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">優質蛋白質（三餐均分）</div>
+            <div class="metric-value">1.0–1.2 g/kg</div>
+            <div class="metric-note">維持骨基質膠原與肌力防跌。<strong>CKD 3b–5 期未洗腎者</strong>須依 <a href="ckd-nutrition.html" style="color:var(--lifestyle);font-weight:700;">CKD 分期營養</a>調整。</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">減少鈣質流失四原則</div>
+            <div class="metric-value">減鈉／戒菸／限酒</div>
+            <div class="metric-note">高鹽飲食會讓鈣從尿液流失；咖啡每日 ≤ 2–3 杯（可加鮮奶補回）。</div>
+          </div>
+        </div>
+
+        <p style="margin:0 0 6px;font-size:0.88rem;font-weight:700;color:var(--lifestyle);">台灣常見高鈣食物與「一日 1,000 mg 輕鬆達標」參考表：</p>
+        <div class="table-wrap">
+          <table class="data-table lifestyle-table">
+            <thead>
+              <tr>
+                <th style="width:24%;">食物名稱</th>
+                <th style="width:22%;">常見份量</th>
+                <th style="width:18%;">約含鈣量</th>
+                <th style="width:36%;">一日達標搭配示範／外食建議</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>鮮奶／無糖優格</strong></td>
+                <td>1 杯（240 mL）</td>
+                <td><strong>約 240 mg</strong></td>
+                <td>早餐 1 杯鮮奶（或起司 1 片約 150–200 mg），吸收率佳。</td>
+              </tr>
+              <tr>
+                <td><strong>黑芝麻粉</strong></td>
+                <td>2 湯匙</td>
+                <td><strong>約 130–150 mg</strong></td>
+                <td>加入早餐鮮奶、無糖豆漿或燕麥中，不喝奶者好幫手。</td>
+              </tr>
+              <tr>
+                <td><strong>傳統板豆腐</strong></td>
+                <td>2 格（田字型）</td>
+                <td><strong>約 220 mg</strong></td>
+                <td>午餐或晚餐取代部分肉類（因使用硫酸鈣凝固，鈣含量高）。</td>
+              </tr>
+              <tr>
+                <td><strong>五香小方豆干</strong></td>
+                <td>2 片</td>
+                <td><strong>約 110–140 mg</strong></td>
+                <td>便當配菜或滷味首選；全素與乳糖不耐者優質鈣源。</td>
+              </tr>
+              <tr>
+                <td><strong>小魚乾</strong></td>
+                <td>1 湯匙</td>
+                <td><strong>約 200 mg</strong></td>
+                <td>炒青菜提味或配飯，留意選擇低鹽款避免高鈉。</td>
+              </tr>
+              <tr>
+                <td><strong>深綠色葉菜</strong></td>
+                <td>煮熟半碗（約 100 g）</td>
+                <td><strong>約 100–250 mg</strong></td>
+                <td>芥藍、莧菜、小白菜最佳（如蝦米炒莧菜半碗可近 250 mg）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-info" style="margin-bottom:14px;background:#F8FCFB;border-color:#99D5CC;border-left-color:var(--lifestyle);">
+          <strong>💡 補鈣迷思破解與鈣片補充細節：</strong><br />
+          • <strong>大骨湯含鈣極低</strong>（熬煮數小時也遠不及半杯牛奶），<strong>嫩豆腐／豆漿鈣含量遠低於傳統板豆腐與五香豆干</strong>，別靠喝大骨湯或豆漿存骨本。<br />
+          • <strong>乳糖不耐／全素替代方案：</strong>每日 2 格板豆腐＋2 片五香豆干＋2 湯匙黑芝麻粉＋2 份深綠蔬菜（芥藍／莧菜）即可接近 800–1,000 mg。<br />
+          • <strong>若飲食不足須吃鈣片：</strong>① <strong>單次吸收上限約 500 mg</strong>（超過請分餐吃）；② <strong>碳酸鈣須隨餐吃</strong>（需胃酸幫忙吸收）；③ <strong>檸檬酸鈣空腹／飯後皆可</strong>，較不易脹氣便祕，<strong>胃食道逆流或長期吃胃藥（PPI）者首選</strong>；④ 鈣片應與<strong>鐵劑或甲狀腺素間隔 2–4 小時</strong>避免影響吸收。
+        </div>
+
+        <h3 class="sub-heading">B. 明確護骨運動處方（Strong, Steady &amp; Straight × Too Fit to Fracture）</h3>
+        <div class="table-wrap">
+          <table class="data-table lifestyle-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">訓練面向</th>
+                <th style="width:20%;">每週頻率與時間</th>
+                <th style="width:24%;">強度與關鍵指標</th>
+                <th style="width:38%;">建議動作與安全原則</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Strong 強骨<br />漸進式阻力訓練</strong></td>
+                <td>每週 <strong>≥ 2–3 天</strong><br />（非連續日）</td>
+                <td>6–8 大肌群<br /><strong>2–3 組 × 8–12 下</strong><br />最後 2 下微吃力（RPE 7–8/10）</td>
+                <td>重點練<strong>下肢、臀部、核心與上背</strong>：扶椅起立坐下、靠牆深蹲、提臀橋式、彈力帶划船。由徒手循序進階至彈力帶或啞鈴。</td>
+              </tr>
+              <tr>
+                <td><strong>Strong 強骨<br />負重有氧＋輕度衝擊</strong></td>
+                <td>每週 <strong>3–5 天</strong><br />每次約 30 分鐘</td>
+                <td>中等強度（微喘能講短句）<br />＋適度地面反作用力</td>
+                <td>快走、登階、原地踏步。<strong>無脊椎骨折之骨質缺乏者</strong>若膝踝關節良好，可循序加入輕度衝擊（如腳跟落地 heel drops、原地輕跳／開合步 10–50 下/次）。<br /><span style="color:var(--warn);font-weight:700;">⚠ 提醒：游泳與騎腳踏車對心肺很好，但非負重運動、對提升骨密度刺激有限，須額外搭配阻力與負重！</span></td>
+              </tr>
+              <tr>
+                <td><strong>Steady 穩健<br />平衡防跌訓練</strong></td>
+                <td>每週 <strong>≥ 2–3 天</strong><br />（或每日 10–15 分鐘）</td>
+                <td>感到輕微挑戰平衡但安全可扶</td>
+                <td>扶椅單腳站、足跟接足尖直線走、太極拳；同步檢查浴室止滑墊、扶手、夜間照明、止滑鞋與視力矯正。</td>
+              </tr>
+              <tr>
+                <td><strong>Straight 護脊<br />伸展與安全姿勢</strong></td>
+                <td><strong>每日練習</strong><br />每次 5–10 分鐘</td>
+                <td>温和伸展、保持脊椎中立</td>
+                <td>靠牆站、擴胸伸展、坐姿彈力帶划船強化上背防駝背。日常搬物採<strong>「髖鉸鏈（屈膝挺背）」</strong>，<strong>避免反覆大幅度彎腰駝背或負重扭腰</strong>（如傳統仰臥起坐、猛力捲腹）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="goal-toolbar">
+          <strong style="color:var(--lifestyle);">C. 勾選您本次優先實踐的護骨目標（預設全不勾，將即時同步至 A4 第 2 頁）：</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="goalCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearGoals()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="goal-O1">
+            <input id="goal-O1" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">1. 每日總鈣達 1,000–1,200 mg</div>
+              <div class="goal-desc">乳品、傳統板豆腐、五香豆干、黑芝麻粉與深綠菜為主；鈣片單次 ≤ 500 mg 分次吃。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-O2">
+            <input id="goal-O2" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">2. 維生素 D 800–1,000 IU＋適度日曬</div>
+              <div class="goal-desc">避開正午，每天溫和日曬手臂或小腿 10–15 分鐘，搭配蛋黃／魚類或 D3 補充劑。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-O3">
+            <input id="goal-O3" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">3. 三餐均分優質蛋白質＋減鈉戒菸限酒</div>
+              <div class="goal-desc">每日蛋白質 1.0–1.2 g/kg（重度腎病除外），少吃重鹹、戒菸限酒減少尿鈣流失。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-O4">
+            <input id="goal-O4" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">4. 每週 ≥ 2–3 天漸進式肌力阻力訓練</div>
+              <div class="goal-desc">針對下肢、臀部、核心與上背做 2–3 組 × 8–12 下，做到微吃力（RPE 7–8/10）。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-O5">
+            <input id="goal-O5" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">5. 每週 3–5 天負重運動＋每日平衡護脊</div>
+              <div class="goal-desc">快走／登階搭配平衡防跌與擴胸伸展，日常彎腰搬物採「髖鉸鏈」不駝背捲腹。</div>
+            </div>
+          </label>
+
+          <label class="goal-card" for="goal-O6">
+            <input id="goal-O6" class="s-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">6. 每年量身高＋同院同機型追蹤 DXA</div>
+              <div class="goal-desc">記錄每年身高與預計追蹤日；變矮 ≥ 2–4 cm 或出現新風險因子時提早回診。</div>
+            </div>
+          </label>
+        </div>
+      </article>
+
+      <!-- ⑤ 何時須轉入藥物評估與延伸資源 -->
+      <article id="redflags" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 何時須轉入藥物治療評估？與延伸資源</h2>
+          <span class="tag">安全底線與跨頁互連</span>
+        </div>
+
+        <p style="margin-top:0;">目前屬無須用藥的骨質缺乏患者，只要落實追蹤與護骨生活即可安心。但若日後出現以下<strong>任一紅旗警訊</strong>，代表骨折風險已明顯升高，請盡快回診討論是否啟動藥物保護：</p>
+
+        <div class="callout-danger" style="margin-top:0;">
+          <strong>🚨 四大轉入藥物治療評估紅旗：</strong><br />
+          ① <strong>發生任何低創傷性骨折</strong>（站立高度跌倒或輕微受力即造成脊椎、髖部、手腕遠端橈骨或上臂近端肱骨骨折）。<br />
+          ② <strong>身高變矮或新發背痛：</strong>較年輕最高身高矮 <strong>≥ 4 公分</strong>、較前次門診矮 <strong>≥ 2 公分</strong>，或出現不明原因新發背痛／駝背（須拍 X 光排查無聲脊椎骨折）。<br />
+          ③ <strong>追蹤 DXA 數值惡化：</strong>T-score 降至 <strong>≤ -2.5</strong>，或同院同機型 BMD 出現超過誤差範圍之顯著流失。<br />
+          ④ <strong>風險明顯上升：</strong>重算 FRAX 達 10 年主要骨折 <strong>≥ 20%</strong> 或髖部骨折 <strong>≥ 3%</strong>，或新開始長期使用類固醇（&gt; 5 mg/天）及荷爾蒙阻斷治療（AI／ADT）。
+        </div>
+
+        <div class="info-card" style="margin-top:14px;border:1.5px solid #C084FC;background:var(--primary-soft);">
+          <h3 style="margin:0 0 6px;color:var(--primary-dark);">🔗 延伸專題：藥物決策 SDM × 肌少防跌 × 高齡個人化運動處方</h3>
+          <p style="margin:0 0 8px;font-size:0.9rem;">可依您的檢查結果與體能狀況，搭配以下衛教工具共同護骨保肌、預防跌倒骨折：</p>
+          <div class="link-btn-row">
+            <a class="link-btn link-btn-primary" href="osteoporosis-sdm.html">⚖️ 開啟骨質疏鬆藥物治療 SDM →</a>
+            <a class="link-btn link-btn-outline" href="sarcopenia.html">💪 開啟肌少症增肌處方 →</a>
+            <a class="link-btn link-btn-lifestyle" href="senior-exercise-trainee.html">👤 高齡受訓者個人化運動手冊 →</a>
+            <a class="link-btn link-btn-outline" href="senior-exercise-instructor.html">🩺 運動指導者處方系統 →</a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        依據：中華民國骨質疏鬆症學會 (TOA) 台灣成人骨質疏鬆症防治共識及指引、Gourlay et al. (NEJM 2012)、Strong, Steady &amp; Straight (UK Consensus)、Too Fit to Fracture 及國健署食物鈣質資料｜本單供臨床衛教參考，個別追蹤與治療請遵照醫師專業評估。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁護骨生活與追蹤處方單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="骨質疏鬆與骨質缺乏護骨生活與追蹤 A4 處方單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header" style="padding-bottom:4pt;margin-bottom:6pt;">
+        <div>
+          <h1 class="ps-title" style="font-size:17pt;">骨質疏鬆與骨質缺乏：護骨與追蹤處方單</h1>
+          <div class="ps-sub">依中華民國骨質疏鬆症學會指引編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box" style="padding:4pt 8pt;font-size:9.8pt;">
+          <strong>每日鈣 1,000–1,200 mg ＋ D 800–1,000 IU</strong><br />
+          蛋白質 1.0–1.2 g/kg ＋ 負重阻力運動
+        </div>
+      </header>
+
+      <div class="ps-patient-bar" style="padding:5pt 8pt;margin-bottom:6pt;font-size:10.8pt;">
+        <div><strong>個人骨密／風險判讀：</strong><span id="psTriageText">尚未輸入（請由醫師填寫中軸骨 DXA 最低 T/Z 值與 FRAX 風險）</span></div>
+        <div><strong>建議追蹤重點：</strong><span id="psFollowupHint">輕度 5–10 年／中度 3–5 年／重度或高風險 1–2 年追蹤 DXA（同院同機型），每年量身高。</span></div>
+      </div>
+
+      <div class="ps-block" style="padding:6pt 8pt;margin-bottom:6pt;">
+        <div class="ps-block-title" style="font-size:13pt;margin-bottom:4pt;">
+          <span>一、無須用藥「骨質缺乏」分層追蹤時程與紅旗</span>
+          <span class="ps-block-sub">Gourlay NEJM 2012／TOA／BHOF</span>
+        </div>
+        <table class="ps-table" style="font-size:10.2pt;line-height:1.34;">
+          <thead>
+            <tr>
+              <th style="width:27%;">中軸骨 DXA 分層</th>
+              <th style="width:16%;">DXA 間隔</th>
+              <th style="width:57%;">重點說明與臨床提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>輕度（-1.01 ～ -1.49）</strong></td>
+              <td><strong>5–10 年</strong></td>
+              <td>無骨折與快速流失因子者進展極緩，免每年照 DXA。</td>
+            </tr>
+            <tr>
+              <td><strong>中度（-1.50 ～ -1.99）</strong></td>
+              <td><strong>3–5 年</strong></td>
+              <td>落實高鈣營養與三維護骨運動，每年量身高。</td>
+            </tr>
+            <tr>
+              <td><strong>重度（-2.00 ～ -2.49）</strong>／風險*</td>
+              <td><strong>1–2 年</strong></td>
+              <td>接近骨鬆邊緣；*含剛停經、長期類固醇 &gt;5 mg/天、AI/ADT、甲亢、低 BMI。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ps-note" style="font-size:10pt;line-height:1.36;margin-top:4pt;">
+          <strong>• 檢查原則：</strong>確診須以<strong>中軸骨 DXA</strong> 為準（足跟超音波僅初篩）；同院同機型比對 BMD 更準；停經前／&lt; 50 歲男看 Z-score（≤ -2.0 排查次發性）。健保高風險者 DXA 終生最多 3 次（間隔 &gt; 1 年），餘多自費。<br />
+          <strong>• 轉介用藥紅旗：</strong>① 新發低創傷骨折（脊椎／髖／手腕／上臂）；② 身高較年輕矮 <strong>≥ 4 cm</strong>／較前次矮 <strong>≥ 2 cm</strong> 或新背痛；③ FRAX 主要 <strong>≥ 20%</strong>／髖部 <strong>≥ 3%</strong>；④ 追蹤 DXA 降至 ≤ -2.5。
+        </div>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="padding:6pt 8pt;margin-bottom:0;">
+        <div class="ps-block-title" style="font-size:13pt;margin-bottom:4pt;">
+          <span>二、台灣一日 1,000 mg 補鈣速查與營養重點</span>
+          <span class="ps-block-sub">飲食優先，總量勿逾 1,500 mg/天</span>
+        </div>
+        <table class="ps-table ps-table-green" style="font-size:10.2pt;line-height:1.34;">
+          <thead>
+            <tr>
+              <th style="width:33%;">高鈣食物（份量）</th>
+              <th style="width:17%;">約含鈣量</th>
+              <th style="width:33%;">高鈣食物（份量）</th>
+              <th style="width:17%;">約含鈣量</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>鮮奶／無糖優格</strong>（1 杯 240 mL）</td><td><strong>240 mg</strong></td>
+              <td><strong>傳統板豆腐</strong>（田字型 2 格）</td><td><strong>220 mg</strong></td>
+            </tr>
+            <tr>
+              <td><strong>黑芝麻粉</strong>（2 湯匙）</td><td><strong>130–150 mg</strong></td>
+              <td><strong>五香小方豆干</strong>（2 片）</td><td><strong>110–140 mg</strong></td>
+            </tr>
+            <tr>
+              <td><strong>小魚乾</strong>（低鹽 1 湯匙）</td><td><strong>200 mg</strong></td>
+              <td><strong>深綠葉菜</strong>（芥藍/莧菜半碗）</td><td><strong>100–250 mg</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ps-note" style="font-size:10pt;line-height:1.36;margin-top:4pt;">
+          <strong>• 迷思破解：</strong><strong>大骨湯含鈣極低</strong>；嫩豆腐／豆漿鈣含量遠低於傳統板豆腐與五香豆干。起司 1 片約 150–200 mg。<br />
+          <strong>• 鈣片規則：</strong>單次上限約 <strong>500 mg</strong>（分次吃）；<strong>碳酸鈣隨餐</strong>、<strong>檸檬酸鈣空腹飯後皆可</strong>（吃胃藥 PPI 首選）；與鐵劑／甲狀腺素隔開 2–4 小時。<br />
+          <strong>• 維生素 D 與減流失：</strong>D 每日 <strong>800–1,000 IU</strong>＋日曬 10–15 分；<strong>蛋白質 1.0–1.2 g/kg/天</strong>（重度腎病依醫囑）；減鈉戒菸限酒、咖啡 ≤ 2–3 杯/日。
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>骨質疏鬆與骨質缺乏｜每週護骨運動、優先目標與追蹤紀錄</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>三、每週護骨運動處方（Strong, Steady &amp; Straight）</span>
+          <span class="ps-block-sub">游泳與騎單車對骨密刺激有限</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">面向</th>
+              <th style="width:20%;">頻率</th>
+              <th style="width:60%;">執行重點與安全動作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Strong 肌力阻力</strong></td>
+              <td>≥ 2–3 天／週</td>
+              <td>下肢／臀部／核心／上背 6–8 肌群，<strong>2–3 組 × 8–12 下</strong>（微吃力 RPE 7–8/10）；起立坐下、靠牆深蹲、橋式、彈力帶划船。</td>
+            </tr>
+            <tr>
+              <td><strong>Strong 負重衝擊</strong></td>
+              <td>3–5 天／週</td>
+              <td>快走、登階、踏步每次 30 分鐘；無脊椎骨折且膝踝良好者可漸進加輕度衝擊（heel drops／原地輕跳 10–50 下）。</td>
+            </tr>
+            <tr>
+              <td><strong>Steady 平衡防跌</strong></td>
+              <td>≥ 2–3 天／週</td>
+              <td>扶椅單腳站、足跟接足尖直線走、太極拳；檢查居家浴室止滑、照明、止滑鞋與視力。</td>
+            </tr>
+            <tr>
+              <td><strong>Straight 護脊防駝</strong></td>
+              <td>每日 5–10 分</td>
+              <td>靠牆站、擴胸、坐姿划船；搬物採<strong>髖鉸鏈（屈膝挺背）</strong>，避免反覆大幅彎腰駝背／負重扭腰（如仰臥起坐）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>四、★ 我本次優先實踐的護骨目標</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選 1–3 項開始實踐</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-O1">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 總鈣 1,000–1,200 mg／天</span>
+              <span class="ps-badge" style="display:none;">優先</span>
+            </div>
+            <div>乳品、板豆腐、豆干、黑芝麻與深綠菜為主；鈣片單次 ≤ 500 mg 分次補。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-O2">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 維生素 D 800–1,000 IU＋日曬</span>
+              <span class="ps-badge" style="display:none;">優先</span>
+            </div>
+            <div>每日溫和日曬手臂或小腿 10–15 分鐘，搭飲食或 D3 補充劑。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-O3">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 蛋白質 1.0–1.2 g/kg＋減鈉戒菸</span>
+              <span class="ps-badge" style="display:none;">優先</span>
+            </div>
+            <div>三餐均分優質蛋白質（重度腎病除外），減鹽戒菸限酒防尿鈣流失。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-O4">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 肌力阻力 ≥ 2–3 天／週</span>
+              <span class="ps-badge" style="display:none;">優先</span>
+            </div>
+            <div>起立坐下、深蹲、彈力帶划船 2–3 組 × 8–12 下，練下肢臀背。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-O5">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 負重 3–5 天＋平衡護脊</span>
+              <span class="ps-badge" style="display:none;">優先</span>
+            </div>
+            <div>快走／登階搭單腳站平衡與擴胸，搬物屈膝挺背防彎腰駝背。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-O6">
+            <div class="ps-s-head">
+              <span><span class="ps-check-mark">☐</span> 每年量身高＋追蹤 DXA</span>
+              <span class="ps-badge" style="display:none;">優先</span>
+            </div>
+            <div>同院同機型追蹤；變矮 ≥ 2–4 cm 或新發背痛立即回診。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>五、個人骨密度與年度身高追蹤紀錄表</span>
+          <span class="ps-block-sub">年輕最高身高：_______ cm</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">日期</th>
+              <th style="width:14%;">身高 (cm)</th>
+              <th style="width:32%;">DXA T/Z 值（註明院所／機型）</th>
+              <th style="width:18%;">25(OH)D (ng/mL)</th>
+              <th style="width:20%;">下次追蹤日</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        依據：中華民國骨質疏鬆症學會 (TOA) 指引、Gourlay et al. (NEJM 2012)、Strong, Steady &amp; Straight 與 Too Fit to Fracture｜實際追蹤與用藥請遵照醫師評估。
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function syncSteps() {
+      document.querySelectorAll(".step-chk").forEach((chk) => {
+        const card = chk.closest(".step-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+      });
+    }
+
+    function evaluateBmd() {
+      const group = document.getElementById("groupSelect").value;
+      const scoreRaw = document.getElementById("scoreInput").value.trim();
+      const majorRaw = document.getElementById("fraxMajorInput").value.trim();
+      const hipRaw = document.getElementById("fraxHipInput").value.trim();
+      const hasLowFx = document.getElementById("chkLowFx").checked;
+      const hasFastLoss = document.getElementById("chkFastLoss").checked;
+
+      const fxCard = document.getElementById("chkLowFx").closest(".cond-card");
+      const fastCard = document.getElementById("chkFastLoss").closest(".cond-card");
+      if (fxCard) fxCard.classList.toggle("selected", hasLowFx);
+      if (fastCard) fastCard.classList.toggle("selected", hasFastLoss);
+
+      const score = scoreRaw === "" ? null : parseFloat(scoreRaw);
+      const fraxMajor = majorRaw === "" ? null : parseFloat(majorRaw);
+      const fraxHip = hipRaw === "" ? null : parseFloat(hipRaw);
+
+      const resultBox = document.getElementById("triageResult");
+      const psTriage = document.getElementById("psTriageText");
+      const psHint = document.getElementById("psFollowupHint");
+
+      if (score === null && !hasLowFx && fraxMajor === null && fraxHip === null) {
+        resultBox.className = "result-box";
+        resultBox.innerHTML =
+          '<div class="result-title">尚未輸入數值</div>' +
+          '<div>請選擇對象並輸入 DXA 最低 T-score 或 Z-score（或勾選上方骨折風險），系統將顯示分層判讀與建議追蹤間隔。</div>';
+        psTriage.textContent = "尚未輸入（請由醫師填寫中軸骨 DXA 最低 T/Z 值與 FRAX 風險）";
+        psHint.textContent = "輕度 5–10 年／中度 3–5 年／重度或高風險 1–2 年追蹤 DXA（同院同機型），每年量身高。";
+        return;
+      }
+
+      if (group === "pre") {
+        if (hasLowFx) {
+          resultBox.className = "result-box level-high";
+          resultBox.innerHTML =
+            '<div class="result-title">停經前／&lt; 50 歲合併低創傷性骨折 → 須由醫師進一步評估</div>' +
+            '<div>年輕族群發生低創傷性骨折屬於警訊，應優先排查次發性骨質流失原因（內分泌、藥物、維生素 D、吸收不良），並落實第 ④ 章護骨營養與安全運動。</div>';
+          psTriage.textContent = "停經前／< 50 歲（曾低創傷性骨折）" + (score !== null ? "，Z-score " + score.toFixed(1) : "");
+          psHint.textContent = "請由醫師排查次發性骨流失原因並評估是否需要進一步治療與追蹤 DXA。";
+          return;
+        }
+        if (score !== null && score <= -2.0) {
+          resultBox.className = "result-box level-warn";
+          resultBox.innerHTML =
+            '<div class="result-title">Z-score ' + score.toFixed(1) + '：低於同齡預期值（Z-score ≤ -2.0）</div>' +
+            '<div>停經前女性與 &lt; 50 歲男性不可直接用 T-score 診斷骨鬆。建議由醫師排查次發性原因（如維生素 D 缺乏、甲狀腺／副甲狀腺、荷爾蒙異常、長期類固醇或腸胃吸收不良），同步執行第 ④ 章護骨營養與負重運動。</div>';
+          psTriage.textContent = "停經前／< 50 歲｜Z-score " + score.toFixed(1) + "（低於同齡預期值）";
+          psHint.textContent = "優先抽血排查次發性骨流失原因，並落實護骨營養與負重運動，追蹤間隔依醫囑（常 1–2 年）。";
+          return;
+        }
+        const zLabel = score !== null ? "Z-score " + score.toFixed(1) + "（符合同齡預期範圍）" : "符合同齡預期範圍評估";
+        resultBox.className = "result-box level-ok";
+        resultBox.innerHTML =
+          '<div class="result-title">' + zLabel + '</div>' +
+          '<div>目前無低於同齡預期值之證據；請持續均衡攝取鈣、維生素 D、蛋白質與規律負重運動。若合併長期類固醇或快速流失因子，仍請醫師評估追蹤時程。</div>';
+        psTriage.textContent = "停經前／< 50 歲｜" + zLabel;
+        psHint.textContent = hasFastLoss ? "合併快速流失因子，建議依醫囑每 1–2 年評估追蹤。" : "持續日常護骨與負重阻力運動，無須頻繁重複照 DXA。";
+        return;
+      }
+
+      const highFrax = (fraxMajor !== null && fraxMajor >= 20) || (fraxHip !== null && fraxHip >= 3);
+      const isOsteoporosis = score !== null && score <= -2.5;
+      const fraxText = [];
+      if (fraxMajor !== null) fraxText.push("主要骨折 " + fraxMajor.toFixed(1) + "%");
+      if (fraxHip !== null) fraxText.push("髖部 " + fraxHip.toFixed(1) + "%");
+      const fraxSuffix = fraxText.length > 0 ? "｜FRAX：" + fraxText.join("、") : "";
+
+      if (hasLowFx || isOsteoporosis || highFrax) {
+        const reasons = [];
+        if (isOsteoporosis) reasons.push("DXA T-score " + score.toFixed(1) + " ≤ -2.5");
+        if (hasLowFx) reasons.push("曾發生低創傷性骨折");
+        if (highFrax) reasons.push("FRAX 達治療門檻（主要 ≥ 20% 或髖部 ≥ 3%）");
+        const reasonStr = reasons.join("；");
+        resultBox.className = "result-box level-high";
+        resultBox.innerHTML =
+          '<div class="result-title">高風險／已達骨質疏鬆用藥評估門檻</div>' +
+          '<div>符合條件：<strong>' + reasonStr + '</strong>' + fraxSuffix + '。除了持續落實第 ④ 章護骨營養與運動基石外，建議前往《骨鬆藥物治療 SDM》與醫師討論合適的藥物保護；一般追蹤 DXA 約 <strong>1–2 年</strong>。</div>' +
+          '<div class="link-btn-row"><a class="link-btn link-btn-primary" href="osteoporosis-sdm.html">⚖️ 開啟骨質疏鬆藥物治療 SDM →</a></div>';
+        psTriage.textContent = "高風險／達用藥門檻（" + reasonStr + fraxSuffix + "）";
+        psHint.textContent = "建議與醫師討論藥物治療選項（SDM），並維持鈣＋維生素 D＋防跌運動，約 1–2 年追蹤 DXA。";
+        return;
+      }
+
+      if (score === null) {
+        resultBox.className = "result-box level-mild";
+        resultBox.innerHTML =
+          '<div class="result-title">FRAX 未達治療門檻，建議補輸入 DXA T-score</div>' +
+          '<div>目前填寫之數值未達用藥門檻（' + (fraxText.join("、") || "無骨折") + '）。請補填腰椎或髖部最低 T-score 以判定精確 DXA 追蹤間隔。</div>';
+        psTriage.textContent = "未達 FRAX 門檻" + fraxSuffix + "（待補 DXA T-score）";
+        psHint.textContent = "請先落實第 ④ 章護骨生活並補填 T-score 決定追蹤間隔。";
+        return;
+      }
+
+      if (score > -2.5 && score <= -2.0) {
+        resultBox.className = "result-box level-warn";
+        resultBox.innerHTML =
+          '<div class="result-title">T-score ' + score.toFixed(1) + '：重度／邊緣型骨質缺乏（Advanced Osteopenia）</div>' +
+          '<div>目前尚未達 -2.5 骨鬆門檻' + fraxSuffix + '。若確認無骨折且 FRAX 低於門檻，可優先執行第 ④ 章護骨營養與三維運動處方；因接近骨鬆邊緣，建議 <strong>1–2 年</strong>（同院同機型）追蹤 DXA，並每年量身高、重算 FRAX。</div>';
+        psTriage.textContent = "重度骨質缺乏｜T-score " + score.toFixed(1) + fraxSuffix + (hasFastLoss ? "（含快速流失因子）" : "");
+        psHint.textContent = "無須立即用藥時落實護骨生活處方，建議每 1–2 年追蹤 DXA（同院同機型）並每年量身高。";
+      } else if (score > -2.0 && score <= -1.5) {
+        const interval = hasFastLoss ? "1–2 年" : "3–5 年";
+        resultBox.className = "result-box level-mild";
+        resultBox.innerHTML =
+          '<div class="result-title">T-score ' + score.toFixed(1) + '：中度骨質缺乏（Moderate Osteopenia）</div>' +
+          '<div>' + (hasFastLoss ? "合併快速流失因子，建議縮短為 " : "若無骨折且 FRAX 未達門檻，無須立即用藥；建議每 ") +
+          '<strong>' + interval + '</strong> 追蹤 DXA（同院同機型），並以第 ④ 章高鈣營養＋三維運動為核心、每年量身高。' + fraxSuffix + '</div>';
+        psTriage.textContent = "中度骨質缺乏｜T-score " + score.toFixed(1) + fraxSuffix + (hasFastLoss ? "（含快速流失因子）" : "");
+        psHint.textContent = "落實護骨營養與阻力負重運動，建議每 " + interval + " 追蹤 DXA（同院同機型）並每年量身高。";
+      } else if (score > -1.5 && score < -1.0) {
+        const interval = hasFastLoss ? "1–2 年" : "5–10 年";
+        resultBox.className = "result-box level-mild";
+        resultBox.innerHTML =
+          '<div class="result-title">T-score ' + score.toFixed(1) + '：輕度骨質缺乏（Mild Osteopenia）</div>' +
+          '<div>' + (hasFastLoss ? "雖屬輕度但合併快速流失因子，建議每 <strong>1–2 年</strong> 追蹤 DXA；" : "無須用藥且進展至骨鬆速度極緩，建議每 <strong>5–10 年</strong> 再追蹤 DXA（免年年照）；") +
+          '重點為日常存骨本、負重阻力運動與每年量身高。' + fraxSuffix + '</div>';
+        psTriage.textContent = "輕度骨質缺乏｜T-score " + score.toFixed(1) + fraxSuffix + (hasFastLoss ? "（含快速流失因子）" : "");
+        psHint.textContent = "落實日常護骨與負重阻力運動，建議每 " + interval + " 追蹤 DXA（同院同機型）並每年量身高。";
+      } else {
+        const interval = hasFastLoss ? "1–2 年依醫囑追蹤" : "一般無須頻繁追蹤 DXA";
+        resultBox.className = "result-box level-ok";
+        resultBox.innerHTML =
+          '<div class="result-title">T-score ' + score.toFixed(1) + '：骨密度正常（Normal）</div>' +
+          '<div>請持續均衡高鈣飲食、適量維生素 D、負重阻力運動與戒菸限酒；' + interval + '。' + fraxSuffix + '</div>';
+        psTriage.textContent = "骨密度正常｜T-score " + score.toFixed(1) + fraxSuffix + (hasFastLoss ? "（含快速流失因子）" : "");
+        psHint.textContent = "持續日常護骨生活；" + interval + "。";
+      }
+    }
+
+    function clearTriage() {
+      document.getElementById("groupSelect").value = "";
+      document.getElementById("scoreInput").value = "";
+      document.getElementById("fraxMajorInput").value = "";
+      document.getElementById("fraxHipInput").value = "";
+      document.getElementById("chkLowFx").checked = false;
+      document.getElementById("chkFastLoss").checked = false;
+      evaluateBmd();
+    }
+
+    function syncGoals() {
+      let count = 0;
+      document.querySelectorAll(".s-goal-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("goal-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) count++;
+      });
+      document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "已勾選 " + count + " 項優先目標（黑粗框標示）"
+        : "請勾選 1–3 項開始實踐";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".s-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      syncGoals();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetToTwoPages() {
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    initScrollSpy();
+    syncSteps();
+    evaluateBmd();
+    syncGoals();
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+  </script>
+</body>
+</html>
