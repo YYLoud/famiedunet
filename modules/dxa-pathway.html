@@ -2213,7 +2213,7 @@
               <li><strong>Z-score 適用族群：</strong>停經前女性、&lt;50 歲男性（Z ≤ -2.0 稱「低於同齡預期值」；不可單憑 BMD 診斷 50 歲以下男性骨鬆）。</li>
               <li><strong>L1–L4 排除原則：</strong>若具骨刺、壓迫性骨折、血管鈣化或相鄰椎體 T-score 差 &gt; 1.0 SD，應檢視原始影像並排除異常節段重算（<strong>最少須保留 2 節可評估椎體</strong>）。禁止用於診斷之區域：全身 T-score、Ward's area、大轉子。</li>
               <li><strong>33% 橈骨適應症：</strong>(1) 腰椎與髖部皆無法判讀；(2) 原發性副甲狀腺機能亢進；(3) 體重超過 DXA 檢查床上限。</li>
-              <li><strong>TBS 骨小樑切點：</strong>正常 &gt; 1.31｜部分退化 1.23–1.31｜微結構退化 ≤ 1.23。</li>
+              <li><strong>TBS 骨小樑切點：</strong>正常 &gt; 1.31｜部分退化 1.23–1.31｜微結構退化 &lt; 1.23。</li>
               <li><strong>VFA 側位脊椎評估適應症：</strong>T-score &lt; -1.0 併以下任一：女 ≥70 歲／男 ≥80 歲、歷史身高減 ≥4 cm（或追蹤減 ≥2 cm）、自述未證實脊椎骨折、長期類固醇（≥5 mg/d ≥3 月）。</li>
             </ul>
             <div class="table-scroll-wrap">
@@ -2862,7 +2862,7 @@
             <tr>
               <td><strong>3. 脂肪與代謝<br />(衛福部 / ISCD)</strong></td>
               <td>待評估</td>
-              <td>BMI：____｜組織%脂肪 / 全身%：____ / ____｜FMI：____｜A/G：____｜VAT：____</td>
+              <td>BMI：____｜組織%脂肪 / 全身%：____ / ____｜FMI：____ kg/m²｜A/G：____｜VAT：____ cm²</td>
             </tr>
           </tbody>
         </table>
@@ -3016,7 +3016,7 @@
         <div class="ps-block-title"><span>準則三：2025 台灣骨鬆極高風險 7 準則、T2DM 與健保給付</span></div>
         <ul class="ps-list">
           <li><strong>極高骨折風險：</strong>① 近 12 月骨折 ② 治療中仍骨折 ③ 多發性骨折 (≥2) ④ 害骨藥物期間骨折 ⑤ T-score &lt; -3.0 ⑥ 高跌倒風險併低骨密 ⑦ FRAX 主要 &gt;30% 或髖部 &gt;4.5%。→ 優先討論促造骨接續抗骨流失（Sequential Therapy）。</li>
-          <li><strong>T2DM 校正：</strong>實測 T-score 減 0.5 判讀（T &lt; -2.0 考慮治療）；TBS 正常 &gt;1.31、部分退化 1.23–1.31、退化 ≤1.23。</li>
+          <li><strong>T2DM 校正：</strong>實測 T-score 減 0.5 判讀（T &lt; -2.0 考慮治療）；TBS 正常 &gt;1.31、部分退化 1.23–1.31、退化 &lt;1.23。</li>
           <li><strong>2025/03 健保擴大重點：</strong>初級預防（T ≤ -2.5 併胰島素 DM／RA／長期類固醇）；次級預防納入遠端橈骨與近端肱骨（以健保署最新公告為準）。</li>
         </ul>
       </div>
@@ -3911,7 +3911,7 @@
       if (tbs !== null) {
         if (tbs > 1.31) tbsStatus = "微結構正常 (>1.31)";
         else if (tbs >= 1.23) tbsStatus = "部分退化 (1.23–1.31)";
-        else tbsStatus = "微結構退化 (≤1.23)";
+        else tbsStatus = "微結構退化 (<1.23)";
       }
 
       // Very High Risk (2025 Taiwan 7 criteria)
@@ -4315,14 +4315,14 @@
             (ev.ostaiVal !== null ? ('｜' + (ev.sex === "F" ? "OSTAi" : "MOSTAi") + '：<strong>' + ev.ostaiVal.toFixed(1) + '（' + ev.ostaiLabel + '）</strong>') : "") +
             '<br />風險因子：' + (rfTags.length ? rfTags.join("、") : "尚未勾選") +
             (ev.fraxMajor !== null || ev.fraxHip !== null ? ('｜FRAX 主要/髖：' + (ev.fraxMajor ?? "--") + '% / ' + (ev.fraxHip ?? "--") + '%') : "") +
-            (ev.tbs !== null ? ('｜TBS：' + ev.tbs.toFixed(3)) : "") +
+            (ev.tbs !== null ? ('｜TBS：' + ev.tbs.toFixed(3) + '（' + ev.tbsStatus + '）') : "") +
           '</div>' +
           '<div class="report-box">' +
             '<h4>三大系統判讀總覽</h4>' +
             '<ul class="compact-list">' +
-              '<li><strong>肌肉 (AWGS 2025)：</strong>' + ev.muscleStatus.label + '（ASMI ' + (ev.asmi !== null ? ev.asmi.toFixed(2) : "--") + '｜ASM/BMI ' + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + '｜握力 ' + (ev.grip !== null ? ev.grip.toFixed(1) + " kg" : "待測") + '）</li>' +
+              '<li><strong>肌肉 (AWGS 2025)：</strong>' + ev.muscleStatus.label + '（ASMI ' + (ev.asmi !== null ? ev.asmi.toFixed(2) + " kg/m²" : "--") + '｜ASM/BMI ' + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + '｜握力 ' + (ev.grip !== null ? ev.grip.toFixed(1) + " kg" : "待測") + '）</li>' +
               '<li><strong>骨骼 (ISCD/台灣2025)：</strong>' + ev.boneStatus.label + '（' + boneMetricText + '）</li>' +
-              '<li><strong>脂肪/代謝：</strong>BMI ' + ev.bmiCat.label + '｜組織%脂肪 ' + (ev.tissueFatPct ?? "--") + '% / 全身% ' + (ev.bodyFatPct ?? "--") + '%｜FMI ' + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + '｜A/G ' + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "--") + '（' + ev.agCat.label + '）</li>' +
+              '<li><strong>脂肪/代謝：</strong>BMI ' + ev.bmiCat.label + '｜組織%脂肪 ' + (ev.tissueFatPct ?? "--") + '% / 全身% ' + (ev.bodyFatPct ?? "--") + '%｜FMI ' + (ev.fmi !== null ? ev.fmi.toFixed(2) + " kg/m²" : "--") + '｜A/G ' + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "--") + '（' + ev.agCat.label + '）｜VAT ' + (ev.vatArea !== null ? ev.vatArea + " cm²" : "未測") + '</li>' +
             '</ul>' +
           '</div>' +
           '<div class="report-box lifestyle-box">' +
@@ -4378,7 +4378,7 @@
       document.getElementById("ps-systems-tbody").innerHTML =
         "<tr><td><strong>1. 肌肉健康<br />(AWGS 2025)</strong></td><td><strong>" + ev.muscleStatus.label + "</strong></td><td>ASM：" + (ev.asmKg !== null ? ev.asmKg.toFixed(2) : "____") + " kg｜ASMI：" + (ev.asmi !== null ? ev.asmi.toFixed(2) : "____") + " kg/m²｜ASM/BMI：" + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "____") + "｜握力：" + (ev.grip !== null ? ev.grip.toFixed(1) + " kg" : "待補測") + "｜步速/起坐/SPPB：" + (ev.gait ?? "__") + " / " + (ev.chair ?? "__") + " / " + (ev.sppb ?? "__") + "</td></tr>" +
         "<tr><td><strong>2. 骨骼密度<br />(ISCD / 台灣2025)</strong></td><td><strong>" + ev.boneStatus.label + "</strong></td><td>" + psBoneNote + "</td></tr>" +
-        "<tr><td><strong>3. 脂肪與代謝<br />(衛福部 / ISCD)</strong></td><td><strong>BMI " + ev.bmiCat.label + "</strong></td><td>組織%脂肪/全身%：" + (ev.tissueFatPct ?? "__") + "% / " + (ev.bodyFatPct ?? "__") + "%｜FMI：" + (ev.fmi !== null ? ev.fmi.toFixed(2) : "__") + "｜A/G：" + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "__") + "（" + ev.agCat.label + "）｜VAT：" + (ev.vatArea ?? "__") + "</td></tr>";
+        "<tr><td><strong>3. 脂肪與代謝<br />(衛福部 / ISCD)</strong></td><td><strong>BMI " + ev.bmiCat.label + "</strong></td><td>組織%脂肪/全身%：" + (ev.tissueFatPct ?? "__") + "% / " + (ev.bodyFatPct ?? "__") + "%｜FMI：" + (ev.fmi !== null ? ev.fmi.toFixed(2) + " kg/m²" : "__ kg/m²") + "｜A/G：" + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "__") + "（" + ev.agCat.label + "）｜VAT：" + (ev.vatArea !== null ? ev.vatArea + " cm²" : "__ cm²") + "</td></tr>";
 
       document.getElementById("ps-risk-summary").textContent =
         "風險因子：" + (rfTags.length ? rfTags.join("、") : "無勾選") +
@@ -4496,10 +4496,10 @@
         "",
         "【三大系統判讀】",
         "1. 肌肉健康（AWGS 2025）：" + ev.muscleStatus.label,
-        "   ASM " + (ev.asmKg !== null ? ev.asmKg.toFixed(2) : "--") + " kg｜ASMI " + (ev.asmi !== null ? ev.asmi.toFixed(2) : "--") + " kg/m²｜ASM/BMI " + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + "｜握力 " + (ev.grip !== null ? ev.grip.toFixed(1) + " kg" : "待補測"),
+        "   ASM " + (ev.asmKg !== null ? ev.asmKg.toFixed(2) + " kg" : "--") + "｜ASMI " + (ev.asmi !== null ? ev.asmi.toFixed(2) + " kg/m²" : "--") + "｜ASM/BMI " + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + "｜握力 " + (ev.grip !== null ? ev.grip.toFixed(1) + " kg" : "待補測"),
         "2. 骨骼密度（ISCD 2023 / 2025 台灣指引）：" + ev.boneStatus.label,
         "   " + boneLine + (ev.strictDiscrepancies.length ? "｜⚠ 腰椎落差 >1.0 SD：" + ev.strictDiscrepancies.map((d) => d.text).join("；") + (ev.exclNotes.length ? "。" + ev.exclNotes.join("；").replace(/<[^>]+>/g, "") : "") : (ev.borderDiscrepancies.length ? "｜ℹ 腰椎邊界落差 =1.0 SD（建議檢視影像）：" + ev.borderDiscrepancies.map((d) => d.text).join("；") + (ev.exclNotes.length ? "。" + ev.exclNotes.join("；").replace(/<[^>]+>/g, "") : "") : "")),
-        "3. 脂肪與代謝：組織 %脂肪 " + (ev.tissueFatPct ?? "--") + "%｜全身 %脂肪 " + (ev.bodyFatPct ?? "--") + "%｜FMI " + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + " kg/m²｜A/G " + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "--") + "（" + ev.agCat.label + "）｜VAT " + (ev.vatArea ?? "未測"),
+        "3. 脂肪與代謝：組織 %脂肪 " + (ev.tissueFatPct ?? "--") + "%｜全身 %脂肪 " + (ev.bodyFatPct ?? "--") + "%｜FMI " + (ev.fmi !== null ? ev.fmi.toFixed(2) + " kg/m²" : "--") + "｜A/G " + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "--") + "（" + ev.agCat.label + "）｜VAT " + (ev.vatArea !== null ? ev.vatArea + " cm²" : "未測"),
         "",
         "【四階段個人化臨床建議】",
         "步驟 1（檢查 Workup）：" + act.workupItems.join(" "),
@@ -4540,9 +4540,9 @@
       const soap = [
         "[DXA Body Composition & BMD Clinical Pathway Summary (SOAP)]",
         "S/O: " + (ev.age ?? "--") + "y " + (ev.sex || "?") + ", Ht " + (ev.heightCm ?? "--") + " cm, Wt " + (ev.weightKg ?? "--") + " kg, BMI " + (ev.bmi !== null ? ev.bmi.toFixed(1) : "--") + " (" + ev.bmiCat.label + ")" + (ev.ostaiVal !== null ? (", " + (ev.sex === "F" ? "OSTAi " : "MOSTAi ") + ev.ostaiVal.toFixed(1)) : "") + ".",
-        "  - Muscle (AWGS 2025): ASMI " + (ev.asmi !== null ? ev.asmi.toFixed(2) : "--") + " kg/m2, ASM/BMI " + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + ", Grip " + (ev.grip ?? "N/A") + " kg => " + ev.muscleStatus.label + ".",
+        "  - Muscle (AWGS 2025): ASMI " + (ev.asmi !== null ? ev.asmi.toFixed(2) + " kg/m2" : "--") + ", ASM/BMI " + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + ", Grip " + (ev.grip !== null ? ev.grip.toFixed(1) + " kg" : "N/A") + " => " + ev.muscleStatus.label + ".",
         "  - Bone (ISCD/TW2025): " + (ev.useTScore && ev.lowestT !== null ? ("Lowest T-score " + ev.lowestT.val.toFixed(1) + " (" + ev.lowestT.name + ")") : (ev.scoreMode === "Z" && ev.lowestZ !== null ? ("Lowest Z-score " + ev.lowestZ.val.toFixed(1) + " (" + ev.lowestZ.name + ")") : "N/A")) + " => " + ev.boneStatus.label + soapLumbarTag + (ev.t2dmAdjT !== null ? (" [T2DM adj T: " + ev.t2dmAdjT.toFixed(1) + "]") : ""),
-        "  - Fat/Metabolic: Tissue %Fat " + (ev.tissueFatPct ?? "--") + "%, Total %Fat " + (ev.bodyFatPct ?? "--") + "%, FMI " + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + ", A/G " + (ev.agRatio ?? "--") + " (" + ev.agCat.label + "), VAT " + (ev.vatArea ?? "N/A") + "."
+        "  - Fat/Metabolic: Tissue %Fat " + (ev.tissueFatPct ?? "--") + "%, Total %Fat " + (ev.bodyFatPct ?? "--") + "%, FMI " + (ev.fmi !== null ? ev.fmi.toFixed(2) + " kg/m2" : "--") + ", A/G " + (ev.agRatio ?? "--") + " (" + ev.agCat.label + "), VAT " + (ev.vatArea !== null ? ev.vatArea + " cm2" : "N/A") + "."
       ];
       if (ev.fu && ev.fu.comparedCount > 0) {
         const fuItems = ev.fu.comparedRows.map((r) => r.shortLabel + " " + r.base + "->" + r.curr + " " + r.unit + " [" + r.verdictText + "]").join("; ");
