@@ -936,6 +936,223 @@
       line-height: 1.58;
     }
 
+    /* 可收合縱向追蹤與顯著差異判定專區 */
+    .followup-details {
+      margin-top: 14px;
+      border: 2px solid #C4B5FD;
+      border-radius: 12px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .followup-details > summary {
+      cursor: pointer;
+      min-height: 52px;
+      padding: 12px 15px;
+      background: linear-gradient(135deg, #F5F3FF, #EEF2FF);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      user-select: none;
+    }
+
+    .followup-details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .followup-details > summary:hover {
+      background: linear-gradient(135deg, #EDE9FE, #E0E7FF);
+    }
+
+    .followup-summary-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .followup-summary-left strong {
+      font-size: 0.96rem;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    .followup-summary-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .followup-summary-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .followup-toggle-hint {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #C4B5FD;
+      background: #FFFFFF;
+    }
+
+    .followup-toggle-hint::before {
+      content: "展開填寫 ▾";
+    }
+
+    .followup-details[open] > summary .followup-toggle-hint::before {
+      content: "隱藏專區 ▴";
+    }
+
+    .followup-body {
+      padding: 14px 15px;
+      border-top: 1.5px solid #DDD6FE;
+      background: #FAFAFA;
+    }
+
+    .fu-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .fu-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fu-interval-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 8px 11px;
+      min-height: 46px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .fu-custom-lsc {
+      margin-top: 10px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 9px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .fu-custom-lsc > summary {
+      cursor: pointer;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #F8FAFC;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .fu-custom-lsc > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .fu-custom-lsc-body {
+      padding: 10px 12px;
+      border-top: 1px solid #CBD5E1;
+    }
+
+    .fu-sub-title {
+      margin: 14px 0 4px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .fu-sub-note {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .fu-table th,
+    .fu-table td {
+      vertical-align: middle;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+    }
+
+    .fu-input {
+      width: 100%;
+      min-width: 82px;
+      min-height: 40px;
+      padding: 6px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fu-input:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      border-color: var(--primary);
+    }
+
+    .fu-delta-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .fu-lsc-cell {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .fu-verdict-box {
+      margin-top: 12px;
+    }
+
+    .fu-ref-note {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
     .compact-list {
       margin: 6px 0 0;
       padding-left: 20px;
@@ -1455,6 +1672,61 @@
       height: 22pt;
     }
 
+    .ps-fu-compact-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.8pt;
+      line-height: 1.24;
+    }
+
+    .ps-fu-compact-table th,
+    .ps-fu-compact-table td {
+      border: 0.9pt solid #374151;
+      padding: 1.6pt 3pt;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .ps-fu-compact-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 800;
+    }
+
+    .ps-fu-note {
+      font-size: 8pt;
+      line-height: 1.28;
+      color: #1F2937;
+      margin-top: 2.5pt;
+    }
+
+    .ps-fu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5pt 4pt;
+      font-size: 7.7pt;
+      line-height: 1.18;
+    }
+
+    .ps-fu-chip {
+      border: 0.8pt solid #6B7280;
+      border-radius: 3pt;
+      padding: 1.2pt 4pt;
+      background: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 3pt;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ps-fu-chip.is-alert {
+      border: 1.4pt solid #000000;
+      background: #FEF2F2;
+    }
+
     .ps-footer {
       text-align: left;
       font-size: 9.2pt;
@@ -1592,6 +1864,9 @@
       }
       .table-scroll-wrap table {
         min-width: 520px;
+      }
+      .table-scroll-wrap .fu-table {
+        min-width: 660px;
       }
       .grid-4,
       .grid-5,
@@ -2198,6 +2473,266 @@
         <div id="pathway-workup"></div>
         <div id="pathway-meds" style="margin-top: 12px;"></div>
 
+        <!-- 可收合：縱向追蹤與顯著差異判定專區（預設隱藏／收合，未使用時不干擾主畫面、報告與 A4 列印單） -->
+        <details class="followup-details" id="followup-details">
+          <summary>
+            <div class="followup-summary-left">
+              <strong>📈 縱向追蹤與顯著差異判定專區（ISCD LSC × 體組成 × 肌力體能 MCID）</strong>
+              <span class="followup-summary-sub">選配工具：比較前次與本次追蹤數值，自動判斷是否達統計／臨床顯著差異（不用時收合隱藏）</span>
+            </div>
+            <div class="followup-summary-right">
+              <span class="badge badge-slate" id="fu-summary-badge">未使用・已隱藏</span>
+              <span class="followup-toggle-hint" aria-hidden="true"></span>
+            </div>
+          </summary>
+
+          <div class="followup-body">
+            <!-- 1. ISCD 機型品管與日期間隔 -->
+            <div class="form-panel" style="margin-top: 0;">
+              <div class="field-group" role="radiogroup" aria-label="追蹤 DXA 機型品管確認">
+                <span class="field-title">1. ISCD 2023 追蹤機型品管確認（BMD／體組成定量比較前提）</span>
+                <div class="sex-row" style="flex-wrap: wrap;">
+                  <label class="sex-pill" id="fu-machine-pill-same" style="flex: 1 1 240px;">
+                    <input type="radio" name="fuMachine" id="fu-machine-same" value="same" onchange="onFollowupMachineChange()" />
+                    <span>同廠牌、同機型（或已完成院內交叉校準）</span>
+                  </label>
+                  <label class="sex-pill" id="fu-machine-pill-diff" style="flex: 1 1 240px;">
+                    <input type="radio" name="fuMachine" id="fu-machine-diff" value="diff" onchange="onFollowupMachineChange()" />
+                    <span>不同廠牌／未校準機型（禁止定量 BMD／體組成比較）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid-3" style="margin-top: 10px;">
+                <div class="field-group">
+                  <label for="fu-date-base">前次檢查日期（選填）</label>
+                  <input type="date" id="fu-date-base" class="num-input" oninput="recalculate()" />
+                </div>
+                <div class="field-group">
+                  <label for="fu-date-curr">本次追蹤日期（選填）</label>
+                  <input type="date" id="fu-date-curr" class="num-input" oninput="recalculate()" />
+                </div>
+                <div class="field-group">
+                  <span class="field-title">追蹤間隔（自動換算）</span>
+                  <div class="fu-interval-tile" id="fu-interval-display">追蹤間隔：--</div>
+                </div>
+              </div>
+
+              <div class="fu-toolbar">
+                <span class="fu-sub-note">所有追蹤欄位預設空白；可手動輸入，或一鍵帶入 Step 1／Step 3 已填入的本次實測數值。</span>
+                <div class="fu-btn-row">
+                  <button type="button" class="btn btn-sm" onclick="syncCurrentToFollowup()">↓ 帶入上方本次數值至追蹤欄</button>
+                  <button type="button" class="btn btn-sm btn-danger-outline" onclick="clearFollowup()">🧹 清除追蹤專區數值</button>
+                </div>
+              </div>
+
+              <details class="fu-custom-lsc" id="fu-custom-lsc-details">
+                <summary>
+                  <span>⚙️ 自訂院所實測 LSC (%)（選填；留空自動採用 ISCD 2023 95% CI 標準上限）</span>
+                  <span class="nhi-toggle-hint" aria-hidden="true"></span>
+                </summary>
+                <div class="fu-custom-lsc-body">
+                  <div class="grid-5">
+                    <div class="field-group">
+                      <label for="fu-lsc-lumbar">腰椎 LSC (%)</label>
+                      <input type="number" id="fu-lsc-lumbar" class="num-input" step="0.1" min="0.5" max="25" placeholder="5.3" oninput="recalculate()" />
+                    </div>
+                    <div class="field-group">
+                      <label for="fu-lsc-th">全髖 LSC (%)</label>
+                      <input type="number" id="fu-lsc-th" class="num-input" step="0.1" min="0.5" max="25" placeholder="5.0" oninput="recalculate()" />
+                    </div>
+                    <div class="field-group">
+                      <label for="fu-lsc-fn">股骨頸 LSC (%)</label>
+                      <input type="number" id="fu-lsc-fn" class="num-input" step="0.1" min="0.5" max="25" placeholder="6.9" oninput="recalculate()" />
+                    </div>
+                    <div class="field-group">
+                      <label for="fu-lsc-lean">總肌肉 LSC (%)</label>
+                      <input type="number" id="fu-lsc-lean" class="num-input" step="0.1" min="0.5" max="25" placeholder="5.5" oninput="recalculate()" />
+                    </div>
+                    <div class="field-group">
+                      <label for="fu-lsc-fat">總脂肪 LSC (%)</label>
+                      <input type="number" id="fu-lsc-fat" class="num-input" step="0.1" min="0.5" max="25" placeholder="8.3" oninput="recalculate()" />
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div id="fu-qc-alert"></div>
+
+            <!-- 2. BMD 縱向追蹤 -->
+            <div class="fu-sub-title">
+              <span>2. 骨骼密度 BMD 縱向追蹤（g/cm²）</span>
+              <span class="fu-sub-note">ISCD 2023：須比較絕對 BMD（g/cm²），嚴禁僅以 T-score 判斷變化</span>
+            </div>
+            <div class="table-scroll-wrap">
+              <table class="cmp-table fu-table" aria-label="BMD 縱向追蹤 LSC 比較表">
+                <thead>
+                  <tr>
+                    <th style="width: 24%;">監測部位</th>
+                    <th style="width: 14%;">前次基準</th>
+                    <th style="width: 14%;">本次追蹤</th>
+                    <th style="width: 15%;">絕對差 / %Δ</th>
+                    <th style="width: 13%;">判定門檻 (LSC)</th>
+                    <th style="width: 20%;">顯著差異判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>腰椎 L1–L4 (g/cm²)</strong><br /><span class="fu-sub-note">首選監測部位，須同節段</span></td>
+                    <td><input type="number" id="fu-bmd-l-base" class="fu-input" step="0.001" min="0.1" max="3" placeholder="例：0.800" aria-label="腰椎 L1-L4 前次基準 BMD (g/cm²)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-bmd-l-curr" class="fu-input" step="0.001" min="0.1" max="3" placeholder="例：0.845" aria-label="腰椎 L1-L4 本次追蹤 BMD (g/cm²)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-bmd-l-delta">--</td>
+                    <td class="fu-lsc-cell" id="fu-bmd-l-lsc">±5.3%<br />(ISCD CV 1.9%)</td>
+                    <td id="fu-bmd-l-verdict">--</td>
+                  </tr>
+                  <tr>
+                    <td><strong>全髖 Total Hip (g/cm²)</strong><br /><span class="fu-sub-note">首選監測部位，須同側髖部</span></td>
+                    <td><input type="number" id="fu-bmd-th-base" class="fu-input" step="0.001" min="0.1" max="3" placeholder="例：0.750" aria-label="全髖 前次基準 BMD (g/cm²)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-bmd-th-curr" class="fu-input" step="0.001" min="0.1" max="3" placeholder="例：0.770" aria-label="全髖 本次追蹤 BMD (g/cm²)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-bmd-th-delta">--</td>
+                    <td class="fu-lsc-cell" id="fu-bmd-th-lsc">±5.0%<br />(ISCD CV 1.8%)</td>
+                    <td id="fu-bmd-th-verdict">--</td>
+                  </tr>
+                  <tr>
+                    <td><strong>股骨頸 Femoral Neck (g/cm²)</strong><br /><span class="fu-sub-note">ROI 較小變異高，輔助參考</span></td>
+                    <td><input type="number" id="fu-bmd-fn-base" class="fu-input" step="0.001" min="0.1" max="3" placeholder="例：0.650" aria-label="股骨頸 前次基準 BMD (g/cm²)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-bmd-fn-curr" class="fu-input" step="0.001" min="0.1" max="3" placeholder="例：0.660" aria-label="股骨頸 本次追蹤 BMD (g/cm²)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-bmd-fn-delta">--</td>
+                    <td class="fu-lsc-cell" id="fu-bmd-fn-lsc">±6.9%<br />(ISCD CV 2.5%)</td>
+                    <td id="fu-bmd-fn-verdict">--</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 3. DXA 體組成縱向追蹤 -->
+            <div class="fu-sub-title">
+              <span>3. DXA 體組成縱向追蹤</span>
+              <span class="fu-sub-note">ISCD 2013/2023 精確度標準；須同機型並標準化空腹／水分狀態</span>
+            </div>
+            <div class="table-scroll-wrap">
+              <table class="cmp-table fu-table" aria-label="DXA 體組成縱向追蹤 LSC 比較表">
+                <thead>
+                  <tr>
+                    <th style="width: 24%;">體組成指標</th>
+                    <th style="width: 14%;">前次基準</th>
+                    <th style="width: 14%;">本次追蹤</th>
+                    <th style="width: 15%;">絕對差 / %Δ</th>
+                    <th style="width: 13%;">判定門檻 (LSC)</th>
+                    <th style="width: 20%;">顯著差異判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>總肌肉／瘦肉重 (kg)</strong><br /><span class="fu-sub-note">不含骨礦鹽 BMC</span></td>
+                    <td><input type="number" id="fu-lean-base" class="fu-input" step="0.1" min="1" max="200" placeholder="例：30.2" aria-label="總肌肉重 前次基準 (kg)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-lean-curr" class="fu-input" step="0.1" min="1" max="200" placeholder="例：31.0" aria-label="總肌肉重 本次追蹤 (kg)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-lean-delta">--</td>
+                    <td class="fu-lsc-cell" id="fu-lean-lsc">±5.5%<br />(ISCD CV 2.0%)</td>
+                    <td id="fu-lean-verdict">--</td>
+                  </tr>
+                  <tr>
+                    <td><strong>總脂肪重 (kg)</strong><br /><span class="fu-sub-note">全身脂肪總質量</span></td>
+                    <td><input type="number" id="fu-fat-base" class="fu-input" step="0.1" min="1" max="200" placeholder="例：16.0" aria-label="總脂肪重 前次基準 (kg)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-fat-curr" class="fu-input" step="0.1" min="1" max="200" placeholder="例：14.5" aria-label="總脂肪重 本次追蹤 (kg)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-fat-delta">--</td>
+                    <td class="fu-lsc-cell" id="fu-fat-lsc">±8.3%<br />(ISCD CV 3.0%)</td>
+                    <td id="fu-fat-verdict">--</td>
+                  </tr>
+                  <tr>
+                    <td><strong>全身體脂率 %Fat (%)</strong><br /><span class="fu-sub-note">併列絕對百分點差 (pp)</span></td>
+                    <td><input type="number" id="fu-bfp-base" class="fu-input" step="0.1" min="1" max="80" placeholder="例：33.4" aria-label="全身體脂率 前次基準 (%)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-bfp-curr" class="fu-input" step="0.1" min="1" max="80" placeholder="例：31.0" aria-label="全身體脂率 本次追蹤 (%)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-bfp-delta">--</td>
+                    <td class="fu-lsc-cell" id="fu-bfp-lsc">±5.5% 相對<br />(ISCD 精確度 2%)</td>
+                    <td id="fu-bfp-verdict">--</td>
+                  </tr>
+                  <tr>
+                    <td><strong>四肢肌肉量 ASM (kg)</strong><br /><span class="fu-sub-note">保守參考總肌肉 LSC</span></td>
+                    <td><input type="number" id="fu-asm-base" class="fu-input" step="0.01" min="1" max="80" placeholder="例：11.69" aria-label="四肢肌肉量 前次基準 (kg)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-asm-curr" class="fu-input" step="0.01" min="1" max="80" placeholder="例：12.10" aria-label="四肢肌肉量 本次追蹤 (kg)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-asm-delta">--</td>
+                    <td class="fu-lsc-cell" id="fu-asm-lsc">±5.5%<br />(參考總肌肉)</td>
+                    <td id="fu-asm-verdict">--</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 4. 身高、肌力與體能功能追蹤 -->
+            <div class="fu-sub-title">
+              <span>4. 實測身高、肌力與體能功能追蹤（MCID / ISCD VFA）</span>
+              <span class="fu-sub-note">不受 DXA 機型廠牌限制，隨時可進行臨床有意義變化評估</span>
+            </div>
+            <div class="table-scroll-wrap">
+              <table class="cmp-table fu-table" aria-label="身高與肌力體能 MCID 比較表">
+                <thead>
+                  <tr>
+                    <th style="width: 24%;">臨床功能指標</th>
+                    <th style="width: 14%;">前次基準</th>
+                    <th style="width: 14%;">本次追蹤</th>
+                    <th style="width: 15%;">變化量 Δ</th>
+                    <th style="width: 13%;">臨床意義門檻</th>
+                    <th style="width: 20%;">顯著差異判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>實測身高 (cm)</strong><br /><span class="fu-sub-note">排查無症狀脊椎骨折</span></td>
+                    <td><input type="number" id="fu-ht-base" class="fu-input" step="0.1" min="100" max="230" placeholder="例：160.0" aria-label="實測身高 前次基準 (cm)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-ht-curr" class="fu-input" step="0.1" min="100" max="230" placeholder="例：158.0" aria-label="實測身高 本次追蹤 (cm)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-ht-delta">--</td>
+                    <td class="fu-lsc-cell">減少 ≥ 2.0 cm<br />(ISCD VFA)</td>
+                    <td id="fu-ht-verdict">--</td>
+                  </tr>
+                  <tr>
+                    <td><strong>慣用手握力 (kg)</strong><br /><span class="fu-sub-note">肌少症核心診斷指標</span></td>
+                    <td><input type="number" id="fu-grip-base" class="fu-input" step="0.1" min="0" max="120" placeholder="例：18.5" aria-label="慣用手握力 前次基準 (kg)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-grip-curr" class="fu-input" step="0.1" min="0" max="120" placeholder="例：24.0" aria-label="慣用手握力 本次追蹤 (kg)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-grip-delta">--</td>
+                    <td class="fu-lsc-cell">±5.0 kg<br />(Bohannon 2019)</td>
+                    <td id="fu-grip-verdict">--</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6 公尺步速 (m/s)</strong><br /><span class="fu-sub-note">越高越佳</span></td>
+                    <td><input type="number" id="fu-gait-base" class="fu-input" step="0.01" min="0" max="5" placeholder="例：1.03" aria-label="6公尺步速 前次基準 (m/s)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-gait-curr" class="fu-input" step="0.01" min="0" max="5" placeholder="例：1.15" aria-label="6公尺步速 本次追蹤 (m/s)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-gait-delta">--</td>
+                    <td class="fu-lsc-cell">±0.05 小幅 / ±0.10 顯著<br />(Perera 2006)</td>
+                    <td id="fu-gait-verdict">--</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5 次起坐時間 (秒)</strong><br /><span class="fu-sub-note">時間越短代表進步</span></td>
+                    <td><input type="number" id="fu-chair-base" class="fu-input" step="0.1" min="1" max="120" placeholder="例：12.0" aria-label="5次起坐 前次基準 (秒)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-chair-curr" class="fu-input" step="0.1" min="1" max="120" placeholder="例：9.5" aria-label="5次起坐 本次追蹤 (秒)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-chair-delta">--</td>
+                    <td class="fu-lsc-cell">±2.3 秒<br />(MCID)</td>
+                    <td id="fu-chair-verdict">--</td>
+                  </tr>
+                  <tr>
+                    <td><strong>SPPB 表現 (0–12 分)</strong><br /><span class="fu-sub-note">分數越高越佳</span></td>
+                    <td><input type="number" id="fu-sppb-base" class="fu-input" step="1" min="0" max="12" placeholder="例：10" aria-label="SPPB 前次基準 (分)" oninput="recalculate()" /></td>
+                    <td><input type="number" id="fu-sppb-curr" class="fu-input" step="1" min="0" max="12" placeholder="例：11" aria-label="SPPB 本次追蹤 (分)" oninput="recalculate()" /></td>
+                    <td class="fu-delta-cell" id="fu-sppb-delta">--</td>
+                    <td class="fu-lsc-cell">±0.5 小幅 / ±1.0 顯著<br />(Perera 2006)</td>
+                    <td id="fu-sppb-verdict">--</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="fu-verdict-box" class="fu-verdict-box"></div>
+
+            <div class="fu-ref-note">
+              <strong>實證依據備註：</strong>
+              ISCD 2023 官方立場：95% 信賴區間 LSC = 2.77 × %CV（腰椎 5.3%、全髖 5.0%、股骨頸 6.9%），追蹤須以同廠牌同機型比較絕對 BMD；即便治療後 T-score 回升至 &gt; -2.5，既有骨質疏鬆症診斷仍持續有效；前瞻追蹤身高減少 ≥ 2.0 cm 符合 VFA 側位脊椎評估適應症。
+              ISCD 體組成精確度建議：總脂肪重 3% CV（LSC ≈ 8.3%）、總肌肉／瘦肉重 2% CV（LSC ≈ 5.5%）、全身體脂率 2% 精確度誤差（相對 LSC ≈ 5.5%）；ASM 無全球單一固定 LSC，暫保守參考 5.5%。
+              功能指標 MCID：握力 5.0–6.5 kg（Bohannon 2019）；步速 0.05 m/s 小幅／0.10 m/s 顯著、SPPB 0.5 分小幅／1.0 分顯著（Perera 2006）；5 次起坐 2.3 秒。
+            </div>
+          </div>
+        </details>
+
         <div class="form-panel" style="margin-top: 14px;">
           <div class="form-panel-title">
             <span>醫師簽發報告前 6 項防呆查核清單（Checklist）</span>
@@ -2404,26 +2939,28 @@
 
       <div class="ps-block">
         <div class="ps-block-title">
-          <span>六、DXA 與肌力縱向追蹤紀錄表（追蹤請使用同廠牌、同機型）</span>
+          <span id="ps-followup-title">六、DXA 與肌力縱向追蹤紀錄表（追蹤請使用同廠牌、同機型）</span>
         </div>
-        <table class="ps-log-table">
-          <thead>
-            <tr>
-              <th style="width:16%;">追蹤日期</th>
-              <th style="width:15%;">機型 / 部位</th>
-              <th style="width:17%;">BMD (g/cm²)</th>
-              <th style="width:13%;">T / Z-score</th>
-              <th style="width:13%;">ASMI</th>
-              <th style="width:12%;">握力 (kg)</th>
-              <th style="width:14%;">體重 / A/G</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-          </tbody>
-        </table>
+        <div id="ps-followup-container">
+          <table class="ps-log-table">
+            <thead>
+              <tr>
+                <th style="width:16%;">追蹤日期</th>
+                <th style="width:15%;">機型 / 部位</th>
+                <th style="width:17%;">BMD (g/cm²)</th>
+                <th style="width:13%;">T / Z-score</th>
+                <th style="width:13%;">ASMI</th>
+                <th style="width:12%;">握力 (kg)</th>
+                <th style="width:14%;">體重 / A/G</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="ps-block">
@@ -2681,11 +3218,16 @@
 
     function clearAll() {
       document.querySelectorAll("input[type='number']").forEach((el) => { el.value = ""; });
+      document.querySelectorAll("input[type='date']").forEach((el) => { el.value = ""; });
       document.querySelectorAll("input[type='checkbox']").forEach((el) => { el.checked = false; });
       document.querySelectorAll("input[type='radio']").forEach((el) => { el.checked = false; });
       setVal("menopause", "");
       document.getElementById("sex-pill-F").classList.remove("checked");
       document.getElementById("sex-pill-M").classList.remove("checked");
+      const fuSame = document.getElementById("fu-machine-pill-same");
+      const fuDiff = document.getElementById("fu-machine-pill-diff");
+      if (fuSame) fuSame.classList.remove("checked");
+      if (fuDiff) fuDiff.classList.remove("checked");
       document.getElementById("menopause-wrap").classList.remove("hidden-el");
       document.getElementById("wrap-insulin").classList.remove("visible");
       document.getElementById("label-ostai").textContent = "OSTAi（女）／MOSTAi（男）";
@@ -2694,6 +3236,445 @@
       updateChecklist();
       recalculate();
       showToast("已清除全部數值與勾選");
+    }
+
+    function getFollowupMachine() {
+      const s = document.getElementById("fu-machine-same");
+      const d = document.getElementById("fu-machine-diff");
+      if (s && s.checked) return "same";
+      if (d && d.checked) return "diff";
+      return "";
+    }
+
+    function onFollowupMachineChange() {
+      const mode = getFollowupMachine();
+      document.getElementById("fu-machine-pill-same").classList.toggle("checked", mode === "same");
+      document.getElementById("fu-machine-pill-diff").classList.toggle("checked", mode === "diff");
+      recalculate();
+    }
+
+    function syncCurrentToFollowup() {
+      let copied = 0;
+      const copyIfPresent = (val, targetId, decimals) => {
+        if (val !== null && Number.isFinite(val)) {
+          setVal(targetId, decimals !== undefined ? val.toFixed(decimals) : val);
+          copied++;
+        }
+      };
+
+      const ht = getNum("height");
+      const leanG = getNum("leanMassG");
+      const fatG = getNum("fatMassG");
+      const bfp = getNum("bodyFatPct");
+      const armG = getNum("armMuscle");
+      const legG = getNum("legMuscle");
+      const asmKg = (armG !== null && legG !== null) ? ((armG + legG) / 1000) : null;
+      const grip = getNum("gripStrength");
+      const gait = getNum("gaitSpeed");
+      const chair = getNum("chairStand");
+      const sppb = getNum("sppbScore");
+
+      copyIfPresent(ht, "fu-ht-curr", 1);
+      copyIfPresent(leanG !== null ? leanG / 1000 : null, "fu-lean-curr", 2);
+      copyIfPresent(fatG !== null ? fatG / 1000 : null, "fu-fat-curr", 2);
+      copyIfPresent(bfp, "fu-bfp-curr", 1);
+      copyIfPresent(asmKg, "fu-asm-curr", 2);
+      copyIfPresent(grip, "fu-grip-curr", 1);
+      copyIfPresent(gait, "fu-gait-curr", 2);
+      copyIfPresent(chair, "fu-chair-curr", 1);
+      copyIfPresent(sppb, "fu-sppb-curr", 0);
+
+      recalculate();
+      if (copied > 0) {
+        showToast("已帶入 " + copied + " 項上方本次數值至追蹤欄（BMD g/cm² 請直接填寫）");
+      } else {
+        showToast("上方 Step 1／Step 3 尚無可帶入的實測數值");
+      }
+    }
+
+    function clearFollowup() {
+      const container = document.getElementById("followup-details");
+      if (!container) return;
+      container.querySelectorAll("input[type='number'], input[type='date']").forEach((el) => { el.value = ""; });
+      container.querySelectorAll("input[type='radio']").forEach((el) => { el.checked = false; });
+      const fuSame = document.getElementById("fu-machine-pill-same");
+      const fuDiff = document.getElementById("fu-machine-pill-diff");
+      if (fuSame) fuSame.classList.remove("checked");
+      if (fuDiff) fuDiff.classList.remove("checked");
+      recalculate();
+      showToast("已清除追蹤專區數值");
+    }
+
+    function computeFollowupData() {
+      const machineMode = getFollowupMachine();
+      const isMachineBlocked = machineMode === "diff";
+
+      // Date interval calculation
+      const baseDateStr = (document.getElementById("fu-date-base")?.value || "").trim();
+      const currDateStr = (document.getElementById("fu-date-curr")?.value || "").trim();
+      let intervalText = "--";
+      let intervalValid = true;
+      if (baseDateStr && currDateStr) {
+        const d1 = new Date(baseDateStr + "T00:00:00");
+        const d2 = new Date(currDateStr + "T00:00:00");
+        const diffDays = Math.round((d2 - d1) / 86400000);
+        if (Number.isFinite(diffDays) && diffDays >= 0) {
+          const months = diffDays / 30.4375;
+          const years = diffDays / 365.25;
+          if (months >= 12) intervalText = years.toFixed(1) + " 年（約 " + Math.round(months) + " 個月）";
+          else intervalText = months.toFixed(1) + " 個月（" + diffDays + " 天）";
+        } else {
+          intervalText = "日期順序錯誤（本次早於前次）";
+          intervalValid = false;
+        }
+      }
+
+      // Custom hospital LSC override with ISCD 2023 defaults
+      const readLsc = (id, defVal) => {
+        const v = getNum(id);
+        return (v !== null && v > 0) ? { val: v, isCustom: true } : { val: defVal, isCustom: false };
+      };
+      const lscLumbar = readLsc("fu-lsc-lumbar", 5.3);
+      const lscTh = readLsc("fu-lsc-th", 5.0);
+      const lscFn = readLsc("fu-lsc-fn", 6.9);
+      const lscLean = readLsc("fu-lsc-lean", 5.5);
+      const lscFat = readLsc("fu-lsc-fat", 8.3);
+      const lscBfp = { val: 5.5, isCustom: false };
+      const lscAsm = { val: lscLean.val, isCustom: lscLean.isCustom };
+
+      const fmtSign = (n, d) => (n > 0 ? "+" : "") + n.toFixed(d);
+
+      const evalDxaRow = (cfg) => {
+        const base = getNum(cfg.baseId);
+        const curr = getNum(cfg.currId);
+        const valid = base !== null && curr !== null && base > 0 && curr > 0;
+        const lscLabel = "±" + cfg.lsc.val.toFixed(1) + "%" + (cfg.lsc.isCustom ? "<br />(自訂院所 LSC)" : "<br />(" + cfg.defaultSource + ")");
+        const row = {
+          key: cfg.key,
+          group: cfg.group,
+          label: cfg.label,
+          shortLabel: cfg.shortLabel,
+          unit: cfg.unit,
+          base,
+          curr,
+          deltaId: cfg.deltaId,
+          lscId: cfg.lscId,
+          verdictId: cfg.verdictId,
+          lscVal: cfg.lsc.val,
+          lscIsCustom: cfg.lsc.isCustom,
+          lscLabel,
+          compared: valid,
+          deltaText: "--",
+          absDiff: null,
+          pctDiff: null,
+          verdictText: "--",
+          verdictLevel: "slate",
+          sigType: "none"
+        };
+        if (!valid) return row;
+
+        const diff = curr - base;
+        const pct = (diff / base) * 100;
+        row.absDiff = diff;
+        row.pctDiff = pct;
+        if (cfg.key === "bfp") {
+          row.deltaText = fmtSign(diff, 1) + " pp<br />(" + fmtSign(pct, 1) + "% 相對)";
+        } else {
+          row.deltaText = fmtSign(diff, cfg.dec) + " " + cfg.unit + "<br />(" + fmtSign(pct, 1) + "%)";
+        }
+
+        if (isMachineBlocked) {
+          row.verdictText = "禁止定量比較（機型不符）";
+          row.verdictLevel = "danger";
+          row.sigType = "blocked";
+          return row;
+        }
+
+        if (cfg.direction === "higherBetter") {
+          if (pct >= cfg.lsc.val) {
+            row.verdictText = cfg.gainText;
+            row.verdictLevel = "ok";
+            row.sigType = "sig_gain";
+          } else if (pct <= -cfg.lsc.val) {
+            row.verdictText = cfg.lossText;
+            row.verdictLevel = "danger";
+            row.sigType = "sig_loss";
+          } else {
+            row.verdictText = "誤差範圍內／穩定（< LSC）";
+            row.verdictLevel = "indigo";
+            row.sigType = "stable";
+          }
+        } else {
+          if (pct <= -cfg.lsc.val) {
+            row.verdictText = cfg.lossText;
+            row.verdictLevel = "ok";
+            row.sigType = "sig_gain";
+          } else if (pct >= cfg.lsc.val) {
+            row.verdictText = cfg.gainText;
+            row.verdictLevel = "warn";
+            row.sigType = "sig_warn";
+          } else {
+            row.verdictText = "誤差範圍內／穩定（< LSC）";
+            row.verdictLevel = "indigo";
+            row.sigType = "stable";
+          }
+        }
+        return row;
+      };
+
+      const bmdRows = [
+        evalDxaRow({
+          key: "lumbar", group: "bmd", label: "腰椎 L1–L4 (g/cm²)", shortLabel: "腰椎 BMD", unit: "g/cm²", dec: 3,
+          baseId: "fu-bmd-l-base", currId: "fu-bmd-l-curr", deltaId: "fu-bmd-l-delta", lscId: "fu-bmd-l-lsc", verdictId: "fu-bmd-l-verdict",
+          lsc: lscLumbar, defaultSource: "ISCD CV 1.9%", direction: "higherBetter",
+          gainText: "顯著增加（≥ +LSC）", lossText: "⚠ 顯著流失（≤ -LSC）"
+        }),
+        evalDxaRow({
+          key: "th", group: "bmd", label: "全髖 Total Hip (g/cm²)", shortLabel: "全髖 BMD", unit: "g/cm²", dec: 3,
+          baseId: "fu-bmd-th-base", currId: "fu-bmd-th-curr", deltaId: "fu-bmd-th-delta", lscId: "fu-bmd-th-lsc", verdictId: "fu-bmd-th-verdict",
+          lsc: lscTh, defaultSource: "ISCD CV 1.8%", direction: "higherBetter",
+          gainText: "顯著增加（≥ +LSC）", lossText: "⚠ 顯著流失（≤ -LSC）"
+        }),
+        evalDxaRow({
+          key: "fn", group: "bmd", label: "股骨頸 Femoral Neck (g/cm²)", shortLabel: "股骨頸 BMD", unit: "g/cm²", dec: 3,
+          baseId: "fu-bmd-fn-base", currId: "fu-bmd-fn-curr", deltaId: "fu-bmd-fn-delta", lscId: "fu-bmd-fn-lsc", verdictId: "fu-bmd-fn-verdict",
+          lsc: lscFn, defaultSource: "ISCD CV 2.5%", direction: "higherBetter",
+          gainText: "顯著增加（≥ +LSC）", lossText: "⚠ 顯著流失（≤ -LSC）"
+        })
+      ];
+
+      const bodyRows = [
+        evalDxaRow({
+          key: "lean", group: "body", label: "總肌肉／瘦肉重 (kg)", shortLabel: "總肌肉重", unit: "kg", dec: 2,
+          baseId: "fu-lean-base", currId: "fu-lean-curr", deltaId: "fu-lean-delta", lscId: "fu-lean-lsc", verdictId: "fu-lean-verdict",
+          lsc: lscLean, defaultSource: "ISCD CV 2.0%", direction: "higherBetter",
+          gainText: "顯著增肌（≥ +LSC）", lossText: "⚠ 顯著流失（≤ -LSC）"
+        }),
+        evalDxaRow({
+          key: "fat", group: "body", label: "總脂肪重 (kg)", shortLabel: "總脂肪重", unit: "kg", dec: 2,
+          baseId: "fu-fat-base", currId: "fu-fat-curr", deltaId: "fu-fat-delta", lscId: "fu-fat-lsc", verdictId: "fu-fat-verdict",
+          lsc: lscFat, defaultSource: "ISCD CV 3.0%", direction: "lowerBetter",
+          gainText: "脂肪顯著增加（≥ +LSC）", lossText: "脂肪顯著減少（≤ -LSC）"
+        }),
+        evalDxaRow({
+          key: "bfp", group: "body", label: "全身體脂率 %Fat (%)", shortLabel: "全身體脂率", unit: "%", dec: 1,
+          baseId: "fu-bfp-base", currId: "fu-bfp-curr", deltaId: "fu-bfp-delta", lscId: "fu-bfp-lsc", verdictId: "fu-bfp-verdict",
+          lsc: lscBfp, defaultSource: "ISCD 精確度 2%", direction: "lowerBetter",
+          gainText: "體脂率顯著上升", lossText: "體脂率顯著下降"
+        }),
+        evalDxaRow({
+          key: "asm", group: "body", label: "四肢肌肉量 ASM (kg)", shortLabel: "ASM", unit: "kg", dec: 2,
+          baseId: "fu-asm-base", currId: "fu-asm-curr", deltaId: "fu-asm-delta", lscId: "fu-asm-lsc", verdictId: "fu-asm-verdict",
+          lsc: lscAsm, defaultSource: "參考總肌肉 LSC", direction: "higherBetter",
+          gainText: "顯著增加（≥ +LSC）", lossText: "⚠ 顯著流失（≤ -LSC）"
+        })
+      ];
+
+      // Functional & Height MCID rows (independent of DXA scanner)
+      const funcRows = [];
+
+      // Height
+      {
+        const base = getNum("fu-ht-base"), curr = getNum("fu-ht-curr");
+        const valid = base !== null && curr !== null && base > 0 && curr > 0;
+        const r = { key: "height", group: "func", label: "實測身高 (cm)", shortLabel: "身高", unit: "cm", base, curr, deltaId: "fu-ht-delta", verdictId: "fu-ht-verdict", compared: valid, deltaText: "--", absDiff: null, verdictText: "--", verdictLevel: "slate", sigType: "none" };
+        if (valid) {
+          const diff = curr - base;
+          r.absDiff = diff;
+          r.deltaText = fmtSign(diff, 1) + " cm";
+          if (diff <= -2.0) { r.verdictText = "🚨 顯著縮水 (≥2.0 cm) → VFA"; r.verdictLevel = "danger"; r.sigType = "sig_loss"; }
+          else if (diff <= -1.0) { r.verdictText = "輕度減少，建議持續追蹤量測"; r.verdictLevel = "warn"; r.sigType = "border"; }
+          else { r.verdictText = "穩定（未達 VFA 縮水門檻）"; r.verdictLevel = "ok"; r.sigType = "stable"; }
+        }
+        funcRows.push(r);
+      }
+
+      // Handgrip
+      {
+        const base = getNum("fu-grip-base"), curr = getNum("fu-grip-curr");
+        const valid = base !== null && curr !== null && base >= 0 && curr >= 0;
+        const r = { key: "grip", group: "func", label: "慣用手握力 (kg)", shortLabel: "握力", unit: "kg", base, curr, deltaId: "fu-grip-delta", verdictId: "fu-grip-verdict", compared: valid, deltaText: "--", absDiff: null, verdictText: "--", verdictLevel: "slate", sigType: "none" };
+        if (valid) {
+          const diff = curr - base;
+          r.absDiff = diff;
+          r.deltaText = fmtSign(diff, 1) + " kg";
+          if (diff >= 5.0) { r.verdictText = "顯著進步（≥ +5.0 kg）"; r.verdictLevel = "ok"; r.sigType = "sig_gain"; }
+          else if (diff <= -5.0) { r.verdictText = "⚠ 顯著退步（≤ -5.0 kg）"; r.verdictLevel = "danger"; r.sigType = "sig_loss"; }
+          else { r.verdictText = "變化未達 MCID（±5.0 kg）"; r.verdictLevel = "indigo"; r.sigType = "stable"; }
+        }
+        funcRows.push(r);
+      }
+
+      // Gait speed
+      {
+        const base = getNum("fu-gait-base"), curr = getNum("fu-gait-curr");
+        const valid = base !== null && curr !== null && base >= 0 && curr >= 0;
+        const r = { key: "gait", group: "func", label: "6 公尺步速 (m/s)", shortLabel: "6m 步速", unit: "m/s", base, curr, deltaId: "fu-gait-delta", verdictId: "fu-gait-verdict", compared: valid, deltaText: "--", absDiff: null, verdictText: "--", verdictLevel: "slate", sigType: "none" };
+        if (valid) {
+          const diff = curr - base;
+          r.absDiff = diff;
+          r.deltaText = fmtSign(diff, 2) + " m/s";
+          if (diff >= 0.10 - 1e-9) { r.verdictText = "顯著進步（≥ +0.10 m/s）"; r.verdictLevel = "ok"; r.sigType = "sig_gain"; }
+          else if (diff >= 0.05 - 1e-9) { r.verdictText = "小幅有意義進步（≥ +0.05）"; r.verdictLevel = "ok"; r.sigType = "sig_gain"; }
+          else if (diff <= -0.10 + 1e-9) { r.verdictText = "⚠ 顯著退步（≤ -0.10 m/s）"; r.verdictLevel = "danger"; r.sigType = "sig_loss"; }
+          else if (diff <= -0.05 + 1e-9) { r.verdictText = "小幅有意義退步（≤ -0.05）"; r.verdictLevel = "warn"; r.sigType = "sig_warn"; }
+          else { r.verdictText = "變化未達 MCID（±0.05 m/s）"; r.verdictLevel = "indigo"; r.sigType = "stable"; }
+        }
+        funcRows.push(r);
+      }
+
+      // 5x chair stand (shorter = better)
+      {
+        const base = getNum("fu-chair-base"), curr = getNum("fu-chair-curr");
+        const valid = base !== null && curr !== null && base > 0 && curr > 0;
+        const r = { key: "chair", group: "func", label: "5 次起坐時間 (秒)", shortLabel: "5次起坐", unit: "s", base, curr, deltaId: "fu-chair-delta", verdictId: "fu-chair-verdict", compared: valid, deltaText: "--", absDiff: null, verdictText: "--", verdictLevel: "slate", sigType: "none" };
+        if (valid) {
+          const diff = curr - base;
+          r.absDiff = diff;
+          r.deltaText = fmtSign(diff, 1) + " 秒";
+          if (diff <= -2.3 + 1e-9) { r.verdictText = "顯著進步（縮短 ≥ 2.3 秒）"; r.verdictLevel = "ok"; r.sigType = "sig_gain"; }
+          else if (diff >= 2.3 - 1e-9) { r.verdictText = "⚠ 顯著退步（延長 ≥ 2.3 秒）"; r.verdictLevel = "danger"; r.sigType = "sig_loss"; }
+          else { r.verdictText = "變化未達 MCID（±2.3 秒）"; r.verdictLevel = "indigo"; r.sigType = "stable"; }
+        }
+        funcRows.push(r);
+      }
+
+      // SPPB
+      {
+        const base = getNum("fu-sppb-base"), curr = getNum("fu-sppb-curr");
+        const valid = base !== null && curr !== null && base >= 0 && curr >= 0;
+        const r = { key: "sppb", group: "func", label: "SPPB 表現 (0–12 分)", shortLabel: "SPPB", unit: "分", base, curr, deltaId: "fu-sppb-delta", verdictId: "fu-sppb-verdict", compared: valid, deltaText: "--", absDiff: null, verdictText: "--", verdictLevel: "slate", sigType: "none" };
+        if (valid) {
+          const diff = curr - base;
+          r.absDiff = diff;
+          r.deltaText = fmtSign(diff, 0) + " 分";
+          if (diff >= 1.0 - 1e-9) { r.verdictText = "顯著進步（≥ +1.0 分）"; r.verdictLevel = "ok"; r.sigType = "sig_gain"; }
+          else if (diff >= 0.5 - 1e-9) { r.verdictText = "小幅有意義進步（≥ +0.5）"; r.verdictLevel = "ok"; r.sigType = "sig_gain"; }
+          else if (diff <= -1.0 + 1e-9) { r.verdictText = "⚠ 顯著退步（≤ -1.0 分）"; r.verdictLevel = "danger"; r.sigType = "sig_loss"; }
+          else if (diff <= -0.5 + 1e-9) { r.verdictText = "小幅有意義退步（≤ -0.5）"; r.verdictLevel = "warn"; r.sigType = "sig_warn"; }
+          else { r.verdictText = "穩定（未達 MCID ±0.5 分）"; r.verdictLevel = "indigo"; r.sigType = "stable"; }
+        }
+        funcRows.push(r);
+      }
+
+      const allRows = [...bmdRows, ...bodyRows, ...funcRows];
+      const comparedRows = allRows.filter((r) => r.compared);
+      const comparedCount = comparedRows.length;
+      const dxaComparedCount = [...bmdRows, ...bodyRows].filter((r) => r.compared).length;
+
+      const hasSigBmdLoss = !isMachineBlocked && bmdRows.some((r) => r.sigType === "sig_loss");
+      const hasSigBmdGain = !isMachineBlocked && bmdRows.some((r) => r.sigType === "sig_gain");
+      const hasSigLeanLoss = !isMachineBlocked && bodyRows.filter((r) => r.key === "lean" || r.key === "asm").some((r) => r.sigType === "sig_loss");
+      const hasSigHeightLoss = funcRows.some((r) => r.key === "height" && r.sigType === "sig_loss");
+      const hasSigFuncDecline = funcRows.filter((r) => r.key !== "height").some((r) => r.sigType === "sig_loss" || r.sigType === "sig_warn");
+      const hasSigFuncImprove = funcRows.some((r) => r.sigType === "sig_gain");
+
+      const summaryBullets = [];
+      if (isMachineBlocked && dxaComparedCount > 0) {
+        summaryBullets.push("🚫 機型品管警訊：目前標記為「不同廠牌／未校準機型」，依 ISCD 2023 規範禁止進行定量 BMD 與體組成變化判讀，僅保留身高與肌力／體能功能比較。");
+      }
+      if (hasSigHeightLoss) {
+        const hRow = funcRows.find((r) => r.key === "height");
+        summaryBullets.push("🚨 追蹤身高顯著縮水 " + Math.abs(hRow.absDiff).toFixed(1) + " cm（≥ 2.0 cm）：符合 ISCD 2023 VFA 適應症，建議安排側位脊椎骨折評估或胸腰椎側面 X 光排查新發壓迫性骨折。");
+      }
+      if (hasSigBmdLoss) {
+        const names = bmdRows.filter((r) => r.sigType === "sig_loss").map((r) => r.shortLabel + " " + r.pctDiff.toFixed(1) + "%").join("、");
+        summaryBullets.push("⚠ 骨密度統計顯著流失（" + names + "）：建議先核對掃描定位與 ROI 品質；若確認屬實，應評估服藥順從性、吸收或次發性骨鬆原因，並討論調整治療策略（如換藥或促造骨序貫治療）。");
+      } else if (hasSigBmdGain) {
+        const names = bmdRows.filter((r) => r.sigType === "sig_gain").map((r) => r.shortLabel + " +" + r.pctDiff.toFixed(1) + "%").join("、");
+        summaryBullets.push("✓ 骨密度統計顯著增加（" + names + "）：治療／介入反應良好；注意依 ISCD 2023 規範，先前已確診骨質疏鬆症者即使 T-score 回升仍維持原診斷。");
+      } else if (!isMachineBlocked && bmdRows.some((r) => r.compared)) {
+        summaryBullets.push("BMD 變化位於 LSC 誤差範圍內（穩定）：對抗骨流失治療而言，維持骨密度穩定多屬可接受之治療反應。");
+      }
+      if (hasSigLeanLoss) {
+        const names = bodyRows.filter((r) => (r.key === "lean" || r.key === "asm") && r.sigType === "sig_loss").map((r) => r.shortLabel + " " + r.pctDiff.toFixed(1) + "%").join("、");
+        summaryBullets.push("⚠ 肌肉量統計顯著流失（" + names + "）：建議強化三餐均分優質蛋白質與漸進式阻力訓練，並排除營養不良或潛在耗損疾病（亦需核對水分／空腹狀態是否一致）。");
+      }
+      if (hasSigFuncDecline) {
+        const names = funcRows.filter((r) => r.key !== "height" && (r.sigType === "sig_loss" || r.sigType === "sig_warn")).map((r) => r.shortLabel).join("、");
+        summaryBullets.push("⚠ 功能指標出現臨床有意義退步（" + names + "）：建議檢視跌倒風險、近期住院／疼痛變化並加強肌力與平衡介入。");
+      } else if (hasSigFuncImprove) {
+        const names = funcRows.filter((r) => r.sigType === "sig_gain").map((r) => r.shortLabel).join("、");
+        summaryBullets.push("✓ 肌力／體能達臨床有意義進步（" + names + "）：顯示運動與營養介入具正向成效。");
+      }
+
+      const hasAnyInput = Boolean(machineMode || baseDateStr || currDateStr || allRows.some((r) => r.base !== null || r.curr !== null));
+
+      return {
+        machineMode, isMachineBlocked, baseDateStr, currDateStr, intervalText, intervalValid,
+        bmdRows, bodyRows, funcRows, allRows, comparedRows, comparedCount, dxaComparedCount,
+        hasSigBmdLoss, hasSigBmdGain, hasSigLeanLoss, hasSigHeightLoss, hasSigFuncDecline, hasSigFuncImprove,
+        summaryBullets, hasAnyInput
+      };
+    }
+
+    function renderFollowupPanel(fu) {
+      const badgeEl = document.getElementById("fu-summary-badge");
+      if (!badgeEl) return;
+
+      if (fu.comparedCount === 0 && !fu.hasAnyInput) {
+        badgeEl.className = "badge badge-slate";
+        badgeEl.textContent = "未使用・已隱藏";
+      } else if (fu.isMachineBlocked && fu.dxaComparedCount > 0) {
+        badgeEl.className = "badge badge-danger";
+        badgeEl.textContent = "🚫 機型不符・已阻斷定量比較";
+      } else if (fu.hasSigBmdLoss || fu.hasSigHeightLoss || fu.hasSigLeanLoss || fu.hasSigFuncDecline) {
+        badgeEl.className = "badge badge-danger";
+        badgeEl.textContent = "⚠ 偵測到顯著負向變化（已比較 " + fu.comparedCount + " 項）";
+      } else if (fu.hasSigBmdGain || fu.hasSigFuncImprove) {
+        badgeEl.className = "badge badge-ok";
+        badgeEl.textContent = "✓ 偵測到顯著改善（已比較 " + fu.comparedCount + " 項）";
+      } else if (fu.comparedCount > 0) {
+        badgeEl.className = "badge badge-indigo";
+        badgeEl.textContent = "已比較 " + fu.comparedCount + " 項（穩定／誤差範圍內）";
+      } else {
+        badgeEl.className = "badge badge-purple";
+        badgeEl.textContent = "已填部分條件・待補成對數值";
+      }
+
+      const intEl = document.getElementById("fu-interval-display");
+      if (intEl) {
+        intEl.textContent = "追蹤間隔：" + fu.intervalText;
+        intEl.style.color = fu.intervalValid ? "var(--primary-dark)" : "var(--danger)";
+      }
+
+      const qcEl = document.getElementById("fu-qc-alert");
+      if (qcEl) {
+        if (fu.isMachineBlocked) {
+          qcEl.innerHTML = '<div class="callout-danger"><strong>🚫 ISCD 2023 重大品管阻斷：</strong>不同廠牌或未完成交叉校準的 DXA 機型，<strong>嚴禁進行定量 BMD 與體組成百分比變化計算或套用 LSC</strong>。系統已自動阻斷第 2、3 表定量判讀，僅保留第 4 表（身高、握力、體能）評估。</div>';
+        } else if (fu.dxaComparedCount > 0 && fu.machineMode === "") {
+          qcEl.innerHTML = '<div class="callout-warn"><strong>ℹ 品管提醒：</strong>您已輸入 DXA 追蹤數值，請於上方第 1 項勾選確認是否為「同廠牌、同機型（或已完成交叉校準）」以確保 LSC 判讀有效性。</div>';
+        } else {
+          qcEl.innerHTML = "";
+        }
+      }
+
+      fu.allRows.forEach((r) => {
+        const dEl = document.getElementById(r.deltaId);
+        const lEl = r.lscId ? document.getElementById(r.lscId) : null;
+        const vEl = document.getElementById(r.verdictId);
+        if (dEl) dEl.innerHTML = r.deltaText;
+        if (lEl && r.lscLabel) lEl.innerHTML = r.lscLabel;
+        if (vEl) {
+          vEl.innerHTML = r.compared ? badgeHTML(r.verdictText, r.verdictLevel) : "--";
+        }
+      });
+
+      const verdictBox = document.getElementById("fu-verdict-box");
+      if (verdictBox) {
+        if (fu.comparedCount === 0) {
+          verdictBox.innerHTML = "";
+        } else {
+          const boxCls = (fu.isMachineBlocked && fu.dxaComparedCount > 0) || fu.hasSigBmdLoss || fu.hasSigHeightLoss || fu.hasSigLeanLoss
+            ? "callout-danger"
+            : (fu.hasSigFuncDecline ? "callout-warn" : (fu.hasSigBmdGain || fu.hasSigFuncImprove ? "callout-ok" : "callout-info"));
+          verdictBox.innerHTML =
+            '<div class="' + boxCls + '" style="margin-top:0;">' +
+              '<strong>📊 縱向追蹤綜合判讀摘要（共比較 ' + fu.comparedCount + ' 項' + (fu.intervalText !== "--" && fu.intervalValid ? "｜間隔 " + fu.intervalText : "") + '）：</strong>' +
+              '<ul class="compact-list">' + fu.summaryBullets.map((b) => "<li>" + b + "</li>").join("") + '</ul>' +
+            '</div>';
+        }
+      }
     }
 
     function computeLumbarDiscrepancy(segs) {
@@ -2944,11 +3925,14 @@
       if ((fraxMajor !== null && fraxMajor > 30) || (fraxHip !== null && fraxHip > 4.5)) veryHighReasons.push("FRAX 達超高風險 (>30% 或髖部 >4.5%)");
       const isVeryHighRisk = veryHighReasons.length > 0;
 
-      // VFA Indication
-      const needVFA = (lowestT !== null && lowestT.val < -1.0) && (
+      // Longitudinal Follow-Up (optional, collapsed by default)
+      const fu = computeFollowupData();
+
+      // VFA Indication (also triggered by prospective height loss >= 2.0 cm per ISCD 2023)
+      const needVFA = fu.hasSigHeightLoss || ((lowestT !== null && lowestT.val < -1.0) && (
         rf.heightLoss || rf.steroid || rf.recentFx || rf.multiFx ||
         (sex === "F" && age !== null && age >= 70) || (sex === "M" && age !== null && age >= 80)
-      );
+      ));
 
       // NHI 2025/03 Preliminary Check
       const nhiNotes = [];
@@ -2997,9 +3981,11 @@
       }
 
       // Integrated Phenotypes
-      const hasAnyData = Boolean(sex || age !== null || bmi !== null || hasMassData || lowestT !== null || lowestZ !== null);
+      const hasAnyData = Boolean(sex || age !== null || bmi !== null || hasMassData || lowestT !== null || lowestZ !== null || fu.comparedCount > 0);
       const phenotypes = [];
       if (isVeryHighRisk) phenotypes.push({ tag: "極高骨折風險 (Very High Risk)", level: "danger" });
+      if (fu.hasSigHeightLoss) phenotypes.push({ tag: "追蹤身高顯著縮水 ≥ 2.0 cm（VFA 適應症）", level: "danger" });
+      if (fu.hasSigBmdLoss) phenotypes.push({ tag: "追蹤骨密度顯著流失（≤ -LSC）", level: "danger" });
       if (muscleStatus.isLowMass && (boneStatus.isOsteo || boneStatus.isLowBone)) phenotypes.push({ tag: "肌少骨質疏鬆傾向/症 (Osteosarcopenia)", level: "purple" });
       if (muscleStatus.isLowMass && (bmiCat.code === "over" || bmiCat.code === "obese" || (vatArea !== null && vatArea >= 100))) phenotypes.push({ tag: "肌少性肥胖 (Sarcopenic Obesity)", level: "purple" });
       if ((bmiCat.code === "under" || bmiCat.code === "normal") && muscleStatus.isLowMass && ((bodyFatPct !== null && sex && bodyFatPct >= (sex === "F" ? 32 : 22)) || agCat.isCentral)) phenotypes.push({ tag: "低體重高體脂／隱性肌少", level: "warn" });
@@ -3023,12 +4009,14 @@
         scoreMode, useTScore, segs, lumbarT, lumbarZ, fnLeftT, fnLeftZ, fnRightT, fnRightZ, thLeftT, thLeftZ, thRightT, thRightZ, radiusT,
         lowestT, lowestZ, strictDiscrepancies, borderDiscrepancies, discrepancies, exclNotes, t2dmAdjT, isVeryHighRisk, veryHighReasons, needVFA, nhiNotes, boneStatus,
         tissueFatPct, bodyFatPct, fatPercentile, fmi, agRatio, agCat, vatArea,
+        fu,
         phenotypes, selectedGoals, checklistDone, checklistTotal: checklistBoxes.length
       };
 
       renderBoneCard(lastEval);
       renderMuscleAndFatCards(lastEval);
       renderPathwayActionPanels(lastEval);
+      renderFollowupPanel(fu);
       renderReportAndPrint(lastEval);
     }
 
@@ -3166,13 +4154,16 @@
     function buildActionData(ev) {
       // 1. Workup
       const workupItems = [];
+      if (ev.fu && ev.fu.hasSigHeightLoss) {
+        workupItems.push("🚨 追蹤身高顯著縮水 ≥ 2.0 cm（符合 ISCD VFA 適應症）：建議安排側位脊椎骨折評估（VFA）或胸腰椎側面 X 光，排查無症狀新發脊椎壓迫性骨折。");
+      }
       if (ev.muscleStatus.isLowMass && ev.lowGrip === null) {
         workupItems.push("補測慣用手握力以完成 AWGS 2025 肌少症確診，並記錄步速／5 次起坐作為追蹤基準。");
       }
       if (ev.discrepancies.length > 0) {
         workupItems.push("檢視腰椎原始影像以排除骨刺、退化或壓迫性骨折，確認是否需排除異常節段重算。");
       }
-      if (ev.needVFA) {
+      if (ev.needVFA && !(ev.fu && ev.fu.hasSigHeightLoss)) {
         workupItems.push("安排側位脊椎骨折評估（VFA）或胸腰椎側面 X 光，排除無症狀脊椎壓迫性骨折。");
       }
       workupItems.push("次發性骨鬆與代謝抽血：建議檢視 Ca、P、25(OH)D、PTH、TSH、eGFR、HbA1c 與血脂（Lipid profile）。");
@@ -3234,6 +4225,10 @@
       } else if (ev.boneStatus.isOsteo || (ev.t2dmAdjT !== null && ev.t2dmAdjT <= -2.5)) {
         medsText = "高骨折風險治療討論：建議與醫師討論啟動第一線「抗骨流失藥物」（雙磷酸鹽類、Denosumab 等），並核對 2025/03 健保給付條件。";
         medsLevel = "warn";
+      }
+      if (ev.fu && ev.fu.hasSigBmdLoss) {
+        medsText += " ⚠ 追蹤偵測到 BMD 統計顯著流失（≤ -LSC）：請先核對掃描定位品質，確認屬實後檢視服藥順從性、次發性骨鬆原因，並討論換藥或促造骨序貫治療。";
+        medsLevel = "danger";
       }
 
       return { workupItems, nutritionHeadline, nutritionDetail, nutritionIsCkd, noDietWarning, spineAlert, medsText, medsLevel };
@@ -3344,6 +4339,16 @@
               '<li><strong>藥物策略與追蹤：</strong>' + act.medsText + ' 建議 1–2 年同廠牌同機型追蹤 DXA（LSC：腰椎 5.3%、全髖 5.0%、股骨頸 6.9%）。</li>' +
             '</ol>' +
           '</div>' +
+          (ev.fu && ev.fu.comparedCount > 0
+            ? ('<div class="report-box full" style="border-color:#C4B5FD;background:#FAF8FF;">' +
+                '<h4>縱向追蹤差異評估（ISCD LSC × 臨床 MCID｜共比較 ' + ev.fu.comparedCount + ' 項' + (ev.fu.intervalText !== "--" && ev.fu.intervalValid ? "｜間隔 " + ev.fu.intervalText : "") + '）</h4>' +
+                '<div style="font-size:0.82rem;color:var(--muted);margin-bottom:5px;">機型品管：' + (ev.fu.machineMode === "same" ? "同廠牌同機型／已交叉校準" : (ev.fu.machineMode === "diff" ? "不同廠牌／未校準（已阻斷 DXA 定量比較）" : "未確認機型")) + '</div>' +
+                '<ul class="compact-list">' +
+                  ev.fu.comparedRows.map((r) => "<li><strong>" + r.shortLabel + "：</strong>" + r.base + " → " + r.curr + " " + r.unit + "（" + r.deltaText.replace(/<br\s*\/?>/g, " ") + "）→ <strong>" + r.verdictText + "</strong></li>").join("") +
+                '</ul>' +
+                (ev.fu.summaryBullets.length ? ('<div style="margin-top:6px;font-size:0.83rem;"><strong>判讀重點：</strong>' + ev.fu.summaryBullets.join("；") + '</div>') : "") +
+              '</div>')
+            : "") +
         '</div>';
 
       // Print Sheet Sync
@@ -3391,6 +4396,62 @@
         "<li><strong>步驟 2（營養處方）：</strong>" + act.nutritionHeadline + "；鈣質 1000–1200 mg/天 ＋ 維生素 D 800–1000 IU/天。" + (act.noDietWarning ? " " + act.noDietWarning : "") + "</li>" +
         "<li><strong>步驟 3（運動與防跌）：</strong>每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練與居家防跌。" + (act.spineAlert ? " ⚠️ 避免過度負重脊柱前屈與高速扭轉動作。" : "") + "</li>" +
         "<li><strong>步驟 4（藥物與追蹤）：</strong>" + act.medsText + " 1–2 年同廠牌同機型追蹤 DXA（LSC：腰椎 5.3%、全髖 5.0%、股骨頸 6.9%）。</li>";
+
+      // Print Sheet Section 六：未使用時保持空白手寫紀錄表，有填寫時依筆數採 1 欄或雙欄並排緊湊表以維持 2 頁 A4
+      const psFuTitle = document.getElementById("ps-followup-title");
+      const psFuContainer = document.getElementById("ps-followup-container");
+      if (psFuTitle && psFuContainer) {
+        if (ev.fu && ev.fu.comparedCount > 0) {
+          const intTag = (ev.fu.intervalText !== "--" && ev.fu.intervalValid) ? ("｜間隔 " + ev.fu.intervalText) : "";
+          psFuTitle.textContent = "六、縱向追蹤差異比較（ISCD LSC × MCID" + intTag + "）";
+          let tableHtml = "";
+          if (ev.fu.comparedCount > 4) {
+            const chipVerdict = (r) => {
+              if (r.sigType === "blocked") return "禁止定量";
+              if (r.key === "height") return r.sigType === "sig_loss" ? "🚨 縮水→VFA" : (r.sigType === "border" ? "輕度減少" : "穩定");
+              if (r.group === "bmd" || r.key === "lean" || r.key === "asm") {
+                return r.sigType === "sig_gain" ? "顯著增加" : (r.sigType === "sig_loss" ? "⚠ 顯著流失" : "誤差內穩定");
+              }
+              if (r.key === "fat" || r.key === "bfp") {
+                return r.sigType === "sig_gain" ? "顯著減少" : (r.sigType === "sig_warn" ? "顯著增加" : "誤差內穩定");
+              }
+              return r.sigType === "sig_gain" ? "顯著進步" : (r.sigType === "sig_loss" ? "⚠ 顯著退步" : (r.sigType === "sig_warn" ? "小幅退步" : "未達MCID"));
+            };
+            const chipDelta = (r) => {
+              if (r.group === "bmd" || r.group === "body") return (r.pctDiff > 0 ? "+" : "") + r.pctDiff.toFixed(1) + "%";
+              if (r.key === "gait") return (r.absDiff > 0 ? "+" : "") + r.absDiff.toFixed(2);
+              if (r.key === "sppb") return (r.absDiff > 0 ? "+" : "") + r.absDiff.toFixed(0) + "分";
+              return (r.absDiff > 0 ? "+" : "") + r.absDiff.toFixed(1) + r.unit;
+            };
+            const chipsHtml = ev.fu.comparedRows.map((r) =>
+              '<div class="ps-fu-chip' + (r.verdictLevel === "danger" ? " is-alert" : "") + '">' +
+                '<span><strong>' + r.shortLabel + '</strong> ' + r.base + '→' + r.curr + ' (' + chipDelta(r) + ')</span>' +
+                '<strong>' + chipVerdict(r) + '</strong>' +
+              '</div>'
+            ).join("");
+            tableHtml = '<div class="ps-fu-grid">' + chipsHtml + '</div>';
+          } else {
+            const rowsHtml = ev.fu.comparedRows.map((r) =>
+              "<tr><td><strong>" + r.shortLabel + "</strong></td><td>" + r.base + " → " + r.curr + " " + r.unit + "</td><td>" + r.deltaText.replace(/<br\s*\/?>/g, " ") + "</td><td>" + r.verdictText + "</td></tr>"
+            ).join("");
+            tableHtml = '<table class="ps-fu-compact-table"><thead><tr><th style="width:20%;">追蹤項目</th><th style="width:26%;">前次 → 本次</th><th style="width:23%;">變化量</th><th style="width:31%;">顯著差異判定</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>';
+          }
+          const flags = [];
+          if (ev.fu.isMachineBlocked && ev.fu.dxaComparedCount > 0) flags.push("不同機型已阻斷 DXA 定量比較");
+          if (ev.fu.hasSigHeightLoss) flags.push("身高縮水 ≥2 cm 建議 VFA");
+          if (ev.fu.hasSigBmdLoss) flags.push("BMD 顯著流失建議複核定位／順從性／調整治療");
+          else if (ev.fu.hasSigBmdGain) flags.push("BMD 顯著增加（既有骨鬆診斷維持）");
+          if (ev.fu.hasSigLeanLoss) flags.push("肌肉量顯著流失加強蛋白與阻力訓練");
+          if (ev.fu.hasSigFuncDecline) flags.push("功能顯著退步留意防跌");
+          else if (ev.fu.hasSigFuncImprove) flags.push("肌力／體能顯著進步");
+          const compactNote = flags.length ? flags.join("；") : "追蹤指標位於誤差範圍內／穩定。";
+          psFuContainer.innerHTML = tableHtml + '<div class="ps-fu-note"><strong>判讀摘要：</strong>' + compactNote + '</div>';
+        } else {
+          psFuTitle.textContent = "六、DXA 與肌力縱向追蹤紀錄表（追蹤請使用同廠牌、同機型）";
+          psFuContainer.innerHTML =
+            '<table class="ps-log-table"><thead><tr><th style="width:16%;">追蹤日期</th><th style="width:15%;">機型 / 部位</th><th style="width:17%;">BMD (g/cm²)</th><th style="width:13%;">T / Z-score</th><th style="width:13%;">ASMI</th><th style="width:12%;">握力 (kg)</th><th style="width:14%;">體重 / A/G</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>';
+        }
+      }
     }
 
     function copyTextToClipboard(text, successMsg) {
@@ -3444,11 +4505,23 @@
         "步驟 1（檢查 Workup）：" + act.workupItems.join(" "),
         "步驟 2（營養處方）：" + act.nutritionHeadline + "；每日鈣質 1000–1200 mg ＋ 維生素 D 800–1000 IU。" + (act.noDietWarning ? " " + act.noDietWarning : ""),
         "步驟 3（運動與防跌）：每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練與居家防跌。" + (act.spineAlert ? " ⚠️ 避免過度負重脊柱前屈與高速扭轉。" : ""),
-        "步驟 4（藥物與追蹤）：" + act.medsText + " 建議 1–2 年同廠牌同機型追蹤 DXA（LSC：腰椎 5.3%、全髖 5.0%、股骨頸 6.9%）。",
-        "",
-        "優先生活處方目標：" + (ev.selectedGoals.length ? ev.selectedGoals.join("、") : "尚未勾選"),
-        "醫師簽發前防呆查核：" + ev.checklistDone + " / " + ev.checklistTotal + " 項完成"
+        "步驟 4（藥物與追蹤）：" + act.medsText + " 建議 1–2 年同廠牌同機型追蹤 DXA（LSC：腰椎 5.3%、全髖 5.0%、股骨頸 6.9%）。"
       ];
+
+      if (ev.fu && ev.fu.comparedCount > 0) {
+        lines.push("");
+        lines.push("【縱向追蹤差異評估（ISCD LSC × MCID" + (ev.fu.intervalText !== "--" && ev.fu.intervalValid ? "｜間隔 " + ev.fu.intervalText : "") + "）】");
+        lines.push("機型品管：" + (ev.fu.machineMode === "same" ? "同廠牌同機型／已交叉校準" : (ev.fu.machineMode === "diff" ? "不同廠牌／未校準（已阻斷 DXA 定量比較）" : "未確認機型")));
+        ev.fu.comparedRows.forEach((r) => {
+          lines.push("・" + r.shortLabel + "：" + r.base + " → " + r.curr + " " + r.unit + "（" + r.deltaText.replace(/<br\s*\/?>/g, " ") + "）→ " + r.verdictText);
+        });
+        ev.fu.summaryBullets.forEach((b) => lines.push("  ※ " + b));
+      }
+
+      lines.push("");
+      lines.push("優先生活處方目標：" + (ev.selectedGoals.length ? ev.selectedGoals.join("、") : "尚未勾選"));
+      lines.push("醫師簽發前防呆查核：" + ev.checklistDone + " / " + ev.checklistTotal + " 項完成");
+
       copyTextToClipboard(lines.join("\n"), "已複製完整中文報告與建議至剪貼簿");
     }
 
@@ -3469,14 +4542,18 @@
         "S/O: " + (ev.age ?? "--") + "y " + (ev.sex || "?") + ", Ht " + (ev.heightCm ?? "--") + " cm, Wt " + (ev.weightKg ?? "--") + " kg, BMI " + (ev.bmi !== null ? ev.bmi.toFixed(1) : "--") + " (" + ev.bmiCat.label + ")" + (ev.ostaiVal !== null ? (", " + (ev.sex === "F" ? "OSTAi " : "MOSTAi ") + ev.ostaiVal.toFixed(1)) : "") + ".",
         "  - Muscle (AWGS 2025): ASMI " + (ev.asmi !== null ? ev.asmi.toFixed(2) : "--") + " kg/m2, ASM/BMI " + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + ", Grip " + (ev.grip ?? "N/A") + " kg => " + ev.muscleStatus.label + ".",
         "  - Bone (ISCD/TW2025): " + (ev.useTScore && ev.lowestT !== null ? ("Lowest T-score " + ev.lowestT.val.toFixed(1) + " (" + ev.lowestT.name + ")") : (ev.scoreMode === "Z" && ev.lowestZ !== null ? ("Lowest Z-score " + ev.lowestZ.val.toFixed(1) + " (" + ev.lowestZ.name + ")") : "N/A")) + " => " + ev.boneStatus.label + soapLumbarTag + (ev.t2dmAdjT !== null ? (" [T2DM adj T: " + ev.t2dmAdjT.toFixed(1) + "]") : ""),
-        "  - Fat/Metabolic: Tissue %Fat " + (ev.tissueFatPct ?? "--") + "%, Total %Fat " + (ev.bodyFatPct ?? "--") + "%, FMI " + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + ", A/G " + (ev.agRatio ?? "--") + " (" + ev.agCat.label + "), VAT " + (ev.vatArea ?? "N/A") + ".",
-        "A: " + ev.phenotypes.map((p) => p.tag).join("; ") + ".",
-        "P: 1) Workup: " + (ev.muscleStatus.isLowMass && ev.lowGrip === null ? "Check handgrip strength; " : "") + (ev.needVFA ? "Consider VFA; " : "") + (ev.discrepancies.length ? "Review L1-L4 image; " : "") + "Check Ca/P/25(OH)D/PTH/TSH/eGFR/HbA1c/Lipids.",
-        "   2) Nutrition: " + protSummary + "; Ca 1000-1200 mg + Vit D 800-1000 IU/d.",
-        "   3) Exercise & Meds: Progressive resistance >=2x/wk + balance" + ((ev.boneStatus.isOsteo || ev.isVeryHighRisk) ? " (spine-safe)" : "") + "; " + (ev.isVeryHighRisk ? "Discuss sequential therapy (anabolic -> antiresorptive)" : (ev.boneStatus.isOsteo ? "Discuss 1st-line antiresorptive & NHI criteria" : "Lifestyle & monitor")) + "; F/U same DXA scanner in 1-2 yrs."
-      ].join("\n");
+        "  - Fat/Metabolic: Tissue %Fat " + (ev.tissueFatPct ?? "--") + "%, Total %Fat " + (ev.bodyFatPct ?? "--") + "%, FMI " + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + ", A/G " + (ev.agRatio ?? "--") + " (" + ev.agCat.label + "), VAT " + (ev.vatArea ?? "N/A") + "."
+      ];
+      if (ev.fu && ev.fu.comparedCount > 0) {
+        const fuItems = ev.fu.comparedRows.map((r) => r.shortLabel + " " + r.base + "->" + r.curr + " " + r.unit + " [" + r.verdictText + "]").join("; ");
+        soap.push("  - Follow-Up (LSC/MCID" + (ev.fu.machineMode === "diff" ? ", DIFF SCANNER BLOCKED" : (ev.fu.machineMode === "same" ? ", same scanner" : ", scanner unconfirmed")) + "): " + fuItems + ".");
+      }
+      soap.push("A: " + ev.phenotypes.map((p) => p.tag).join("; ") + ".");
+      soap.push("P: 1) Workup: " + (ev.fu && ev.fu.hasSigHeightLoss ? "Arrange VFA/lateral spine X-ray (ht loss >=2cm); " : "") + (ev.muscleStatus.isLowMass && ev.lowGrip === null ? "Check handgrip strength; " : "") + (ev.needVFA && !(ev.fu && ev.fu.hasSigHeightLoss) ? "Consider VFA; " : "") + (ev.discrepancies.length ? "Review L1-L4 image; " : "") + "Check Ca/P/25(OH)D/PTH/TSH/eGFR/HbA1c/Lipids.");
+      soap.push("   2) Nutrition: " + protSummary + "; Ca 1000-1200 mg + Vit D 800-1000 IU/d.");
+      soap.push("   3) Exercise & Meds: Progressive resistance >=2x/wk + balance" + ((ev.boneStatus.isOsteo || ev.isVeryHighRisk) ? " (spine-safe)" : "") + "; " + (ev.isVeryHighRisk ? "Discuss sequential therapy (anabolic -> antiresorptive)" : (ev.boneStatus.isOsteo ? "Discuss 1st-line antiresorptive & NHI criteria" : "Lifestyle & monitor")) + (ev.fu && ev.fu.hasSigBmdLoss ? "; Reassess adherence/secondary causes/therapy switch for sig BMD loss" : "") + "; F/U same DXA scanner in 1-2 yrs.");
 
-      copyTextToClipboard(soap, "已複製 SOAP 病歷摘要至剪貼簿");
+      copyTextToClipboard(soap.join("\n"), "已複製 SOAP 病歷摘要至剪貼簿");
     }
 
     function printReport() {
