@@ -1674,7 +1674,7 @@
         <h1>DXA 體組成與骨密度臨床路徑：跨系統判讀、風險分層與個人化處方報告</h1>
         <div class="hero-kpi">
           <div class="kpi-pill">AWGS 2025 分齡切點（50–64 / ≥65 歲）</div>
-          <div class="kpi-pill">ISCD 2023 L1–L4 落差 ≥1.0 SD 品管</div>
+          <div class="kpi-pill">ISCD 2023 L1–L4 落差 &gt;1.0 SD 品管</div>
           <div class="kpi-pill">2025 台灣極高風險 7 準則 × T2DM 校正</div>
           <div class="kpi-pill">整合臨床報告 × SOAP × 2 頁 A4 處方單</div>
         </div>
@@ -1715,7 +1715,7 @@
             <rect x="22" y="124" width="426" height="11" fill="#6B21A8" />
             <text x="235" y="126" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">Step 2｜骨骼密度品管與骨折風險（ISCD 2023 × 台灣 2025）</text>
             <text x="235" y="153" text-anchor="middle" fill="#111827" font-size="11.3" font-weight="700">停經後／≥50 歲男採 T-score｜停經前／&lt;50 歲男採 Z-score</text>
-            <text x="235" y="172" text-anchor="middle" fill="#374151" font-size="11">L1–L4 落差 ≥1.0 SD 查核・T2DM −0.5 校正・VFA・極高風險 7 準則</text>
+            <text x="235" y="172" text-anchor="middle" fill="#374151" font-size="11">L1–L4 落差 &gt;1.0 SD 查核・T2DM −0.5 校正・VFA・極高風險 7 準則</text>
 
             <!-- Step 3: Muscle + Fat -->
             <rect x="472" y="108" width="426" height="84" rx="10" fill="#EEF2FF" stroke="#3730A3" stroke-width="2" />
@@ -1733,7 +1733,7 @@
             <!-- Step 4: Lifestyle (Emerald) -->
             <rect x="22" y="228" width="426" height="58" rx="10" fill="#E9F7F4" stroke="#1F7A6E" stroke-width="2" />
             <text x="235" y="252" text-anchor="middle" fill="#1F7A6E" font-size="12.5" font-weight="800">Step 4 ★ 非藥物處方：營養・運動・脊椎防跌安全</text>
-            <text x="235" y="272" text-anchor="middle" fill="#1F2937" font-size="11">依體重換算蛋白（CKD 上限 &lt;1.3 g/kg）・鈣 1000–1200・Vit D・阻抗＋防跌</text>
+            <text x="235" y="272" text-anchor="middle" fill="#1F2937" font-size="11">依體重換算蛋白（CKD 基準 0.8、避 &gt;1.3 g/kg）・鈣 1000–1200・Vit D・防跌</text>
 
             <!-- Step 5: Workup & Meds -->
             <rect x="472" y="228" width="426" height="58" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2" />
@@ -1892,7 +1892,7 @@
         </div>
 
         <div class="form-panel">
-          <div class="form-panel-title">正面腰椎各節 T-score（自動偵測 ISCD 相鄰節段落差 ≥ 1.0 SD）</div>
+          <div class="form-panel-title">正面腰椎各節 T-score（自動偵測 ISCD 相鄰節段落差 &gt; 1.0 SD，並提示 = 1.0 SD 邊界）</div>
           <div class="grid-4">
             <div class="field-group"><label for="l1T">L1 T-score</label><input type="number" id="l1T" class="num-input" step="0.1" placeholder="例：-2.7" oninput="recalculate()" /></div>
             <div class="field-group"><label for="l2T">L2 T-score</label><input type="number" id="l2T" class="num-input" step="0.1" placeholder="例：-2.9" oninput="recalculate()" /></div>
@@ -2094,7 +2094,7 @@
                   <tr><td><strong>DXA ASM / BMI</strong></td><td>&lt; 0.80 / &lt; 0.55</td><td>&lt; 0.73 / &lt; 0.52</td><td>低肌肉量診斷要件（特別適用高 BMI 者）</td></tr>
                   <tr><td><strong>BIA ASMI (kg/m²) *</strong></td><td>&lt; 7.6 / &lt; 5.7</td><td>&lt; 7.0 / &lt; 5.7</td><td>生物電阻法替代指標（對齊本站肌少症專頁）</td></tr>
                   <tr><td><strong>握力 Handgrip (kg)</strong></td><td><strong>&lt; 34 / &lt; 20</strong></td><td><strong>&lt; 28 / &lt; 18</strong></td><td>低肌力核心診斷要件</td></tr>
-                  <tr><td><strong>6m 步速 / 起坐 / SPPB</strong></td><td>步速 &lt; 1.2 m/s</td><td>步速 &lt; 1.0 m/s｜起坐 ≥ 12s｜SPPB ≤ 9</td><td>結果評估指標（Outcome Measure，非診斷要件）</td></tr>
+                  <tr><td><strong>6m 步速 / 起坐 / SPPB</strong></td><td>步速 &lt; 1.2 m/s｜起坐 ≥ 10.0s<br /><span style="font-size:0.8em;color:var(--muted);">（SPPB 無中年切點）</span></td><td>步速 &lt; 1.0 m/s｜起坐 ≥ 12.0s｜SPPB ≤ 9</td><td>結果評估指標（Outcome Measure，非診斷要件）</td></tr>
                   <tr><td><strong>社區初篩</strong></td><td colspan="2">SARC-F ≥ 4｜SARC-CalF ≥ 11｜小腿圍 男 &lt; 34 cm / 女 &lt; 33 cm</td><td>個案發現（Case Finding）</td></tr>
                 </tbody>
               </table>
@@ -2116,7 +2116,7 @@
               <li><strong>FFM（去脂體重）</strong>＝ 肌肉／瘦肉重 ＋ 骨礦鹽含量（BMC）。</li>
               <li><strong>FMI（脂肪量指數＝脂肪重 kg ÷ 身高²）</strong>：不受肌肉量影響，可避免肌少症者因 %BF 偏高被誤判肥胖。NHANES 西方肥胖參考男 ≥9、女 ≥12–13 kg/m²（亞洲族群須整合評估）。</li>
               <li><strong>A/G 比率（腰部／臀部脂肪比）：</strong>女性理想 &lt; 0.8（0.8–0.99 偏高注意、≥ 1.0 中心型堆積）；男性 ≤ 1.0 理想（&gt; 1.0 中心型堆積）。</li>
-              <li><strong>內臟脂肪 VAT：</strong>跨廠牌單位與演算法不同（GE Lunar 常用 g/cm³、Hologic 常用 cm²；一般 ≥ 100 cm² 注意、≥ 160 cm² 高代謝風險），無全球單一切點，追蹤須同廠牌。</li>
+              <li><strong>內臟脂肪 VAT：</strong>跨廠牌單位與演算法不同（<strong>GE Lunar CoreScan 常用質量 g 與體積 cm³</strong>、<strong>Hologic 常用橫斷面積 cm²</strong>；一般面積 ≥ 100 cm² 注意、≥ 160 cm² 高代謝風險），無全球單一切點，追蹤須同廠牌。</li>
             </ul>
           </div>
         </details>
@@ -2210,7 +2210,7 @@
             </label>
             <label class="check-item">
               <input type="checkbox" class="doc-chk" id="doc-chk-2" onchange="updateChecklist()" />
-              <span><strong>2. 檢視 L1–L4 影像排除退化/骨刺：</strong>確認相鄰節段 T-score 差距是否 ≥ 1.0 SD，必要時排除異常節段（至少留 2 節）。</span>
+              <span><strong>2. 檢視 L1–L4 影像排除退化/骨刺：</strong>確認相鄰節段 T-score 差距是否 &gt; 1.0 SD，必要時排除異常節段（至少留 2 節）。</span>
             </label>
             <label class="check-item">
               <input type="checkbox" class="doc-chk" id="doc-chk-3" onchange="updateChecklist()" />
@@ -2460,7 +2460,7 @@
             <tr><td><strong>DXA ASM / BMI</strong></td><td>&lt; 0.80 / &lt; 0.55</td><td>&lt; 0.73 / &lt; 0.52</td><td>低肌肉量診斷要件（高 BMI 適用）</td></tr>
             <tr><td><strong>BIA ASMI (kg/m²)</strong></td><td>&lt; 7.6 / &lt; 5.7</td><td>&lt; 7.0 / &lt; 5.7</td><td>生物電阻替代參考</td></tr>
             <tr><td><strong>握力 Handgrip (kg)</strong></td><td>&lt; 34 / &lt; 20</td><td>&lt; 28 / &lt; 18</td><td>低肌力核心診斷要件</td></tr>
-            <tr><td><strong>步速 / 起坐 / SPPB</strong></td><td>步速 &lt; 1.2 m/s</td><td>步速 &lt; 1.0｜起坐 ≥ 12s｜SPPB ≤ 9</td><td>結果評估指標（非診斷要件）</td></tr>
+            <tr><td><strong>步速 / 起坐 / SPPB</strong></td><td>步速 &lt; 1.2 m/s｜起坐 ≥ 10.0s</td><td>步速 &lt; 1.0｜起坐 ≥ 12.0s｜SPPB ≤ 9</td><td>結果評估指標（非診斷要件）</td></tr>
           </tbody>
         </table>
       </div>
@@ -2469,7 +2469,7 @@
         <div class="ps-block-title"><span>準則二：ISCD 2023 骨密品管與最小顯著變化值 (LSC)</span></div>
         <ul class="ps-list">
           <li><strong>T-score / Z-score：</strong>停經後／過渡期女與 ≥50 歲男採 T-score；停經前女與 &lt;50 歲男採 Z-score（≤ -2.0 低於同齡預期）。</li>
-          <li><strong>腰椎節段排除：</strong>相鄰椎體差 ≥ 1.0 SD 建議檢視影像排除異常椎體，最少保留 2 節。禁止用於診斷：全身 T、Ward's area、大轉子。</li>
+          <li><strong>腰椎節段排除：</strong>相鄰椎體差 &gt; 1.0 SD 建議檢視影像排除異常椎體，最少保留 2 節。禁止用於診斷：全身 T、Ward's area、大轉子。</li>
           <li><strong>LSC（95% CI）：</strong>腰椎 <strong>5.3%</strong>（CV 1.9%）｜全髖 <strong>5.0%</strong>（CV 1.8%）｜股骨頸 <strong>6.9%</strong>（CV 2.5%）。追蹤須同廠牌同機型比較絕對 BMD。</li>
           <li><strong>VFA 適應症：</strong>T &lt; -1.0 併女 ≥70／男 ≥80、歷史身高減 ≥4 cm（追蹤 ≥2 cm）、未證實脊椎骨折史或長期類固醇。</li>
         </ul>
@@ -2489,7 +2489,7 @@
         <ul class="ps-list">
           <li><strong>BMI 標準：</strong>過輕 &lt;18.5｜健康 18.5–23.9｜過重 24.0–26.9｜肥胖 ≥27.0 kg/m²。</li>
           <li><strong>體脂率分母：</strong>Tissue %Fat = 脂肪 ÷ (脂肪+肌肉)；Total %Fat = 脂肪 ÷ 總品質 (含 BMC)；FMI = 脂肪 kg ÷ 身高²（西方參考男 ≥9、女 ≥12–13）。</li>
-          <li><strong>中心型指標：</strong>A/G 女 ≥1.0、男 &gt;1.0 為中心型堆積；VAT 一般 ≥100 cm² 注意、≥160 cm² 高風險（跨廠牌不可直比）。</li>
+          <li><strong>中心型指標：</strong>A/G 女 ≥1.0、男 &gt;1.0 為中心型堆積；VAT：GE Lunar (CoreScan) 常用 g／cm³、Hologic 常用面積 cm²（≥100 注意、≥160 高風險；跨廠牌不可直比）。</li>
         </ul>
       </div>
     </div>
@@ -2697,19 +2697,24 @@
     }
 
     function computeLumbarDiscrepancy(segs) {
-      const discrepancies = [];
+      const strictDiscrepancies = [];
+      const borderDiscrepancies = [];
       for (let i = 0; i < 3; i++) {
         if (segs[i].v !== null && segs[i + 1].v !== null) {
           const diff = Math.abs(segs[i].v - segs[i + 1].v);
-          if (diff >= 1.0 - 1e-6) {
-            discrepancies.push({
-              idx: i,
-              diff,
-              text: segs[i].n + " (" + segs[i].v.toFixed(1) + ") 與 " + segs[i + 1].n + " (" + segs[i + 1].v.toFixed(1) + ") 差 " + diff.toFixed(1) + " SD"
-            });
+          const item = {
+            idx: i,
+            diff,
+            text: segs[i].n + " (" + segs[i].v.toFixed(1) + ") 與 " + segs[i + 1].n + " (" + segs[i + 1].v.toFixed(1) + ") 差 " + diff.toFixed(1) + " SD"
+          };
+          if (diff > 1.0 + 1e-6) {
+            strictDiscrepancies.push(item);
+          } else if (Math.abs(diff - 1.0) <= 1e-6) {
+            borderDiscrepancies.push(item);
           }
         }
       }
+      const discrepancies = strictDiscrepancies.concat(borderDiscrepancies);
 
       const exclNotes = [];
       const fmtSegs = (arr) => {
@@ -2753,7 +2758,7 @@
         });
       }
 
-      return { discrepancies, exclNotes };
+      return { strictDiscrepancies, borderDiscrepancies, discrepancies, exclNotes };
     }
 
     function recalculate() {
@@ -2844,8 +2849,8 @@
         asmBmi: isOlder65 ? (sex === "M" ? 0.73 : 0.52) : (sex === "M" ? 0.80 : 0.55),
         grip: isOlder65 ? (sex === "M" ? 28 : 18) : (sex === "M" ? 34 : 20),
         gait: isOlder65 ? 1.0 : 1.2,
-        chair: 12.0,
-        sppb: 9,
+        chair: isOlder65 ? 12.0 : 10.0,
+        sppb: isOlder65 ? 9 : null,
         calf: sex === "M" ? 34 : 33
       } : null;
 
@@ -2854,7 +2859,7 @@
       const lowMass = (lowAsmi === true) || (lowAsmBmi === true);
       const hasMassData = asmi !== null || asmBmi !== null;
       const lowGrip = (cut && grip !== null) ? (grip < cut.grip) : null;
-      const lowPerf = cut ? ((gait !== null && gait < cut.gait) || (chair !== null && chair >= cut.chair) || (sppb !== null && sppb <= cut.sppb)) : false;
+      const lowPerf = cut ? ((gait !== null && gait < cut.gait) || (chair !== null && chair >= cut.chair) || (cut.sppb !== null && sppb !== null && sppb <= cut.sppb)) : false;
 
       let muscleStatus = { label: "待輸入數值", level: "slate", detail: "請先於 Step 1 選擇性別，並於本步驟輸入手臂與雙腿肌肉克數。", isSarco: false, isLowMass: false };
       if (!sex && (hasMassData || grip !== null)) {
@@ -2916,7 +2921,7 @@
       const lowestZ = zList.length ? zList.reduce((m, c) => (c.val < m.val ? c : m), zList[0]) : null;
 
       const segs = [{ n: "L1", v: l1T }, { n: "L2", v: l2T }, { n: "L3", v: l3T }, { n: "L4", v: l4T }];
-      const { discrepancies, exclNotes } = computeLumbarDiscrepancy(segs);
+      const { strictDiscrepancies, borderDiscrepancies, discrepancies, exclNotes } = computeLumbarDiscrepancy(segs);
 
       const t2dmAdjT = (rf.t2dm && lowestT !== null && useTScore) ? (lowestT.val - 0.5) : null;
 
@@ -2998,7 +3003,8 @@
       if (muscleStatus.isLowMass && (boneStatus.isOsteo || boneStatus.isLowBone)) phenotypes.push({ tag: "肌少骨質疏鬆傾向/症 (Osteosarcopenia)", level: "purple" });
       if (muscleStatus.isLowMass && (bmiCat.code === "over" || bmiCat.code === "obese" || (vatArea !== null && vatArea >= 100))) phenotypes.push({ tag: "肌少性肥胖 (Sarcopenic Obesity)", level: "purple" });
       if ((bmiCat.code === "under" || bmiCat.code === "normal") && muscleStatus.isLowMass && ((bodyFatPct !== null && sex && bodyFatPct >= (sex === "F" ? 32 : 22)) || agCat.isCentral)) phenotypes.push({ tag: "低體重高體脂／隱性肌少", level: "warn" });
-      if (discrepancies.length > 0) phenotypes.push({ tag: "腰椎節段異常落差警告 (ISCD ≥1.0 SD)", level: "warn" });
+      if (strictDiscrepancies.length > 0) phenotypes.push({ tag: "腰椎節段異常落差警告 (ISCD >1.0 SD)", level: "warn" });
+      else if (borderDiscrepancies.length > 0) phenotypes.push({ tag: "腰椎節段邊界落差提醒 (差 1.0 SD，建議核對影像)", level: "indigo" });
       if (rf.t2dm) phenotypes.push({ tag: "T2DM 骨鬆風險低估校正提示", level: "indigo" });
       if (phenotypes.length === 0) {
         phenotypes.push({ tag: (hasMassData || lowestT !== null || lowestZ !== null) ? "體組成與骨質相對均衡" : (hasAnyData ? "尚待補齊 DXA 核心數值" : "等待輸入個案資料與 DXA 數值"), level: (hasMassData || lowestT !== null || lowestZ !== null) ? "ok" : "slate" });
@@ -3015,7 +3021,7 @@
         sex, age, menopause, heightCm, weightKg, bmi, bmiCat, ostaiVal, ostaiLabel, rf, fraxMajor, fraxHip, tbs, tbsStatus,
         asmKg, asmi, asmBmi, symDiffPct, grip, gait, chair, sppb, calf, cut, isOlder65, isUnder50, muscleStatus, lowGrip, lowPerf, hasMassData,
         scoreMode, useTScore, segs, lumbarT, lumbarZ, fnLeftT, fnLeftZ, fnRightT, fnRightZ, thLeftT, thLeftZ, thRightT, thRightZ, radiusT,
-        lowestT, lowestZ, discrepancies, exclNotes, t2dmAdjT, isVeryHighRisk, veryHighReasons, needVFA, nhiNotes, boneStatus,
+        lowestT, lowestZ, strictDiscrepancies, borderDiscrepancies, discrepancies, exclNotes, t2dmAdjT, isVeryHighRisk, veryHighReasons, needVFA, nhiNotes, boneStatus,
         tissueFatPct, bodyFatPct, fatPercentile, fmi, agRatio, agCat, vatArea,
         phenotypes, selectedGoals, checklistDone, checklistTotal: checklistBoxes.length
       };
@@ -3050,10 +3056,17 @@
       }
 
       let alerts = "";
-      if (ev.discrepancies.length > 0) {
-        alerts += '<div class="callout-warn"><strong>⚠️ ISCD 腰椎節段落差警示：</strong>' +
-          ev.discrepancies.map((d) => d.text).join("；") +
+      if (ev.strictDiscrepancies.length > 0) {
+        alerts += '<div class="callout-warn"><strong>⚠️ ISCD 腰椎節段落差警示（&gt; 1.0 SD）：</strong>' +
+          ev.strictDiscrepancies.map((d) => d.text).join("；") +
           "。建議檢視原始影像排除退化／骨刺或壓迫性骨折（最少保留 2 節）。" +
+          (ev.borderDiscrepancies.length ? "（另 " + ev.borderDiscrepancies.map((d) => d.text).join("；") + " 達 = 1.0 SD 邊界。）" : "") +
+          (ev.exclNotes.length ? " " + ev.exclNotes.join("；") + "。" : "") +
+          "</div>";
+      } else if (ev.borderDiscrepancies.length > 0) {
+        alerts += '<div class="callout-info"><strong>ℹ️ ISCD 腰椎節段邊界落差提醒（= 1.0 SD）：</strong>' +
+          ev.borderDiscrepancies.map((d) => d.text).join("；") +
+          "。因報表 T-score 四捨五入至小數一位，實際差值可能略超過 1.0 SD，建議同步檢視原始影像排除異常節段（最少保留 2 節）。" +
           (ev.exclNotes.length ? " " + ev.exclNotes.join("；") + "。" : "") +
           "</div>";
       }
@@ -3096,7 +3109,10 @@
         ? '<div class="callout-warn" style="margin-top:8px;">註：小於 50 歲族群 AWGS 2025 尚未定義常規篩檢切點，此處僅以 50–64 歲標準作為參考。</div>'
         : "";
 
-      const perfLine = "<strong>體能結果指標（Outcome Measure，非診斷要件）：</strong>" +
+      const perfRef = ev.cut
+        ? ("（參考：步速 &lt;" + ev.cut.gait.toFixed(1) + " m/s、起坐 ≥" + ev.cut.chair.toFixed(0) + "s" + (ev.cut.sppb !== null ? "、SPPB ≤" + ev.cut.sppb : "") + "）")
+        : "";
+      const perfLine = "<strong>體能結果指標（Outcome Measure，非診斷要件）" + perfRef + "：</strong>" +
         "6m 步速 " + (ev.gait !== null ? ev.gait + " m/s" : "未測") +
         "｜5 次起坐 " + (ev.chair !== null ? ev.chair + " 秒" : "未測") +
         "｜SPPB " + (ev.sppb !== null ? ev.sppb + " 分" : "未測") +
@@ -3170,12 +3186,13 @@
       if (ev.rf.ckd) {
         nutritionIsCkd = true;
         if (ev.weightKg !== null) {
+          const base = Math.round(ev.weightKg * 0.8);
           const cap = Math.round(ev.weightKg * 1.3);
-          nutritionHeadline = "CKD 3–5 期（未透析）蛋白質安全上限：避免超過 1.3 g/kg/d（依體重 " + ev.weightKg + " kg 換算上限 ≤ " + cap + " g/天）";
+          nutritionHeadline = "CKD 3–5 期（未透析）蛋白質管理（KDIGO 2024）：一般基準目標 0.8 g/kg/d（約 " + base + " g/天），應嚴格避免高蛋白 > 1.3 g/kg/d（警戒上限 " + cap + " g/天）";
         } else {
-          nutritionHeadline = "CKD 3–5 期（未透析）蛋白質安全上限：避免超過 1.3 g/kg/d（請於 Step 1 輸入實測體重以換算每日上限克數）";
+          nutritionHeadline = "CKD 3–5 期（未透析）蛋白質管理（KDIGO 2024）：一般基準目標 0.8 g/kg/d，嚴格避免 > 1.3 g/kg/d（請於 Step 1 輸入實測體重以自動換算克數）";
         }
-        nutritionDetail = "請勿套用一般高蛋白增肌處方，務必由腎臟科醫師與營養師個別化平衡護腎與保肌需求。";
+        nutritionDetail = "合併高齡衰弱或肌少症時，可由腎臟科醫師與營養師個別化酌增以防蛋白質能量耗損（PEW），切勿直接套用一般高蛋白增肌處方或接近 1.3 g/kg/d 上限。";
       } else {
         const ruleStr = isUnder65 === null
           ? "未滿 65 歲搭重訓 ≥1.6 g/kg/d；≥65 歲 1.2–1.59 g/kg/d"
@@ -3345,8 +3362,11 @@
       document.getElementById("ps-phenotype-box").innerHTML =
         "<strong>跨系統整合表型結論：</strong>" + ev.phenotypes.map((p) => p.tag).join("　｜　");
 
+      const psLumbarTag = ev.strictDiscrepancies.length
+        ? ("；⚠ 腰椎落差 >1.0 SD：" + ev.strictDiscrepancies.map((d) => d.text).join("、"))
+        : (ev.borderDiscrepancies.length ? ("；ℹ 腰椎邊界落差 =1.0 SD：" + ev.borderDiscrepancies.map((d) => d.text).join("、")) : "");
       const psBoneNote = boneMetricText +
-        (ev.discrepancies.length ? "；⚠ 腰椎落差≥1.0 SD：" + ev.discrepancies.map((d) => d.text).join("、") : "") +
+        psLumbarTag +
         (ev.needVFA ? "；符 VFA 適應症" : "") +
         (ev.nhiNotes.length ? "；健保：" + ev.nhiNotes.join("、") : "");
 
@@ -3417,7 +3437,7 @@
         "1. 肌肉健康（AWGS 2025）：" + ev.muscleStatus.label,
         "   ASM " + (ev.asmKg !== null ? ev.asmKg.toFixed(2) : "--") + " kg｜ASMI " + (ev.asmi !== null ? ev.asmi.toFixed(2) : "--") + " kg/m²｜ASM/BMI " + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + "｜握力 " + (ev.grip !== null ? ev.grip.toFixed(1) + " kg" : "待補測"),
         "2. 骨骼密度（ISCD 2023 / 2025 台灣指引）：" + ev.boneStatus.label,
-        "   " + boneLine + (ev.discrepancies.length ? "｜⚠ 腰椎落差 ≥1.0 SD：" + ev.discrepancies.map((d) => d.text).join("；") + (ev.exclNotes.length ? "。" + ev.exclNotes.join("；").replace(/<[^>]+>/g, "") : "") : ""),
+        "   " + boneLine + (ev.strictDiscrepancies.length ? "｜⚠ 腰椎落差 >1.0 SD：" + ev.strictDiscrepancies.map((d) => d.text).join("；") + (ev.exclNotes.length ? "。" + ev.exclNotes.join("；").replace(/<[^>]+>/g, "") : "") : (ev.borderDiscrepancies.length ? "｜ℹ 腰椎邊界落差 =1.0 SD（建議檢視影像）：" + ev.borderDiscrepancies.map((d) => d.text).join("；") + (ev.exclNotes.length ? "。" + ev.exclNotes.join("；").replace(/<[^>]+>/g, "") : "") : "")),
         "3. 脂肪與代謝：組織 %脂肪 " + (ev.tissueFatPct ?? "--") + "%｜全身 %脂肪 " + (ev.bodyFatPct ?? "--") + "%｜FMI " + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + " kg/m²｜A/G " + (ev.agRatio !== null ? ev.agRatio.toFixed(2) : "--") + "（" + ev.agCat.label + "）｜VAT " + (ev.vatArea ?? "未測"),
         "",
         "【四階段個人化臨床建議】",
@@ -3436,16 +3456,19 @@
       if (!lastEval) return;
       const ev = lastEval;
       const protSummary = ev.rf.ckd
-        ? ("CKD 3-5 protein caution (<1.3 g/kg/d" + (ev.weightKg !== null ? ", <=" + Math.round(ev.weightKg * 1.3) + " g/d" : "") + ", consult dietitian)")
+        ? ("CKD 3-5 protein (KDIGO 2024): target ~0.8 g/kg/d" + (ev.weightKg !== null ? (" (~" + Math.round(ev.weightKg * 0.8) + " g/d), avoid >1.3 g/kg/d (cap " + Math.round(ev.weightKg * 1.3) + " g/d)") : ", avoid >1.3 g/kg/d") + "; individualize if frail/sarcopenic with renal dietitian")
         : (ev.age === null
           ? "Protein >=1.6 g/kg/d (<65y) or 1.2-1.59 g/kg/d (>=65y)"
           : ("Protein " + (ev.age >= 65 ? "1.2-1.59" : ">=1.6") + " g/kg/d" + (ev.weightKg !== null ? (" (~" + Math.round(ev.weightKg * (ev.age >= 65 ? 1.2 : 1.6)) + " g/d+)") : "")));
+      const soapLumbarTag = ev.strictDiscrepancies.length
+        ? " [ISCD Alert: Lumbar adjacent diff >1.0 SD]"
+        : (ev.borderDiscrepancies.length ? " [ISCD Borderline: Lumbar adjacent diff =1.0 SD, review scan]" : "");
 
       const soap = [
         "[DXA Body Composition & BMD Clinical Pathway Summary (SOAP)]",
         "S/O: " + (ev.age ?? "--") + "y " + (ev.sex || "?") + ", Ht " + (ev.heightCm ?? "--") + " cm, Wt " + (ev.weightKg ?? "--") + " kg, BMI " + (ev.bmi !== null ? ev.bmi.toFixed(1) : "--") + " (" + ev.bmiCat.label + ")" + (ev.ostaiVal !== null ? (", " + (ev.sex === "F" ? "OSTAi " : "MOSTAi ") + ev.ostaiVal.toFixed(1)) : "") + ".",
         "  - Muscle (AWGS 2025): ASMI " + (ev.asmi !== null ? ev.asmi.toFixed(2) : "--") + " kg/m2, ASM/BMI " + (ev.asmBmi !== null ? ev.asmBmi.toFixed(3) : "--") + ", Grip " + (ev.grip ?? "N/A") + " kg => " + ev.muscleStatus.label + ".",
-        "  - Bone (ISCD/TW2025): " + (ev.useTScore && ev.lowestT !== null ? ("Lowest T-score " + ev.lowestT.val.toFixed(1) + " (" + ev.lowestT.name + ")") : (ev.scoreMode === "Z" && ev.lowestZ !== null ? ("Lowest Z-score " + ev.lowestZ.val.toFixed(1) + " (" + ev.lowestZ.name + ")") : "N/A")) + " => " + ev.boneStatus.label + (ev.discrepancies.length ? " [ISCD Alert: Lumbar adjacent diff >=1.0 SD]" : "") + (ev.t2dmAdjT !== null ? (" [T2DM adj T: " + ev.t2dmAdjT.toFixed(1) + "]") : ""),
+        "  - Bone (ISCD/TW2025): " + (ev.useTScore && ev.lowestT !== null ? ("Lowest T-score " + ev.lowestT.val.toFixed(1) + " (" + ev.lowestT.name + ")") : (ev.scoreMode === "Z" && ev.lowestZ !== null ? ("Lowest Z-score " + ev.lowestZ.val.toFixed(1) + " (" + ev.lowestZ.name + ")") : "N/A")) + " => " + ev.boneStatus.label + soapLumbarTag + (ev.t2dmAdjT !== null ? (" [T2DM adj T: " + ev.t2dmAdjT.toFixed(1) + "]") : ""),
         "  - Fat/Metabolic: Tissue %Fat " + (ev.tissueFatPct ?? "--") + "%, Total %Fat " + (ev.bodyFatPct ?? "--") + "%, FMI " + (ev.fmi !== null ? ev.fmi.toFixed(2) : "--") + ", A/G " + (ev.agRatio ?? "--") + " (" + ev.agCat.label + "), VAT " + (ev.vatArea ?? "N/A") + ".",
         "A: " + ev.phenotypes.map((p) => p.tag).join("; ") + ".",
         "P: 1) Workup: " + (ev.muscleStatus.isLowMass && ev.lowGrip === null ? "Check handgrip strength; " : "") + (ev.needVFA ? "Consider VFA; " : "") + (ev.discrepancies.length ? "Review L1-L4 image; " : "") + "Check Ca/P/25(OH)D/PTH/TSH/eGFR/HbA1c/Lipids.",

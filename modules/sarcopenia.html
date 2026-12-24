@@ -1098,8 +1098,9 @@
               </tr>
               <tr>
                 <td><strong>4. 體能與預後評估</strong></td>
-                <td colspan="2"><strong>5 次起立坐下 ≥ 12 秒</strong> 或 <strong>6 公尺步速 &lt; 1.0 m/s</strong></td>
-                <td>評估下肢功能、預後風險與運動進步幅度。</td>
+                <td><strong>5 次起立坐下 ≥ 10 秒</strong><br />或 <strong>6 公尺步速 &lt; 1.2 m/s</strong><br /><span style="font-size:0.8em;color:var(--muted);">（SPPB 無中年切點）</span></td>
+                <td><strong>5 次起立坐下 ≥ 12 秒</strong><br />或 <strong>6 公尺步速 &lt; 1.0 m/s</strong><br /><span style="font-size:0.8em;color:var(--muted);">（或 SPPB ≤ 9 分）</span></td>
+                <td>評估下肢功能、預後風險與運動進步幅度（結果指標，非診斷要件）。</td>
               </tr>
             </tbody>
           </table>
@@ -1326,7 +1327,7 @@
           <span class="ps-block-sub">確診＝低握力＋低肌肉量；起坐/步速評估功能預後</span>
         </div>
         <ul class="ps-list">
-          <li><strong>初篩警訊：</strong>小腿圍 <strong>男 &lt; 34 cm／女 &lt; 33 cm</strong>（指環有空隙），或 <strong>SARC-F ≥ 4 分</strong>；體能預後指標為 <strong>5 次起坐 ≥ 12 秒</strong>或步速 &lt; 1.0 m/s。</li>
+          <li><strong>初篩警訊：</strong>小腿圍 <strong>男 &lt; 34 cm／女 &lt; 33 cm</strong>（指環有空隙），或 <strong>SARC-F ≥ 4 分</strong>；體能預後指標：<strong>50–64 歲起坐 ≥ 10 秒／步速 &lt; 1.2 m/s</strong>；<strong>≥ 65 歲起坐 ≥ 12 秒／步速 &lt; 1.0 m/s</strong>。</li>
           <li><strong>50–64 歲標準：</strong>握力 <strong>男 &lt; 34 kg／女 &lt; 20 kg</strong>；DXA ASMI 男 &lt; 7.2／女 &lt; 5.5（BIA 男 &lt; 7.6／女 &lt; 5.7 kg/m²）；ASM/BMI 男 &lt; 0.80(DXA)/0.90(BIA)、女 &lt; 0.55(DXA)/0.63(BIA)。</li>
           <li><strong>≥ 65 歲標準：</strong>握力 <strong>男 &lt; 28 kg／女 &lt; 18 kg</strong>；DXA ASMI 男 &lt; 7.0／女 &lt; 5.4（BIA 男 &lt; 7.0／女 &lt; 5.7 kg/m²）；ASM/BMI 男 &lt; 0.73(DXA)/0.83(BIA)、女 &lt; 0.52(DXA)/0.57(BIA)。</li>
         </ul>
@@ -1489,6 +1490,7 @@
       const gripCut = ageGroup === "50"
         ? (gender === "M" ? 34 : 20)
         : (gender === "M" ? 28 : 18);
+      const chairCut = ageGroup === "50" ? 10 : 12;
       const issues = [];
       let hasAnyMetric = false;
 
@@ -1502,12 +1504,12 @@
       }
       if (chair) {
         hasAnyMetric = true;
-        if (chair >= 12) issues.push("5 次起立坐下偏慢（≥ 12 秒）");
+        if (chair >= chairCut) issues.push("5 次起立坐下偏慢（≥ " + chairCut + " 秒）");
       }
 
       const genderLabel = gender === "M" ? "男性" : "女性";
       if (!hasAnyMetric) {
-        headline.textContent = "已選「" + ageLabel + " " + genderLabel + "」AWGS 2025 標準（小腿圍 ≥ " + calfCut + " cm｜握力 ≥ " + gripCut + " kg｜起坐 < 12 秒）";
+        headline.textContent = "已選「" + ageLabel + " " + genderLabel + "」AWGS 2025 標準（小腿圍 ≥ " + calfCut + " cm｜握力 ≥ " + gripCut + " kg｜起坐 < " + chairCut + " 秒）";
         headline.style.color = "var(--primary-dark)";
         psStatus.textContent = ageLabel + " " + genderLabel + "｜待輸入實測值";
         return;
