@@ -665,7 +665,7 @@
         <h1>家醫科病患衛教中心</h1>
         <p>依門診常見情境快速選單｜實證衛教 × 營養建議 × 醫病共享決策 SDM × 標準／長者大字版 A4 雙面列印</p>
       </div>
-      <a class="btn-print-hub" href="print-hub.html" onclick="saveHomeState(event, '')">🖨️ 批次複選列印中心</a>
+      <a id="headerPrintHubBtn" class="btn-print-hub" href="print-hub.html" onclick="saveHomeState(event, '')">🖨️ 批次複選列印中心</a>
     </header>
 
     <section id="quickBar" class="quick-bar" aria-label="診間快速搜尋與篩選">
@@ -1604,6 +1604,32 @@
       host.innerHTML = html;
     }
 
+    const SHARED_QUEUE_KEY = "fmEduPrintQueue";
+    const HUB_SYNC_FLAG = "fmEduPrintQueueUpdatedByHub";
+
+    function persistQueueToShared() {
+      try {
+        sessionStorage.setItem(SHARED_QUEUE_KEY, JSON.stringify(printQueue));
+        sessionStorage.removeItem(HUB_SYNC_FLAG);
+      } catch (e) {}
+    }
+
+    function syncQueueFromHubIfUpdated() {
+      try {
+        if (sessionStorage.getItem(HUB_SYNC_FLAG) !== "1") return false;
+        sessionStorage.removeItem(HUB_SYNC_FLAG);
+        const raw = sessionStorage.getItem(SHARED_QUEUE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return false;
+        const validIds = new Set(TOPICS.map((t) => t.id));
+        printQueue = Array.from(new Set(parsed.filter((id) => validIds.has(id))));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function toggleQueue(id) {
       const idx = printQueue.indexOf(id);
       if (idx === -1) {
@@ -1611,12 +1637,14 @@
       } else {
         printQueue.splice(idx, 1);
       }
+      persistQueueToShared();
       applyFilters();
       renderTray();
     }
 
     function clearQueue() {
       printQueue = [];
+      persistQueueToShared();
       applyFilters();
       renderTray();
     }
@@ -1626,9 +1654,14 @@
       const text = document.getElementById("trayText");
       const goBtn = document.getElementById("trayGoBtn");
       const goSeniorBtn = document.getElementById("trayGoSeniorBtn");
+      const headerBtn = document.getElementById("headerPrintHubBtn");
       const n = printQueue.length;
       if (n === 0) {
         tray.classList.remove("visible");
+        if (headerBtn) {
+          headerBtn.href = "print-hub.html";
+          headerBtn.textContent = "🖨️ 批次複選列印中心";
+        }
         return;
       }
       tray.classList.add("visible");
@@ -1642,6 +1675,10 @@
       goBtn.href = "print-hub.html?select=" + encoded;
       if (goSeniorBtn) {
         goSeniorBtn.href = "print-hub.html?select=" + encoded + "&mode=senior";
+      }
+      if (headerBtn) {
+        headerBtn.href = "print-hub.html?select=" + encoded;
+        headerBtn.textContent = "🖨️ 批次複選列印中心 (" + n + ")";
       }
     }
 
@@ -1732,6 +1769,10 @@
         try {
           sessionStorage.removeItem(HOME_STATE_KEY);
         } catch (err) {}
+        if (syncQueueFromHubIfUpdated()) {
+          applyFilters();
+          renderTray();
+        }
       }
     });
 
@@ -1743,6 +1784,7 @@
       document.getElementById("searchInput").value = returnState.query;
       printQueue = returnState.queue;
     }
+    syncQueueFromHubIfUpdated();
     renderGroupPills();
     renderTypePills();
     applyFilters();

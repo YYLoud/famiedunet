@@ -46,36 +46,37 @@
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 18px 16px 48px;
+      padding: 12px 16px 40px;
     }
 
     /* 頂部標題與返回按鈕 */
     .hub-header {
       background: linear-gradient(135deg, var(--primary) 0%, #236186 68%, var(--lifestyle) 100%);
       color: #FFFFFF;
-      border-radius: 14px;
-      padding: 18px 22px;
-      margin-bottom: 16px;
+      border-radius: 13px;
+      padding: 11px 18px;
+      margin-bottom: 10px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .hub-header h1 {
-      margin: 0 0 4px;
-      font-size: 1.45rem;
-      line-height: 1.25;
+      margin: 0 0 2px;
+      font-size: 1.28rem;
+      line-height: 1.22;
     }
 
     .hub-header p {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       opacity: 0.94;
+      line-height: 1.38;
     }
 
     .btn-back-home {
@@ -83,12 +84,12 @@
       align-items: center;
       justify-content: center;
       min-height: 44px;
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 9px;
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
       background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
@@ -99,41 +100,118 @@
       background: rgba(255, 255, 255, 0.26);
     }
 
-    /* 常用診間組合包 + 搜尋欄 */
+    /* 搜尋篩選列 + 常用診間組合包 */
     .toolbar-panel {
       background: #FFFFFF;
       border: 1px solid #E5E7EB;
       border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 16px;
+      padding: 9px 13px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
+    }
+
+    .search-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      min-width: 180px;
+      min-height: 44px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .search-input:focus,
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(27, 73, 101, 0.14);
+    }
+
+    .filter-select {
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #F3F4F6;
+      border-color: var(--primary);
+    }
+
+    .btn-outline.accent {
+      border-color: var(--lifestyle);
+      color: var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .btn-outline.accent:hover:not(:disabled) {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .btn-outline[hidden] {
+      display: none !important;
     }
 
     .preset-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
     }
 
     .preset-label {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--primary);
+      white-space: nowrap;
     }
 
     .btn-preset {
       min-height: 44px;
-      padding: 6px 13px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1.5px solid #B6D0E2;
       background: var(--primary-soft);
       color: var(--primary-dark);
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
 
@@ -143,52 +221,22 @@
       border-color: var(--primary);
     }
 
-    .search-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+    .btn-preset.active {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
     }
 
-    .search-input {
-      flex: 1;
-      min-width: 240px;
-      min-height: 44px;
-      padding: 8px 12px;
-      border-radius: 9px;
-      border: 1.5px solid var(--border);
-      font-size: 0.92rem;
-      font-family: inherit;
-      color: var(--text);
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .btn-outline {
-      min-height: 44px;
-      padding: 7px 14px;
-      border-radius: 9px;
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .btn-outline:hover {
-      background: #F3F4F6;
+    .btn-preset.active:hover {
+      background: #176158;
+      border-color: #176158;
     }
 
     /* 雙欄主區：左側主題複選 + 右側待印順序佇列 */
     .hub-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
-      gap: 18px;
+      grid-template-columns: minmax(0, 1.58fr) minmax(320px, 1fr);
+      gap: 16px;
       align-items: start;
     }
 
@@ -196,41 +244,78 @@
       background: #FFFFFF;
       border: 1px solid #E5E7EB;
       border-radius: var(--radius);
-      padding: 15px 16px;
-      margin-bottom: 14px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
 
     .group-title {
-      margin: 0 0 10px;
-      padding-bottom: 7px;
+      margin: 0 0 9px;
+      padding-bottom: 6px;
       border-bottom: 2px solid var(--primary-soft);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--primary);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
+    .group-title-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .btn-group-toggle {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid #B6D0E2;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-group-toggle:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .btn-group-toggle.all-selected {
+      border-color: var(--lifestyle);
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+    }
+
     .check-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
+      gap: 8px;
     }
 
     .topic-check-item {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      min-height: 54px;
-      padding: 10px 11px;
+      align-items: stretch;
       border-radius: 10px;
       border: 1.5px solid #CBD5E1;
       border-left: 5px solid var(--item-color, var(--primary));
       background: #FFFFFF;
-      cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
+      overflow: hidden;
     }
 
     .topic-check-item:hover {
@@ -242,86 +327,212 @@
       border-color: var(--lifestyle);
     }
 
-    .topic-check-item input[type="checkbox"] {
-      width: 24px;
-      height: 24px;
-      min-width: 24px;
+    .topic-check-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-height: 54px;
+      padding: 9px 6px 9px 10px;
+      cursor: pointer;
+    }
+
+    .topic-check-main input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
       margin-top: 2px;
       accent-color: var(--lifestyle);
       cursor: pointer;
     }
 
+    .item-body {
+      min-width: 0;
+      flex: 1;
+    }
+
     .item-title {
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.89rem;
       color: var(--text);
-      line-height: 1.35;
+      line-height: 1.34;
     }
 
     .item-meta {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.35;
     }
 
-    /* 右側固定待印面板 */
+    .item-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .item-badge.warn {
+      background: var(--warn-soft);
+      color: #92400E;
+      border: 1px solid #F59E0B;
+    }
+
+    .item-badge.info {
+      background: #E0F2FE;
+      color: #075985;
+      border: 1px solid #38BDF8;
+    }
+
+    .btn-open-topic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      min-width: 40px;
+      min-height: 44px;
+      border-left: 1px solid #E2E8F0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 800;
+      background: transparent;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-open-topic:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* 右側固定待印面板（桌機限制於視窗高度內，確保列印按鈕永遠可見） */
     .queue-panel {
       background: #FFFFFF;
       border: 2px solid var(--primary);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 12px 14px;
       box-shadow: var(--shadow);
       position: sticky;
-      top: 16px;
+      top: 12px;
+      max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
     .queue-header {
+      flex-shrink: 0;
       border-bottom: 1px solid #E5E7EB;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+    }
+
+    .queue-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .queue-header h2 {
-      margin: 0 0 4px;
-      font-size: 1.1rem;
+      margin: 0;
+      font-size: 1.02rem;
       color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .btn-queue-clear {
+      min-height: 36px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-queue-clear:hover:not(:disabled) {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .btn-queue-clear:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     .queue-stats {
-      font-size: 0.85rem;
+      margin-top: 2px;
+      font-size: 0.79rem;
       font-weight: 700;
       color: var(--lifestyle);
+      line-height: 1.35;
     }
 
     .queue-list {
+      flex: 1 1 auto;
+      min-height: 92px;
+      max-height: clamp(110px, calc(100dvh - 600px), 360px);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 400px;
+      gap: 6px;
       overflow-y: auto;
-      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 9px;
+      padding-right: 2px;
     }
 
     .queue-empty {
       background: #F8FAFC;
       border: 1.5px dashed #CBD5E1;
-      border-radius: 10px;
-      padding: 20px 12px;
+      border-radius: 9px;
+      padding: 16px 12px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
     }
 
     .queue-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 9px;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 8px;
       border: 1px solid #CBD5E1;
       border-left: 4px solid var(--item-color, var(--primary));
       background: #F8FAFC;
+      cursor: grab;
+      transition: background 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+    }
+
+    .queue-item:active {
+      cursor: grabbing;
+    }
+
+    .queue-item.dragging {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+
+    .queue-item.drag-over {
+      border-color: var(--primary);
+      border-top: 3px solid var(--primary);
+      background: var(--primary-soft);
     }
 
     .queue-item-info {
@@ -330,38 +541,52 @@
     }
 
     .queue-item-title {
-      font-size: 0.86rem;
+      font-size: 0.81rem;
       font-weight: 700;
       color: var(--text);
+      line-height: 1.3;
     }
 
     .queue-item-sub {
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       color: var(--muted);
+      line-height: 1.3;
+      margin-top: 1px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
     }
 
     .queue-btns {
       display: flex;
-      gap: 4px;
+      gap: 3px;
       flex-shrink: 0;
+      align-items: center;
     }
 
     .btn-mini {
-      min-width: 36px;
-      min-height: 36px;
-      padding: 2px 7px;
-      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      min-height: 32px;
+      padding: 1px 5px;
+      border-radius: 6px;
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
       color: var(--text);
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      text-decoration: none;
     }
 
     .btn-mini:hover:not(:disabled) {
       background: var(--primary-soft);
       border-color: var(--primary);
+      color: var(--primary);
     }
 
     .btn-mini:disabled {
@@ -369,23 +594,125 @@
       cursor: not-allowed;
     }
 
+    .queue-footer {
+      flex-shrink: 0;
+      border-top: 1px solid #E5E7EB;
+      padding-top: 8px;
+    }
+
+    /* 2 版本分段切換 + 雙面防混頁獨立開關 */
+    .mode-segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+
+    .mode-seg-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      min-height: 54px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.79rem;
+      line-height: 1.3;
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-seg-opt input[type="radio"] {
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
+      margin: 2px 0 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .mode-seg-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .mode-seg-opt.mode-senior-opt input[type="radio"] {
+      accent-color: var(--lifestyle);
+    }
+
+    .mode-seg-opt.mode-senior-opt.selected {
+      border-color: var(--lifestyle);
+      background: var(--lifestyle-soft);
+      color: #134E4A;
+    }
+
+    .mode-seg-sub {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .duplex-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 5px 10px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      cursor: pointer;
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+
+    .duplex-toggle input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .duplex-toggle-sub {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
     .btn-batch-print {
       width: 100%;
-      min-height: 50px;
-      padding: 11px 16px;
+      min-height: 48px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: none;
       background: var(--primary);
       color: #FFFFFF;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(27, 73, 101, 0.25);
+      transition: background 0.15s ease;
+    }
+
+    .btn-batch-print.is-senior {
+      background: var(--lifestyle);
+      box-shadow: 0 3px 10px rgba(31, 122, 110, 0.25);
     }
 
     .btn-batch-print:hover:not(:disabled) {
       background: var(--primary-dark);
+    }
+
+    .btn-batch-print.is-senior:hover:not(:disabled) {
+      background: #176158;
     }
 
     .btn-batch-print:disabled {
@@ -394,70 +721,13 @@
       cursor: not-allowed;
     }
 
-    .duplex-mode-box {
-      margin-bottom: 10px;
-      padding: 10px 11px;
-      border-radius: 9px;
-      border: 1.5px solid #CBD5E1;
-      background: #F8FAFC;
-    }
-
-    .duplex-mode-title {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 7px;
-    }
-
-    .mode-option {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 7px 9px;
-      border-radius: 8px;
-      border: 1.5px solid #CBD5E1;
-      background: #FFFFFF;
-      cursor: pointer;
-      font-size: 0.8rem;
-      line-height: 1.4;
-      margin-bottom: 6px;
-    }
-
-    .mode-option:last-child {
-      margin-bottom: 0;
-    }
-
-    .mode-option.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .mode-option input[type="radio"] {
-      width: 20px;
-      height: 20px;
-      min-width: 20px;
-      margin-top: 2px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .duplex-note {
-      margin-top: 10px;
-      background: var(--lifestyle-soft);
-      border: 1px solid #99F6E4;
-      border-left: 4px solid var(--lifestyle);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 0.8rem;
-      color: var(--text);
-    }
-
     .status-banner {
       display: none;
-      margin-top: 10px;
-      padding: 9px 11px;
+      margin-top: 7px;
+      padding: 7px 10px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
+      line-height: 1.42;
     }
 
     .status-banner.error {
@@ -467,6 +737,13 @@
       color: var(--danger);
     }
 
+    .status-banner.warn {
+      display: block;
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      color: #92400E;
+    }
+
     .status-banner.info {
       display: block;
       background: var(--primary-soft);
@@ -474,9 +751,56 @@
       color: var(--primary-dark);
     }
 
+    .print-tips-details {
+      margin-top: 7px;
+      border: 1px solid #99F6E4;
+      border-left: 4px solid var(--lifestyle);
+      border-radius: 8px;
+      background: var(--lifestyle-soft);
+      font-size: 0.76rem;
+      color: var(--text);
+    }
+
+    .print-tips-details summary {
+      min-height: 44px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: #134E4A;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .print-tips-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .print-tips-details summary::after {
+      content: "▾";
+      font-size: 0.85rem;
+      color: var(--lifestyle);
+    }
+
+    .print-tips-details[open] summary::after {
+      content: "▴";
+    }
+
+    .print-tips-body {
+      padding: 0 10px 8px;
+      line-height: 1.48;
+      border-top: 1px solid #CCFBF1;
+      padding-top: 6px;
+    }
+
     /* =========================================================
        批次列印容器與雙面分紙規則 (@media print)
        ========================================================= */
+    .empty-print-notice {
+      display: none;
+    }
+
     .batch-print-host {
       display: none;
       background: #FFFFFF;
@@ -531,7 +855,25 @@
         display: none !important;
       }
 
-      .batch-print-host {
+      body:not(.print-hub-ready) .empty-print-notice {
+        display: block !important;
+        padding: 24pt;
+        border: 2pt solid #1B4965;
+        border-radius: 8pt;
+        font-size: 14pt;
+        line-height: 1.7;
+        color: #111827;
+      }
+
+      body:not(.print-hub-ready) .batch-print-host {
+        display: none !important;
+      }
+
+      body.print-hub-ready .empty-print-notice {
+        display: none !important;
+      }
+
+      body.print-hub-ready .batch-print-host {
         display: block !important;
         width: 100% !important;
         margin: 0 !important;
@@ -573,7 +915,7 @@
     }
 
     /* iPad 與手機觸控與響應式強化 */
-    button, a, label, input {
+    button, a, label, input, select, summary {
       touch-action: manipulation;
     }
 
@@ -590,11 +932,19 @@
       }
       .queue-panel {
         position: static;
+        max-height: none;
+        overflow: visible;
+      }
+      .queue-list {
+        max-height: 320px;
       }
       .check-grid {
         grid-template-columns: 1fr;
       }
-      .btn-mini {
+      .btn-group-toggle,
+      .btn-queue-clear,
+      .btn-mini,
+      .btn-open-topic {
         min-width: 44px;
         min-height: 44px;
       }
@@ -615,7 +965,7 @@
         gap: 8px;
       }
       .mobile-queue-text {
-        font-size: 0.88rem;
+        font-size: 0.85rem;
         font-weight: 700;
         white-space: nowrap;
       }
@@ -650,6 +1000,10 @@
         cursor: pointer;
         white-space: nowrap;
       }
+      .btn-mq-print:disabled {
+        background: #64748B;
+        cursor: not-allowed;
+      }
     }
 
     @media screen and (max-width: 600px) {
@@ -657,15 +1011,19 @@
         font-size: 16px;
       }
       .hub-header {
-        padding: 15px 16px;
+        padding: 13px 15px;
       }
       .btn-back-home {
         width: 100%;
       }
-      .search-input {
+      .search-input,
+      .filter-select {
         min-width: 0;
         width: 100%;
         font-size: 16px;
+      }
+      .search-actions-row .btn-outline {
+        flex: 1;
       }
       .preset-row {
         flex-wrap: nowrap;
@@ -677,79 +1035,13 @@
         display: none;
       }
       .btn-preset {
-        white-space: nowrap;
         flex-shrink: 0;
+      }
+      .mode-segmented {
+        grid-template-columns: 1fr;
       }
     }
     /* === SENIOR-FRIENDLY LARGE PRINT START === */
-    .btn-print-senior {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1.5px solid var(--lifestyle, #1F7A6E);
-      background: #FFFFFF;
-      color: var(--lifestyle, #1F7A6E);
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
-      line-height: 1.25;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-print-senior:hover {
-      background: var(--lifestyle, #1F7A6E);
-      color: #FFFFFF;
-    }
-
-    .btn-print-senior-inline {
-      width: auto;
-      padding: 10px 18px;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-
-    @media screen and (max-width: 860px) {
-      .sidebar-actions .btn-print-senior {
-        width: auto;
-        white-space: nowrap;
-        flex-shrink: 0;
-        padding: 6px 11px;
-        font-size: 0.82rem;
-      }
-    }
-
-    @media screen and (max-width: 600px) {
-      .btn-print-senior-inline {
-        width: 100%;
-        margin-left: 0;
-        margin-top: 8px;
-      }
-    }
-
-    /* 離屏量測與列印共用（必須放在頂層 CSS，確保螢幕量測與 @media print 幾何完全一致） */
-    .senior-print-host {
-      display: none;
-      background: #FFFFFF;
-      color: #000000;
-      text-align: left;
-    }
-
-    .senior-print-host.measuring {
-      display: block !important;
-      position: fixed !important;
-      left: -99999px !important;
-      top: 0 !important;
-      width: 180mm !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-      z-index: -1 !important;
-    }
 
     .senior-print-sheet {
       font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, sans-serif !important;
@@ -1384,11 +1676,6 @@
       width: 100% !important;
     }
 
-    .mode-option.mode-senior-opt.selected {
-      border-color: #1F7A6E;
-      background: #E9F7F4;
-    }
-
     @media print {
       body.print-hub-senior-mode {
         font-size: 16pt !important;
@@ -1420,39 +1707,27 @@
     <header class="hub-header">
       <div>
         <h1>🖨️ 衛教單批次複選列印中心</h1>
-        <p>可自由複選多份衛教單與決策輔助單一次串聯列印；不同主題於雙面列印時自動從新的一張紙起印，發給病患不混頁。</p>
+        <p>自由複選多份衛教單一次串聯列印｜支援標準精簡版與長者大字版，雙面列印自動防混頁。</p>
       </div>
       <a class="btn-back-home" href="index.html">← 返回衛教首頁</a>
     </header>
 
-    <section class="toolbar-panel" aria-label="診間常用組合與搜尋">
-      <div class="preset-row">
-        <span class="preset-label">診間常用組合：</span>
-        <button type="button" class="btn-preset" onclick="applyPreset(['hypertension','diabetes','dyslipidemia'])">🩺 三高整合包</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['diabetes','diabetes-nutrition','diabetes-exercise','diabetes-selfcare'])">🩸 糖尿病共照衛教包</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['diabetes','diabetes-insulin-sickday','diabetes-cgm'])">💉 胰島素＋控糖監測包</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['diabetes','ckd','ckd-nutrition'])">🫘 糖腎共照包</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['ckd','ckd-nutrition','ckd-meds-sdm'])">💊 護腎進階包</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['flu-vaccine-sdm','zoster-vaccine'])">💉 長者疫苗包</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['osteoporosis','sarcopenia'])">🦴 骨質缺乏護骨＋肌少包</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['osteoporosis-sdm','sarcopenia'])">🦴 骨鬆用藥 SDM＋肌少包</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['sarcopenia','senior-exercise-trainee'])">🏋️ 高齡肌少與防跌運動組</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['osteoporosis-sdm','flu-vaccine-sdm','zoster-vaccine'])">🛡️ 骨鬆＋疫苗包</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['obesity-lifestyle','obesity-sdm','glp1-guide'])">⚖️ 體重管理整合包</button>
-        <button type="button" class="btn-preset" onclick="applyPreset(['metabolic-syndrome','metabolic-syndrome-diet','metabolic-syndrome-exercise'])">🔥 代謝症候群整合包</button>
-      </div>
-
+    <section class="toolbar-panel" aria-label="搜尋篩選與診間常用組合">
       <div class="search-actions-row">
         <input
           id="hubSearchInput"
           class="search-input"
           type="search"
-          placeholder="快速過濾主題或關鍵字（例如：腎臟、營養、SDM、流感、皮蛇）"
-          oninput="renderGroups()"
+          placeholder="搜尋主題、藥名或關鍵字（按 / 聚焦，Esc 清除）"
+          oninput="onFilterChange()"
         />
-        <button type="button" class="btn-outline" onclick="selectAllVisible()">全選目前顯示</button>
+        <select id="hubGroupFilter" class="filter-select" aria-label="依臨床群組篩選" onchange="onFilterChange()"></select>
+        <select id="hubTypeFilter" class="filter-select" aria-label="依頁面類型篩選" onchange="onFilterChange()"></select>
+        <button id="selectFilteredBtn" type="button" class="btn-outline accent" onclick="selectAllFiltered()" hidden>全選篩選結果</button>
         <button type="button" class="btn-outline" onclick="clearSelection()">全部清除</button>
       </div>
+
+      <div id="presetRow" class="preset-row" aria-label="診間常用組合（可累加或點擊取消）"></div>
     </section>
 
     <div class="hub-layout">
@@ -1460,37 +1735,55 @@
 
       <aside id="queuePanel" class="queue-panel" aria-label="已選列印佇列">
         <div class="queue-header">
-          <h2>待列印衛教單順序</h2>
+          <div class="queue-header-row">
+            <h2>待列印衛教單順序</h2>
+            <button id="queueClearBtn" type="button" class="btn-queue-clear" onclick="clearSelection()" disabled>清空</button>
+          </div>
           <div class="queue-stats" id="queueStats">尚未選擇主題（0 份）</div>
         </div>
 
         <div class="queue-list" id="queueList"></div>
-        <div class="duplex-mode-box" aria-label="雙面列印分紙模式">
-          <div class="duplex-mode-title">列印版本與雙面防混頁模式</div>
-          <label class="mode-option" for="modeFit2">
-            <input id="modeFit2" name="duplexMode" type="radio" value="fit2" onchange="updateModeCards(); renderQueue();" />
-            <span><strong>標準精簡版（省紙推薦）</strong><br />自動微調高度使各份維持原定偶數頁（如 2 頁或 4 頁），不浪費空白頁</span>
-          </label>
-          <label class="mode-option mode-senior-opt" for="modeSenior">
-            <input id="modeSenior" name="duplexMode" type="radio" value="senior" onchange="updateModeCards(); renderQueue();" />
-            <span><strong>👓 長者友善大字版（高齡推薦）</strong><br />16pt 大字、單欄不複雜排版、寬表格轉卡片；不受 2 頁限制，<strong>每份自動補齊偶數頁</strong>，合併列印絕不混頁</span>
-          </label>
-          <label class="mode-option" for="modeBlank">
-            <input id="modeBlank" name="duplexMode" type="radio" value="blank" onchange="updateModeCards(); renderQueue();" />
-            <span><strong>標準原字級＋單數頁自動補空白背面</strong><br />維持標準版字級不縮放；實測單數頁時自動插入空白背面分紙</span>
-          </label>
-        </div>
 
-        <button id="batchPrintBtn" class="btn-batch-print" type="button" onclick="printSelectedHandouts()" disabled>
-          🖨️ 串聯列印已選衛教單
-        </button>
+        <div class="queue-footer">
+          <div class="mode-segmented" role="radiogroup" aria-label="列印版本選擇">
+            <label class="mode-seg-opt" for="modeFit2">
+              <input id="modeFit2" name="duplexMode" type="radio" value="fit2" onchange="onPrintOptionChange()" />
+              <span>
+                <strong>標準精簡版</strong>
+                <span class="mode-seg-sub">省紙推薦・微調維持原偶數頁</span>
+              </span>
+            </label>
+            <label class="mode-seg-opt mode-senior-opt" for="modeSenior">
+              <input id="modeSenior" name="duplexMode" type="radio" value="senior" onchange="onPrintOptionChange()" />
+              <span>
+                <strong>👓 長者大字版</strong>
+                <span class="mode-seg-sub">16pt 單欄・寬表轉卡片</span>
+              </span>
+            </label>
+          </div>
 
-        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+          <label class="duplex-toggle" for="duplexSafeToggle">
+            <input id="duplexSafeToggle" type="checkbox" checked onchange="onPrintOptionChange()" />
+            <span>
+              <strong>雙面列印防混頁</strong>
+              <span class="duplex-toggle-sub">單數頁自動補背面頁（長者版補回診筆記頁，單面印表機可取消）</span>
+            </span>
+          </label>
 
-        <div class="duplex-note">
-          <strong>📄 雙面列印防混頁保證：</strong><br />
-          ① 系統會在列印前實際量測各衛教單高度，確保不同主題<strong>絕對不會印在同一張紙的正反面</strong>。<br />
-          ② 建議列印設定：紙張 <strong>A4 直向</strong>、開啟<strong>雙面列印（沿長邊翻面）</strong>、取消勾選頁首頁尾、勾選背景圖形。
+          <button id="batchPrintBtn" class="btn-batch-print" type="button" onclick="printSelectedHandouts()" disabled>
+            🖨️ 串聯列印已選衛教單
+          </button>
+
+          <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+          <details class="print-tips-details">
+            <summary>📄 雙面列印與印表機設定建議</summary>
+            <div class="print-tips-body">
+              ① 系統會於列印前實測高度，開啟「雙面列印防混頁」時確保不同主題<strong>不會印在同一張紙正反面</strong>。<br />
+              ② 印表機建議：<strong>A4 直向</strong>、<strong>雙面列印（沿長邊翻面）</strong>、取消勾選頁首頁尾、勾選背景圖形。<br />
+              ③ 標註「需單頁設定」或「空白評估表」之主題，可點右側 <strong>↗</strong> 另開單頁先填妥個人化數值再印。
+            </div>
+          </details>
         </div>
       </aside>
     </div>
@@ -1500,14 +1793,25 @@
     <span id="mobileQueueText" class="mobile-queue-text">已選 0 份</span>
     <div class="mobile-queue-actions">
       <button type="button" class="btn-mq-jump" onclick="scrollToQueue()">查看佇列</button>
-      <button type="button" class="btn-mq-print" onclick="printSelectedHandouts()">🖨️ 立即列印</button>
+      <button id="mobilePrintBtn" type="button" class="btn-mq-print" onclick="printSelectedHandouts()">🖨️ 立即列印</button>
     </div>
+  </div>
+
+  <!-- 若使用者未經彙整按鈕直接按 Ctrl+P，顯示友善引導而非空白頁或舊殘留 -->
+  <div id="emptyPrintNotice" class="empty-print-notice" aria-hidden="true">
+    <strong>請先使用頁面上的「串聯列印已選衛教單」按鈕</strong><br />
+    衛教單批次複選列印中心需要先在背景彙整各主題內容並計算雙面分頁高度，才能產生正確的 A4 輸出。<br />
+    請取消本次列印，勾選需要的主題後再點擊藍色「🖨️ 一次列印…」或翡翠綠「👓 長者大字版批次列印…」按鈕。
   </div>
 
   <!-- 實際列印容器 -->
   <main id="batchPrintHost" class="batch-print-host" aria-label="批次列印整合輸出"></main>
 
   <script>
+    const SHARED_QUEUE_KEY = "fmEduPrintQueue";
+    const HUB_SYNC_FLAG = "fmEduPrintQueueUpdatedByHub";
+    const HUB_PREFS_KEY = "fmEduPrintHubPrefs";
+
     const GROUPS = [
       { id: "metabolic", title: "🩺 三高與心血管代謝" },
       { id: "obesity", title: "⚖️ 體重管理與肥胖照護" },
@@ -1517,13 +1821,34 @@
       { id: "vaccine", title: "💉 成人疫苗與預防保健" }
     ];
 
+    const CONTENT_TYPES = [
+      "疾病衛教",
+      "營養專篇",
+      "醫病共享決策 SDM",
+      "疫苗專區"
+    ];
+
+    const PRESETS = [
+      { label: "🩺 三高整合包", ids: ["hypertension", "diabetes", "dyslipidemia"] },
+      { label: "🩸 糖尿病共照衛教包", ids: ["diabetes", "diabetes-nutrition", "diabetes-exercise", "diabetes-selfcare"] },
+      { label: "💉 胰島素＋控糖監測包", ids: ["diabetes", "diabetes-insulin-sickday", "diabetes-cgm"] },
+      { label: "🫘 糖腎共照包", ids: ["diabetes", "ckd", "ckd-nutrition"] },
+      { label: "💊 護腎進階包", ids: ["ckd", "ckd-nutrition", "ckd-meds-sdm"] },
+      { label: "💉 長者疫苗包", ids: ["flu-vaccine-sdm", "zoster-vaccine"] },
+      { label: "🦴 骨質缺乏護骨＋肌少包", ids: ["osteoporosis", "sarcopenia"] },
+      { label: "🦴 骨鬆用藥 SDM＋肌少包", ids: ["osteoporosis-sdm", "sarcopenia"] },
+      { label: "🛡️ 骨鬆＋疫苗包", ids: ["osteoporosis-sdm", "flu-vaccine-sdm", "zoster-vaccine"] },
+      { label: "⚖️ 體重管理整合包", ids: ["obesity-lifestyle", "obesity-sdm", "glp1-guide"] },
+      { label: "🔥 代謝症候群整合包", ids: ["metabolic-syndrome", "metabolic-syndrome-diet", "metabolic-syndrome-exercise"] }
+    ];
+
     const TOPICS = [
       { id: "hypertension", group: "metabolic", title: "高血壓居家照護與生活處方", type: "疾病衛教", color: "#1B4965", href: "modules/hypertension.html", kw: "HTN 722 S-ABCDE 血壓" },
       { id: "dyslipidemia", group: "metabolic", title: "高血脂與血脂管理衛教", type: "疾病衛教", color: "#881337", href: "modules/dyslipidemia.html", kw: "LDL TG 膽固醇 三酸甘油酯 Statin EPA Vascepa Omacor 脂妙清 魚油" },
       { id: "dyslipidemia-meds-sdm", group: "metabolic", title: "進階／自費高血脂藥物 SDM", type: "醫病共享決策 SDM", color: "#881337", href: "modules/dyslipidemia-meds-sdm.html", kw: "Inclisiran 樂脂益 Nilemdo 寧脂德 Bempedoic PCSK9i 瑞百安 保脂通 Statin不耐受 自費" },
       { id: "nilemdo", group: "metabolic", title: "Nilemdo 寧脂德（Bempedoic acid）藥物衛教", type: "疾病衛教", color: "#881337", href: "modules/nilemdo.html", kw: "Nilemdo 寧脂德 Bempedoic 肌肉痠痛 Statin不耐受 痛風 尿酸 Simvastatin 自費" },
       { id: "atrial-fibrillation", group: "metabolic", title: "心房顫動 (AF) 診斷與治療 SDM", type: "醫病共享決策 SDM", color: "#701A75", href: "modules/atrial-fibrillation.html", kw: "心房顫動 AF 心律不整 中風 抗凝血 DOAC NOAC CHA2DS2-VA HAS-BLED 電燒 消融 PFA 冷凍球囊 左心耳 LAAO SDM" },
-      { id: "atrial-fibrillation-pathway", group: "metabolic", title: "心房顫動 (AF) 醫師臨床路徑 (Pathway)", type: "疾病衛教", color: "#701A75", href: "modules/atrial-fibrillation-pathway.html", kw: "心房顫動 AF 臨床路徑 Rate Rhythm AAD DOAC Cockcroft-Gault CrCl CKD FRAIL-AF PCI Child-Pugh 圍手術期 Lixiana 15mg ELDERCARE-AF P-gp Paxlovid 健保給付 腎功能調整" },
+      { id: "atrial-fibrillation-pathway", group: "metabolic", title: "心房顫動 (AF) 醫師臨床路徑 (Pathway)", type: "疾病衛教", color: "#701A75", pages: 6, seniorPagesHint: 28, badge: "醫師路徑", badgeKind: "info", href: "modules/atrial-fibrillation-pathway.html", kw: "心房顫動 AF 臨床路徑 Rate Rhythm AAD DOAC Cockcroft-Gault CrCl CKD FRAIL-AF PCI Child-Pugh 圍手術期 Lixiana 15mg ELDERCARE-AF P-gp Paxlovid 健保給付 腎功能調整" },
       { id: "gout", group: "metabolic", title: "高尿酸與痛風衛教", type: "疾病衛教", color: "#9A3412", href: "modules/gout.html", kw: "尿酸 痛風 普林 果糖 啤酒" },
       { id: "diabetes", group: "metabolic", title: "糖尿病居家照護衛教", type: "疾病衛教", color: "#3730A3", href: "modules/diabetes.html", kw: "DM 血糖 HbA1c 15-15" },
       { id: "diabetes-nutrition", group: "metabolic", title: "糖尿病個人化營養建議", type: "營養專篇", color: "#3730A3", href: "modules/diabetes-nutrition.html", kw: "211 醣類代換 隱藏澱粉 外食" },
@@ -1544,10 +1869,10 @@
       { id: "osteoporosis", group: "bone", title: "骨質疏鬆與骨質缺乏：護骨生活與追蹤指南", type: "疾病衛教", color: "#6B21A8", href: "modules/osteoporosis.html", kw: "骨質缺乏 Osteopenia 骨鬆 DXA T-score Z-score 補鈣 維生素D 負重運動 追蹤" },
       { id: "osteoporosis-sdm", group: "bone", title: "骨質疏鬆與骨密度缺乏治療 SDM", type: "醫病共享決策 SDM", color: "#6B21A8", href: "modules/osteoporosis-sdm.html", kw: "骨鬆 骨質缺乏 保骼麗 雙磷酸鹽 骨維壯 益穩挺 鈣穩 DXA 初級預防 手腕骨折 上臂骨折" },
       { id: "sarcopenia", group: "bone", title: "肌少症診療建議與增肌處方", type: "疾病衛教", color: "#6B21A8", href: "modules/sarcopenia.html", kw: "肌少症 AWGS 2025 50歲 SARC-F 小腿圍 握力 起立坐下 蛋白質 阻抗運動 防跌" },
-      { id: "dxa-pathway", group: "bone", title: "DXA 體組成與骨密度臨床路徑 (Pathway)", type: "疾病衛教", color: "#6B21A8", href: "modules/dxa-pathway.html", kw: "DXA 體組成 骨密度 臨床路徑 Clinical Pathway AWGS 2025 ISCD 2023 ASMI ASM/BMI FMI VAT A/G OSTAi MOSTAi VFA LSC Osteosarcopenia 肌少性肥胖 SOAP" },
-      { id: "senior-exercise-trainee", group: "bone", title: "高齡個人化居家運動手冊（受訓者版）", type: "疾病衛教", color: "#6B21A8", href: "modules/senior-exercise-trainee.html", kw: "高齡運動 VIVIFRAIL OTAGO FaME 防跌 肌力 平衡 彈力帶 地板起身 坐姿 受訓者" },
-      { id: "senior-exercise-instructor", group: "bone", title: "高齡個人化運動處方系統（運動指導者版）", type: "疾病衛教", color: "#6B21A8", href: "modules/senior-exercise-instructor.html", kw: "運動處方 指導者 物理治療 VIVIFRAIL OTAGO FaME SPPB TUG STEADI 30秒坐站 四階段平衡" },
-      { id: "insomnia-cbti", group: "sleep-mental", title: "睡眠障礙與失眠認知行為治療 (CBT-I)", type: "疾病衛教", color: "#2E3A6B", pages: 4, href: "modules/insomnia-cbti.html", kw: "失眠 睡眠障礙 CBT-I 認知行為治療 睡眠迷思 刺激控制 離離靜鬆累上床 矛盾意向 24小時好眠 腹式呼吸 漸進式肌肉放鬆 PMR 自我暗示 睡眠效率 安眠藥 反彈性失眠" },
+      { id: "dxa-pathway", group: "bone", title: "DXA 體組成與骨密度臨床路徑 (Pathway)", type: "疾病衛教", color: "#6B21A8", badge: "空白評估表", badgeKind: "warn", href: "modules/dxa-pathway.html", kw: "DXA 體組成 骨密度 臨床路徑 Clinical Pathway AWGS 2025 ISCD 2023 ASMI ASM/BMI FMI VAT A/G OSTAi MOSTAi VFA LSC Osteosarcopenia 肌少性肥胖 SOAP" },
+      { id: "senior-exercise-trainee", group: "bone", title: "高齡個人化居家運動手冊（受訓者版）", type: "疾病衛教", color: "#6B21A8", badge: "需單頁設定", badgeKind: "warn", href: "modules/senior-exercise-trainee.html", kw: "高齡運動 VIVIFRAIL OTAGO FaME 防跌 肌力 平衡 彈力帶 地板起身 坐姿 受訓者" },
+      { id: "senior-exercise-instructor", group: "bone", title: "高齡個人化運動處方系統（運動指導者版）", type: "疾病衛教", color: "#6B21A8", badge: "需單頁設定", badgeKind: "warn", href: "modules/senior-exercise-instructor.html", kw: "運動處方 指導者 物理治療 VIVIFRAIL OTAGO FaME SPPB TUG STEADI 30秒坐站 四階段平衡" },
+      { id: "insomnia-cbti", group: "sleep-mental", title: "睡眠障礙與失眠認知行為治療 (CBT-I)", type: "疾病衛教", color: "#2E3A6B", pages: 4, seniorPagesHint: 18, href: "modules/insomnia-cbti.html", kw: "失眠 睡眠障礙 CBT-I 認知行為治療 睡眠迷思 刺激控制 離離靜鬆累上床 矛盾意向 24小時好眠 腹式呼吸 漸進式肌肉放鬆 PMR 自我暗示 睡眠效率 安眠藥 反彈性失眠" },
       { id: "adult-vaccines", group: "vaccine", title: "台灣成人與慢性病疫苗接種指引", type: "疫苗專區", color: "#166534", href: "modules/adult-vaccines.html", kw: "成人疫苗 慢性病 糖尿病 PCV20 PCV21 肺炎鏈球菌 RSV Tdap B肝 A肝 ACIP" },
       { id: "flu-vaccine-sdm", group: "vaccine", title: "流感疫苗選擇 SDM 與接種注意事項", type: "醫病共享決策 SDM", color: "#166534", href: "modules/flu-vaccine-sdm.html", kw: "流感 公費 佐劑 細胞培養 高劑量 雞蛋" },
       { id: "zoster-vaccine", group: "vaccine", title: "帶狀皰疹疫苗接種建議與注意事項", type: "疫苗專區", color: "#166534", href: "modules/zoster-vaccine.html", kw: "皮蛇 RZV Shingrix 欣剋疹 兩劑" },
@@ -1562,25 +1887,203 @@
 
     const TOPIC_MAP = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
     const moduleCache = new Map();
+    const prefetchPending = new Set();
     let selectedOrder = [];
+    let isPrinting = false;
+    let dragSourceIndex = -1;
 
-    function initFromQuery() {
+    function initFilterOptions() {
+      const grpSel = document.getElementById("hubGroupFilter");
+      grpSel.innerHTML =
+        '<option value="all">全部臨床群組</option>' +
+        GROUPS.map((g) => '<option value="' + g.id + '">' + g.title + '</option>').join("");
+
+      const typeSel = document.getElementById("hubTypeFilter");
+      typeSel.innerHTML =
+        '<option value="all">全部頁面類型</option>' +
+        CONTENT_TYPES.map((t) => '<option value="' + t + '">' + t + '</option>').join("");
+    }
+
+    function getSelectedMode() {
+      const checked = document.querySelector('input[name="duplexMode"]:checked');
+      return checked ? checked.value : "fit2";
+    }
+
+    function isDuplexSafe() {
+      const el = document.getElementById("duplexSafeToggle");
+      return el ? el.checked : true;
+    }
+
+    function updateModeCards() {
+      document.querySelectorAll('input[name="duplexMode"]').forEach((r) => {
+        const card = r.closest(".mode-seg-opt");
+        if (card) card.classList.toggle("selected", r.checked);
+      });
+    }
+
+    function invalidatePrintHost() {
+      document.body.classList.remove("print-hub-ready", "print-hub-senior-mode");
+      const host = document.getElementById("batchPrintHost");
+      if (host) {
+        host.className = "batch-print-host";
+        host.innerHTML = "";
+      }
+      const dyn = document.getElementById("batchDynamicStyles");
+      if (dyn) dyn.textContent = "";
+    }
+
+    function prefetchSelected() {
+      if (window.location.protocol === "file:") return;
+      selectedOrder.forEach((id) => {
+        if (moduleCache.has(id) || prefetchPending.has(id)) return;
+        const topic = TOPIC_MAP[id];
+        if (!topic) return;
+        prefetchPending.add(id);
+        loadModuleData(topic)
+          .catch(() => {})
+          .finally(() => prefetchPending.delete(id));
+      });
+    }
+
+    function syncHubState() {
+      const mode = getSelectedMode();
+      const duplex = isDuplexSafe();
+      try {
+        sessionStorage.setItem(SHARED_QUEUE_KEY, JSON.stringify(selectedOrder));
+        sessionStorage.setItem(HUB_SYNC_FLAG, "1");
+        sessionStorage.setItem(HUB_PREFS_KEY, JSON.stringify({ mode, duplex }));
+      } catch (e) {}
+
+      if (window.location.protocol !== "file:" && window.history && window.history.replaceState) {
+        try {
+          const params = new URLSearchParams();
+          if (selectedOrder.length > 0) params.set("select", selectedOrder.join(","));
+          if (mode === "senior") params.set("mode", "senior");
+          if (!duplex) params.set("duplex", "0");
+          const qs = params.toString();
+          const target = window.location.pathname + (qs ? "?" + qs : "");
+          window.history.replaceState(null, "", target);
+        } catch (e) {}
+      }
+
+      invalidatePrintHost();
+      prefetchSelected();
+    }
+
+    function initHubState() {
+      let savedMode = "fit2";
+      let savedDuplex = true;
+      try {
+        const rawPrefs = sessionStorage.getItem(HUB_PREFS_KEY);
+        if (rawPrefs) {
+          const prefs = JSON.parse(rawPrefs);
+          if (prefs && prefs.mode === "senior") savedMode = "senior";
+          if (prefs && typeof prefs.duplex === "boolean") savedDuplex = prefs.duplex;
+        }
+      } catch (e) {}
+
       const params = new URLSearchParams(window.location.search);
       const modeParam = (params.get("mode") || "").trim().toLowerCase();
+      let finalMode = savedMode;
       if (modeParam === "senior") {
-        const el = document.getElementById("modeSenior");
-        if (el) el.checked = true;
-      } else if (modeParam === "blank") {
-        const el = document.getElementById("modeBlank");
-        if (el) el.checked = true;
-      } else if (modeParam === "fit2") {
-        const el = document.getElementById("modeFit2");
-        if (el) el.checked = true;
+        finalMode = "senior";
+      } else if (modeParam === "fit2" || modeParam === "standard" || modeParam === "blank") {
+        finalMode = "fit2";
       }
-      const raw = params.get("select");
-      if (!raw) return;
-      const ids = raw.split(",").map((s) => s.trim()).filter((id) => TOPIC_MAP[id]);
-      selectedOrder = Array.from(new Set(ids));
+
+      const duplexParam = (params.get("duplex") || "").trim().toLowerCase();
+      let finalDuplex = savedDuplex;
+      if (duplexParam === "0" || duplexParam === "false") {
+        finalDuplex = false;
+      } else if (duplexParam === "1" || duplexParam === "true") {
+        finalDuplex = true;
+      }
+
+      const modeEl = document.getElementById(finalMode === "senior" ? "modeSenior" : "modeFit2");
+      if (modeEl) modeEl.checked = true;
+      const duplexEl = document.getElementById("duplexSafeToggle");
+      if (duplexEl) duplexEl.checked = finalDuplex;
+
+      const rawSelect = params.get("select");
+      if (rawSelect !== null) {
+        const ids = rawSelect.split(",").map((s) => s.trim()).filter((id) => TOPIC_MAP[id]);
+        selectedOrder = Array.from(new Set(ids));
+      } else {
+        try {
+          const rawQueue = sessionStorage.getItem(SHARED_QUEUE_KEY);
+          if (rawQueue) {
+            const parsed = JSON.parse(rawQueue);
+            if (Array.isArray(parsed)) {
+              selectedOrder = Array.from(new Set(parsed.filter((id) => TOPIC_MAP[id])));
+            }
+          }
+        } catch (e) {}
+      }
+      if (modeParam === "blank") {
+        setStatus("info", "已將舊版「原字級補空白頁」模式對應為「標準精簡版」，可維持偶數頁省紙列印。");
+      }
+    }
+
+    function onPrintOptionChange() {
+      updateModeCards();
+      renderPresets();
+      renderGroups();
+      renderQueue();
+      syncHubState();
+    }
+
+    function onFilterChange() {
+      renderGroups();
+    }
+
+    function isPresetFullySelected(preset) {
+      const validIds = preset.ids.filter((id) => TOPIC_MAP[id]);
+      return validIds.length > 0 && validIds.every((id) => selectedOrder.includes(id));
+    }
+
+    function renderPresets() {
+      const row = document.getElementById("presetRow");
+      if (!row) return;
+      row.innerHTML =
+        '<span class="preset-label">診間常用組合（可疊加）：</span>' +
+        PRESETS.map((p, idx) => {
+          const active = isPresetFullySelected(p);
+          return (
+            '<button type="button" class="btn-preset' + (active ? " active" : "") + '" aria-pressed="' + active + '" onclick="togglePreset(' + idx + ')">' +
+              (active ? "✓ " : "") + p.label +
+            '</button>'
+          );
+        }).join("");
+    }
+
+    function togglePreset(presetIdx) {
+      const preset = PRESETS[presetIdx];
+      if (!preset) return;
+      const validIds = preset.ids.filter((id) => TOPIC_MAP[id]);
+      const allIn = validIds.length > 0 && validIds.every((id) => selectedOrder.includes(id));
+
+      if (allIn) {
+        const removeSet = new Set(validIds);
+        selectedOrder = selectedOrder.filter((id) => !removeSet.has(id));
+        renderPresets();
+        renderGroups();
+        renderQueue();
+        syncHubState();
+        setStatus("info", "已取消「" + preset.label + "」（目前剩 " + selectedOrder.length + " 份）。");
+      } else {
+        let added = 0;
+        validIds.forEach((id) => {
+          if (!selectedOrder.includes(id)) {
+            selectedOrder.push(id);
+            added++;
+          }
+        });
+        renderPresets();
+        renderGroups();
+        renderQueue();
+        syncHubState();
+        setStatus("info", "已加入「" + preset.label + "」（新增 " + added + " 份，目前共 " + selectedOrder.length + " 份）。");
+      }
     }
 
     function toggleTopic(id) {
@@ -1590,32 +2093,55 @@
       } else {
         selectedOrder.splice(idx, 1);
       }
+      renderPresets();
       renderGroups();
       renderQueue();
+      syncHubState();
     }
 
-    function applyPreset(ids) {
-      selectedOrder = ids.filter((id) => TOPIC_MAP[id]);
+    function toggleGroupSelection(groupId) {
+      const items = getFilteredTopics().filter((t) => t.group === groupId);
+      if (items.length === 0) return;
+      const allIn = items.every((t) => selectedOrder.includes(t.id));
+      if (allIn) {
+        const removeSet = new Set(items.map((t) => t.id));
+        selectedOrder = selectedOrder.filter((id) => !removeSet.has(id));
+      } else {
+        items.forEach((t) => {
+          if (!selectedOrder.includes(t.id)) selectedOrder.push(t.id);
+        });
+      }
+      renderPresets();
       renderGroups();
       renderQueue();
-      setStatus("info", "已套用常用組合（" + selectedOrder.length + " 份），可繼續增減或直接點選下方按鈕列印。");
+      syncHubState();
     }
 
-    function selectAllVisible() {
+    function selectAllFiltered() {
+      if (!hasActiveFilter()) return;
       const visible = getFilteredTopics();
+      let added = 0;
       visible.forEach((t) => {
         if (!selectedOrder.includes(t.id)) {
           selectedOrder.push(t.id);
+          added++;
         }
       });
+      renderPresets();
       renderGroups();
       renderQueue();
+      syncHubState();
+      if (added > 0) {
+        setStatus("info", "已將目前篩選結果加入待印佇列（新增 " + added + " 份）。");
+      }
     }
 
     function clearSelection() {
       selectedOrder = [];
+      renderPresets();
       renderGroups();
       renderQueue();
+      syncHubState();
       setStatus("", "");
     }
 
@@ -1626,51 +2152,103 @@
       selectedOrder[index] = selectedOrder[next];
       selectedOrder[next] = tmp;
       renderQueue();
+      syncHubState();
     }
 
     function removeQueueItem(id) {
       selectedOrder = selectedOrder.filter((x) => x !== id);
+      renderPresets();
       renderGroups();
       renderQueue();
+      syncHubState();
+    }
+
+    function hasActiveFilter() {
+      const q = (document.getElementById("hubSearchInput").value || "").trim();
+      const grp = document.getElementById("hubGroupFilter").value;
+      const tp = document.getElementById("hubTypeFilter").value;
+      return q.length > 0 || grp !== "all" || tp !== "all";
     }
 
     function getFilteredTopics() {
       const q = (document.getElementById("hubSearchInput").value || "").trim().toLowerCase();
-      if (!q) return TOPICS;
-      return TOPICS.filter((t) =>
-        (t.title + " " + t.type + " " + t.kw).toLowerCase().includes(q)
-      );
+      const grp = document.getElementById("hubGroupFilter").value;
+      const tp = document.getElementById("hubTypeFilter").value;
+      return TOPICS.filter((t) => {
+        if (grp !== "all" && t.group !== grp) return false;
+        if (tp !== "all" && t.type !== tp) return false;
+        if (!q) return true;
+        return (t.title + " " + t.type + " " + (t.badge || "") + " " + t.kw).toLowerCase().includes(q);
+      });
+    }
+
+    function renderBadgeHtml(item) {
+      if (!item.badge) return "";
+      const cls = item.badgeKind === "info" ? "info" : "warn";
+      return '<span class="item-badge ' + cls + '">' + item.badge + '</span>';
     }
 
     function renderGroups() {
       const container = document.getElementById("groupsContainer");
       const filtered = getFilteredTopics();
+      const selFilteredBtn = document.getElementById("selectFilteredBtn");
+      const activeFilter = hasActiveFilter();
+      if (selFilteredBtn) {
+        if (activeFilter && filtered.length > 0) {
+          selFilteredBtn.hidden = false;
+          selFilteredBtn.textContent = "全選篩選結果（" + filtered.length + " 份）";
+        } else {
+          selFilteredBtn.hidden = true;
+        }
+      }
+
+      const isSenior = getSelectedMode() === "senior";
       let html = "";
 
       GROUPS.forEach((grp) => {
         const items = filtered.filter((t) => t.group === grp.id);
         if (items.length === 0) return;
-        html += '<section class="group-card">' +
-          '<h2 class="group-title"><span>' + grp.title + '</span><span style="font-size:0.78rem;color:var(--muted);">' + items.length + ' 份</span></h2>' +
-          '<div class="check-grid">' +
-            items.map((item) => {
-              const checked = selectedOrder.includes(item.id);
-              return (
-                '<label class="topic-check-item ' + (checked ? 'selected' : '') + '" style="--item-color:' + item.color + ';">' +
-                  '<input type="checkbox" ' + (checked ? 'checked ' : '') + 'onchange="toggleTopic(\'' + item.id + '\')" />' +
-                  '<div>' +
-                    '<div class="item-title">' + item.title + '</div>' +
-                    '<div class="item-meta">' + item.type + '｜' + (item.pages || 2) + ' 頁 A4（' + Math.ceil((item.pages || 2) / 2) + ' 張雙面）</div>' +
-                  '</div>' +
-                '</label>'
-              );
-            }).join("") +
-          '</div>' +
-        '</section>';
+        const allInGroup = items.every((t) => selectedOrder.includes(t.id));
+        html +=
+          '<section class="group-card">' +
+            '<h2 class="group-title">' +
+              '<span>' + grp.title + '</span>' +
+              '<span class="group-title-actions">' +
+                '<span class="group-count">' + items.length + ' 份</span>' +
+                '<button type="button" class="btn-group-toggle' + (allInGroup ? ' all-selected' : '') + '" onclick="toggleGroupSelection(\'' + grp.id + '\')">' +
+                  (allInGroup ? '取消本組' : '全選本組') +
+                '</button>' +
+              '</span>' +
+            '</h2>' +
+            '<div class="check-grid">' +
+              items.map((item) => {
+                const checked = selectedOrder.includes(item.id);
+                const stdPages = item.pages || 2;
+                const pageMeta = isSenior && item.seniorPagesHint
+                  ? '大字約 ' + item.seniorPagesHint + ' 頁'
+                  : (stdPages + ' 頁 A4（' + Math.ceil(stdPages / 2) + ' 張雙面）');
+                return (
+                  '<div class="topic-check-item ' + (checked ? 'selected' : '') + '" style="--item-color:' + item.color + ';">' +
+                    '<label class="topic-check-main">' +
+                      '<input type="checkbox" ' + (checked ? 'checked ' : '') + 'onchange="toggleTopic(\'' + item.id + '\')" />' +
+                      '<div class="item-body">' +
+                        '<div class="item-title">' + item.title + '</div>' +
+                        '<div class="item-meta">' +
+                          '<span>' + item.type + '｜' + pageMeta + '</span>' +
+                          renderBadgeHtml(item) +
+                        '</div>' +
+                      '</div>' +
+                    '</label>' +
+                    '<a class="btn-open-topic" href="' + item.href + '" target="_blank" rel="noopener" title="另開單頁檢視或個別設定" aria-label="另開 ' + item.title + '">↗</a>' +
+                  '</div>'
+                );
+              }).join("") +
+            '</div>' +
+          '</section>';
       });
 
       if (!html) {
-        html = '<div class="group-card" style="text-align:center;color:var(--muted);padding:26px;">找不到符合關鍵字的衛教單</div>';
+        html = '<div class="group-card" style="text-align:center;color:var(--muted);padding:26px;">找不到符合條件的衛教單</div>';
       }
       container.innerHTML = html;
     }
@@ -1680,46 +2258,90 @@
       if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    function handleQueueDragStart(event, idx) {
+      dragSourceIndex = idx;
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", String(idx));
+      event.currentTarget.classList.add("dragging");
+    }
+
+    function handleQueueDragOver(event) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+      event.currentTarget.classList.add("drag-over");
+    }
+
+    function handleQueueDragLeave(event) {
+      event.currentTarget.classList.remove("drag-over");
+    }
+
+    function handleQueueDrop(event, targetIdx) {
+      event.preventDefault();
+      event.currentTarget.classList.remove("drag-over");
+      const fromIdx = dragSourceIndex !== -1 ? dragSourceIndex : Number(event.dataTransfer.getData("text/plain"));
+      dragSourceIndex = -1;
+      if (!Number.isInteger(fromIdx) || fromIdx < 0 || fromIdx >= selectedOrder.length || fromIdx === targetIdx) {
+        renderQueue();
+        return;
+      }
+      const moved = selectedOrder.splice(fromIdx, 1)[0];
+      selectedOrder.splice(targetIdx, 0, moved);
+      renderQueue();
+      syncHubState();
+    }
+
+    function handleQueueDragEnd(event) {
+      dragSourceIndex = -1;
+      event.currentTarget.classList.remove("dragging");
+      document.querySelectorAll(".queue-item.drag-over").forEach((el) => el.classList.remove("drag-over"));
+    }
+
     function renderQueue() {
       const stats = document.getElementById("queueStats");
       const list = document.getElementById("queueList");
       const btn = document.getElementById("batchPrintBtn");
+      const clearBtn = document.getElementById("queueClearBtn");
       const mobileBar = document.getElementById("mobileQueueBar");
       const mobileText = document.getElementById("mobileQueueText");
+      const mobilePrintBtn = document.getElementById("mobilePrintBtn");
 
       const count = selectedOrder.length;
+      const isSenior = getSelectedMode() === "senior";
+      const duplexSafe = isDuplexSafe();
       const totalPages = selectedOrder.reduce((sum, id) => {
         const t = TOPIC_MAP[id];
         return sum + (t && t.pages ? t.pages : 2);
       }, 0);
       const totalSheets = Math.ceil(totalPages / 2);
 
+      btn.classList.toggle("is-senior", isSenior);
+      if (clearBtn) clearBtn.disabled = count === 0;
+
       if (mobileBar && mobileText) {
         mobileBar.classList.toggle("visible", count > 0);
-        mobileText.textContent = "已選 " + count + " 份（約 " + totalPages + " 頁）";
-      }
-      if (count === 0) {
-        stats.textContent = "尚未選擇主題（0 份）";
-        list.innerHTML = '<div class="queue-empty">請從左側勾選需要列印的衛教單，或點選上方「診間常用組合」。</div>';
-        btn.disabled = true;
-        btn.textContent = "🖨️ 串聯列印已選衛教單";
-        return;
-      }
-
-      const isSenior = getSelectedMode() === "senior";
-      if (mobileText) {
         mobileText.textContent = isSenior
           ? "已選 " + count + " 份（長者大字版）"
           : "已選 " + count + " 份（約 " + totalPages + " 頁）";
       }
+      if (mobilePrintBtn) mobilePrintBtn.disabled = count === 0 || isPrinting;
+
+      if (count === 0) {
+        stats.textContent = "尚未選擇主題（0 份）";
+        list.innerHTML = '<div class="queue-empty">請從左側勾選衛教單，或點選上方「診間常用組合」（可疊加混搭）。</div>';
+        btn.disabled = true;
+        btn.textContent = isSenior ? "👓 長者大字版批次列印" : "🖨️ 串聯列印已選衛教單";
+        return;
+      }
+
       if (isSenior) {
-        stats.textContent = "已選 " + count + " 份衛教單｜長者大字偶數頁（實際頁數於列印前自動精算）";
-        btn.disabled = false;
+        stats.textContent = "已選 " + count + " 份｜長者大字" + (duplexSafe ? "偶數頁" : "單面") + "（列印前精算頁數）";
+        btn.disabled = isPrinting;
         btn.textContent = "👓 長者大字版批次列印（" + count + " 份）";
       } else {
-        stats.textContent = "已選 " + count + " 份衛教單｜共約 " + totalPages + " 頁（" + totalSheets + " 張雙面 A4）";
-        btn.disabled = false;
-        btn.textContent = "🖨️ 一次列印已選 " + count + " 份衛教單（" + totalPages + " 頁）";
+        const sheetsLabel = duplexSafe ? ("，約 " + totalSheets + " 張雙面") : "，單面印出";
+        stats.textContent = "已選 " + count + " 份｜標準版約 " + totalPages + " 頁" + sheetsLabel;
+        btn.disabled = isPrinting;
+        btn.textContent = "🖨️ 一次列印已選 " + count + " 份（" + totalPages + " 頁）";
       }
 
       let cursorPage = 1;
@@ -1729,13 +2351,25 @@
         const startPage = cursorPage;
         const endPage = cursorPage + pg - 1;
         cursorPage += pg;
+        const subText = isSenior
+          ? (item.seniorPagesHint ? ("大字約 " + item.seniorPagesHint + " 頁") : (duplexSafe ? "獨立偶數頁" : "大字單面"))
+          : ("第 " + startPage + "–" + endPage + " 頁");
         return (
-          '<div class="queue-item" style="--item-color:' + item.color + ';">' +
+          '<div class="queue-item" draggable="true" style="--item-color:' + item.color + ';"' +
+            ' ondragstart="handleQueueDragStart(event,' + idx + ')"' +
+            ' ondragover="handleQueueDragOver(event)"' +
+            ' ondragleave="handleQueueDragLeave(event)"' +
+            ' ondrop="handleQueueDrop(event,' + idx + ')"' +
+            ' ondragend="handleQueueDragEnd(event)">' +
             '<div class="queue-item-info">' +
               '<div class="queue-item-title">' + (idx + 1) + '. ' + item.title + '</div>' +
-              '<div class="queue-item-sub">' + item.type + '｜' + (isSenior ? '長者大字版（獨立偶數頁，從新紙張起印）' : ('第 ' + startPage + '–' + endPage + ' 頁')) + '</div>' +
+              '<div class="queue-item-sub">' +
+                '<span>' + item.type + '｜' + subText + '</span>' +
+                renderBadgeHtml(item) +
+              '</div>' +
             '</div>' +
             '<div class="queue-btns">' +
+              '<a class="btn-mini" href="' + item.href + '" target="_blank" rel="noopener" title="另開單頁檢視或設定" aria-label="另開 ' + item.title + '">↗</a>' +
               '<button type="button" class="btn-mini" title="上移" onclick="moveQueueItem(' + idx + ', -1)" ' + (idx === 0 ? 'disabled' : '') + '>↑</button>' +
               '<button type="button" class="btn-mini" title="下移" onclick="moveQueueItem(' + idx + ', 1)" ' + (idx === count - 1 ? 'disabled' : '') + '>↓</button>' +
               '<button type="button" class="btn-mini" title="移除" onclick="removeQueueItem(\'' + id + '\')">✕</button>' +
@@ -1820,18 +2454,6 @@
       return out;
     }
 
-    function extractRootVarsCss(cssText, scopeClass) {
-      const scopeSelector = ".batch-topic." + scopeClass;
-      const blocks = parseTopCssBlocks(cssText);
-      let out = "";
-      blocks.forEach((blk) => {
-        if (blk.header === ":root") {
-          out += scopeSelector + " {\n" + blk.body + "\n}\n";
-        }
-      });
-      return out;
-    }
-
     async function loadModuleData(topic) {
       if (moduleCache.has(topic.id)) {
         return moduleCache.get(topic.id);
@@ -1860,28 +2482,17 @@
       return data;
     }
 
-    function getSelectedMode() {
-      const checked = document.querySelector('input[name="duplexMode"]:checked');
-      return checked ? checked.value : "fit2";
-    }
-
-    function updateModeCards() {
-      document.querySelectorAll('input[name="duplexMode"]').forEach((r) => {
-        const card = r.closest(".mode-option");
-        if (card) card.classList.toggle("selected", r.checked);
-      });
-    }
-
     function measurePxPerMm() {
       const ruler = document.createElement("div");
-      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;pointer-events:none;";
       document.body.appendChild(ruler);
       const pxPerMm = ruler.getBoundingClientRect().height / 100;
       document.body.removeChild(ruler);
       return pxPerMm > 0 ? pxPerMm : 3.7795;
     }
 
-    function measureAndPaginateBatch(host, topics, mode) {
+    function measureAndPaginateBatch(host, topics, opts) {
+      const duplexSafe = opts && opts.duplexSafe !== undefined ? !!opts.duplexSafe : true;
       const pxPerMm = measurePxPerMm();
       const safePagePx = 258 * pxPerMm;
       const fullCapacityPx = 264 * pxPerMm;
@@ -1892,28 +2503,34 @@
       let totalPrintedPages = 0;
 
       wrappers.forEach((wrap, idx) => {
-        let pageEls = Array.from(wrap.querySelectorAll(".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6"));
-        if (pageEls.length === 0) {
-          const singleSheet = wrap.querySelector(".print-sheet");
-          if (singleSheet) pageEls = [singleSheet];
-        }
+        const explicitPages = Array.from(wrap.querySelectorAll(".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6"));
         let topicPages = 0;
 
-        pageEls.forEach((pageEl) => {
-          pageEl.style.zoom = "";
-          const rawH = pageEl.scrollHeight;
-          let zoom = 1;
-          if (mode === "fit2" && rawH > safePagePx) {
-            zoom = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
-            pageEl.style.zoom = String(zoom);
+        if (explicitPages.length > 0) {
+          // 固定分頁型模組：僅對單頁輕微溢出者套用微縮，維持原定頁數
+          explicitPages.forEach((pageEl) => {
+            pageEl.style.zoom = "";
+            const rawH = pageEl.scrollHeight;
+            let zoom = 1;
+            if (rawH > safePagePx) {
+              zoom = Math.max(0.75, Math.floor((safePagePx / rawH) * 1000) / 1000);
+              pageEl.style.zoom = String(zoom);
+            }
+            const effectiveH = rawH * zoom;
+            topicPages += Math.max(1, Math.ceil(effectiveH / fullCapacityPx));
+          });
+        } else {
+          // 流式多頁手冊（如 AF 臨床路徑）：嚴禁壓縮整份，依實際原字級高度估算頁數
+          const singleSheet = wrap.querySelector(".print-sheet");
+          if (singleSheet) {
+            singleSheet.style.zoom = "";
+            topicPages = Math.max(1, Math.ceil(singleSheet.scrollHeight / fullCapacityPx));
           }
-          const effectiveH = rawH * zoom;
-          topicPages += Math.max(1, Math.ceil(effectiveH / fullCapacityPx));
-        });
+        }
 
         const hasNext = idx < wrappers.length - 1;
         let addedBlank = false;
-        if (hasNext && topicPages % 2 === 1) {
+        if (duplexSafe && hasNext && topicPages % 2 === 1) {
           const blank = document.createElement("div");
           blank.className = "duplex-blank-page";
           blank.innerHTML = '<p class="duplex-blank-msg">（此背面頁為雙面列印分紙留白，下一份衛教單將自新紙張正面起印）</p>';
@@ -1932,14 +2549,6 @@
       return { totalPrintedPages, summaryParts };
     }
     /* === SENIOR-PRINT-ENGINE START === */
-    function _srMeasurePxPerMm() {
-      const ruler = document.createElement("div");
-      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;pointer-events:none;";
-      document.body.appendChild(ruler);
-      const px = ruler.getBoundingClientRect().height / 100;
-      document.body.removeChild(ruler);
-      return px > 0 ? px : 3.7795;
-    }
 
     function _srStripInlineCramp(rootEl) {
       const propsToClear = [
@@ -2114,6 +2723,7 @@
       opts = opts || {};
       const measureContainer = opts.measureContainer;
       const includeAppendix = !!opts.includeAppendix;
+      const ensureEvenPages = opts.ensureEvenPages !== false;
 
       const clone = sourceSheet.cloneNode(true);
       clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
@@ -2175,7 +2785,7 @@
         flowItems = Array.from(clone.children).filter((ch) => ch.nodeType === 1);
       }
 
-      const pxPerMm = _srMeasurePxPerMm();
+      const pxPerMm = measurePxPerMm();
       const PAGE_BUDGET_PX = 236 * pxPerMm;
       const FOOTER_MAX_PX = 248 * pxPerMm;
 
@@ -2412,28 +3022,30 @@
         dead.remove();
       }
 
-      // 強制偶數頁設計：單數頁自動補上實用的回診提問與回家備忘筆記頁
+      // 雙面防混頁模式：單數頁自動補上實用的回診提問與回家備忘筆記頁
       let addedMemo = false;
-      if (pages.length % 2 === 1) {
-        const memoPage = _srCreateMemoPage(topicTitle);
-        wrapper.appendChild(memoPage);
-        pages.push(memoPage);
-        addedMemo = true;
-      } else if (pages.length >= 2) {
-        // 偶數末頁若留白較多，放入精巧 3 行回診提問欄（僅在不會溢頁時插入）
-        const lastPage = pages[pages.length - 1];
-        const rh = lastPage.querySelector(".ps-sr-running-head");
-        const rhH = rh ? rh.getBoundingClientRect().height : 0;
-        if ((lastPage.scrollHeight - rhH) < 95 * pxPerMm) {
-          const compactMemo = _srCreateCompactMemo();
-          const ftr = lastPage.querySelector(".ps-footer, .ps-sources");
-          if (ftr) {
-            lastPage.insertBefore(compactMemo, ftr);
-          } else {
-            lastPage.appendChild(compactMemo);
-          }
-          if (lastPage.scrollHeight > PAGE_BUDGET_PX) {
-            compactMemo.remove();
+      if (ensureEvenPages) {
+        if (pages.length % 2 === 1) {
+          const memoPage = _srCreateMemoPage(topicTitle);
+          wrapper.appendChild(memoPage);
+          pages.push(memoPage);
+          addedMemo = true;
+        } else if (pages.length >= 2) {
+          // 偶數末頁若留白較多，放入精巧 3 行回診提問欄（僅在不會溢頁時插入）
+          const lastPage = pages[pages.length - 1];
+          const rh = lastPage.querySelector(".ps-sr-running-head");
+          const rhH = rh ? rh.getBoundingClientRect().height : 0;
+          if ((lastPage.scrollHeight - rhH) < 95 * pxPerMm) {
+            const compactMemo = _srCreateCompactMemo();
+            const ftr = lastPage.querySelector(".ps-footer, .ps-sources");
+            if (ftr) {
+              lastPage.insertBefore(compactMemo, ftr);
+            } else {
+              lastPage.appendChild(compactMemo);
+            }
+            if (lastPage.scrollHeight > PAGE_BUDGET_PX) {
+              compactMemo.remove();
+            }
           }
         }
       }
@@ -2443,7 +3055,9 @@
       const sheets = total / 2;
       const totalLabel = wrapper.querySelector(".ps-sr-page-total");
       if (totalLabel) {
-        totalLabel.textContent = "共 " + total + " 頁（建議雙面列印為 " + sheets + " 張 A4）";
+        totalLabel.textContent = ensureEvenPages
+          ? "共 " + total + " 頁（建議雙面列印為 " + sheets + " 張 A4）"
+          : "共 " + total + " 頁（單面列印）";
       }
       pages.forEach((p, idx) => {
         const numEl = p.querySelector(".ps-sr-rh-num");
@@ -2458,7 +3072,7 @@
     /* === SENIOR-PRINT-ENGINE END === */
 
     async function printSelectedHandouts() {
-      if (selectedOrder.length === 0) return;
+      if (isPrinting || selectedOrder.length === 0) return;
 
       if (window.location.protocol === "file:") {
         setStatus(
@@ -2468,10 +3082,12 @@
         return;
       }
 
+      isPrinting = true;
       const btn = document.getElementById("batchPrintBtn");
-      const prevText = btn.textContent;
+      const mobilePrintBtn = document.getElementById("mobilePrintBtn");
       btn.disabled = true;
       btn.textContent = "⏳ 正在彙整 " + selectedOrder.length + " 份衛教單...";
+      if (mobilePrintBtn) mobilePrintBtn.disabled = true;
       setStatus("info", "正在載入並量測頁面高度以防止雙面混頁，請稍候...");
 
       try {
@@ -2479,9 +3095,11 @@
         const loaded = await Promise.all(topics.map((t) => loadModuleData(t)));
 
         const mode = getSelectedMode();
+        const duplexSafe = isDuplexSafe();
         const host = document.getElementById("batchPrintHost");
         let totalPrintedPages = 0;
         let summaryParts = [];
+        const longTopics = [];
 
         if (mode === "senior") {
           document.body.classList.add("print-hub-senior-mode");
@@ -2503,13 +3121,17 @@
 
             const result = buildSeniorPrintPages(sourceSheet, {
               measureContainer: topicWrap,
-              includeAppendix: false
+              includeAppendix: false,
+              ensureEvenPages: duplexSafe
             });
             totalPrintedPages += result.pageCount;
             const shortName = topics[idx].title.split("（")[0].split(" ")[0];
             summaryParts.push(
               shortName + " (" + result.pageCount + "頁" + (result.addedMemo ? "含筆記頁" : "") + ")"
             );
+            if (result.pageCount >= 12) {
+              longTopics.push(shortName + " " + result.pageCount + " 頁");
+            }
           });
 
           host.classList.remove("measuring");
@@ -2523,17 +3145,27 @@
             '<div class="batch-topic ' + d.scopeClass + '">' + d.sheetHtml + '</div>'
           ).join("");
 
-          const res = measureAndPaginateBatch(host, topics, mode);
+          const res = measureAndPaginateBatch(host, topics, { duplexSafe });
           totalPrintedPages = res.totalPrintedPages;
           summaryParts = res.summaryParts;
         }
 
-        setStatus(
-          "info",
+        document.body.classList.add("print-hub-ready");
+
+        const sheetNote = duplexSafe
+          ? (Math.ceil(totalPrintedPages / 2) + " 張雙面 A4，每份獨立從新紙張正面起印")
+          : "單面列印，未插入額外背面頁";
+        let statusMsg =
           (mode === "senior" ? "👓 長者大字版已排版完成：" : "已排版完成：") +
-            summaryParts.join(" ＋ ") +
-            "｜共 " + totalPrintedPages + " 頁（" + Math.ceil(totalPrintedPages / 2) + " 張雙面 A4，每份獨立從新紙張正面起印）。"
-        );
+          summaryParts.join(" ＋ ") +
+          "｜共 " + totalPrintedPages + " 頁（" + sheetNote + "）。";
+
+        if (longTopics.length > 0) {
+          statusMsg += " ⚠️ 提醒：含較長多頁文件（" + longTopics.join("、") + "），列印前請確認張數。";
+          setStatus("warn", statusMsg);
+        } else {
+          setStatus("info", statusMsg);
+        }
 
         requestAnimationFrame(() => {
           setTimeout(() => {
@@ -2541,18 +3173,36 @@
           }, 120);
         });
       } catch (err) {
+        invalidatePrintHost();
         setStatus("error", "彙整列印時發生錯誤：" + err.message);
       } finally {
-        btn.disabled = selectedOrder.length === 0;
-        btn.textContent = prevText;
+        isPrinting = false;
+        renderQueue();
       }
     }
 
-    document.getElementById("modeFit2").checked = true;
-    initFromQuery();
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (e.key === "/" && tag !== "INPUT" && tag !== "SELECT" && tag !== "TEXTAREA") {
+        e.preventDefault();
+        const input = document.getElementById("hubSearchInput");
+        if (input) input.focus();
+      } else if (e.key === "Escape" && document.activeElement && document.activeElement.id === "hubSearchInput") {
+        const input = document.getElementById("hubSearchInput");
+        if (input.value) {
+          input.value = "";
+          onFilterChange();
+        }
+      }
+    });
+
+    initFilterOptions();
+    initHubState();
     updateModeCards();
+    renderPresets();
     renderGroups();
     renderQueue();
+    prefetchSelected();
   </script>
 </body>
 </html>
