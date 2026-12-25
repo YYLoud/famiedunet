@@ -57,4 +57,4 @@
 4. Chang HY, Fang HL, Huang CY, et al. Developing and Validating Risk Scores for Predicting Major Cardiovascular Events Using Population Surveys Linked with Electronic Health Insurance Records. *Int J Environ Res Public Health*. 2022;19(3):1319. doi:10.3390/ijerph19031319. PMID: 35162342.
 5. 衛生福利部國民健康署. 科學算病館（原慢性疾病風險評估平台 CDRC）：`cdrc.hpa.gov.tw`（註：論文未公開基準置中常數，參閱 *Int J Environ Res Public Health*. 2025 method comment, PMID: 40724180）。
 6. Orchard TJ, Temprosa M, Goldberg R, et al. The effect of metformin and intensive lifestyle intervention on the metabolic syndrome: the Diabetes Prevention Program randomized trial. *Ann Intern Med*. 2005;142(8):611-619. PMID: 15838067.
-7. 衛生福利部國民健康署. 《116 年全民健康保險代謝症候群防治計畫》（衛授國字第 1150661018A 號公告）及醫院推動代謝症候群防治規範。
+7. 衛生福利部國民健康署. 《116 年全民健康保險代謝症候群防治計畫》（衛授國字第 1150661018 號公告修正、1150661018A 號函轉知）及醫院推動代謝症候群防治規範。
