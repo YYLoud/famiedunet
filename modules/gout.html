@@ -1258,7 +1258,7 @@
           <div class="stage-card stage-warn" id="card-asymp">
             <h4>無症狀高尿酸</h4>
             <div class="stage-val">尿酸 &gt; 7.0 mg/dL<br />（從未關節炎發作）</div>
-            <div class="stage-note">優先戒酒戒甜飲、多喝水與減重</div>
+            <div class="stage-note">優先戒酒戒甜飲、多喝水與減重；依台灣指引合併共病且 <strong>≥ 9.0</strong> 或無共病 <strong>≥ 10.0 mg/dL</strong> 應由醫師評估用藥</div>
           </div>
           <div class="stage-card stage-high" id="card-gout">
             <h4>痛風未達標</h4>
@@ -1535,7 +1535,7 @@
             <span class="med-badge">治本｜Allopurinol（抑制生成）</span>
             <h4>用藥前強烈建議先驗 HLA-B*5801 基因</h4>
             <p><strong>目的：</strong>抑制體內尿酸生成，長期穩定達標。</p>
-            <p style="color:var(--muted);"><strong>留意：</strong>台灣人帶 <strong>HLA-B*5801</strong> 基因者服用易發生嚴重皮膚過敏（SJS/TEN），用藥前需先篩檢陰性方可使用。</p>
+            <p style="color:var(--muted);"><strong>留意：</strong>台灣人帶 <strong>HLA-B*5801</strong> 基因者服用易發生嚴重皮膚過敏（SJS/TEN），用藥前需先篩檢陰性方可使用（<strong>HLA-B*5801 基因篩檢已納入台灣健保給付，終身限申報 1 次，須符合開立 Allopurinol 前之特定適應症條件</strong>）。</p>
           </div>
 
           <div class="med-card">
@@ -1684,7 +1684,7 @@
           <li><strong>發作時冰敷休息：</strong>關節紅腫劇痛時可冰敷並抬高休息，<strong>切勿推拿按摩或熱敷</strong>。</li>
           <li><strong>不可擅停長期降尿酸藥：</strong>原本規律服用降尿酸藥者，發作時切勿自行停藥，以免血值波動痛更久。</li>
           <li><strong>區分止痛藥與治本藥：</strong>不痛時仍要規律服用降尿酸藥維持達標（&lt;6.0 或 &lt;5.0），不可只靠吃止痛藥。</li>
-          <li><strong>基因與喝水提醒：</strong>使用 Allopurinol 前應確認 HLA-B*5801 基因陰性；排尿酸藥須多喝水防結石。</li>
+          <li><strong>基因與喝水提醒：</strong>使用 Allopurinol 前應確認 HLA-B*5801 基因陰性（符合特定適應症健保給付終身 1 次）；排尿酸藥須多喝水防結石。</li>
         </ul>
       </div>
 
@@ -1796,13 +1796,31 @@
 
       if (profile && hasUa) {
         if (status === "asymp") {
+          if (ua >= 10.0) {
+            return {
+              key: "asymp_high10",
+              cardId: "card-asymp",
+              color: "#B91C1C",
+              title: "無症狀高尿酸血症（" + ua + " mg/dL ≥ 10.0）",
+              advice: "依《台灣痛風與高尿酸血症診治指引》，血中尿酸 ≥ 10.0 mg/dL 即使無共病亦應與醫師評估啟動降尿酸藥物治療，並同步執行戒酒、戒含糖飲與足量飲水。"
+            };
+          }
+          if (ua >= 9.0) {
+            return {
+              key: "asymp_high9",
+              cardId: "card-asymp",
+              color: "#C2410C",
+              title: "無症狀高尿酸血症（" + ua + " mg/dL｜9.0–9.9）",
+              advice: "除積極飲食運動與足量飲水外，依台灣指引若合併高風險共病（慢性腎臟病、高血壓、缺血性心臟病、糖尿病、代謝症候群或尿路結石）應評估藥物治療。"
+            };
+          }
           if (ua > 7.0) {
             return {
               key: "asymp_high",
               cardId: "card-asymp",
               color: "#B45309",
               title: "無症狀高尿酸血症（" + ua + " mg/dL > 7.0）",
-              advice: "未發作過通常不需立刻使用降尿酸藥，請積極多喝水、戒啤酒與含糖果糖飲並溫和減重。"
+              advice: "未發作過且未達門檻通常先以生活飲食控制為主（多喝水、戒啤酒與果糖含糖飲、溫和減重）；若合併共病達 ≥ 9.0 或無共病達 ≥ 10.0 mg/dL 再評估用藥。"
             };
           }
           return {

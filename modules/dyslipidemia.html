@@ -413,10 +413,10 @@
       border-color: var(--lifestyle-accent);
     }
 
-    /* 5 級心血管風險分層 */
+    /* 6 級心血管風險分層（2026/09 健保新制） */
     .tier-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -434,6 +434,7 @@
       border-color: #111827;
     }
 
+    .tier-zero { background: #F1F5F9; color: #334155; }
     .tier-low { background: var(--ok-soft); color: #14532D; }
     .tier-mod { background: #E0F2FE; color: #0C4A6E; }
     .tier-high { background: var(--warn-soft); color: #78350F; }
@@ -1366,6 +1367,11 @@
         </div>
 
         <div class="tier-grid">
+          <div class="tier-card tier-zero" id="card-zero">
+            <h4>0 項風險因子</h4>
+            <div class="tier-val">&lt; 160 mg/dL</div>
+            <div class="tier-note">無主要心血管風險因子（2026/09 健保 6 級分層）</div>
+          </div>
           <div class="tier-card tier-low" id="card-low">
             <h4>低風險</h4>
             <div class="tier-val">&lt; 130 mg/dL</div>
@@ -1392,6 +1398,9 @@
             <div class="tier-note">確診 ASCVD 且合併近期心梗、多血管病變或糖尿病</div>
           </div>
         </div>
+        <p style="font-size:0.86rem; color:var(--muted); margin:0 0 12px;">
+          📌 <strong>2026/09/01 健保新制：</strong>口服降血脂給付採 6 級標準（6 項風險因子納入代謝症候群、女性 HDL-C &lt; 50；Statin 治療 6–8 週未達標可依規定評估併用 Ezetimibe）。
+        </p>
 
         <div class="calc-box">
           <strong style="color:var(--primary); display:block; margin-bottom:6px;">診間血脂目標判讀器（同步帶入 A4 列印單；未填寫則列印單留手寫底線）</strong>
@@ -1400,6 +1409,7 @@
               <label for="riskSelect">心血管風險分層</label>
               <select id="riskSelect" onchange="evaluateLipids()">
                 <option value="">請選擇風險分層</option>
+                <option value="zero">0 項風險因子（目標 &lt; 160）</option>
                 <option value="low">低風險（目標 &lt; 130）</option>
                 <option value="mod">中風險（目標 &lt; 115）</option>
                 <option value="high">高風險（糖友/腎病等，目標 &lt; 100）</option>
@@ -1638,7 +1648,7 @@
                 </div>
               </div>
               <ul class="compact-list">
-                <li>腰圍目標：男性 &lt; 90 cm、女性 &lt; 80 cm；BMI 維持 18.5–24.9。</li>
+                <li>腰圍目標：男性 &lt; 90 cm、女性 &lt; 80 cm；BMI 維持 18.5–23.9。</li>
                 <li>低／中風險初級預防者可先密集執行生活調整 3–6 個月再追蹤血脂。</li>
               </ul>
             </div>
@@ -1822,7 +1832,7 @@
           <span class="ps-block-sub">抽血前空腹 8–12 小時（可喝水）</span>
         </div>
         <div class="ps-4-grid">
-          <div class="ps-4-item"><strong>LDL-C 壞膽固醇：</strong>阻塞血管主謀。目標依風險分 130 / 115 / 100 / 70 / 55 以下。</div>
+          <div class="ps-4-item"><strong>LDL-C 壞膽固醇：</strong>阻塞血管主謀。目標依風險分 160 / 130 / 115 / 100 / 70 / 55 以下。</div>
           <div class="ps-4-item"><strong>TG 三酸甘油酯：</strong>目標 &lt; 150。易受甜食、含糖飲與酒精影響（≥500 恐胰臟炎）。</div>
           <div class="ps-4-item"><strong>HDL-C 好膽固醇：</strong>血管清道夫。建議男 ≥ 40、女 ≥ 50（運動與戒菸可提升）。</div>
           <div class="ps-4-item"><strong>風險越嚴格：</strong>糖尿病、腎病或曾心梗／中風者，壞膽固醇必須控制到更低！</div>
@@ -1955,6 +1965,7 @@
 
   <script>
     const RISK_TIERS = {
+      zero:  { cardId: "card-zero",  name: "0 項風險因子", target: 160, color: "#475569", pathway: "先積極執行 3–6 個月非藥物飲食運動調整，若 LDL-C 仍 ≥ 160 mg/dL 再依健保 6 級規範評估用藥。" },
       low:   { cardId: "card-low",   name: "低風險",     target: 130, color: "#15803D", pathway: "先積極執行 3–6 個月非藥物飲食運動調整，未達標再與醫師討論用藥。" },
       mod:   { cardId: "card-mod",   name: "中風險",     target: 115, color: "#0369A1", pathway: "先執行 3–6 個月非藥物治療，若仍 ≥ 115 mg/dL 再評估藥物。" },
       high:  { cardId: "card-high",  name: "高風險",     target: 100, color: "#B45309", pathway: "建議生活型態處方＋及早啟動降血脂藥物，目標 LDL-C < 100 mg/dL。" },

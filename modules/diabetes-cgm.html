@@ -1191,8 +1191,8 @@
         </div>
 
         <div class="callout-info" style="margin-bottom:14px;">
-          <strong>🤰 懷孕／妊娠糖尿病（T1D 懷孕／T2D 懷孕／GDM）專屬 CGM 目標（ADA 2025）：</strong>
-          目標血糖區間縮窄為 <strong>63–140 mg/dL</strong>；<strong>TIR &gt; 70%</strong>（第 2 型懷孕或妊娠糖尿病建議更嚴格達 <strong>&gt; 90%</strong>）、<strong>TBR &lt; 63 mg/dL 須 &lt; 4%</strong>、<strong>&lt; 54 mg/dL 須 &lt; 1%</strong>、<strong>TAR &gt; 140 mg/dL 須 &lt; 25%</strong>。懷孕期間請與婦產科暨新陳代謝科團隊密集追蹤。
+          <strong>🤰 懷孕／妊娠糖尿病專屬 CGM 目標（ADA 2025/2026 指引與專家共識）：</strong>
+          目標血糖區間縮窄為 <strong>63–140 mg/dL</strong>。<strong>ADA 目前僅針對第 1 型糖尿病（T1D）懷孕訂有明確目標：TIR &gt; 70%</strong>、<strong>TBR &lt; 63 mg/dL 須 &lt; 4%</strong>、<strong>&lt; 54 mg/dL 須 &lt; 1%</strong>、<strong>TAR &gt; 140 mg/dL 須 &lt; 25%</strong>。至於<strong>第 2 型糖尿病懷孕與妊娠糖尿病（T2D／GDM）</strong>，ADA 尚未訂定正式 TIR 百分比門檻（部分國際專家共識在 63–140 mg/dL 區間內建議爭取更高達標率，如 &gt; 90%，實際請依婦產科暨新代科團隊個別化追蹤）。
         </div>
 
         <div class="calc-panel">
@@ -1503,7 +1503,7 @@
             </tr>
           </tbody>
         </table>
-        <div style="font-size:10pt; margin-top:4pt; color:#1F2937;">※ 懷孕／妊娠糖尿病專屬標準（ADA 2025）：目標區間 <strong>63–140 mg/dL</strong>（TIR &gt; 70%、T2D/GDM 建議 &gt; 90%）、&lt; 63 須 &lt; 4%、&lt; 54 須 &lt; 1%、&gt; 140 須 &lt; 25%。</div>
+        <div style="font-size:10pt; margin-top:4pt; color:#1F2937;">※ 懷孕 CGM 標準：目標區間 <strong>63–140 mg/dL</strong>；ADA 對 T1D 懷孕訂定 TIR &gt; 70%、&lt; 63 須 &lt; 4%、&lt; 54 須 &lt; 1%、&gt; 140 須 &lt; 25%（T2D/GDM 尚無 ADA 正式門檻，請依專科團隊個別評估）。</div>
       </div>
 
       <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
@@ -1668,10 +1668,10 @@
         shortParts.push("TIR " + tirVal + "%");
         if (isPregnancy) {
           if (tirVal > 70) {
-            findings.push("✅ <strong>Step 4 懷孕 TIR 達標（" + tirVal + "% &gt; 70%）：</strong>符合 T1D 懷孕目標；若為 T2D 懷孕或 GDM 建議朝 &gt; 90% 優化。");
+            findings.push("✅ <strong>Step 4 懷孕 TIR 達標（" + tirVal + "% &gt; 70%）：</strong>符合 ADA T1D 懷孕目標（&gt; 70%）；若為 T2D 懷孕或 GDM，ADA 尚未訂定正式百分比門檻，建議依專科團隊評估爭取更嚴格達標。");
           } else {
             if (severity === "ok") severity = "warn";
-            findings.push("📌 <strong>Step 4 懷孕 TIR 尚未達標（" + tirVal + "%，目標 &gt; 70%；T2D/GDM &gt; 90%）：</strong>請以 63–140 mg/dL 區間與婦產科／新代科團隊共同檢視。");
+            findings.push("📌 <strong>Step 4 懷孕 TIR 尚未達標（" + tirVal + "%，ADA T1D 懷孕目標 &gt; 70%）：</strong>請以 63–140 mg/dL 區間與婦產科／新代科團隊共同檢視（T2D/GDM 尚無 ADA 正式百分比門檻，請個別化評估）。");
           }
         } else if (tirVal > tirTarget) {
           findings.push("✅ <strong>Step 4 TIR 達標（" + tirVal + "% &gt; " + tirTarget + "%）：</strong>維持良好控制。");

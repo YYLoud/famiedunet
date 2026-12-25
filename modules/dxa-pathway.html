@@ -4235,18 +4235,25 @@
       }
       workupItems.push("次發性骨鬆與代謝抽血：建議檢視 Ca、P、25(OH)D、PTH、TSH、eGFR、HbA1c 與血脂（Lipid profile）。");
 
-      // 2. Nutrition (NEVER silently default weight to 50!)
+      // 2. Nutrition (NEVER silently default weight to 50!; use AdjBW when W > 1.2 * IBW)
       let nutritionHeadline = "";
       let nutritionDetail = "";
       let nutritionIsCkd = false;
       const isUnder65 = ev.age !== null ? (ev.age < 65) : null;
+      const hasHtWt = ev.weightKg !== null && ev.heightCm !== null && ev.heightCm > 0;
+      const ibwKg = hasHtWt ? 22 * Math.pow(ev.heightCm / 100, 2) : null;
+      const useAdjBw = hasHtWt && ev.weightKg > ibwKg * 1.2;
+      const protRefKg = ev.weightKg !== null ? (useAdjBw ? (ibwKg + 0.25 * (ev.weightKg - ibwKg)) : ev.weightKg) : null;
+      const protWtLabel = protRefKg !== null
+        ? (useAdjBw ? ("校正體重 " + protRefKg.toFixed(1) + " kg，實測 " + ev.weightKg + " kg") : ("體重 " + ev.weightKg + " kg"))
+        : "";
 
       if (ev.rf.ckd) {
         nutritionIsCkd = true;
-        if (ev.weightKg !== null) {
-          const base = Math.round(ev.weightKg * 0.8);
-          const cap = Math.round(ev.weightKg * 1.3);
-          nutritionHeadline = "CKD 3–5 期（未透析）蛋白質管理（KDIGO 2024）：一般基準目標 0.8 g/kg/d（約 " + base + " g/天），應嚴格避免高蛋白 > 1.3 g/kg/d（警戒上限 " + cap + " g/天）";
+        if (protRefKg !== null) {
+          const base = Math.round(protRefKg * 0.8);
+          const cap = Math.round(protRefKg * 1.3);
+          nutritionHeadline = "CKD 3–5 期（未透析）蛋白質管理（KDIGO 2024，" + protWtLabel + "）：一般基準目標 0.8 g/kg/d（約 " + base + " g/天），應嚴格避免高蛋白 > 1.3 g/kg/d（警戒上限 " + cap + " g/天）";
         } else {
           nutritionHeadline = "CKD 3–5 期（未透析）蛋白質管理（KDIGO 2024）：一般基準目標 0.8 g/kg/d，嚴格避免 > 1.3 g/kg/d（請於 Step 1 輸入實測體重以自動換算克數）";
         }
@@ -4256,23 +4263,23 @@
           ? "未滿 65 歲搭重訓 ≥1.6 g/kg/d；≥65 歲 1.2–1.59 g/kg/d"
           : (isUnder65 ? "≥1.6 g/kg/d（<65 歲搭配重訓）" : "1.2–1.59 g/kg/d（≥65 歲）");
 
-        if (ev.weightKg === null) {
+        if (protRefKg === null) {
           nutritionHeadline = "每日蛋白質建議公式（AWGS 2025）：" + ruleStr + "（請於 Step 1 輸入體重以自動換算每日與每餐克數）";
           nutritionDetail = "建議平均分配於三餐，搭配漸進式阻力訓練以最大化肌肉蛋白合成。";
         } else if (isUnder65 === null) {
-          const p64 = Math.round(ev.weightKg * 1.6);
-          const p65Low = Math.round(ev.weightKg * 1.2);
-          const p65High = Math.round(ev.weightKg * 1.59);
-          nutritionHeadline = "依體重 " + ev.weightKg + " kg 參考（請輸入年齡以精準分層）：<65 歲 ≥ " + p64 + " g/天；≥65 歲 " + p65Low + "–" + p65High + " g/天";
+          const p64 = Math.round(protRefKg * 1.6);
+          const p65Low = Math.round(protRefKg * 1.2);
+          const p65High = Math.round(protRefKg * 1.59);
+          nutritionHeadline = "依" + protWtLabel + "參考（請輸入年齡以精準分層）：<65 歲 ≥ " + p64 + " g/天；≥65 歲 " + p65Low + "–" + p65High + " g/天";
           nutritionDetail = "平均分配於三餐，最大化肌肉蛋白合成。";
         } else if (isUnder65) {
-          const pLow = Math.round(ev.weightKg * 1.6);
-          nutritionHeadline = "每日蛋白質建議（AWGS 2025，體重 " + ev.weightKg + " kg）：≥ " + pLow + " g/天（≥1.6 g/kg/d 搭配重訓）";
+          const pLow = Math.round(protRefKg * 1.6);
+          nutritionHeadline = "每日蛋白質建議（AWGS 2025，" + protWtLabel + "）：≥ " + pLow + " g/天（≥1.6 g/kg/d 搭配重訓）";
           nutritionDetail = "平均分配於三餐，每餐約 ≥ " + Math.round(pLow / 3) + " g 優質蛋白質。";
         } else {
-          const pLow = Math.round(ev.weightKg * 1.2);
-          const pHigh = Math.round(ev.weightKg * 1.59);
-          nutritionHeadline = "每日蛋白質建議（AWGS 2025，體重 " + ev.weightKg + " kg）：" + pLow + "–" + pHigh + " g/天（1.2–1.59 g/kg/d）";
+          const pLow = Math.round(protRefKg * 1.2);
+          const pHigh = Math.round(protRefKg * 1.59);
+          nutritionHeadline = "每日蛋白質建議（AWGS 2025，" + protWtLabel + "）：" + pLow + "–" + pHigh + " g/天（1.2–1.59 g/kg/d）";
           nutritionDetail = "平均分配於三餐，每餐約 " + Math.round(pLow / 3) + " g 以上優質蛋白質。";
         }
       }
@@ -4595,11 +4602,16 @@
     function copySOAPSummary() {
       if (!lastEval) return;
       const ev = lastEval;
+      const hasHtWt = ev.weightKg !== null && ev.heightCm !== null && ev.heightCm > 0;
+      const ibwKg = hasHtWt ? 22 * Math.pow(ev.heightCm / 100, 2) : null;
+      const useAdjBw = hasHtWt && ev.weightKg > ibwKg * 1.2;
+      const protRefKg = ev.weightKg !== null ? (useAdjBw ? (ibwKg + 0.25 * (ev.weightKg - ibwKg)) : ev.weightKg) : null;
+      const adjTag = useAdjBw ? (" [AdjBW " + protRefKg.toFixed(1) + " kg]") : "";
       const protSummary = ev.rf.ckd
-        ? ("CKD 3-5 protein (KDIGO 2024): target ~0.8 g/kg/d" + (ev.weightKg !== null ? (" (~" + Math.round(ev.weightKg * 0.8) + " g/d), avoid >1.3 g/kg/d (cap " + Math.round(ev.weightKg * 1.3) + " g/d)") : ", avoid >1.3 g/kg/d") + "; individualize if frail/sarcopenic with renal dietitian")
+        ? ("CKD 3-5 protein (KDIGO 2024): target ~0.8 g/kg/d" + (protRefKg !== null ? (" (~" + Math.round(protRefKg * 0.8) + " g/d" + adjTag + "), avoid >1.3 g/kg/d (cap " + Math.round(protRefKg * 1.3) + " g/d)") : ", avoid >1.3 g/kg/d") + "; individualize if frail/sarcopenic with renal dietitian")
         : (ev.age === null
           ? "Protein >=1.6 g/kg/d (<65y) or 1.2-1.59 g/kg/d (>=65y)"
-          : ("Protein " + (ev.age >= 65 ? "1.2-1.59" : ">=1.6") + " g/kg/d" + (ev.weightKg !== null ? (" (~" + Math.round(ev.weightKg * (ev.age >= 65 ? 1.2 : 1.6)) + " g/d+)") : "")));
+          : ("Protein " + (ev.age >= 65 ? "1.2-1.59" : ">=1.6") + " g/kg/d" + (protRefKg !== null ? (" (~" + Math.round(protRefKg * (ev.age >= 65 ? 1.2 : 1.6)) + " g/d+" + adjTag + ")") : "")));
       const soapLumbarTag = ev.strictDiscrepancies.length
         ? " [ISCD Alert: Lumbar adjacent diff >1.0 SD]"
         : (ev.borderDiscrepancies.length ? " [ISCD Borderline: Lumbar adjacent diff =1.0 SD, review scan]" : "");
