@@ -568,6 +568,17 @@
       background: #1F7A6E;
     }
 
+    .btn-tray-senior {
+      background: #FFFFFF;
+      color: #1F7A6E;
+      border: 1.5px solid #2A9D8F;
+    }
+
+    .btn-tray-senior:hover {
+      background: #E9F7F4;
+      color: #134E4A;
+    }
+
     footer {
       text-align: center;
       margin-top: 22px;
@@ -652,7 +663,7 @@
     <header class="page-header">
       <div>
         <h1>家醫科病患衛教中心</h1>
-        <p>依門診常見情境快速選單｜實證衛教 × 營養建議 × 醫病共享決策 SDM × A4 重點列印</p>
+        <p>依門診常見情境快速選單｜實證衛教 × 營養建議 × 醫病共享決策 SDM × 標準／長者大字版 A4 雙面列印</p>
       </div>
       <a class="btn-print-hub" href="print-hub.html" onclick="saveHomeState(event, '')">🖨️ 批次複選列印中心</a>
     </header>
@@ -703,6 +714,7 @@
     <div class="tray-actions">
       <button type="button" class="btn-tray-clear" onclick="clearQueue()">清除</button>
       <a id="trayGoBtn" class="btn-tray-go" href="print-hub.html" onclick="saveHomeState(event, '')">🖨️ 前往批次列印 →</a>
+      <a id="trayGoSeniorBtn" class="btn-tray-go btn-tray-senior" href="print-hub.html?mode=senior" onclick="saveHomeState(event, '')">👓 長者大字批次印</a>
     </div>
   </div>
 
@@ -1613,6 +1625,7 @@
       const tray = document.getElementById("floatingTray");
       const text = document.getElementById("trayText");
       const goBtn = document.getElementById("trayGoBtn");
+      const goSeniorBtn = document.getElementById("trayGoSeniorBtn");
       const n = printQueue.length;
       if (n === 0) {
         tray.classList.remove("visible");
@@ -1624,8 +1637,12 @@
         return sum + (t && t.pages ? t.pages : 2);
       }, 0);
       const totalSheets = Math.ceil(totalPages / 2);
-      text.textContent = "已選 " + n + " 份待印衛教單（共約 " + totalPages + " 頁／" + totalSheets + " 張雙面 A4）";
-      goBtn.href = "print-hub.html?select=" + encodeURIComponent(printQueue.join(","));
+      text.textContent = "已選 " + n + " 份待印衛教單（標準版約 " + totalPages + " 頁／" + totalSheets + " 張雙面 A4）";
+      const encoded = encodeURIComponent(printQueue.join(","));
+      goBtn.href = "print-hub.html?select=" + encoded;
+      if (goSeniorBtn) {
+        goSeniorBtn.href = "print-hub.html?select=" + encoded + "&mode=senior";
+      }
     }
 
     function resetFilters() {

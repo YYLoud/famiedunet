@@ -1100,6 +1100,720 @@
         min-width: 0;
       }
     }
+    /* === SENIOR-FRIENDLY LARGE PRINT START === */
+    .btn-print-senior {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--lifestyle, #1F7A6E);
+      background: #FFFFFF;
+      color: var(--lifestyle, #1F7A6E);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.25;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-print-senior:hover {
+      background: var(--lifestyle, #1F7A6E);
+      color: #FFFFFF;
+    }
+
+    .btn-print-senior-inline {
+      width: auto;
+      padding: 10px 18px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    @media screen and (max-width: 860px) {
+      .sidebar-actions .btn-print-senior {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .btn-print-senior-inline {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 8px;
+      }
+    }
+
+    /* 離屏量測與列印共用（必須放在頂層 CSS，確保螢幕量測與 @media print 幾何完全一致） */
+    .senior-print-host {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .senior-print-host.measuring {
+      display: block !important;
+      position: fixed !important;
+      left: -99999px !important;
+      top: 0 !important;
+      width: 180mm !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      z-index: -1 !important;
+    }
+
+    .senior-print-sheet {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, sans-serif !important;
+      font-size: 16pt !important;
+      line-height: 1.72 !important;
+      letter-spacing: 0.03em !important;
+      color: #000000 !important;
+      text-align: left !important;
+      background: #FFFFFF !important;
+      zoom: 1 !important;
+      width: 100% !important;
+    }
+
+    .senior-print-sheet * {
+      box-sizing: border-box;
+      zoom: 1 !important;
+    }
+
+    .senior-print-sheet small,
+    .senior-print-sheet sub,
+    .senior-print-sheet sup {
+      font-size: 13pt !important;
+    }
+
+    .ps-senior-page {
+      display: flow-root;
+      width: 100%;
+      background: #FFFFFF;
+      color: #000000;
+      padding: 0 0 1pt 0;
+      margin: 0;
+    }
+
+    .ps-senior-page > :last-child {
+      margin-bottom: 0 !important;
+    }
+
+    .ps-sr-running-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10pt;
+      border-bottom: 2.2pt solid var(--primary, #1B4965);
+      padding-bottom: 5pt;
+      margin: 0 0 11pt 0;
+      font-size: 13.5pt;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--primary-dark, var(--primary, #1B4965));
+    }
+
+    .ps-sr-rh-num {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #000000;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .senior-print-sheet .ps-header {
+      display: block !important;
+      border-bottom: 3pt solid var(--primary, #1B4965) !important;
+      padding: 0 0 10pt 0 !important;
+      margin: 0 0 12pt 0 !important;
+      text-align: left !important;
+    }
+
+    .senior-print-sheet .ps-title {
+      margin: 0 0 6pt 0 !important;
+      font-size: 23pt !important;
+      font-weight: 900 !important;
+      line-height: 1.3 !important;
+      color: var(--primary-dark, var(--primary, #1B4965)) !important;
+    }
+
+    .senior-print-sheet .ps-sub {
+      font-size: 13.5pt !important;
+      line-height: 1.55 !important;
+      color: #1F2937 !important;
+      font-weight: 700 !important;
+      margin: 0 !important;
+    }
+
+    .ps-sr-badge-tag {
+      display: inline-block;
+      background: var(--lifestyle, #1F7A6E);
+      color: #FFFFFF !important;
+      padding: 2pt 8pt;
+      border-radius: 4pt;
+      font-size: 13pt !important;
+      font-weight: 800;
+      margin-right: 6pt;
+      vertical-align: baseline;
+    }
+
+    .ps-sr-page-total {
+      display: inline-block;
+      margin-top: 4pt;
+      font-size: 13.5pt !important;
+      font-weight: 800;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-target-box {
+      display: block !important;
+      width: 100% !important;
+      text-align: left !important;
+      white-space: normal !important;
+      margin: 9pt 0 0 0 !important;
+      padding: 9pt 12pt !important;
+      border: 2pt solid var(--primary, #1B4965) !important;
+      border-radius: 7pt !important;
+      background: var(--primary-soft, #EDF4F8) !important;
+      font-size: 15.5pt !important;
+      line-height: 1.55 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-target-box strong {
+      font-size: 17.5pt !important;
+      color: var(--primary-dark, var(--primary, #1B4965)) !important;
+    }
+
+    .senior-print-sheet .ps-patient-bar {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 6pt !important;
+      padding: 10pt 12pt !important;
+      margin: 0 0 12pt 0 !important;
+      border: 1.8pt solid #1F2937 !important;
+      border-radius: 7pt !important;
+      background: #F9FAFB !important;
+      font-size: 15.5pt !important;
+      line-height: 1.65 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-block {
+      border: 1.6pt solid #374151 !important;
+      border-radius: 8pt !important;
+      padding: 11pt 13pt !important;
+      margin: 0 0 12pt 0 !important;
+      background: #FFFFFF !important;
+      break-inside: auto !important;
+      page-break-inside: auto !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-lifestyle {
+      border: 2.4pt solid #1F7A6E !important;
+      background: #F4FBF9 !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-danger {
+      border: 2.4pt solid #B91C1C !important;
+      border-left: 7pt solid #B91C1C !important;
+      background: #FEF2F2 !important;
+    }
+
+    .senior-print-sheet .ps-block-title {
+      margin: 0 0 9pt 0 !important;
+      padding: 0 0 5pt 0 !important;
+      border-bottom: 1.4pt solid #CBD5E1 !important;
+      font-size: 18pt !important;
+      font-weight: 900 !important;
+      line-height: 1.38 !important;
+      color: var(--primary-dark, var(--primary, #1B4965)) !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: baseline !important;
+      gap: 6pt !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E !important;
+      border-bottom-color: #99F6E4 !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-danger .ps-block-title {
+      color: #991B1B !important;
+      border-bottom-color: #FCA5A5 !important;
+    }
+
+    .senior-print-sheet .ps-block-sub {
+      font-size: 13.5pt !important;
+      font-weight: 700 !important;
+      color: #1F2937 !important;
+      line-height: 1.4 !important;
+    }
+
+    /* 單欄化所有多欄內容網格，減少長者視線跳躍 */
+    .senior-print-sheet .ps-s-grid,
+    .senior-print-sheet .ps-two-col,
+    .senior-print-sheet .ps-three-col,
+    .senior-print-sheet .ps-722-grid,
+    .senior-print-sheet .ps-2-grid,
+    .senior-print-sheet .ps-211-grid,
+    .senior-print-sheet .ps-3-grid,
+    .senior-print-sheet .ps-4-grid,
+    .senior-print-sheet .ps-pmr-grid,
+    .senior-print-sheet .ps-fu-grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 9pt !important;
+    }
+
+    /* 簡短勾選或基本欄位改為寬鬆 2 欄 */
+    .senior-print-sheet .ps-kv-grid,
+    .senior-print-sheet .ps-meta-grid,
+    .senior-print-sheet .ps-chk-grid,
+    .senior-print-sheet .ps-chk-grid-2 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8pt 12pt !important;
+      font-size: 14.5pt !important;
+      line-height: 1.6 !important;
+    }
+
+    .senior-print-sheet .ps-s-item,
+    .senior-print-sheet .ps-722-item,
+    .senior-print-sheet .ps-2-item,
+    .senior-print-sheet .ps-211-item,
+    .senior-print-sheet .ps-3-item,
+    .senior-print-sheet .ps-4-item,
+    .senior-print-sheet .ps-mini-box,
+    .senior-print-sheet .ps-pmr-col,
+    .senior-print-sheet .ps-fu-chip {
+      font-size: 15.5pt !important;
+      line-height: 1.66 !important;
+      padding: 9pt 11pt !important;
+      border: 1.5pt solid #4B5563 !important;
+      border-radius: 7pt !important;
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      margin: 0 !important;
+    }
+
+    .senior-print-sheet .ps-s-head {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 6pt !important;
+      font-size: 16.5pt !important;
+      font-weight: 900 !important;
+      line-height: 1.4 !important;
+      margin: 0 0 5pt 0 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-s-item.ps-priority {
+      border: 2.8pt solid #000000 !important;
+      border-left: 7pt solid #1F7A6E !important;
+      background: #E9F7F4 !important;
+    }
+
+    .senior-print-sheet .ps-badge,
+    .senior-print-sheet .ps-order-tag {
+      font-size: 13pt !important;
+      line-height: 1.3 !important;
+      padding: 2pt 8pt !important;
+      border-radius: 4pt !important;
+      border: 1.6pt solid #000000 !important;
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      font-weight: 800 !important;
+      white-space: nowrap !important;
+    }
+
+    .senior-print-sheet .ps-kv-cell {
+      font-size: 14.5pt !important;
+      line-height: 1.55 !important;
+      padding: 6pt 8pt !important;
+      border: 1.2pt solid #6B7280 !important;
+      border-radius: 5pt !important;
+      color: #000000 !important;
+      background: #FFFFFF !important;
+    }
+
+    .senior-print-sheet .ps-list {
+      margin: 5pt 0 0 0 !important;
+      padding-left: 20pt !important;
+      font-size: 15.5pt !important;
+      line-height: 1.7 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-list li {
+      margin-bottom: 6pt !important;
+      font-size: 15.5pt !important;
+      line-height: 1.7 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet p {
+      font-size: 15.5pt !important;
+      line-height: 1.68 !important;
+      margin: 5pt 0 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-reminder,
+    .senior-print-sheet .ps-note,
+    .senior-print-sheet .ps-benefit-strip,
+    .senior-print-sheet .ps-cw-strip,
+    .senior-print-sheet .ps-flow-bar,
+    .senior-print-sheet .ps-6wk-note,
+    .senior-print-sheet .ps-fu-note,
+    .senior-print-sheet .ps-relax-sub,
+    .senior-print-sheet .ps-phenotype,
+    .senior-print-sheet .ps-exec-line {
+      font-size: 15pt !important;
+      line-height: 1.66 !important;
+      color: #000000 !important;
+      padding: 8pt 10pt !important;
+      margin: 8pt 0 0 0 !important;
+    }
+
+    .senior-print-sheet .ps-danger-box {
+      border: 2.4pt solid #B91C1C !important;
+      border-left: 7pt solid #B91C1C !important;
+      background: #FEF2F2 !important;
+      padding: 10pt 12pt !important;
+      border-radius: 7pt !important;
+      font-size: 15.5pt !important;
+      line-height: 1.68 !important;
+      color: #000000 !important;
+      margin: 8pt 0 0 0 !important;
+    }
+
+    .senior-print-sheet .ps-footer,
+    .senior-print-sheet .ps-sources {
+      font-size: 13pt !important;
+      line-height: 1.55 !important;
+      color: #1F2937 !important;
+      border-top: 1.3pt solid #6B7280 !important;
+      padding-top: 7pt !important;
+      margin-top: 8pt !important;
+    }
+
+    .senior-print-sheet .ps-svg-wrap {
+      margin: 6pt 0 !important;
+    }
+
+    .senior-print-sheet .ps-svg-wrap svg {
+      max-width: 100% !important;
+      width: 100% !important;
+      height: auto !important;
+      display: block !important;
+      margin: 6pt auto !important;
+    }
+
+    .senior-print-sheet .ps-blank {
+      display: inline-block;
+      min-width: 58pt;
+      border-bottom: 1.4pt solid #000000;
+    }
+
+    .senior-print-sheet .ps-blank-sm {
+      display: inline-block;
+      min-width: 34pt;
+      border-bottom: 1.4pt solid #000000;
+    }
+
+    .senior-print-sheet .ps-note-line {
+      border-bottom: 1.3pt dashed #374151 !important;
+      min-height: 44pt !important;
+      height: auto !important;
+      font-size: 14.5pt !important;
+      line-height: 1.62 !important;
+      padding: 6pt 8pt !important;
+      margin: 4pt 0 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-bp-line,
+    .senior-print-sheet .ps-hr-line {
+      font-size: 13pt !important;
+      line-height: 1.45 !important;
+      white-space: normal !important;
+      color: #111827 !important;
+      margin-bottom: 3pt !important;
+    }
+
+    .senior-print-sheet .ps-pmr-col ol,
+    .senior-print-sheet .ps-pmr-col ul {
+      margin: 5pt 0 0 0 !important;
+      padding-left: 20pt !important;
+      font-size: 15pt !important;
+      line-height: 1.65 !important;
+    }
+
+    .senior-print-sheet .ps-pmr-col li {
+      margin-bottom: 4pt !important;
+      font-size: 15pt !important;
+      line-height: 1.65 !important;
+    }
+
+    .senior-print-sheet .ps-myth-table td {
+      font-size: 14.5pt !important;
+      line-height: 1.55 !important;
+      padding: 7pt 8pt !important;
+    }
+
+    .senior-print-sheet .ps-check-mark {
+      font-size: 16pt !important;
+    }
+
+    /* 寬表格轉化之垂直堆疊大字卡片 */
+    .ps-sr-table-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+      margin-top: 6pt;
+    }
+
+    .ps-sr-row-card {
+      border: 1.6pt solid #374151;
+      border-radius: 7pt;
+      overflow: hidden;
+      background: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-sr-row-card.ps-sr-row-priority {
+      border: 2.8pt solid #000000;
+      border-left: 7pt solid #1F7A6E;
+      background: #F4FBF9;
+    }
+
+    .ps-sr-row-head {
+      background: var(--primary-soft, #EDF4F8);
+      color: #000000;
+      font-size: 16pt;
+      font-weight: 900;
+      line-height: 1.45;
+      padding: 7pt 11pt;
+      border-bottom: 1.4pt solid #4B5563;
+    }
+
+    .ps-sr-row-body {
+      padding: 8pt 11pt;
+      display: flex;
+      flex-direction: column;
+      gap: 5pt;
+    }
+
+    .ps-sr-field {
+      font-size: 15pt;
+      line-height: 1.62;
+      color: #000000;
+    }
+
+    .ps-sr-label {
+      font-weight: 900;
+      color: var(--primary-dark, var(--primary, #1B4965));
+    }
+
+    /* 保留表格（<=3 欄或精簡數值表）與手寫紀錄表 */
+    .senior-print-sheet .ps-table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      font-size: 14.5pt !important;
+      line-height: 1.55 !important;
+      margin-top: 6pt !important;
+    }
+
+    .senior-print-sheet .ps-table th,
+    .senior-print-sheet .ps-table td {
+      border: 1.3pt solid #1F2937 !important;
+      padding: 7pt 8pt !important;
+      font-size: 14.5pt !important;
+      line-height: 1.55 !important;
+      color: #000000 !important;
+      vertical-align: top !important;
+      word-break: break-word !important;
+    }
+
+    .senior-print-sheet .ps-table th {
+      background: var(--primary-soft, #EDF4F8) !important;
+      font-weight: 800 !important;
+    }
+
+    .senior-print-sheet .ps-table.ps-table-green th {
+      background: #E9F7F4 !important;
+      color: #134E4A !important;
+    }
+
+    .senior-print-sheet .ps-table tbody tr:nth-child(even) {
+      background: #F8FAFC !important;
+    }
+
+    .senior-print-sheet .ps-log-table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      font-size: 13.5pt !important;
+      line-height: 1.42 !important;
+      margin-top: 6pt !important;
+      table-layout: fixed !important;
+    }
+
+    .senior-print-sheet .ps-log-table th {
+      border: 1.4pt solid #111827 !important;
+      background: var(--primary-soft, #EDF4F8) !important;
+      color: #000000 !important;
+      font-size: 13.5pt !important;
+      font-weight: 800 !important;
+      line-height: 1.32 !important;
+      padding: 6pt 4pt !important;
+      height: auto !important;
+      text-align: center !important;
+      word-break: break-word !important;
+    }
+
+    .senior-print-sheet .ps-log-table td {
+      border: 1.4pt solid #111827 !important;
+      padding: 6pt 5pt !important;
+      font-size: 13.5pt !important;
+      line-height: 1.4 !important;
+      height: 42pt !important;
+      color: #000000 !important;
+      vertical-align: middle !important;
+      word-break: break-word !important;
+    }
+
+    .senior-print-sheet .ps-log-table.ps-sr-wide-log th,
+    .senior-print-sheet .ps-log-table.ps-sr-wide-log td {
+      font-size: 13pt !important;
+      padding: 5pt 3pt !important;
+    }
+
+    .senior-print-sheet .ps-date-slot {
+      font-size: 13pt !important;
+    }
+
+    /* 偶數頁專用：回診提問與回家備忘筆記頁 */
+    .ps-senior-memo-box {
+      border: 2pt solid var(--primary, #1B4965);
+      border-radius: 9pt;
+      padding: 16pt 18pt;
+      background: #FFFFFF;
+    }
+
+    .ps-senior-memo-title {
+      margin: 0 0 6pt 0;
+      font-size: 19pt;
+      font-weight: 900;
+      color: var(--primary-dark, var(--primary, #1B4965));
+      border-bottom: 2pt solid var(--primary-soft, #EDF4F8);
+      padding-bottom: 6pt;
+    }
+
+    .ps-senior-memo-sub {
+      font-size: 13.5pt;
+      color: #374151;
+      line-height: 1.5;
+      margin: 0 0 12pt 0;
+    }
+
+    .ps-senior-memo-visit {
+      font-size: 15pt;
+      font-weight: 700;
+      line-height: 1.7;
+      padding: 9pt 12pt;
+      border: 1.5pt solid #374151;
+      border-radius: 6pt;
+      background: #F9FAFB;
+      margin-bottom: 14pt;
+    }
+
+    .ps-senior-memo-lines {
+      margin: 0 0 14pt 0;
+    }
+
+    .ps-senior-memo-line {
+      height: 44pt;
+      border-bottom: 1.4pt dashed #4B5563;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 5pt;
+      font-size: 13.5pt;
+      color: #4B5563;
+    }
+
+    .ps-senior-memo-tip {
+      border: 2pt solid #1F7A6E;
+      border-left: 7pt solid #1F7A6E;
+      border-radius: 7pt;
+      background: #F4FBF9;
+      padding: 11pt 13pt;
+      font-size: 14.5pt;
+      line-height: 1.68;
+      color: #000000;
+    }
+
+    .ps-senior-memo-compact {
+      border: 1.8pt solid var(--primary, #1B4965);
+      border-radius: 8pt;
+      padding: 11pt 13pt;
+      margin: 12pt 0 10pt 0;
+      background: #FFFFFF;
+    }
+
+    .ps-senior-memo-compact-title {
+      font-size: 16pt;
+      font-weight: 900;
+      color: var(--primary-dark, var(--primary, #1B4965));
+      margin: 0 0 6pt 0;
+    }
+
+    .ps-senior-memo-compact .ps-senior-memo-line {
+      height: 36pt;
+    }
+
+    @media print {
+      body.print-senior-mode {
+        font-size: 16pt !important;
+        line-height: 1.72 !important;
+      }
+      body.print-senior-mode .screen-only,
+      body.print-senior-mode .print-sheet,
+      body.print-senior-mode .full-manual-print {
+        display: none !important;
+      }
+      body.print-senior-mode #seniorPrintHost {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: static !important;
+        visibility: visible !important;
+      }
+      body.print-senior-mode .ps-senior-page {
+        break-after: page;
+        page-break-after: always;
+      }
+      body.print-senior-mode .ps-senior-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+    /* === SENIOR-FRIENDLY LARGE PRINT END === */
+
   </style>
 </head>
 <body>
@@ -1124,6 +1838,7 @@
 
         <div class="sidebar-actions">
           <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
+          <button class="btn-print-senior" type="button" onclick="printSeniorVersion()">👓 長者大字列印版</button>
           <a class="btn btn-home" href="colonoscopy-prep-sdm.html">→ 大腸鏡清腸藥物 SDM</a>
           <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
         </div>
@@ -1475,6 +2190,7 @@
 
         <div style="text-align:right;margin-top:14px;">
           <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 決策單</button>
+          <button class="btn-print-senior btn-print-senior-inline" type="button" onclick="printSeniorVersion()">👓 長者大字列印版（偶數頁）</button>
         </div>
       </article>
 
@@ -1627,6 +2343,9 @@
       </div>
     </div>
   </section>
+
+  <!-- SENIOR-PRINT-HOST -->
+  <section id="seniorPrintHost" class="senior-print-host" aria-label="長者友善大字列印版"></section>
 
   <script>
     function updateEndoscopyGuidance() {
@@ -1789,6 +2508,7 @@
     }
 
     function fitPrintSheetToTwoPages() {
+      if (document.body.classList.contains("print-senior-mode")) return;
       const sheet = document.querySelector(".print-sheet");
       if (!sheet) return;
       const ruler = document.createElement("div");
@@ -1831,6 +2551,583 @@
     initScrollSpy();
     updateEndoscopyGuidance();
     syncDecision();
+    /* === SENIOR-PRINT-ENGINE START === */
+    function _srMeasurePxPerMm() {
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;pointer-events:none;";
+      document.body.appendChild(ruler);
+      const px = ruler.getBoundingClientRect().height / 100;
+      document.body.removeChild(ruler);
+      return px > 0 ? px : 3.7795;
+    }
+
+    function _srStripInlineCramp(rootEl) {
+      const propsToClear = [
+        "fontSize", "lineHeight", "padding", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft",
+        "margin", "marginTop", "marginRight", "marginBottom", "marginLeft",
+        "height", "minHeight", "maxHeight", "zoom", "whiteSpace", "letterSpacing", "gap"
+      ];
+      rootEl.querySelectorAll("[style]").forEach((el) => {
+        if (el.closest("svg")) return;
+        const tag = el.tagName;
+        propsToClear.forEach((p) => {
+          if (el.style[p]) el.style[p] = "";
+        });
+        // 僅保留紀錄表欄位寬度比例，其餘寬度／字距放寬
+        if ((tag !== "TH" && tag !== "TD" && tag !== "COL") || !el.closest(".ps-log-table")) {
+          if (el.style.width && el.style.width.indexOf("%") === -1) el.style.width = "";
+        }
+        // 避免原始 3 欄跨欄 (grid-column: span 3) 在長者 2 欄網格中硬生出隱性第 3 欄
+        if (el.style.gridColumn) {
+          el.style.gridColumn = "1 / -1";
+        }
+        if (el.getAttribute("style") && el.getAttribute("style").trim() === "") {
+          el.removeAttribute("style");
+        }
+      });
+    }
+
+    function _srConvertWideTables(rootEl) {
+      const tables = Array.from(rootEl.querySelectorAll("table.ps-table"));
+      tables.forEach((tbl) => {
+        if (tbl.classList.contains("ps-log-table")) return;
+        // 複雜表頭合併格或跨列合併格保持放大表格呈現
+        if (tbl.querySelector("thead [colspan], thead [rowspan], tbody [rowspan]")) return;
+        const headerRow = tbl.querySelector("thead tr:last-child") || tbl.querySelector("tr");
+        if (!headerRow) return;
+        const ths = Array.from(headerRow.querySelectorAll("th"));
+        const headers = ths.map((th) => th.textContent.replace(/\s+/g, " ").trim());
+        const colCount = headers.length;
+        if (colCount < 4) return;
+        const bodyRows = Array.from(tbl.querySelectorAll("tbody tr"));
+        if (bodyRows.length === 0) return;
+
+        let maxCellLen = 0;
+        bodyRows.forEach((tr) => {
+          Array.from(tr.cells).forEach((td) => {
+            const len = td.textContent.replace(/\s+/g, " ").trim().length;
+            if (len > maxCellLen) maxCellLen = len;
+          });
+        });
+        if (maxCellLen <= 12) return;
+
+        const firstColShortCheck = bodyRows.every((tr) => {
+          const c0 = tr.cells[0];
+          if (!c0) return false;
+          return c0.textContent.replace(/\s+/g, "").length <= 3;
+        }) && colCount >= 5;
+
+        const cardWrap = document.createElement("div");
+        cardWrap.className = "ps-sr-table-cards";
+
+        bodyRows.forEach((tr) => {
+          const card = document.createElement("div");
+          card.className = "ps-sr-row-card" + (tr.classList.contains("ps-row-priority") ? " ps-sr-row-priority" : "");
+
+          const head = document.createElement("div");
+          head.className = "ps-sr-row-head";
+          const body = document.createElement("div");
+          body.className = "ps-sr-row-body";
+
+          const cells = Array.from(tr.cells);
+          let colIdx = 0;
+          let headDone = false;
+
+          cells.forEach((td, i) => {
+            const span = Math.max(1, td.colSpan || 1);
+            const labelParts = [];
+            for (let s = 0; s < span && (colIdx + s) < headers.length; s++) {
+              if (headers[colIdx + s]) labelParts.push(headers[colIdx + s]);
+            }
+            const label = labelParts.join("／");
+            const valHtml = td.innerHTML.trim();
+
+            if (firstColShortCheck && i === 0) {
+              head.innerHTML = valHtml;
+              colIdx += span;
+              return;
+            }
+            if (firstColShortCheck && i === 1 && !headDone) {
+              head.innerHTML = (head.innerHTML ? head.innerHTML + "　" : "") + valHtml;
+              headDone = true;
+              colIdx += span;
+              return;
+            }
+            if (!firstColShortCheck && i === 0 && !headDone) {
+              head.innerHTML = valHtml;
+              headDone = true;
+              colIdx += span;
+              return;
+            }
+
+            if (valHtml && valHtml !== "—") {
+              const field = document.createElement("div");
+              field.className = "ps-sr-field";
+              field.innerHTML = (label ? '<span class="ps-sr-label">' + label + '：</span>' : "") + valHtml;
+              body.appendChild(field);
+            }
+            colIdx += span;
+          });
+
+          card.appendChild(head);
+          if (body.children.length > 0) card.appendChild(body);
+          cardWrap.appendChild(card);
+        });
+
+        tbl.parentNode.replaceChild(cardWrap, tbl);
+      });
+    }
+
+    function _srCreateRunningHead(topicTitle) {
+      const rh = document.createElement("div");
+      rh.className = "ps-sr-running-head";
+      const left = document.createElement("span");
+      left.textContent = topicTitle + "（長者大字版）";
+      const right = document.createElement("span");
+      right.className = "ps-sr-rh-num";
+      right.textContent = "";
+      rh.appendChild(left);
+      rh.appendChild(right);
+      return rh;
+    }
+
+    function _srCreateMemoPage(topicTitle) {
+      const page = document.createElement("div");
+      page.className = "ps-senior-page ps-senior-memo-page";
+      page.appendChild(_srCreateRunningHead(topicTitle));
+      const box = document.createElement("div");
+      box.className = "ps-senior-memo-box";
+      box.innerHTML =
+        '<h2 class="ps-senior-memo-title">📝 我的回診提問與回家備忘筆記</h2>' +
+        '<p class="ps-senior-memo-sub">此頁為雙面列印專屬筆記頁，確保每份衛教單各自獨立成張、不與其他主題正反混頁，方便您寫下問題帶回門診與醫師討論。</p>' +
+        '<div class="ps-senior-memo-visit">' +
+          '下次預計回診日期：______ 年 ____ 月 ____ 日<br />' +
+          '回診前確認：☐ 帶目前藥袋　☐ 帶健保卡／檢驗單　☐ 帶居家紀錄' +
+        '</div>' +
+        '<div class="ps-senior-memo-lines">' +
+          '<div class="ps-senior-memo-line">1.</div>' +
+          '<div class="ps-senior-memo-line">2.</div>' +
+          '<div class="ps-senior-memo-line">3.</div>' +
+          '<div class="ps-senior-memo-line">4.</div>' +
+          '<div class="ps-senior-memo-line">5.</div>' +
+          '<div class="ps-senior-memo-line">6.</div>' +
+        '</div>' +
+        '<div class="ps-senior-memo-tip">' +
+          '<strong>💡 看診小提醒：</strong>如果這陣子有頭暈、胸悶、喘、出血、血糖偏低，或吃藥後不舒服，都可以先記在上方，回診時直接給醫師看最清楚！' +
+        '</div>';
+      page.appendChild(box);
+      return page;
+    }
+
+    function _srCreateCompactMemo() {
+      const box = document.createElement("div");
+      box.className = "ps-senior-memo-compact";
+      box.innerHTML =
+        '<div class="ps-senior-memo-compact-title">📝 回診提問與回家備忘</div>' +
+        '<div class="ps-senior-memo-line">1.</div>' +
+        '<div class="ps-senior-memo-line">2.</div>' +
+        '<div class="ps-senior-memo-line">3.</div>';
+      return box;
+    }
+
+    function buildSeniorPrintPages(sourceSheet, opts) {
+      opts = opts || {};
+      const measureContainer = opts.measureContainer;
+      const includeAppendix = !!opts.includeAppendix;
+
+      const clone = sourceSheet.cloneNode(true);
+      clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+
+      // 先移除隱藏元素與舊分頁標題，再清除壓縮用內聯樣式
+      clone.querySelectorAll(".ps-mod-hidden, .ps-page-2-head, .ps-page-head").forEach((el) => el.remove());
+      if (!includeAppendix) {
+        clone.querySelectorAll(".ps-appendix").forEach((el) => el.remove());
+      }
+      Array.from(clone.querySelectorAll("[style]")).forEach((el) => {
+        if (el.style && el.style.display === "none") el.remove();
+      });
+
+      _srStripInlineCramp(clone);
+
+      // 標記 6 欄以上寬紀錄表
+      clone.querySelectorAll("table.ps-log-table").forEach((tbl) => {
+        const row = tbl.querySelector("thead tr") || tbl.querySelector("tr");
+        if (row && row.cells && row.cells.length >= 6) {
+          tbl.classList.add("ps-sr-wide-log");
+        }
+      });
+
+      // 將 4 欄以上文字密集比較表轉為單欄垂直堆疊卡片
+      _srConvertWideTables(clone);
+
+      // 擷取標題並更新副標
+      const titleEl = clone.querySelector(".ps-title");
+      const topicTitle = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : "衛教重點單";
+      const headerEl = clone.querySelector(".ps-header");
+      if (headerEl) {
+        const subEl = headerEl.querySelector(".ps-sub");
+        if (subEl) {
+          let cleaned = subEl.textContent
+            .replace(/[（(]\s*第\s*\d+\s*頁\s*[／/]\s*共\s*\d+\s*頁[^）)]*[）)]/g, "")
+            .replace(/[｜|\/／]?\s*第\s*\d+\s*頁\s*[／/]\s*共\s*\d+\s*頁[^｜|）)]*/g, "")
+            .replace(/[（(]?\s*完整多頁\s*A4\s*列印版\s*[）)]?/g, "")
+            .replace(/[｜|]?\s*共\s*\d+\s*頁[^｜|）)]*/g, "")
+            .replace(/^[｜|\s／/]+|[｜|\s／/]+$/g, "")
+            .trim();
+          subEl.innerHTML =
+            '<span class="ps-sr-badge-tag">👓 長者友善大字版</span>' +
+            (cleaned ? '<span>' + cleaned + '</span>' : '') +
+            '<br /><span class="ps-sr-page-total"></span>';
+        }
+      }
+
+      // 攤平舊頁容器，支援單頁流式（如 AF pathway）與多頁（2 頁／4 頁）架構
+      const pageContainerSel = ".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6, .ps-appendix";
+      const topPageEls = Array.from(clone.children).filter((ch) => ch.matches && ch.matches(pageContainerSel));
+      let flowItems = [];
+      if (topPageEls.length > 0) {
+        topPageEls.forEach((pEl) => {
+          Array.from(pEl.children).forEach((ch) => {
+            if (ch.nodeType === 1) flowItems.push(ch);
+          });
+        });
+      } else {
+        flowItems = Array.from(clone.children).filter((ch) => ch.nodeType === 1);
+      }
+
+      const pxPerMm = _srMeasurePxPerMm();
+      const PAGE_BUDGET_PX = 236 * pxPerMm;
+      const FOOTER_MAX_PX = 248 * pxPerMm;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "senior-print-sheet";
+      if (opts.extraClass) wrapper.classList.add(opts.extraClass);
+
+      const prevHostClass = measureContainer.className;
+      measureContainer.innerHTML = "";
+      measureContainer.classList.add("measuring");
+      measureContainer.appendChild(wrapper);
+
+      const pages = [];
+      function newPage() {
+        const p = document.createElement("div");
+        p.className = "ps-senior-page";
+        if (pages.length > 0) {
+          p.appendChild(_srCreateRunningHead(topicTitle));
+        }
+        wrapper.appendChild(p);
+        pages.push(p);
+        return p;
+      }
+
+      let currentPage = newPage();
+
+      function isPageEmpty(p) {
+        return p.children.length === 0 || (p.children.length === 1 && p.firstElementChild.classList.contains("ps-sr-running-head"));
+      }
+
+      function measureStandalone(el) {
+        const scratch = document.createElement("div");
+        scratch.className = "ps-senior-page";
+        scratch.appendChild(el.cloneNode(true));
+        wrapper.appendChild(scratch);
+        const h = scratch.scrollHeight;
+        wrapper.removeChild(scratch);
+        return h;
+      }
+
+      function makeBlockShell(origBlock, isContinuation) {
+        const shell = document.createElement("div");
+        shell.className = origBlock.className;
+        const origTitle = Array.from(origBlock.children).find((c) => c.classList && c.classList.contains("ps-block-title"));
+        if (origTitle) {
+          const tClone = origTitle.cloneNode(true);
+          if (isContinuation) {
+            const firstSpan = tClone.querySelector("span:not(.ps-block-sub):not(.ps-badge)");
+            const target = firstSpan || tClone;
+            if (!/（續）/.test(target.textContent)) {
+              target.textContent = target.textContent.trim() + "（續）";
+            }
+          }
+          shell.appendChild(tClone);
+        }
+        return shell;
+      }
+
+      const GRID_SPLIT_CLASSES = [
+        "ps-s-grid", "ps-two-col", "ps-three-col", "ps-722-grid",
+        "ps-2-grid", "ps-211-grid", "ps-3-grid", "ps-4-grid",
+        "ps-kv-grid", "ps-meta-grid", "ps-chk-grid", "ps-chk-grid-2",
+        "ps-pmr-grid", "ps-fu-grid", "ps-sr-table-cards"
+      ];
+
+      function expandBlockUnits(blockEl) {
+        const units = [];
+        Array.from(blockEl.children).forEach((ch) => {
+          if (ch.classList && ch.classList.contains("ps-block-title")) return;
+          const isGrid = ch.classList && GRID_SPLIT_CLASSES.some((cls) => ch.classList.contains(cls));
+          if (isGrid && ch.children.length > 1) {
+            Array.from(ch.children).forEach((item) => {
+              units.push({ type: "grid", containerTag: ch.tagName, containerClass: ch.className, node: item });
+            });
+          } else if ((ch.tagName === "UL" || ch.tagName === "OL") && ch.children.length > 1) {
+            Array.from(ch.children).forEach((li) => {
+              units.push({ type: "list", containerTag: ch.tagName, containerClass: ch.className, node: li });
+            });
+          } else if (ch.tagName === "TABLE") {
+            const tbody = ch.querySelector("tbody");
+            const rows = tbody ? Array.from(tbody.querySelectorAll("tr")) : [];
+            if (rows.length > 1) {
+              const thead = ch.querySelector("thead");
+              const theadClone = thead ? thead.cloneNode(true) : null;
+              rows.forEach((tr) => {
+                units.push({ type: "table", tableClass: ch.className, theadClone: theadClone, node: tr });
+              });
+            } else {
+              units.push({ type: "atom", node: ch });
+            }
+          } else {
+            units.push({ type: "atom", node: ch });
+          }
+        });
+        return units;
+      }
+
+      function packSplittableBlock(blockEl) {
+        const units = expandBlockUnits(blockEl);
+        if (units.length === 0) {
+          currentPage.appendChild(blockEl);
+          return;
+        }
+
+        let shell = makeBlockShell(blockEl, false);
+        let groupEl = null;
+        let groupKey = "";
+        let placedAny = false;
+        currentPage.appendChild(shell);
+
+        function attachUnit(targetShell, u) {
+          if (u.type === "grid" || u.type === "list") {
+            const key = u.type + "|" + u.containerTag + "|" + u.containerClass;
+            if (!groupEl || groupKey !== key || groupEl.parentNode !== targetShell) {
+              groupEl = document.createElement(u.containerTag);
+              groupEl.className = u.containerClass;
+              targetShell.appendChild(groupEl);
+              groupKey = key;
+            }
+            groupEl.appendChild(u.node);
+            return { container: groupEl, child: u.node, createdGroup: (groupEl.children.length === 1) };
+          } else if (u.type === "table") {
+            const key = "table|" + u.tableClass;
+            if (!groupEl || groupKey !== key || groupEl.parentNode !== targetShell) {
+              const tbl = document.createElement("table");
+              tbl.className = u.tableClass;
+              if (u.theadClone) tbl.appendChild(u.theadClone.cloneNode(true));
+              const tb = document.createElement("tbody");
+              tbl.appendChild(tb);
+              targetShell.appendChild(tbl);
+              groupEl = tb;
+              groupKey = key;
+            }
+            groupEl.appendChild(u.node);
+            return { container: groupEl, child: u.node, createdGroup: (groupEl.children.length === 1) };
+          } else {
+            groupEl = null;
+            groupKey = "";
+            targetShell.appendChild(u.node);
+            return { container: targetShell, child: u.node, createdGroup: false };
+          }
+        }
+
+        units.forEach((u, idx) => {
+          const ref = attachUnit(shell, u);
+          if (currentPage.scrollHeight <= PAGE_BUDGET_PX) {
+            placedAny = true;
+            return;
+          }
+
+          // 若第一項就放不下，把空標題殼整組移至下一頁，絕不留孤兒標題
+          if (!placedAny && pages.length >= 1) {
+            if (currentPage.children.length > (currentPage.firstElementChild && currentPage.firstElementChild.classList.contains("ps-sr-running-head") ? 2 : 1)) {
+              shell.remove();
+              currentPage = newPage();
+              shell = makeBlockShell(blockEl, false);
+              groupEl = null;
+              groupKey = "";
+              currentPage.appendChild(shell);
+              attachUnit(shell, u);
+              placedAny = true;
+              return;
+            } else {
+              // 頁面已空仍超預算，強制保留避免無窮迴圈
+              placedAny = true;
+              return;
+            }
+          }
+
+          // 移除超頁項目，開新頁接續
+          ref.child.remove();
+          if (ref.createdGroup && ref.container && ref.container.parentNode === shell) {
+            ref.container.remove();
+          } else if (ref.createdGroup && ref.container && ref.container.parentNode && ref.container.parentNode.tagName === "TABLE") {
+            ref.container.parentNode.remove();
+          }
+          if (isPageEmpty(currentPage) || shell.children.length === 0) {
+            // 單一項目本身大於整頁
+            attachUnit(shell, u);
+            placedAny = true;
+            return;
+          }
+
+          currentPage = newPage();
+          shell = makeBlockShell(blockEl, true);
+          groupEl = null;
+          groupKey = "";
+          currentPage.appendChild(shell);
+          attachUnit(shell, u);
+          placedAny = true;
+          void idx;
+        });
+      }
+
+      flowItems.forEach((node) => {
+        const isFooter = node.classList && (node.classList.contains("ps-footer") || node.classList.contains("ps-sources"));
+        const budget = isFooter ? FOOTER_MAX_PX : PAGE_BUDGET_PX;
+
+        currentPage.appendChild(node);
+        if (currentPage.scrollHeight <= budget) {
+          return;
+        }
+        currentPage.removeChild(node);
+
+        if (isFooter) {
+          if (!isPageEmpty(currentPage)) currentPage = newPage();
+          currentPage.appendChild(node);
+          return;
+        }
+
+        const wholeH = measureStandalone(node);
+        const remaining = PAGE_BUDGET_PX - currentPage.scrollHeight;
+        const isBlock = node.classList && node.classList.contains("ps-block");
+        const hasLogTable = node.querySelector && !!node.querySelector(".ps-log-table");
+
+        // 非區塊、高度合理或紀錄表區塊：優先整塊移往下一頁，保持視覺完整
+        if (!isBlock || (wholeH <= (PAGE_BUDGET_PX - 16 * pxPerMm) && (hasLogTable || wholeH <= 140 * pxPerMm || remaining < 72 * pxPerMm))) {
+          if (!isPageEmpty(currentPage)) {
+            currentPage = newPage();
+          }
+          if (isBlock && wholeH > PAGE_BUDGET_PX) {
+            packSplittableBlock(node);
+          } else {
+            currentPage.appendChild(node);
+          }
+        } else {
+          packSplittableBlock(node);
+        }
+      });
+
+      // 移除意外產生的完全空白末頁
+      while (pages.length > 1 && isPageEmpty(pages[pages.length - 1])) {
+        const dead = pages.pop();
+        dead.remove();
+      }
+
+      // 強制偶數頁設計：單數頁自動補上實用的回診提問與回家備忘筆記頁
+      let addedMemo = false;
+      if (pages.length % 2 === 1) {
+        const memoPage = _srCreateMemoPage(topicTitle);
+        wrapper.appendChild(memoPage);
+        pages.push(memoPage);
+        addedMemo = true;
+      } else if (pages.length >= 2) {
+        // 偶數末頁若留白較多，放入精巧 3 行回診提問欄（僅在不會溢頁時插入）
+        const lastPage = pages[pages.length - 1];
+        const rh = lastPage.querySelector(".ps-sr-running-head");
+        const rhH = rh ? rh.getBoundingClientRect().height : 0;
+        if ((lastPage.scrollHeight - rhH) < 95 * pxPerMm) {
+          const compactMemo = _srCreateCompactMemo();
+          const ftr = lastPage.querySelector(".ps-footer, .ps-sources");
+          if (ftr) {
+            lastPage.insertBefore(compactMemo, ftr);
+          } else {
+            lastPage.appendChild(compactMemo);
+          }
+          if (lastPage.scrollHeight > PAGE_BUDGET_PX) {
+            compactMemo.remove();
+          }
+        }
+      }
+
+      // 回填準確總頁數與各頁頁眉
+      const total = pages.length;
+      const sheets = total / 2;
+      const totalLabel = wrapper.querySelector(".ps-sr-page-total");
+      if (totalLabel) {
+        totalLabel.textContent = "共 " + total + " 頁（建議雙面列印為 " + sheets + " 張 A4）";
+      }
+      pages.forEach((p, idx) => {
+        const numEl = p.querySelector(".ps-sr-rh-num");
+        if (numEl) {
+          numEl.textContent = "第 " + (idx + 1) + " 頁／共 " + total + " 頁";
+        }
+      });
+
+      measureContainer.className = prevHostClass;
+      return { wrapperEl: wrapper, pageCount: total, addedMemo: addedMemo };
+    }
+
+    function cleanupSeniorPrint() {
+      document.body.classList.remove("print-senior-mode");
+      const host = document.getElementById("seniorPrintHost");
+      if (host) {
+        host.classList.remove("measuring");
+        host.innerHTML = "";
+      }
+    }
+
+    function printSeniorVersion() {
+      if (typeof syncAppendixFlag === "function") syncAppendixFlag();
+      if (typeof syncCustomPrintSheet === "function") syncCustomPrintSheet();
+      if (typeof syncPrintSheets === "function") {
+        try { syncPrintSheets(); } catch (e) {}
+      }
+      if (typeof syncPrintSheet === "function") {
+        try { syncPrintSheet(); } catch (e) {}
+      }
+      document.body.classList.remove("print-full-manual");
+
+      const sourceSheet = document.querySelector("section.print-sheet");
+      const host = document.getElementById("seniorPrintHost");
+      if (!sourceSheet || !host) {
+        window.print();
+        return;
+      }
+
+      buildSeniorPrintPages(sourceSheet, {
+        measureContainer: host,
+        includeAppendix: document.body.classList.contains("print-include-criteria")
+      });
+
+      document.body.classList.add("print-senior-mode");
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          window.print();
+        }, 60);
+      });
+    }
+
+    window.addEventListener("afterprint", cleanupSeniorPrint);
+    if (window.matchMedia) {
+      const _srMql = window.matchMedia("print");
+      const _srListener = (e) => {
+        if (!e.matches && document.body.classList.contains("print-senior-mode")) {
+          setTimeout(cleanupSeniorPrint, 120);
+        }
+      };
+      if (_srMql.addEventListener) _srMql.addEventListener("change", _srListener);
+    }
+    /* === SENIOR-PRINT-ENGINE END === */
+
   </script>
 </body>
 </html>

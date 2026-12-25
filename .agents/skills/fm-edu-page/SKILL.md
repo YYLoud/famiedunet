@@ -87,18 +87,22 @@ description: >-
 - **診間互動規範**：
   - 所有數值輸入框預設空白、生活處方／SDM 考量／提問勾選框與單選題預設**完全未勾選／未選取**，不放示範資料按鈕。
   - 不設字體大小切換按鈕（交由瀏覽器 `Ctrl + +/-` 或滾輪縮放）。
-  - 不設自訂列印預覽按鈕，僅提供單一列印按鈕（`🖨️ 列印 A4 重點單` 或 `🖨️ 列印 A4 決策單`，直接呼叫原生 `onclick="window.print()"`）。
+  - 不設自訂列印預覽按鈕，提供標準版列印按鈕（`🖨️ 列印 A4 重點單`／`🖨️ 列印 A4 決策單`，呼叫原生 `window.print()`）與 **長者友善大字列印按鈕**（`👓 長者大字列印版`，呼叫 `printSeniorVersion()`）。
   - 桌面版左側固定導覽列 `width: 230px`（`max-height: 100dvh`、`.sidebar-panel` 具 `overflow-y: auto` 支援 iPad 橫向捲動）＋ `IntersectionObserver` ScrollSpy。
   - **iPad 與手機響應式標準（皆限定於 `@media screen` 避免干擾列印）**：
     - `<= 860px`（iPad 直向）：導覽列與按鈕列改為單排橫向滑動（`overflow-x: auto; white-space: nowrap`），`.section-card { scroll-margin-top: 118px; }`，防止固定頂欄遮蔽標題；所有螢幕視圖表格皆須包覆 `.table-wrap` 或 `.table-scroll-wrap`（`min-width: 520px` 橫向滑動）。
     - `<= 600px`（手機）：`html { font-size: 16px; }`、`.sidebar { position: static; }` 釋放閱讀空間、非勾選之 `input`/`select`/`textarea` 維持 `font-size: 16px` 避免 iOS Safari 自動放大；全站互動元件套用 `touch-action: manipulation`。
   - 左側欄 `.sidebar-actions` 提供列印按鈕與 `<a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>`；若該專篇隸屬於某個主疾病模組（如 `ckd-nutrition.html` 對應 `ckd.html`），可一併提供返回主疾病頁之連結（如 `← 慢性腎臟病總覽`），點擊熱區高度皆 `>= 44px`。
 - **高齡友善網頁規範（`@media screen`）**：`html { font-size: 18px; }`、`body { line-height: 1.72; letter-spacing: 0.02em; text-align: left; }`、互動按鈕與核取方塊熱區高度 `>= 44px`。
-- **2 頁 A4 列印規範（`.print-sheet` / `@media print`）**：
+- **標準 2 頁 A4 列印規範（`.print-sheet` / `@media print`）**：
   - `@page { size: A4 portrait; margin: 15mm; }`
   - 正文 `13pt`（`line-height: 1.55`）、主標題 `20pt`、區塊標題 `15pt`、卡片內文 `12pt`、頁尾 `10.5pt`，靠左對齊。
   - `.ps-page-1 { break-after: page; page-break-after: always; }`，適於雙面列印為單張 A4。
   - 優先項目 `.ps-priority` / `.ps-badge` 保留黑粗框與 `☑`，確保黑白列印清晰；手寫紀錄表或備忘欄行高 `30pt–34pt`。
+- **長者友善大字偶數頁列印規範（`#seniorPrintHost` / `.senior-print-sheet` / `printSeniorVersion()`）**：
+  - 不縮放（`zoom: 1 !important`），基準字級 `16pt`（行高 `1.72`、字距 `0.03em`），主標題 `23pt`、區塊標題 `18pt`、卡片內文 `15.5pt`、註腳與徽章 `>= 13pt`、手寫紀錄格高 `42pt`。
+  - 內容網格全面改為單欄（短勾選／基本欄位放寬為 2 欄），4 欄以上文字密集 `.ps-table` 自動轉為垂直堆疊比較卡片（`.ps-sr-table-cards`）。
+  - 離屏量測容器須置於頂層 CSS（不可僅限 `@media print`），以 `180mm` 寬度、`236mm` 安全填頁高度動態分頁並自動重編 `第 X 頁／共 N 頁`；不受 2 頁限制，若為單數頁自動補上「📝 我的回診提問與回家備忘筆記」頁，**嚴格維持偶數頁**以利雙面列印及 `print-hub.html` 多主題合併列印不混頁。
 
 ---
 
