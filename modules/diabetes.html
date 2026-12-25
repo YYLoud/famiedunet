@@ -931,6 +931,63 @@
       margin-top: 6pt;
     }
 
+    .ps-page-2 .ps-page-2-head {
+      margin-bottom: 6pt;
+      padding-bottom: 3.5pt;
+      font-size: 12pt;
+    }
+
+    .ps-page-2 .ps-block {
+      padding: 5.5pt 8.5pt;
+      margin-bottom: 6pt;
+    }
+
+    .ps-page-2 .ps-block-title {
+      font-size: 13pt;
+      margin-bottom: 3.5pt;
+    }
+
+    .ps-page-2 .ps-block-sub {
+      font-size: 10pt;
+    }
+
+    .ps-page-2 .ps-list {
+      font-size: 10.6pt;
+      line-height: 1.42;
+      margin-top: 2pt;
+      padding-left: 15pt;
+    }
+
+    .ps-page-2 .ps-list li {
+      margin-bottom: 2.5pt;
+    }
+
+    .ps-page-2 .ps-log-table {
+      font-size: 10.2pt;
+    }
+
+    .ps-page-2 .ps-log-table th {
+      height: 20pt;
+      padding: 2.5pt 3.5pt;
+    }
+
+    .ps-page-2 .ps-log-table td {
+      height: 21pt;
+      padding: 2pt 3.5pt;
+    }
+
+    .ps-page-2 .ps-date-slot {
+      display: inline;
+      font-size: 9.2pt;
+      margin-left: 2pt;
+      margin-top: 0;
+    }
+
+    .ps-page-2 .ps-footer {
+      font-size: 9.6pt;
+      margin-top: 4pt;
+    }
+
     @page {
       size: A4 portrait;
       margin: 15mm;
@@ -2589,19 +2646,36 @@
         </ul>
       </div>
 
-      <!-- 4. 用藥安全與年度檢查 -->
-      <div class="ps-block">
-        <div class="ps-block-title"><span>四、生病日用藥安全與年度共照檢查</span></div>
+      <!-- 4. 生病日與手術前用藥安全 -->
+      <div class="ps-block" style="border:1.5pt solid #B45309; background:#FFFBEB;">
+        <div class="ps-block-title" style="color:#92400E;">
+          <span>四、生病日與手術前用藥安全</span>
+          <span class="ps-block-sub">感冒、發燒、吐瀉或手術禁食必看</span>
+        </div>
         <ul class="ps-list">
-          <li><strong>生病發燒不停基礎胰島素：</strong>每 4 小時測血糖並補水；持續嘔吐、呼吸深快水果味速急診。排糖藥（SGLT2i）手術前 3–4 天依醫囑暫停並留意酮酸警訊。</li>
-          <li><strong>共照網定期檢查：</strong>每年查<strong>眼底、UACR、eGFR、血脂與足部</strong>；<strong>每 90 天健保洗牙</strong>＋每年流感／肺鏈疫苗。</li>
+          <li><strong>生病不停「基礎胰島素」：</strong>發燒感染時血糖易飆高，切勿擅自停打基礎胰島素；建議<strong>每 4 小時測血糖</strong>，少量多次補水與清淡流質食物。</li>
+          <li><strong>脫水吐瀉／手術前先問暫停藥：</strong>嚴重吐瀉無法進食時，先聯絡醫師評估暫停<strong>排糖藥（SGLT2i）、Metformin</strong> 等藥；<strong>排糖藥於手術或大腸鏡禁食前 3–4 天</strong>須依醫囑暫停。</li>
+          <li><strong>高血糖急症警訊（立即急診）：</strong>血糖持續 <strong>&gt; 250–300 mg/dL</strong>，合併<strong>持續嘔吐、腹痛、呼吸深快有水果味、極度口渴或意識模糊</strong>，請立刻就醫。</li>
         </ul>
       </div>
 
-      <!-- 5. 7 天居家血糖大格紀錄表 -->
+      <!-- 5. 糖尿病共照定期檢查、口腔與疫苗 -->
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>五、糖尿病共照定期檢查、口腔與疫苗提醒</span>
+          <span class="ps-block-sub">及早發現眼、腎、足部病變</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>每 3 個月（每季）：</strong>追蹤<strong>糖化血色素（HbA1c）</strong>；持健保卡可享<strong>每 90 天健保洗牙</strong>，預防牙周病惡化血糖。</li>
+          <li><strong>每年至少 1 次：</strong>完成<strong>散瞳眼底檢查</strong>、抽血驗<strong>腎功能（eGFR）與血脂</strong>、驗尿查<strong>尿蛋白（UACR）</strong>，以及<strong>足部神經血管檢查</strong>。</li>
+          <li><strong>成人疫苗保護：</strong>每年接種<strong>流感疫苗</strong>，並依年齡與醫囑補齊<strong>肺炎鏈球菌、新冠及帶狀疱疹疫苗</strong>。</li>
+        </ul>
+      </div>
+
+      <!-- 6. 7 天居家血糖大格紀錄表 -->
       <div class="ps-block" style="margin-bottom:6px;">
         <div class="ps-block-title">
-          <span>五、7 天居家血糖紀錄表（回診請攜回）</span>
+          <span>六、7 天居家血糖紀錄表（回診請攜回）</span>
           <span class="ps-block-sub" style="white-space:nowrap;">單位：mg/dL（餐前 vs 餐後 2h）</span>
         </div>
         <table class="ps-log-table">
