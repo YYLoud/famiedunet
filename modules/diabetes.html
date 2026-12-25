@@ -2600,12 +2600,77 @@
         </div>
 
         <div class="callout-danger">
-          <strong>🚨 低血糖（&lt; 70 mg/dL）急救「15-15 法則」：</strong>
-          若出現<strong>發抖、冒冷汗、心悸、頭暈、極度飢餓或視力模糊</strong>：<br />
-          ① <strong>意識清醒時</strong>立刻吃 <strong>15 克速效糖</strong>（3–4 顆方糖、120–150 mL 含糖果汁／汽水，或 1 湯匙蜂蜜；<strong>避免</strong>用巧克力、冰淇淋或餅乾，因油脂會拖慢吸收）。<br />
-          ② <strong>⚠️ 重要藥物例外：</strong>若正在服用 <strong>Acarbose（醣祿）</strong>等 α-葡萄糖苷酶抑制劑，吃方糖／蔗糖會被阻斷分解而<strong>無效</strong>，<strong>必須改吃「純葡萄糖錠／葡萄糖液」或蜂蜜／牛奶</strong>！<br />
-          ③ 等待 <strong>15 分鐘</strong>後重測血糖，若仍 &lt; 70 mg/dL 再重複一次 15 克速效糖；回升後若離正餐還久，補吃一小份餅乾或牛奶。<strong>開車前建議血糖 ≥ 90 mg/dL</strong>；重度低血糖高風險家屬可向醫師討論備妥<strong>注射型升糖素（如 GlucaGen 昇糖精）</strong>並預先演練操作（註：鼻噴式升糖素 Baqsimi 台灣目前未上市）。<br />
-          ④ 若已<strong>意識不清或昏迷</strong>，切勿強行灌食，請立即側臥並撥打 <strong>119</strong>。
+          <strong>🚨 低血糖（&lt; 70 mg/dL）症狀、高風險族群與急救流程：</strong>
+          <div class="grid-2" style="margin:8px 0;">
+            <div style="background:#FFFFFF; border:1px solid #FECACA; border-radius:8px; padding:8px 10px; font-size:0.88rem;">
+              <strong style="color:#991B1B;">1. 常見低血糖症狀：</strong><br />
+              • <strong>初期警訊：</strong>發抖、冒冷汗、心悸、飢餓感、焦慮、嘴唇手腳發麻。<br />
+              • <strong>腦部缺糖：</strong>頭暈、視力模糊、注意力不集中、口齒不清、躁動嗜睡、意識不清或昏迷。<br />
+              • <strong>無自覺低血糖：</strong>長期糖友可能沒感覺就直接低於 70，回診須告訴醫師放寬目標。
+            </div>
+            <div style="background:#FFFFFF; border:1px solid #FECACA; border-radius:8px; padding:8px 10px; font-size:0.88rem;">
+              <strong style="color:#991B1B;">2. 哪些人容易發生低血糖？</strong><br />
+              • 施打<strong>胰島素</strong>或服用促分泌口服藥（<strong>磺醯尿素類 SU／格列奈類</strong>）者。<br />
+              • <strong>高齡長者</strong>、<strong>腎功能不全／肝病</strong>、曾嚴重低血糖或血糖目標設過嚴者。<br />
+              • <strong>延遲進餐／吃太少</strong>、<strong>空腹飲酒</strong>、或突然<strong>長時間劇烈運動</strong>者。
+            </div>
+          </div>
+          <div style="background:#FFFFFF; border:1px solid #FECACA; border-radius:8px; padding:6px; margin-top:6px;">
+            <svg viewBox="0 0 680 256" role="img" aria-label="低血糖 15-15 與昏迷緊急處置流程圖" style="display:block; width:100%; height:auto;">
+              <defs>
+                <marker id="hypoArr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                </marker>
+                <marker id="hypoArrRed1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C" />
+                </marker>
+              </defs>
+              <rect x="70" y="4" width="540" height="34" rx="8" fill="#B91C1C" />
+              <text x="340" y="26" text-anchor="middle" fill="#FFFFFF" font-size="15.2" font-weight="800">懷疑低血糖（出現症狀 或 血糖 &lt; 70 mg/dL）→ 先確認意識是否清醒？</text>
+
+              <path d="M 230 38 L 230 50 L 205 50 L 205 62" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#hypoArr1)" />
+              <rect x="148" y="40" width="94" height="19" rx="4" fill="#15803D" />
+              <text x="195" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">意識清醒</text>
+
+              <path d="M 480 38 L 480 50 L 545 50 L 545 62" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#hypoArrRed1)" />
+              <rect x="472" y="40" width="136" height="19" rx="4" fill="#B91C1C" />
+              <text x="540" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">意識不清／昏迷</text>
+
+              <!-- 左：清醒 15-15 -->
+              <rect x="8" y="65" width="404" height="66" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="2" />
+              <text x="210" y="85" text-anchor="middle" fill="#14532D" font-size="14.5" font-weight="800">① 立刻吃 15 克速效糖（勿吃巧克力／餅乾）</text>
+              <text x="210" y="104" text-anchor="middle" fill="#1F2937" font-size="13.2">3–4 顆方糖、120–150 mL 含糖果汁、或 1 匙蜂蜜</text>
+              <text x="210" y="122" text-anchor="middle" fill="#B91C1C" font-size="13" font-weight="800">⚠️ 服 Acarbose（醣祿）須改吃純葡萄糖錠/液或蜂蜜/牛奶</text>
+
+              <line x1="210" y1="131" x2="210" y2="147" stroke="#334155" stroke-width="2" marker-end="url(#hypoArr1)" />
+
+              <rect x="8" y="150" width="404" height="32" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" />
+              <text x="210" y="171" text-anchor="middle" fill="#1E3A8A" font-size="14.2" font-weight="800">② 等待 15 分鐘後重測指尖血糖（CGM 用戶亦須指尖血確認）</text>
+
+              <line x1="110" y1="182" x2="110" y2="198" stroke="#B91C1C" stroke-width="2" marker-end="url(#hypoArrRed1)" />
+              <line x1="310" y1="182" x2="310" y2="198" stroke="#15803D" stroke-width="2" marker-end="url(#hypoArr1)" />
+
+              <rect x="8" y="201" width="196" height="50" rx="7" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6" />
+              <text x="106" y="221" text-anchor="middle" fill="#991B1B" font-size="13.8" font-weight="800">仍 &lt; 70 mg/dL</text>
+              <text x="106" y="241" text-anchor="middle" fill="#1F2937" font-size="12.8">重複補 15g 糖；不升速就醫</text>
+
+              <rect x="214" y="201" width="198" height="50" rx="7" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6" />
+              <text x="313" y="221" text-anchor="middle" fill="#14532D" font-size="13.8" font-weight="800">已回升 ≥ 70 mg/dL</text>
+              <text x="313" y="241" text-anchor="middle" fill="#1F2937" font-size="12.6">距餐 &gt;1h 補小點心；開車 ≥90</text>
+
+              <!-- 右：昏迷急救 -->
+              <rect x="424" y="65" width="248" height="186" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2.2" />
+              <rect x="424" y="65" width="248" height="30" rx="8" fill="#991B1B" />
+              <rect x="424" y="83" width="248" height="12" fill="#991B1B" />
+              <text x="548" y="86" text-anchor="middle" fill="#FFFFFF" font-size="14.8" font-weight="800">❌ 嚴禁灌食或餵水！</text>
+              <text x="436" y="118" fill="#7F1D1D" font-size="14" font-weight="800">① 立即側臥防嗆咳窒息</text>
+              <text x="436" y="146" fill="#7F1D1D" font-size="14" font-weight="800">② 立刻撥打 119 送急診</text>
+              <text x="436" y="174" fill="#1F2937" font-size="13.2" font-weight="700">③ 若家屬已備妥注射型升糖素</text>
+              <text x="444" y="194" fill="#1F2937" font-size="13">（GlucaGen 昇糖精）依醫囑施打</text>
+              <text x="436" y="222" fill="#4B5563" font-size="12.5">註：鼻噴式升糖素台灣目前未上市</text>
+              <text x="436" y="240" fill="#4B5563" font-size="12.5">事後務必回診檢討用藥與目標</text>
+            </svg>
+          </div>
         </div>
 
         <div class="callout-info" style="border-left-color:#B45309; background:#FFFBEB;">
@@ -2824,13 +2889,59 @@
         <span class="ps-page-num">第 2 頁／共 2 頁</span>
       </div>
 
-      <!-- 3. 低血糖急救 15-15 -->
+      <!-- 3. 低血糖症狀、高風險族群與急救流程圖 -->
       <div class="ps-block" style="border:2px solid #B91C1C; background:#FEF2F2;">
-        <div class="ps-block-title" style="color:#B91C1C;"><span>三、低血糖（&lt; 70 mg/dL）急救「15-15 法則」</span></div>
-        <ul class="ps-list">
-          <li><strong>① 清醒時立刻吃 15 克速效糖：</strong>3–4 顆方糖或 120–150 mL 含糖果汁（勿吃巧克力／餅乾）；<strong>若服 Acarbose（醣祿），方糖無效，須吃純葡萄糖錠／液或蜂蜜／牛奶</strong>。</li>
-          <li><strong>② 等 15 分鐘重測：</strong>若仍 &lt; 70 mg/dL 再重複 15 克；開車前建議 ≥ 90 mg/dL。<strong>昏迷切勿灌食</strong>，立刻側臥打 119。</li>
-        </ul>
+        <div class="ps-block-title" style="color:#B91C1C;">
+          <span>三、低血糖（&lt; 70 mg/dL）症狀、高風險族群與急救流程</span>
+          <span class="ps-block-sub">15-15 法則</span>
+        </div>
+        <div style="font-size:9.8pt; line-height:1.38; margin-bottom:3.5pt;">
+          <strong>症狀：</strong>發抖、冒冷汗、心悸、飢餓、頭暈、視力模糊、口齒不清、意識混亂或昏迷（長期糖友須防無自覺低血糖）。<br />
+          <strong>易發生族群：</strong>用<strong>胰島素／磺醯尿素類 (SU)</strong>、<strong>高齡／腎病／肝病</strong>、延遲吃飯、空腹飲酒、劇烈運動或目標過嚴者。
+        </div>
+        <div class="ps-svg-wrap" style="margin:0; padding:2pt; border:1pt solid #FECACA; border-radius:4pt; background:#FFFFFF;">
+          <svg viewBox="0 0 680 116" role="img" aria-label="低血糖 15-15 與昏迷緊急處置流程圖" style="display:block; width:100%; height:auto;">
+            <defs>
+              <marker id="psHypoArr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              </marker>
+            </defs>
+            <!-- 左：清醒 3 步驟橫向 -->
+            <rect x="4" y="4" width="446" height="24" rx="5" fill="#15803D" />
+            <text x="227" y="21" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">意識清醒 → 執行「15-15 法則」</text>
+
+            <rect x="4" y="34" width="168" height="78" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6" />
+            <text x="88" y="53" text-anchor="middle" fill="#14532D" font-size="13.5" font-weight="800">① 立刻吃 15g 速效糖</text>
+            <text x="88" y="71" text-anchor="middle" fill="#111827" font-size="12.5">方糖3–4顆/果汁120mL</text>
+            <text x="88" y="88" text-anchor="middle" fill="#111827" font-size="12.2">（勿吃巧克力／餅乾）</text>
+            <text x="88" y="105" text-anchor="middle" fill="#B91C1C" font-size="12" font-weight="800">醣祿改吃純葡萄糖/蜂蜜</text>
+
+            <line x1="172" y1="73" x2="184" y2="73" stroke="#334155" stroke-width="2" marker-end="url(#psHypoArr1)" />
+
+            <rect x="186" y="34" width="112" height="78" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" />
+            <text x="242" y="58" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="800">② 等 15 分鐘</text>
+            <text x="242" y="78" text-anchor="middle" fill="#111827" font-size="12.8" font-weight="700">重測指尖血糖</text>
+            <text x="242" y="98" text-anchor="middle" fill="#374151" font-size="12">確認是否 ≥70</text>
+
+            <line x1="298" y1="73" x2="310" y2="73" stroke="#334155" stroke-width="2" marker-end="url(#psHypoArr1)" />
+
+            <rect x="312" y="34" width="138" height="78" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+            <text x="381" y="53" text-anchor="middle" fill="#B91C1C" font-size="13" font-weight="800">仍 &lt;70：再補 15g</text>
+            <text x="381" y="70" text-anchor="middle" fill="#374151" font-size="12">（不升速就醫）</text>
+            <text x="381" y="90" text-anchor="middle" fill="#14532D" font-size="13" font-weight="800">≥70：距餐久補點心</text>
+            <text x="381" y="106" text-anchor="middle" fill="#14532D" font-size="12">開車前須 ≥90</text>
+
+            <!-- 右：昏迷 -->
+            <rect x="460" y="4" width="216" height="108" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2" />
+            <rect x="460" y="4" width="216" height="24" rx="6" fill="#991B1B" />
+            <rect x="460" y="18" width="216" height="10" fill="#991B1B" />
+            <text x="568" y="21" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">意識不清／昏迷</text>
+            <text x="568" y="47" text-anchor="middle" fill="#7F1D1D" font-size="13.8" font-weight="800">❌ 嚴禁灌食或餵水！</text>
+            <text x="568" y="68" text-anchor="middle" fill="#111827" font-size="13.2" font-weight="700">① 立即側臥防嗆咳</text>
+            <text x="568" y="88" text-anchor="middle" fill="#7F1D1D" font-size="13.5" font-weight="800">② 立刻撥打 119 送醫</text>
+            <text x="568" y="106" text-anchor="middle" fill="#374151" font-size="12">（有升糖素依醫囑注射）</text>
+          </svg>
+        </div>
       </div>
 
       <!-- 4. 生病日與手術前用藥安全 -->
