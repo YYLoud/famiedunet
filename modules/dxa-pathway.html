@@ -545,6 +545,52 @@
       color: var(--primary-dark);
     }
 
+    /* T-score / Z-score 左右分欄 */
+    .tz-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .tz-col {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tz-col.tz-active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(107, 33, 168, 0.12);
+    }
+
+    .tz-col-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 7px;
+      border-bottom: 1.5px solid #E2E8F0;
+    }
+
+    .tz-col-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .tz-col-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
     /* 核取卡片 */
     .check-grid {
       display: grid;
@@ -1897,7 +1943,8 @@
       .grid-3,
       .check-grid,
       .life-grid,
-      .report-grid {
+      .report-grid,
+      .tz-split {
         grid-template-columns: 1fr;
       }
       input:not([type="checkbox"]):not([type="radio"]),
@@ -2175,27 +2222,42 @@
             <div class="field-group"><label for="l4T">L4 T-score</label><input type="number" id="l4T" class="num-input" step="0.1" placeholder="例：-1.9" oninput="recalculate()" /></div>
           </div>
 
-          <div class="grid-2" style="margin-top: 10px;">
-            <div class="field-group"><label for="lumbarT">腰椎 L1–L4 總 T-score</label><input type="number" id="lumbarT" class="num-input" step="0.1" placeholder="例：-2.3" oninput="recalculate()" /></div>
-            <div class="field-group"><label for="lumbarZ">腰椎 L1–L4 總 Z-score</label><input type="number" id="lumbarZ" class="num-input" step="0.1" placeholder="例：-0.7" oninput="recalculate()" /></div>
-          </div>
+          <div class="tz-split">
+            <div class="tz-col" id="tz-col-t">
+              <div class="tz-col-head">
+                <span class="tz-col-title">T-score 輸入區</span>
+                <span class="tz-col-sub">停經後／過渡期女・≥50 歲男</span>
+              </div>
+              <div class="field-group"><label for="lumbarT">腰椎 L1–L4 總 T-score</label><input type="number" id="lumbarT" class="num-input" step="0.1" placeholder="例：-2.3" oninput="recalculate()" /></div>
+              <div class="grid-2">
+                <div class="field-group"><label for="fnLeftT">左股骨頸 T</label><input type="number" id="fnLeftT" class="num-input" step="0.1" placeholder="例：-0.7" oninput="recalculate()" /></div>
+                <div class="field-group"><label for="fnRightT">右股骨頸 T</label><input type="number" id="fnRightT" class="num-input" step="0.1" placeholder="例：-1.0" oninput="recalculate()" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field-group"><label for="thLeftT">左全髖 T</label><input type="number" id="thLeftT" class="num-input" step="0.1" placeholder="例：-0.3" oninput="recalculate()" /></div>
+                <div class="field-group"><label for="thRightT">右全髖 T</label><input type="number" id="thRightT" class="num-input" step="0.1" placeholder="例：-0.8" oninput="recalculate()" /></div>
+              </div>
+              <div class="field-group">
+                <label for="radiusT">1/3 橈骨 (33% Radius) T-score（選填）</label>
+                <input type="number" id="radiusT" class="num-input" step="0.1" placeholder="未測留空" oninput="recalculate()" />
+              </div>
+            </div>
 
-          <div class="form-panel-title" style="margin-top: 14px;">雙側股骨與 1/3 橈骨（T-score / Z-score）</div>
-          <div class="grid-4">
-            <div class="field-group"><label for="fnLeftT">左股骨頸 T</label><input type="number" id="fnLeftT" class="num-input" step="0.1" placeholder="例：-0.7" oninput="recalculate()" /></div>
-            <div class="field-group"><label for="fnLeftZ">左股骨頸 Z</label><input type="number" id="fnLeftZ" class="num-input" step="0.1" placeholder="例：1.4" oninput="recalculate()" /></div>
-            <div class="field-group"><label for="fnRightT">右股骨頸 T</label><input type="number" id="fnRightT" class="num-input" step="0.1" placeholder="例：-1.0" oninput="recalculate()" /></div>
-            <div class="field-group"><label for="fnRightZ">右股骨頸 Z</label><input type="number" id="fnRightZ" class="num-input" step="0.1" placeholder="例：1.1" oninput="recalculate()" /></div>
-            <div class="field-group"><label for="thLeftT">左全髖 T</label><input type="number" id="thLeftT" class="num-input" step="0.1" placeholder="例：-0.3" oninput="recalculate()" /></div>
-            <div class="field-group"><label for="thLeftZ">左全髖 Z</label><input type="number" id="thLeftZ" class="num-input" step="0.1" placeholder="例：0.9" oninput="recalculate()" /></div>
-            <div class="field-group"><label for="thRightT">右全髖 T</label><input type="number" id="thRightT" class="num-input" step="0.1" placeholder="例：-0.8" oninput="recalculate()" /></div>
-            <div class="field-group"><label for="thRightZ">右全髖 Z</label><input type="number" id="thRightZ" class="num-input" step="0.1" placeholder="例：0.4" oninput="recalculate()" /></div>
-          </div>
-
-          <div class="grid-2" style="margin-top: 10px;">
-            <div class="field-group">
-              <label for="radiusT">1/3 橈骨 (33% Radius) T-score（選填）</label>
-              <input type="number" id="radiusT" class="num-input" step="0.1" placeholder="未測留空" oninput="recalculate()" />
+            <div class="tz-col" id="tz-col-z">
+              <div class="tz-col-head">
+                <span class="tz-col-title">Z-score 輸入區</span>
+                <span class="tz-col-sub">停經前女・&lt;50 歲男</span>
+              </div>
+              <div class="field-group"><label for="lumbarZ">腰椎 L1–L4 總 Z-score</label><input type="number" id="lumbarZ" class="num-input" step="0.1" placeholder="例：-0.7" oninput="recalculate()" /></div>
+              <div class="grid-2">
+                <div class="field-group"><label for="fnLeftZ">左股骨頸 Z</label><input type="number" id="fnLeftZ" class="num-input" step="0.1" placeholder="例：1.4" oninput="recalculate()" /></div>
+                <div class="field-group"><label for="fnRightZ">右股骨頸 Z</label><input type="number" id="fnRightZ" class="num-input" step="0.1" placeholder="例：1.1" oninput="recalculate()" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field-group"><label for="thLeftZ">左全髖 Z</label><input type="number" id="thLeftZ" class="num-input" step="0.1" placeholder="例：0.9" oninput="recalculate()" /></div>
+                <div class="field-group"><label for="thRightZ">右全髖 Z</label><input type="number" id="thRightZ" class="num-input" step="0.1" placeholder="例：0.4" oninput="recalculate()" /></div>
+              </div>
+              <p class="muted-note" style="margin: 2px 0 0; font-size: 0.78rem;">ISCD 2023：Z ≤ -2.0 屬「低於同齡預期值」，&gt; -2.0 屬「符合同齡預期範圍」。</p>
             </div>
           </div>
         </div>
@@ -4021,6 +4083,11 @@
     }
 
     function renderBoneCard(ev) {
+      const colT = document.getElementById("tz-col-t");
+      const colZ = document.getElementById("tz-col-z");
+      if (colT) colT.classList.toggle("tz-active", ev.scoreMode === "T");
+      if (colZ) colZ.classList.toggle("tz-active", ev.scoreMode === "Z");
+
       const gauge = (ev.useTScore && ev.lowestT !== null)
         ? gaugeBarHTML(ev.lowestT.val, -4.0, 1.0, "最低 T " + ev.lowestT.val.toFixed(1), [
             { w: 30, c: "seg-red" }, { w: 30, c: "seg-amber" }, { w: 40, c: "seg-green" }
