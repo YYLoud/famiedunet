@@ -708,6 +708,34 @@
     /* =========================================================
        A4 長者友善 2 頁病患列印單 (@media print, 依據 NIA/國健署規範)
        ========================================================= */
+    .goal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .goal-table th,
+    .goal-table td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .goal-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .goal-table tbody tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+
     .print-sheet {
       display: none;
       background: #FFFFFF;
@@ -893,6 +921,82 @@
 
     .ps-list li {
       margin-bottom: 4pt;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.2pt;
+      line-height: 1.38;
+      margin-bottom: 5pt;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 3pt 5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .ps-page-1 .ps-header {
+      padding-bottom: 5pt;
+      margin-bottom: 6pt;
+    }
+
+    .ps-page-1 .ps-title {
+      font-size: 18pt;
+    }
+
+    .ps-page-1 .ps-patient-bar {
+      padding: 5pt 8pt;
+      margin-bottom: 6pt;
+      font-size: 11pt;
+    }
+
+    .ps-page-1 .ps-block {
+      padding: 6pt 8.5pt;
+      margin-bottom: 6pt;
+    }
+
+    .ps-page-1 .ps-block-title {
+      font-size: 13.2pt;
+      margin-bottom: 4pt;
+    }
+
+    .ps-page-1 .ps-block-sub {
+      font-size: 10pt;
+    }
+
+    .ps-page-1 .ps-211-grid {
+      gap: 5pt;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+
+    .ps-page-1 .ps-211-item {
+      padding: 4pt 6.5pt;
+    }
+
+    .ps-page-1 .ps-s-grid {
+      gap: 5.5pt;
+    }
+
+    .ps-page-1 .ps-s-item {
+      padding: 5pt 7pt;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+
+    .ps-page-1 .ps-s-head {
+      font-size: 11.4pt;
+      margin-bottom: 2pt;
     }
 
     .ps-log-table {
@@ -2122,7 +2226,7 @@
         <div class="grid-3" style="margin-bottom:12px;">
           <div class="mon-card" style="background:#EEF2FF; border-color:#C7D2FE;">
             <h3>A｜糖化血色素 (HbA1c)</h3>
-            <p>一般目標 <strong>&lt; 7.0%</strong><br />餐後 2h：DAROC <strong>&lt; 160</strong>／ADA <strong>&lt; 180</strong> mg/dL；高齡共病可放寬 <strong>7.5–8.0%</strong>。</p>
+            <p>一般成人目標 <strong>&lt; 7.0%</strong><br />餐後 2h：台灣 DAROC <strong>&lt; 160</strong>／美國 ADA <strong>&lt; 180</strong> mg/dL；依身體狀況個人化調整。</p>
           </div>
           <div class="mon-card" style="background:#EEF2FF; border-color:#C7D2FE;">
             <h3>B｜血壓 (BP)</h3>
@@ -2132,6 +2236,54 @@
             <h3>C｜壞膽固醇 (LDL-C)</h3>
             <p>一般糖友 <strong>&lt; 100 mg/dL</strong>；合併心血管疾病或高風險 <strong>&lt; 70 mg/dL</strong>（極高風險 <strong>&lt; 55 mg/dL</strong>）。</p>
           </div>
+        </div>
+
+        <div class="box" style="margin-bottom:12px; background:#F8FAFC; border-color:#CBD5E1;">
+          <h3 style="margin:0 0 6px; color:var(--primary); font-size:1.02rem;">🎯 個人化控糖目標解說：為什麼每個人的目標不一樣？（依 DAROC 暨 ADA 治療指引）</h3>
+          <p style="margin:0 0 8px; font-size:0.9rem; color:var(--text);">
+            控糖<strong>不是越低越好</strong>！血糖壓得太低反而容易引發<strong>低血糖昏迷、跌倒骨折或心律不整</strong>。醫師會依照您的<strong>年齡、病程長短、低血糖風險、共病（心腎／失智／衰弱）、預期壽命與自我照護能力</strong>，與您共同設定最安全且有益的目標：
+          </p>
+          <div class="table-scroll-wrap" style="margin-bottom:8px;">
+            <table class="goal-table" aria-label="糖尿病依身體狀況調整之個人化治療目標表">
+              <thead>
+                <tr>
+                  <th style="width:24%;">身體狀況與族群</th>
+                  <th style="width:16%;">HbA1c 目標</th>
+                  <th style="width:24%;">空腹／餐前與餐後目標</th>
+                  <th style="width:36%;">臨床考量與調整原則</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>較嚴格目標</strong><br />年輕、新診斷、無嚴重共病</td>
+                  <td><strong>&lt; 6.5%</strong></td>
+                  <td>空腹 <strong>80–110</strong><br />餐後 2h <strong>&lt; 140–160</strong> mg/dL</td>
+                  <td>僅在「<strong>不發生明顯低血糖</strong>」且使用不易低血糖藥物的前提下執行，早期達標最能預防眼腎併發症。</td>
+                </tr>
+                <tr>
+                  <td><strong>一般成人標準</strong><br />多數非懷孕第 2 型糖友</td>
+                  <td><strong>&lt; 7.0%</strong></td>
+                  <td>空腹／餐前 <strong>80–130</strong><br />餐後 2h <strong>&lt; 160</strong> (台灣 DAROC)／<strong>&lt; 180</strong> (美國 ADA)</td>
+                  <td>最常使用的標準目標，兼顧長期預防大小血管併發症與日常用藥安全性。</td>
+                </tr>
+                <tr>
+                  <td><strong>高齡健康長者</strong><br />共病少、認知與自理佳</td>
+                  <td><strong>&lt; 7.0%–7.5%</strong></td>
+                  <td>空腹／餐前 <strong>80–130</strong><br />睡前 <strong>80–180</strong> mg/dL</td>
+                  <td>若使用胰島素或磺醯尿素類（SU），優先避免夜間或空腹低血糖。</td>
+                </tr>
+                <tr>
+                  <td><strong>高齡衰弱／多重共病</strong><br />曾嚴重低血糖、失智、中重度慢性病</td>
+                  <td><strong>&lt; 8.0%</strong><br />（重度衰弱以安全為主）</td>
+                  <td>空腹／餐前 <strong>90–150</strong><br />睡前 <strong>100–180</strong> mg/dL</td>
+                  <td><strong>安全優先！</strong>避免低血糖引發跌倒、腦傷與急診，同時防止高血糖造成多尿、脫水或感染。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:0; font-size:0.86rem; color:var(--muted);">
+            <strong>💡 門診提醒：</strong>治療目標並非一成不變，隨著年齡增長、腎功能或用藥改變，每次回診皆可與醫師重新檢視您的個人化目標（懷孕／妊娠糖尿病另有更嚴格之產科目標）。
+          </p>
         </div>
 
         <div class="calc-box">
@@ -2559,17 +2711,52 @@
         <span><strong>ABC 目標：</strong>A1c &lt;7%・BP &lt;130/80・LDL &lt;100/70</span>
       </div>
 
-      <!-- 1. 監測與 211 速查 -->
+      <!-- 1. 個人化治療目標與 211 速查 -->
       <div class="ps-block">
         <div class="ps-block-title">
-          <span>一、血糖監測與「211 控糖餐盤」速查</span>
-          <span class="ps-block-sub">配對量測：同餐「餐前」＋「第一口後 2 小時」</span>
+          <span>一、糖尿病個人化治療目標（依身體狀況調整）</span>
+          <span class="ps-block-sub">控糖不是越低越好</span>
         </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:27%;">身體狀況與族群</th>
+              <th style="width:16%;">HbA1c</th>
+              <th style="width:29%;">空腹／餐後或睡前血糖</th>
+              <th style="width:28%;">調整原則</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>年輕・新診斷・無共病</strong></td>
+              <td><strong>&lt; 6.5%</strong></td>
+              <td>空腹 80–110｜餐後 &lt;140–160</td>
+              <td>不發生低血糖前提下較嚴格控糖</td>
+            </tr>
+            <tr>
+              <td><strong>一般成人標準目標</strong></td>
+              <td><strong>&lt; 7.0%</strong></td>
+              <td>空腹 80–130｜餐後 &lt;160 (台)／&lt;180 (美)</td>
+              <td>兼顧長期護眼腎與日常安全</td>
+            </tr>
+            <tr>
+              <td><strong>高齡健康長者</strong></td>
+              <td><strong>&lt; 7.0–7.5%</strong></td>
+              <td>空腹 80–130｜睡前 80–180</td>
+              <td>留意夜間與空腹低血糖</td>
+            </tr>
+            <tr>
+              <td><strong>高齡衰弱・多重共病</strong></td>
+              <td><strong>&lt; 8.0%</strong></td>
+              <td>空腹 90–150｜睡前 100–180</td>
+              <td>安全優先，防低血糖跌倒與昏迷</td>
+            </tr>
+          </tbody>
+        </table>
         <div class="ps-211-grid">
-          <div class="ps-211-item"><strong>211 餐盤比例：</strong>每餐 <strong>2 份蔬菜</strong> ＋ <strong>1 份豆魚蛋肉</strong> ＋ <strong>1 份全穀澱粉</strong>。</div>
-          <div class="ps-211-item"><strong>進食順序口訣：</strong><strong>水 → 菜 → 肉/豆 → 飯</strong>（平緩餐後血糖上升）。</div>
+          <div class="ps-211-item"><strong>211 餐盤：</strong>每餐 <strong>2 份菜</strong>＋<strong>1 份豆魚蛋肉</strong>＋<strong>1 份全穀</strong>；順序<strong>水→菜→肉→飯</strong>。</div>
+          <div class="ps-211-item"><strong>三高整合實證：</strong>HbA1c 降 1% 眼腎併發症 ↓37%；控好三高心血管事件 ↓59%。</div>
         </div>
-        <div class="ps-benefit-strip"><strong>❤️ 控糖與三高整合實證：</strong>HbA1c 每降 <strong>1%</strong>，眼腎小血管併發症 ↓ <strong>37%</strong>、心肌梗塞 ↓ 約 <strong>15%</strong>；若<strong>同時控好血糖、血壓、膽固醇與蛋白尿</strong>，心血管事件可 ↓ <strong>59%</strong>、平均延壽 <strong>7.9 年</strong>（Steno-2）。</div>
       </div>
 
       <!-- 2. ★ 6 大非藥物清單 -->
