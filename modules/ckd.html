@@ -3088,7 +3088,7 @@
       const rh = document.createElement("div");
       rh.className = "ps-sr-running-head";
       const left = document.createElement("span");
-      left.textContent = topicTitle + "（長者大字版）";
+      left.textContent = topicTitle;
       const right = document.createElement("span");
       right.className = "ps-sr-rh-num";
       right.textContent = "";
@@ -3181,9 +3181,8 @@
             .replace(/^[｜|\s／/]+|[｜|\s／/]+$/g, "")
             .trim();
           subEl.innerHTML =
-            '<span class="ps-sr-badge-tag">👓 長者友善大字版</span>' +
-            (cleaned ? '<span>' + cleaned + '</span>' : '') +
-            '<br /><span class="ps-sr-page-total"></span>';
+            (cleaned ? '<span>' + cleaned + '</span><br />' : '') +
+            '<span class="ps-sr-page-total"></span>';
         }
       }
 

@@ -2548,10 +2548,10 @@
           <span class="ps-block-sub">抽血前空腹 8–12 小時（可喝水）</span>
         </div>
         <div class="ps-4-grid">
-          <div class="ps-4-item"><strong>LDL-C 壞膽固醇：</strong>阻塞血管主謀。目標依風險分 160 / 130 / 115 / 100 / 70 / 55 以下。</div>
+          <div class="ps-4-item"><strong>LDL-C 壞膽固醇：</strong>阻塞血管主謀。目標依風險分 160 / 130 / 115 / 100 / 70 / 55 以下（糖、腎、心腦病史須更低）。</div>
           <div class="ps-4-item"><strong>TG 三酸甘油酯：</strong>目標 &lt; 150。易受甜食、含糖飲與酒精影響（≥500 恐胰臟炎）。</div>
           <div class="ps-4-item"><strong>HDL-C 好膽固醇：</strong>血管清道夫。建議男 ≥ 40、女 ≥ 50（運動與戒菸可提升）。</div>
-          <div class="ps-4-item"><strong>風險越嚴格：</strong>糖尿病、腎病或曾心肌梗塞／中風者，壞膽固醇必須控制到更低！</div>
+          <div class="ps-4-item"><strong>總膽固醇 (TC) 與 Non-HDL-C：</strong>TC 含好壞膽固醇，醫師更看重 LDL-C 與反映致動脈硬化總脂蛋白的 Non-HDL-C。</div>
         </div>
         <div class="ps-benefit-strip"><strong>❤️ 降脂護心實證：</strong>壞膽固醇 (LDL-C) 每降約 <strong>40 mg/dL</strong>（1 mmol/L），重大血管事件 ↓ <strong>22%</strong>、冠心病死亡 ↓ <strong>20%</strong>、死亡率 ↓ <strong>10%</strong>（無保護下限）；合併代謝症候群或三高者同步達標更關鍵！</div>
       </div>
@@ -3058,7 +3058,7 @@
       const rh = document.createElement("div");
       rh.className = "ps-sr-running-head";
       const left = document.createElement("span");
-      left.textContent = topicTitle + "（長者大字版）";
+      left.textContent = topicTitle;
       const right = document.createElement("span");
       right.className = "ps-sr-rh-num";
       right.textContent = "";
@@ -3151,9 +3151,8 @@
             .replace(/^[｜|\s／/]+|[｜|\s／/]+$/g, "")
             .trim();
           subEl.innerHTML =
-            '<span class="ps-sr-badge-tag">👓 長者友善大字版</span>' +
-            (cleaned ? '<span>' + cleaned + '</span>' : '') +
-            '<br /><span class="ps-sr-page-total"></span>';
+            (cleaned ? '<span>' + cleaned + '</span><br />' : '') +
+            '<span class="ps-sr-page-total"></span>';
         }
       }
 
