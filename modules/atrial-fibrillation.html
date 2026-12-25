@@ -2049,7 +2049,7 @@
           <div class="flow-card">
             <span class="flow-step">步驟 4｜分期與路徑</span>
             <strong>AF 分期 ＋ AF-CARE 照護</strong>
-            先確定病程分期與可逆誘因（如甲亢、高血壓、飲酒），再進入「C 共病控制 → A 預防中風 → R 心率／心律 → E 動態重評」。
+            先確定病程分期與可逆誘因（如甲狀腺亢進、高血壓、飲酒），再進入「C 共病控制 → A 預防中風 → R 心率／心律 → E 動態重評」。
           </div>
         </div>
 
@@ -2161,7 +2161,7 @@
           <label class="check-item"><input type="checkbox" id="diag-ecg" onchange="updateAfSdm()" /><span>已完成標準 12 導程心電圖或長天期心電圖確診</span></label>
           <label class="check-item"><input type="checkbox" id="diag-lab" onchange="updateAfSdm()" /><span>已完成抽血（甲狀腺 TSH、肝腎功能 CrCl/eGFR、血球）</span></label>
           <label class="check-item"><input type="checkbox" id="diag-tte" onchange="updateAfSdm()" /><span>已完成經胸前心臟超音波 (TTE) 確認 LVEF 與瓣膜</span></label>
-          <label class="check-item"><input type="checkbox" id="diag-comorb" onchange="updateAfSdm()" /><span>已盤點共病（高血壓、糖尿病、心衰、睡眠呼吸中止）</span></label>
+          <label class="check-item"><input type="checkbox" id="diag-comorb" onchange="updateAfSdm()" /><span>已盤點共病（高血壓、糖尿病、心衰竭、睡眠呼吸中止）</span></label>
         </div>
 
         <div class="callout-info">
@@ -2198,7 +2198,7 @@
           尚未勾選風險因子。勾選上方項目後，這裡會即時計算 <strong>CHA₂DS₂-VA</strong> 分數、推估年化中風風險、2024 ESC 建議等級與台灣健保給付參考。
         </div>
 
-        <div class="cw-panel" aria-label="Choosing Wisely 明智選擇 5 大避坑守則">
+        <div class="cw-panel" aria-label="Choosing Wisely 明智選擇 5 大必避地雷守則">
           <div class="cw-head">
             <h3>💡 Choosing Wisely 明智選擇：進入 SDM 前，先避開這 5 個地雷</h3>
             <span class="cw-badge">ACC / HRS × 醫策會明智選擇</span>
@@ -2305,7 +2305,7 @@
               </div>
               <h3>策略 A｜心跳速率控制 (Rate)</h3>
               <div class="med-meta">目標：初期寬鬆靜止心跳 &lt;110 次／分（仍有症狀再調至 &lt;80）</div>
-              <p><strong>常用藥物：</strong>乙型阻斷劑 (Beta-blocker)、非二氫吡啶鈣離子阻斷劑 (Diltiazem／Verapamil，<strong>LVEF ≤40% 心衰禁用</strong>)、毛地黃 (Digoxin)。</p>
+              <p><strong>常用藥物：</strong>乙型阻斷劑 (Beta-blocker)、非二氫吡啶鈣離子阻斷劑 (Diltiazem／Verapamil，<strong>LVEF ≤40% 心衰竭禁用</strong>)、毛地黃 (Digoxin)。</p>
               <p><strong>適合族群：</strong>症狀輕微、高齡多重共病，或醫病共識接受第 4 期永久性 AF 者。</p>
             </div>
             <label class="goal-toggle">
@@ -2469,7 +2469,7 @@
         </div>
 
         <div class="callout-info" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <span><strong>準備好進診間討論或帶回家複習了嗎？</strong>點擊列印會同步帶入您勾選的風險分數、討論選項與護心生活目標。</span>
+          <span><strong>準備好進診間討論或帶回家複習了嗎？</strong>點選列印會同步帶入您勾選的風險分數、討論選項與護心生活目標。</span>
           <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 決策單</button>
           <button class="btn-print-senior btn-print-senior-inline" type="button" onclick="printSeniorVersion()">👓 長者大字列印版（偶數頁）</button>
         </div>
@@ -2485,7 +2485,7 @@
           <div class="glossary-item"><strong>CrCl / eGFR（腎功能指數）</strong>代表腎臟排藥能力；抗凝血劑要吃哪種劑量，常須依此數值精準調整。</div>
           <div class="glossary-item"><strong>TTE / LVEF（心臟超音波／收縮力）</strong>看心臟大小、瓣膜與左心室泵血比例，協助挑選安全藥物。</div>
           <div class="glossary-item"><strong>HFrEF（收縮力偏弱心衰竭）</strong>左心室泵血功能較低（LVEF ≤40%），須避開會讓心跳更無力的特定藥。</div>
-          <div class="glossary-item"><strong>CHA₂DS₂-VA(Sc)（中風風險分數）</strong>依年齡、高血壓、糖尿病、心衰、中風史等算分，決定是否需要防中風抗凝藥。</div>
+          <div class="glossary-item"><strong>CHA₂DS₂-VA(Sc)（中風風險分數）</strong>依年齡、高血壓、糖尿病、心衰竭、中風史等算分，決定是否需要防中風抗凝藥。</div>
           <div class="glossary-item"><strong>HAS-BLED（出血風險評估）</strong>用來提醒醫師幫您把血壓、止痛藥、飲酒等出血因素控好，並非直接停藥依據。</div>
           <div class="glossary-item"><strong>DOAC（直接口服抗凝血劑）</strong>新一代口服防中風藥，腦出血風險較傳統藥低，且不用定期抽血驗 INR。</div>
           <div class="glossary-item"><strong>INR（凝血指數）</strong>服用傳統 Warfarin 時需定期抽血確認的數值，多數人目標維持在 2.0–3.0。</div>
@@ -2572,7 +2572,7 @@
               <td id="ps-chk-rate">☐</td>
               <td><strong>控症狀｜心跳速率控制</strong><br />Beta-blocker / CCB / Digoxin</td>
               <td>健保口服藥</td>
-              <td>初期靜止心跳目標 <strong>&lt;110 次／分</strong>（有症狀再調至 &lt;80）。LVEF ≤40% 心衰禁用 Diltiazem／Verapamil。適合輕症或永久性 AF。</td>
+              <td>初期靜止心跳目標 <strong>&lt;110 次／分</strong>（有症狀再調至 &lt;80）。LVEF ≤40% 心衰竭禁用 Diltiazem／Verapamil。適合輕症或永久性 AF。</td>
             </tr>
             <tr id="ps-row-aad">
               <td id="ps-chk-aad">☐</td>
@@ -2831,10 +2831,10 @@
           nhiNote = "健保給付 Warfarin；DOAC 明確排除嚴重瓣膜性心房顫動。";
         } else if (score >= 2) {
           escRec = "2024 ESC 強烈建議使用口服抗凝血劑（<strong>Class I，優先選 DOAC</strong>）。";
-          nhiNote = "多數高風險因子（如 ≥75 歲、中風史、心衰、65–74 歲併高血壓/糖尿病/冠心病；部分藥品如拜瑞妥 Rivaroxaban 涵蓋 50–64 歲併三高/冠心病）符合台灣健保 DOAC 給付規範（須確認 CrCl ≥15 mL/min）。";
+          nhiNote = "多數高風險因子（如 ≥75 歲、中風史、心衰竭、65–74 歲併高血壓/糖尿病/冠心病；部分藥品如拜瑞妥 Rivaroxaban 涵蓋 50–64 歲併三高/冠心病）符合台灣健保 DOAC 給付規範（須確認 CrCl ≥15 mL/min）。";
         } else if (score === 1) {
           escRec = "2024 ESC 建議醫病共同討論並考慮使用抗凝血劑（<strong>Class IIa</strong>），權衡出血風險與個人意願。";
-          nhiNote = "健保針對單一風險因子依年齡及合併高血壓/糖尿病/冠心病/心衰條文審核，須由醫師核對最新給付條件。";
+          nhiNote = "健保針對單一風險因子依年齡及合併高血壓/糖尿病/冠心病/心衰竭條文審核，須由醫師核對最新給付條件。";
         } else {
           escRec = "CHA₂DS₂-VA = 0 分：目前無額外非性別危險因子，2024 ESC <strong>不建議例行使用抗凝血劑</strong>（亦不建議用阿斯匹靈），請定期隨年齡與共病變化重評。";
           nhiNote = "0 分通常未達抗凝藥物治療與健保給付門檻。";

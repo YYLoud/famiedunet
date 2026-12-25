@@ -1861,7 +1861,7 @@
             <h3>1. 看懂 DXA T 值與 Z 值</h3>
             <ul>
               <li><strong>停經後／≥ 50 歲男（看 T-score）：</strong>正常 ≥ -1.0；<strong>骨質缺乏 -1.0 &gt; T-score &gt; -2.5</strong>；<strong>骨鬆 ≤ -2.5</strong>。</li>
-              <li><strong>停經前／&lt; 50 歲男（看 Z-score）：</strong>≤ -2.0 為低於同齡預期值，須排查次發性原因。</li>
+              <li><strong>停經前／&lt; 50 歲男（看 Z-score）：</strong>≤ -2.0 為低於同齡預期值，須評估次發性原因。</li>
               <li><strong>迷思提醒：</strong>藥局<strong>足跟超音波（QUS）僅供初篩</strong>，確診與健保審核須以中軸骨 DXA 為準。</li>
             </ul>
           </div>
@@ -2401,8 +2401,8 @@
       if (group === "pre") {
         if (score !== null && score <= -2.0) {
           box.className = "triage-result triage-warn";
-          box.innerHTML = "<strong>Z-score " + score.toFixed(1) + "（低於同齡預期值）：</strong>停經前女性與 &lt; 50 歲男性不可直接用 T-score 診斷骨鬆，請優先由醫師排查次發性原因，並搭配 <a href='osteoporosis.html' style='color:var(--primary-dark);font-weight:700;'>《護骨生活與追蹤指南》</a> 落實鈣、維生素 D 與負重運動。";
-          psLine.textContent = "停經前／< 50 歲｜Z-score " + score.toFixed(1) + "（低於同齡預期值，須排查次發性原因）";
+          box.innerHTML = "<strong>Z-score " + score.toFixed(1) + "（低於同齡預期值）：</strong>停經前女性與 &lt; 50 歲男性不可直接用 T-score 診斷骨鬆，請優先由醫師評估次發性原因，並搭配 <a href='osteoporosis.html' style='color:var(--primary-dark);font-weight:700;'>《護骨生活與追蹤指南》</a> 落實鈣、維生素 D 與負重運動。";
+          psLine.textContent = "停經前／< 50 歲｜Z-score " + score.toFixed(1) + "（低於同齡預期值，須評估次發性原因）";
         } else {
           const zTxt = score !== null ? "Z-score " + score.toFixed(1) + "（符合同齡預期範圍）" : "待補 Z-score";
           box.className = "triage-result triage-ok";

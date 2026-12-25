@@ -1929,7 +1929,7 @@
               <li><strong>② 加密測血糖：</strong>每 <strong>4 小時</strong>測一次；第 1 型或血糖 ≥ 250 時加驗血酮／尿酮。</li>
               <li><strong>③ 補充水分與流質醣類：</strong>每小時小口喝白開水／電解質水 100–150 mL；吃不下正餐可改少量<strong>清粥、蘇打餅、無油米湯或半杯稀釋果汁</strong>維持每 3–4 小時約 15g 醣類防低血糖。</li>
               <li><strong>④ 記錄供就醫判讀：</strong>抄下體溫、血糖、嘔吐次數與已服用藥物。</li>
-              <li><strong>⑤ 事先與團隊聯繫：</strong>不確定劑量怎麼調時，立即回電或就醫評估。</li>
+              <li><strong>⑤ 事先與醫療團隊聯絡：</strong>不確定劑量怎麼調時，立即回電或就醫評估。</li>
             </ul>
           </div>
           <div class="info-card" style="background:#FFFBEB; border-color:#F59E0B;">
@@ -1943,7 +1943,7 @@
               <li><strong>N：</strong>NSAIDs 消炎止痛藥（傷腎！）</li>
               <li><strong>S：</strong>SU 磺醯脲類（完全吃不下時恐引發低血糖）</li>
             </ul>
-            <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">※ 僅於<strong>嚴重嘔吐、腹瀉、脫水無法進食</strong>時先聯繫醫師暫停；症狀改善、恢復進食喝水後依醫囑恢復。</div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">※ 僅於<strong>嚴重嘔吐、腹瀉、脫水無法進食</strong>時先聯絡醫師暫停；症狀改善、恢復進食喝水後依醫囑恢復。</div>
           </div>
         </div>
 
@@ -1965,7 +1965,7 @@
             <label class="inline-check"><input type="checkbox" id="sdSglt2" onchange="evaluateSickday()" /><span>正在服用排糖藥（SGLT2i）</span></label>
           </div>
           <div id="sdResultBox" class="result-box">
-            <strong>📋 分流建議：</strong>輸入目前血糖或勾選生病症狀，系統將提示應「居家加密追蹤」「暫停 SADMANS 並聯繫醫師」或「立即急診」。
+            <strong>📋 分流建議：</strong>輸入目前血糖或勾選生病症狀，系統將提示應「居家加密追蹤」「暫停 SADMANS 並聯絡醫師」或「立即急診」。
           </div>
         </div>
       </article>
@@ -2291,7 +2291,7 @@
 
       if (!hasBg && !vomit && !ketone && !fever && !sglt2) {
         box.className = "result-box";
-        box.innerHTML = "<strong>📋 分流建議：</strong>輸入目前血糖或勾選生病症狀，系統將提示應「居家加密追蹤」「暫停 SADMANS 並聯繫醫師」或「立即急診」。";
+        box.innerHTML = "<strong>📋 分流建議：</strong>輸入目前血糖或勾選生病症狀，系統將提示應「居家加密追蹤」「暫停 SADMANS 並聯絡醫師」或「立即急診」。";
         updatePrintSummary();
         return;
       }
@@ -2306,10 +2306,10 @@
       } else if (vomit || fever || sglt2 || (Number.isFinite(bg) && bg >= 250)) {
         box.className = "result-box warn";
         const notes = [];
-        if (sglt2) notes.push("<strong>使用 SGLT2i 者</strong>於發燒吐瀉或脫水期間，請聯繫醫師評估<strong>暫停排糖藥</strong>防 eDKA。");
-        if (vomit || fever) notes.push("嚴重吐瀉／脫水時應聯繫醫師評估暫停 <strong>SADMANS</strong>（Metformin、ACEI/ARB、利尿劑、NSAIDs、SU 等）。");
+        if (sglt2) notes.push("<strong>使用 SGLT2i 者</strong>於發燒吐瀉或脫水期間，請聯絡醫師評估<strong>暫停排糖藥</strong>防 eDKA。");
+        if (vomit || fever) notes.push("嚴重吐瀉／脫水時應聯絡醫師評估暫停 <strong>SADMANS</strong>（Metformin、ACEI/ARB、利尿劑、NSAIDs、SU 等）。");
         if (Number.isFinite(bg) && bg >= 250) notes.push("血糖偏高（" + bg + " mg/dL）：<strong>切勿擅停基礎胰島素</strong>，第 1 型請加驗酮體。");
-        box.innerHTML = "<strong>🟡 加強監測＋聯繫醫師評估：</strong>" + notes.join(" ") + " 每 4 小時測血糖並小口補充水分／電解質。";
+        box.innerHTML = "<strong>🟡 加強監測＋聯絡醫師評估：</strong>" + notes.join(" ") + " 每 4 小時測血糖並小口補充水分／電解質。";
       } else {
         box.className = "result-box";
         box.innerHTML = "<strong>🟢 居家加密追蹤：</strong>目前血糖 " + (Number.isFinite(bg) ? bg + " mg/dL" : "穩定") + " 且無高風險紅旗。請維持<strong>基礎胰島素</strong>、每 4 小時追蹤血糖並充足補水；若出現嘔吐、腹痛或呼吸急促請立即就醫。";

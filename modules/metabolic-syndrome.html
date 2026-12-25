@@ -2015,7 +2015,7 @@
           <div class="plain-grid">
             <div class="plain-card green">
               <strong>🫀 顧三高，也要順便看「腎功能與尿蛋白」</strong>
-              <p>心臟、腎臟和代謝問題常常是綁在一起的。下次抽血驗尿時，可以主動請醫師幫您一起看「腎絲球過濾率（腎功能分數）」和「尿液蛋白」，越早發現越容易保護好。</p>
+              <p>心臟、腎臟和代謝問題常常是綁在一起的。下次抽血驗尿時，可以主動請醫師幫您一起看「腎絲球過濾率（腎功能分數）」和「尿蛋白」，越早發現越容易保護好。</p>
             </div>
             <div class="plain-card">
               <strong>🌱 現在發現，其實是最好的時機</strong>
@@ -2050,7 +2050,7 @@
                 <tr>
                   <td><strong>3. 空腹血糖偏高</strong></td>
                   <td>空腹血糖 <strong>≥ 100 mg/dL</strong></td>
-                  <td>臨床診斷含已服降糖藥者；計畫另納 HbA1c 5.7%–6.4%</td>
+                  <td>臨床診斷含已服降血糖藥者；計畫另納 HbA1c 5.7%–6.4%</td>
                 </tr>
                 <tr>
                   <td><strong>4. 空腹三酸甘油酯</strong></td>
@@ -2395,7 +2395,7 @@
           </label>
         </div>
 
-        <h3>深入實戰專篇（點擊前往詳細衛教）</h3>
+        <h3>深入實戰專篇（點選前往詳細衛教）</h3>
         <div class="link-grid">
           <a class="mod-card green-card" href="metabolic-syndrome-diet.html">
             <strong>🥗 詳細飲食指導 →</strong>
@@ -2822,7 +2822,7 @@
         const clinAbn = labAbn || medBp;
         if (labAbn) labCount++;
         if (clinAbn) clinCount++;
-        const txt = (sbp !== null || dbp !== null) ? `${sbp ?? "—"}/${dbp ?? "—"}` : "服降壓藥";
+        const txt = (sbp !== null || dbp !== null) ? `${sbp ?? "—"}/${dbp ?? "—"}` : "服降血壓藥";
         chips.push(`<div class="chip-item ${clinAbn ? "abn" : "pass"}">血壓：${txt} ${clinAbn ? (labAbn ? "（異常）" : "（服藥計臨床異常）") : "（正常）"}</div>`);
       } else {
         chips.push(`<div class="chip-item">血壓：待填</div>`);
@@ -2835,7 +2835,7 @@
         const clinAbn = labAbn || medDm;
         if (labAbn) labCount++;
         if (clinAbn) clinCount++;
-        const txt = fpg !== null ? `${fpg} mg/dL` : "服降糖藥";
+        const txt = fpg !== null ? `${fpg} mg/dL` : "服降血糖藥";
         chips.push(`<div class="chip-item ${clinAbn ? "abn" : "pass"}">空腹血糖：${txt} ${clinAbn ? (labAbn ? "（異常）" : "（服藥計臨床異常）") : "（正常）"}</div>`);
       } else {
         chips.push(`<div class="chip-item">空腹血糖：待填</div>`);

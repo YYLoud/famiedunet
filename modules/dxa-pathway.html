@@ -2770,7 +2770,7 @@
             <!-- Step 4: Lifestyle (Emerald) -->
             <rect x="22" y="228" width="426" height="58" rx="10" fill="#E9F7F4" stroke="#1F7A6E" stroke-width="2" />
             <text x="235" y="252" text-anchor="middle" fill="#1F7A6E" font-size="12.5" font-weight="800">Step 4 ★ 非藥物處方：營養・運動・脊椎防跌安全</text>
-            <text x="235" y="272" text-anchor="middle" fill="#1F2937" font-size="11">依體重換算蛋白（CKD 基準 0.8、避 &gt;1.3 g/kg）・鈣 1000–1200・Vit D・防跌</text>
+            <text x="235" y="272" text-anchor="middle" fill="#1F2937" font-size="11">依體重換算蛋白質（CKD 基準 0.8、避 &gt;1.3 g/kg）・鈣 1000–1200・Vit D・防跌</text>
 
             <!-- Step 5: Workup & Meds -->
             <rect x="472" y="228" width="426" height="58" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2" />
@@ -2851,7 +2851,7 @@
 
         <div class="form-panel">
           <div class="form-panel-title">
-            <span>臨床風險因子勾選（影響極高風險、T2DM 校正、CKD 蛋白上限、VFA 與健保初篩）</span>
+            <span>臨床風險因子勾選（影響極高風險、T2DM 校正、CKD 蛋白質上限、VFA 與健保初篩）</span>
           </div>
           <div class="check-grid">
             <label class="check-item">
@@ -3456,7 +3456,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>實測身高 (cm)</strong><br /><span class="fu-sub-note">排查無症狀脊椎骨折</span></td>
+                    <td><strong>實測身高 (cm)</strong><br /><span class="fu-sub-note">篩檢無症狀脊椎骨折</span></td>
                     <td><input type="number" id="fu-ht-base" class="fu-input" step="0.1" min="100" max="230" placeholder="例：160.0" aria-label="實測身高 前次基準 (cm)" oninput="recalculate()" /></td>
                     <td><input type="number" id="fu-ht-curr" class="fu-input" step="0.1" min="100" max="230" placeholder="例：158.0" aria-label="實測身高 本次追蹤 (cm)" oninput="recalculate()" /></td>
                     <td class="fu-delta-cell" id="fu-ht-delta">--</td>
@@ -3530,7 +3530,7 @@
             </label>
             <label class="check-item">
               <input type="checkbox" class="doc-chk" id="doc-chk-4" onchange="updateChecklist()" />
-              <span><strong>4. 評估共病與藥物安全：</strong>核對 T2DM（減 0.5 校正）、CKD 3–5 期（蛋白上限警示）、RA 與長期類固醇。</span>
+              <span><strong>4. 評估共病與藥物安全：</strong>核對 T2DM（減 0.5 校正）、CKD 3–5 期（蛋白質上限警示）、RA 與長期類固醇。</span>
             </label>
             <label class="check-item">
               <input type="checkbox" class="doc-chk" id="doc-chk-5" onchange="updateChecklist()" />
@@ -4356,7 +4356,7 @@
       }
       if (hasSigHeightLoss) {
         const hRow = funcRows.find((r) => r.key === "height");
-        summaryBullets.push("🚨 追蹤身高顯著縮水 " + Math.abs(hRow.absDiff).toFixed(1) + " cm（≥ 2.0 cm）：符合 ISCD 2023 VFA 適應症，建議安排側位脊椎骨折評估或胸腰椎側面 X 光排查新發壓迫性骨折。");
+        summaryBullets.push("🚨 追蹤身高顯著縮水 " + Math.abs(hRow.absDiff).toFixed(1) + " cm（≥ 2.0 cm）：符合 ISCD 2023 VFA 適應症，建議安排側位脊椎骨折評估或胸腰椎側面 X 光檢查新發壓迫性骨折。");
       }
       if (hasSigBmdLoss) {
         const names = bmdRows.filter((r) => r.sigType === "sig_loss").map((r) => r.shortLabel + " " + r.pctDiff.toFixed(1) + "%").join("、");
@@ -4941,7 +4941,7 @@
       // 1. Workup
       const workupItems = [];
       if (ev.fu && ev.fu.hasSigHeightLoss) {
-        workupItems.push("🚨 追蹤身高顯著縮水 ≥ 2.0 cm（符合 ISCD VFA 適應症）：建議安排側位脊椎骨折評估（VFA）或胸腰椎側面 X 光，排查無症狀新發脊椎壓迫性骨折。");
+        workupItems.push("🚨 追蹤身高顯著縮水 ≥ 2.0 cm（符合 ISCD VFA 適應症）：建議安排側位脊椎骨折評估（VFA）或胸腰椎側面 X 光，篩檢無症狀新發脊椎壓迫性骨折。");
       }
       if (ev.muscleStatus.isLowMass && ev.lowGrip === null) {
         workupItems.push("補測慣用手握力以完成 AWGS 2025 肌少症確診，並記錄步速／5 次起坐作為追蹤基準。");
@@ -4984,13 +4984,13 @@
 
         if (protRefKg === null) {
           nutritionHeadline = "每日蛋白質建議公式（AWGS 2025）：" + ruleStr + "（請於 Step 1 輸入體重以自動換算每日與每餐克數）";
-          nutritionDetail = "建議平均分配於三餐，搭配漸進式阻力訓練以最大化肌肉蛋白合成。";
+          nutritionDetail = "建議平均分配於三餐，搭配漸進式阻力訓練以最大化肌肉蛋白質合成。";
         } else if (isUnder65 === null) {
           const p64 = Math.round(protRefKg * 1.6);
           const p65Low = Math.round(protRefKg * 1.2);
           const p65High = Math.round(protRefKg * 1.59);
           nutritionHeadline = "依" + protWtLabel + "參考（請輸入年齡以精準分層）：<65 歲 ≥ " + p64 + " g/天；≥65 歲 " + p65Low + "–" + p65High + " g/天";
-          nutritionDetail = "平均分配於三餐，最大化肌肉蛋白合成。";
+          nutritionDetail = "平均分配於三餐，最大化肌肉蛋白質合成。";
         } else if (isUnder65) {
           const pLow = Math.round(protRefKg * 1.6);
           nutritionHeadline = "每日蛋白質建議（AWGS 2025，" + protWtLabel + "）：≥ " + pLow + " g/天（≥1.6 g/kg/d 搭配重訓）";
@@ -5044,7 +5044,7 @@
       document.getElementById("pathway-exercise").innerHTML =
         '<div class="' + (act.spineAlert ? "callout-danger" : "callout-info") + '" style="margin-top:0;">' +
           '<strong>🏋️ 運動處方與防跌安全：</strong>每週 ≥ 2 次漸進式阻力訓練（大肌群負重）＋ 中強度有氧運動 ＋ 平衡與核心訓練。' +
-          (act.spineAlert ? '<br /><strong>⚠️ 脊椎安全警語：</strong>本案具骨質疏鬆或極高骨折風險，應避免過度負重脊柱前屈（如仰臥起坐、彎腰搬重物）與高速扭轉動作，並強化居家防跌。' : "") +
+          (act.spineAlert ? '<br /><strong>⚠️ 脊椎安全警語：</strong>本案具骨質疏鬆或極高骨折風險，應避免過度負重脊椎前屈（如仰臥起坐、彎腰搬重物）與高速扭轉動作，並強化居家防跌。' : "") +
           '<br /><span style="font-size:0.82rem;">可搭配本站《<a href="senior-exercise-trainee.html" style="color:inherit;font-weight:800;">高齡個人化居家運動手冊</a>》或《<a href="senior-exercise-instructor.html" style="color:inherit;font-weight:800;">運動指導者處方系統</a>》安排個別化課表。</span>' +
         '</div>';
 
@@ -5128,7 +5128,7 @@
             '<ol class="compact-list">' +
               '<li><strong>門診確認與檢查：</strong>' + act.workupItems.join(" ") + '</li>' +
               '<li><strong>個人化營養處方：</strong>' + act.nutritionHeadline + '；鈣質 1000–1200 mg/天 ＋ 維生素 D 800–1000 IU/天。' + (act.noDietWarning ? (" " + act.noDietWarning) : "") + '</li>' +
-              '<li><strong>運動與防跌安全：</strong>每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練。' + (act.spineAlert ? " ⚠️ 避免過度負重脊柱前屈與高速扭轉，強化居家防跌。" : "") + '</li>' +
+              '<li><strong>運動與防跌安全：</strong>每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練。' + (act.spineAlert ? " ⚠️ 避免過度負重脊椎前屈與高速扭轉，強化居家防跌。" : "") + '</li>' +
               '<li><strong>藥物策略與追蹤：</strong>' + act.medsText + ' 建議 1–2 年同廠牌同機型追蹤 DXA（LSC：腰椎 5.3%、全髖 5.0%、股骨頸 6.9%）。</li>' +
             '</ol>' +
           '</div>' +
@@ -5187,7 +5187,7 @@
       document.getElementById("ps-action-list").innerHTML =
         "<li><strong>步驟 1（檢查 Workup）：</strong>" + act.workupItems.join(" ") + "</li>" +
         "<li><strong>步驟 2（營養處方）：</strong>" + act.nutritionHeadline + "；鈣質 1000–1200 mg/天 ＋ 維生素 D 800–1000 IU/天。" + (act.noDietWarning ? " " + act.noDietWarning : "") + "</li>" +
-        "<li><strong>步驟 3（運動與防跌）：</strong>每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練與居家防跌。" + (act.spineAlert ? " ⚠️ 避免過度負重脊柱前屈與高速扭轉動作。" : "") + "</li>" +
+        "<li><strong>步驟 3（運動與防跌）：</strong>每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練與居家防跌。" + (act.spineAlert ? " ⚠️ 避免過度負重脊椎前屈與高速扭轉動作。" : "") + "</li>" +
         "<li><strong>步驟 4（藥物與追蹤）：</strong>" + act.medsText + " 1–2 年同廠牌同機型追蹤 DXA（LSC：腰椎 5.3%、全髖 5.0%、股骨頸 6.9%）。</li>";
 
       // Print Sheet Section 六：未使用時保持空白手寫紀錄表，有填寫時依筆數採 1 欄或雙欄並排緊湊表以維持 2 頁 A4
@@ -5234,7 +5234,7 @@
           if (ev.fu.hasSigHeightLoss) flags.push("身高縮水 ≥2 cm 建議 VFA");
           if (ev.fu.hasSigBmdLoss) flags.push("BMD 顯著流失建議複核定位／順從性／調整治療");
           else if (ev.fu.hasSigBmdGain) flags.push("BMD 顯著增加（既有骨鬆診斷維持）");
-          if (ev.fu.hasSigLeanLoss) flags.push("肌肉量顯著流失加強蛋白與阻力訓練");
+          if (ev.fu.hasSigLeanLoss) flags.push("肌肉量顯著流失加強蛋白質與阻力訓練");
           if (ev.fu.hasSigFuncDecline) flags.push("功能顯著退步留意防跌");
           else if (ev.fu.hasSigFuncImprove) flags.push("肌力／體能顯著進步");
           const compactNote = flags.length ? flags.join("；") : "追蹤指標位於誤差範圍內／穩定。";
@@ -5297,7 +5297,7 @@
         "【四階段個人化臨床建議】",
         "步驟 1（檢查 Workup）：" + act.workupItems.join(" "),
         "步驟 2（營養處方）：" + act.nutritionHeadline + "；每日鈣質 1000–1200 mg ＋ 維生素 D 800–1000 IU。" + (act.noDietWarning ? " " + act.noDietWarning : ""),
-        "步驟 3（運動與防跌）：每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練與居家防跌。" + (act.spineAlert ? " ⚠️ 避免過度負重脊柱前屈與高速扭轉。" : ""),
+        "步驟 3（運動與防跌）：每週 ≥ 2 次漸進式阻力訓練 ＋ 中強度有氧 ＋ 平衡訓練與居家防跌。" + (act.spineAlert ? " ⚠️ 避免過度負重脊椎前屈與高速扭轉。" : ""),
         "步驟 4（藥物與追蹤）：" + act.medsText + " 建議 1–2 年同廠牌同機型追蹤 DXA（LSC：腰椎 5.3%、全髖 5.0%、股骨頸 6.9%）。"
       ];
 

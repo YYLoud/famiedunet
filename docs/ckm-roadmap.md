@@ -14,7 +14,7 @@
 
 | 順序 | 預計檔名 | 頁面類型（`type`） | 核心功能與互動工具 |
 | :--- | :--- | :--- | :--- |
-| **1** | `modules/ckm-syndrome.html` | `疾病衛教` | **CKM 總覽與互動分期器**：整合腰圍／BMI、三高、`eGFR` + `UACR` 腎臟熱力圖、既往 ASCVD／心衰竭／心房顫動，即時判定 Stage 0–4；結合台灣本土風險評估（內建 **TwCCCC 10 年冠心病算分**＋國健署「科學算病館 CDRC」導引，並說明與美國 PREVENT 模型之族群與校正定位差異）；提供各分期對應既有模組導流。 |
+| **1** | `modules/ckm-syndrome.html` | `疾病衛教` | **CKM 總覽與互動分期器**：整合腰圍／BMI、三高、`eGFR` + `UACR` 腎臟熱力圖、既有 ASCVD／心衰竭／心房顫動，即時判定 Stage 0–4；結合台灣本土風險評估（內建 **TwCCCC 10 年冠心病算分**＋國健署「科學算病館 CDRC」導引，並說明與美國 PREVENT 模型之族群與校正定位差異）；提供各分期對應既有模組導流。 |
 | **2** | `modules/ckm-meds-sdm.html` | `醫病共享決策 SDM` | **心腎代謝保護核心藥物 SDM**：整合 **SGLT2i、GLP-1 RA / GIP-GLP-1 RA、ns-MRA（Finerenone）、RASi（ACEi／ARB）** 與強化降脂（Statin／Ezetimibe／純 EPA 等）於 CKM Stage 2–4 的實證心腎保護效益、**台灣健保給付條件 vs 自費費用差異**、共病配對矩陣與價值澄清（預設全未勾選、同步 A4 決策單）。 |
 | **3**（選配） | `modules/ckm-screening-pathway.html` | `疾病衛教` | **CKM 篩檢與追蹤路徑速查（醫師／個管師導向）**：彙整腰圍、血壓、FPG/HbA1c、血脂、`eGFR`/`UACR`、`FIB-4`（脂肪肝纖維化），以及亞臨床動脈硬化／`NT-proBNP` 篩檢時機與轉診條件。 |
 

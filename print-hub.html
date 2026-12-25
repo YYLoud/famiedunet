@@ -1598,7 +1598,7 @@
       selectedOrder = ids.filter((id) => TOPIC_MAP[id]);
       renderGroups();
       renderQueue();
-      setStatus("info", "已套用常用組合（" + selectedOrder.length + " 份），可繼續增減或直接點擊下方按鈕列印。");
+      setStatus("info", "已套用常用組合（" + selectedOrder.length + " 份），可繼續增減或直接點選下方按鈕列印。");
     }
 
     function selectAllVisible() {
@@ -2463,7 +2463,7 @@
       if (window.location.protocol === "file:") {
         setStatus(
           "error",
-          "本機直接雙擊檔案 (file://) 時，瀏覽器安全機制不允許跨檔讀取多個 HTML。請直接開啟線上版 GitHub Pages，或透過本機 HTTP 伺服器使用批次列印。"
+          "直接連點兩下開啟本機檔案 (file://) 時，瀏覽器安全機制不允許跨檔讀取多個 HTML。請直接開啟線上版 GitHub Pages，或透過本機 HTTP 伺服器使用批次列印。"
         );
         return;
       }

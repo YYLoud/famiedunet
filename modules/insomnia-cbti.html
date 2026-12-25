@@ -2685,7 +2685,7 @@
                 <input id="pm-meds" class="print-mod-chk" data-mod="meds" type="checkbox" onchange="onManualPrintModChange('meds')" />
                 <div class="print-mod-body">
                   <div class="print-mod-title">安眠藥安全與紅旗警訊</div>
-                  <div class="print-mod-desc">漸進減藥・禁酒・排查 OSA</div>
+                  <div class="print-mod-desc">漸進減藥・禁酒・篩檢 OSA</div>
                   <span id="tag-mod-meds" class="mod-tag"></span>
                 </div>
               </label>
@@ -2996,7 +2996,7 @@
             <div class="pacer-stage">
               <div id="pacerCircle" class="pacer-circle">準備</div>
             </div>
-            <div id="pacerText" class="pacer-text">準備好了嗎？點擊下方按鈕開始 1 分鐘練習</div>
+            <div id="pacerText" class="pacer-text">準備好了嗎？點選下方按鈕開始 1 分鐘練習</div>
             <div id="pacerSub" class="pacer-sub">雙手輕放腹部，放鬆肩膀｜完成次數：0 / 6 次</div>
             <div class="pacer-controls">
               <button id="pacerStartBtn" type="button" class="btn btn-lifestyle" onclick="togglePacer()">▶ 開始 1 分鐘練習</button>
@@ -3161,9 +3161,9 @@
         </div>
 
         <div class="callout-danger">
-          <strong>🚨 紅旗警訊（出現任一項請主動告知醫師，排查其他睡眠或身心疾病）：</strong>
+          <strong>🚨 紅旗警訊（出現任一項請主動告知醫師，評估其他睡眠或身心疾病）：</strong>
           <ul style="margin:6px 0 0;padding-left:20px;">
-            <li><strong>阻塞型睡眠呼吸中止症 (OSA) 警訊：</strong>嚴重打鼾、夜間呼吸暫停或嗆醒、白天極度嗜睡打瞌睡。</li>
+            <li><strong>阻塞型睡眠呼吸中止症 (OSA) 警訊：</strong>嚴重打鼾、夜間呼吸中止或嗆醒、白天極度嗜睡打瞌睡。</li>
             <li><strong>不寧腿症候群 (RLS) 警訊：</strong>睡前雙腿出現難以言喻的痠癢抽動感，一定要起來走動才能緩解。</li>
             <li><strong>情緒與身心困擾：</strong>合併持續情緒低落、明顯焦慮恐慌或出現自傷意念（請立即就醫或撥打衛福部 <strong>1925 安心專線</strong>）。</li>
             <li><strong>用藥異常反應：</strong>服藥後出現夢遊、夜間無意識進食／外出或記憶空白。</li>
@@ -3474,7 +3474,7 @@
 
       <div class="ps-danger-box" data-print-mod="meds">
         <strong>🚨 紅旗就醫警訊（出現任一項請主動告知醫師進一步評估）：</strong>
-        嚴重打鼾、夜間呼吸暫停嗆醒、白天極度嗜睡（排查<strong>睡眠呼吸中止症</strong>）；睡前雙腿不適抽動須走動緩解（排查<strong>不寧腿症候群</strong>）；持續憂鬱焦慮或自傷念頭（撥 <strong>1925 安心專線</strong>）；夢遊或服藥失憶；失眠 ≥ 3 個月嚴重影響白天與行車安全。
+        嚴重打鼾、夜間呼吸中止嗆醒、白天極度嗜睡（篩檢<strong>睡眠呼吸中止症</strong>）；睡前雙腿不適抽動須走動緩解（評估<strong>不寧腿症候群</strong>）；持續憂鬱焦慮或自傷念頭（撥 <strong>1925 安心專線</strong>）；夢遊或服藥失憶；失眠 ≥ 3 個月嚴重影響白天與行車安全。
       </div>
 
       <div class="ps-block" data-print-mod="diary">
@@ -3553,7 +3553,7 @@
         id: "sc-maint",
         label: "半夜易醒／醒後難再睡",
         mods: ["stimulus", "schedule", "breath", "meds", "diary"],
-        rationale: "夜醒超過 15–20 分鐘不看時鐘離床做「腹式呼吸」；落實睡前 2h 禁酒、午睡 ≤ 30 分，並留意「安眠藥安全／排查呼吸中止症與夜尿」。"
+        rationale: "夜醒超過 15–20 分鐘不看時鐘離床做「腹式呼吸」；落實睡前 2h 禁酒、午睡 ≤ 30 分，並留意「安眠藥安全／評估呼吸中止症與夜尿」。"
       },
       {
         id: "sc-hyperarousal",
@@ -4000,7 +4000,7 @@
       if (!pacerRunning && pacerCount === 0 && pacerSecLeft === 0) {
         circle.className = "pacer-circle";
         circle.textContent = "準備";
-        text.textContent = "準備好了嗎？點擊下方按鈕開始 1 分鐘練習";
+        text.textContent = "準備好了嗎？點選下方按鈕開始 1 分鐘練習";
         sub.textContent = "雙手輕放腹部，放鬆肩膀｜完成次數：0 / " + PACER_TARGET + " 次";
         btn.textContent = "▶ 開始 1 分鐘練習";
         return;

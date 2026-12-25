@@ -2130,7 +2130,7 @@
           <div class="info-card">
             <h3>🏥 醫療影像檢查與搭機提醒</h3>
             <ul>
-              <li><strong>MRI（核磁共振）、CT、X 光與高頻電燒治療：</strong>依多數感測器原廠安全規範，進入強磁場或特定輻射區域前<strong>通常須提前取下感測器</strong>（未啟用備品應手提攜帶、避開 X 光檢查機）。</li>
+              <li><strong>MRI（磁振造影）、CT、X 光與高頻電燒治療：</strong>依多數感測器原廠安全規範，進入強磁場或特定輻射區域前<strong>通常須提前取下感測器</strong>（未啟用備品應手提攜帶、避開 X 光檢查機）。</li>
               <li><strong>維生素 C 干擾（依廠牌）：</strong>高劑量維生素 C 補充劑或 Acetaminophen（依感測器型號不同）可能讓讀數假性偏高或偏低，務必先看說明書。</li>
             </ul>
           </div>
@@ -2365,7 +2365,7 @@
         shortParts.push("TBR " + [tbr70Val !== null ? (isPregnancy ? "<63:" : "<70:") + tbr70Val + "%" : "", tbr54Val !== null ? "<54:" + tbr54Val + "%" : ""].filter(Boolean).join("/"));
         if (lowExceeded) {
           severity = "danger";
-          findings.push("🚨 <strong>Step 2 低血糖超標（優先處置！）：</strong>" + lowText + "。應<strong>優先尋找夜間／餐前低血糖或壓迫假警報，先安全減調易致低血糖藥物</strong>，勿先追高降糖藥。");
+          findings.push("🚨 <strong>Step 2 低血糖超標（優先處置！）：</strong>" + lowText + "。應<strong>優先尋找夜間／餐前低血糖或壓迫假警報，先安全減調易致低血糖藥物</strong>，勿先追高降血糖藥。");
         } else {
           findings.push("✅ <strong>Step 2 低血糖安全達標：</strong>" + lowText + "。");
         }

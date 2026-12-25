@@ -1645,7 +1645,7 @@
           <span class="tag">問診單第一部分</span>
         </div>
         <div class="callout-info" style="margin-top:0;">
-          <strong>雙用途說明：</strong>所有欄位預設空白。若要印出紙本給候診病患手寫，直接點擊左側「🖨️ 列印 A4 重點單」即可；若於診間數位點選，列印時會自動將數值與 <code>☑</code> 帶入 A4 單。溝通採 <strong>5A 架構（詢問、評估、建議、達成共識、協助）</strong>與去污名化語言。
+          <strong>雙用途說明：</strong>所有欄位預設空白。若要印出紙本給候診病患手寫，直接點選左側「🖨️ 列印 A4 重點單」即可；若於診間數位點選，列印時會自動將數值與 <code>☑</code> 帶入 A4 單。溝通採 <strong>5A 架構（詢問、評估、建議、達成共識、協助）</strong>與去污名化語言。
         </div>
 
         <div class="sub-head">1. 體重變化歷程與家族史（選填）</div>
@@ -1655,7 +1655,7 @@
             <input id="in-motive" type="text" placeholder="例如：改善脂肪肝／減重 5 公斤" oninput="syncIntake()" />
           </div>
           <div class="input-group">
-            <label for="in-onset">肥胖起病時期與近一年體重變化</label>
+            <label for="in-onset">體重開始增加時期與近一年體重變化</label>
             <input id="in-onset" type="text" placeholder="例如：近 3 年胖 10 公斤／&lt;5 歲早發" oninput="syncIntake()" />
           </div>
           <div class="input-group">
@@ -1713,7 +1713,7 @@
           <label class="check-item"><input type="checkbox" data-print-id="p-drug-aed" onchange="syncChecks(this)" /><span>抗癲癇／神經痛藥（valproate、carbamazepine、gabapentin）</span></label>
           <label class="check-item"><input type="checkbox" data-print-id="p-drug-steroid" onchange="syncChecks(this)" /><span>全身性類固醇（oral/injection corticosteroids）</span></label>
           <label class="check-item"><input type="checkbox" data-print-id="p-drug-dm" onchange="syncChecks(this)" /><span>易增重降血糖藥（TZD、磺醯脲類 SU、胰島素）</span></label>
-          <label class="check-item"><input type="checkbox" data-print-id="p-drug-bb" onchange="syncChecks(this)" /><span>β-阻斷劑（部分傳統降壓藥）或荷爾蒙製劑</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-drug-bb" onchange="syncChecks(this)" /><span>β-阻斷劑（部分傳統降血壓藥）或荷爾蒙製劑</span></label>
         </div>
 
         <div class="sub-head">2. 睡眠呼吸中止篩檢：STOP-Bang 計算機（預設全未勾選）</div>
@@ -1721,7 +1721,7 @@
           <div class="check-grid">
             <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>S</strong>｜打鼾很大聲（比說話大聲或關門仍聽見）</span></label>
             <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>T</strong>｜白天常覺得疲倦、想睡或精神不濟</span></label>
-            <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>O</strong>｜曾被旁人觀察到睡覺時呼吸暫停／嗆醒</span></label>
+            <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>O</strong>｜曾被旁人觀察到睡覺時呼吸中止／嗆醒</span></label>
             <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>P</strong>｜正在接受高血壓治療（或血壓偏高）</span></label>
             <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>B</strong>｜BMI &gt; 35 kg/m²</span></label>
             <label class="check-item"><input type="checkbox" class="sb-chk" onchange="calcStopBang()" /><span><strong>A</strong>｜年齡 &gt; 50 歲</span></label>
@@ -1742,10 +1742,10 @@
         </div>
       </article>
 
-      <!-- ③ 醫師理學檢查、體位與繼發性肥胖紅旗 -->
+      <!-- ③ 醫師理學檢查、體位與次發性肥胖紅旗 -->
       <article id="sec-3" class="section-card">
         <div class="section-header">
-          <h2 class="section-title">③ 醫師理學檢查、體位分期與繼發性肥胖紅旗</h2>
+          <h2 class="section-title">③ 醫師理學檢查、體位分期與次發性肥胖紅旗</h2>
           <span class="tag">醫師評估區</span>
         </div>
 
@@ -1798,14 +1798,14 @@
           </div>
         </div>
 
-        <div class="sub-head">繼發性肥胖與共病理學線索勾選（醫師理學檢查）</div>
+        <div class="sub-head">次發性肥胖與共病理學線索勾選（醫師理學檢查）</div>
         <div class="check-grid">
           <label class="check-item"><input type="checkbox" data-print-id="p-pe-acanthosis" onchange="syncChecks(this)" /><span>頸部／腋下黑棘皮症（提示嚴重胰島素阻抗）</span></label>
           <label class="check-item"><input type="checkbox" data-print-id="p-pe-cushing" onchange="syncChecks(this)" /><span>滿月臉、水牛肩、寬 &gt;1 cm 紫紅妊娠紋、近端肌無力（庫欣）</span></label>
           <label class="check-item"><input type="checkbox" data-print-id="p-pe-thyroid" onchange="syncChecks(this)" /><span>甲狀腺腫大、面部浮腫或黏液水腫（甲狀腺低下線索）</span></label>
           <label class="check-item"><input type="checkbox" data-print-id="p-pe-pmos" onchange="syncChecks(this)" /><span>明顯痤瘡、多毛症或雄性禿（疑 PMOS 高雄激素）</span></label>
           <label class="check-item"><input type="checkbox" data-print-id="p-pe-airway" onchange="syncChecks(this)" /><span>頸圍粗、Mallampati ≥ 3、扁桃腺肥大或下顎後縮（OSA）</span></label>
-          <label class="check-item"><input type="checkbox" data-print-id="p-pe-edema" onchange="syncChecks(this)" /><span>下肢水腫／S3S4 心音（心衰）或對稱脂肪水腫 lipedema</span></label>
+          <label class="check-item"><input type="checkbox" data-print-id="p-pe-edema" onchange="syncChecks(this)" /><span>下肢水腫／S3S4 心音（心衰竭）或對稱脂肪水腫 lipedema</span></label>
           <label class="check-item"><input type="checkbox" data-print-id="p-pe-liver" onchange="syncChecks(this)" /><span>肝腫大、黃疸或腹水徵象／膝髖關節骨性肥厚受限</span></label>
           <label class="check-item"><input type="checkbox" data-print-id="p-pe-genetic" onchange="syncChecks(this)" /><span>特殊面容、短指／多指畸形（疑遺傳性症候群肥胖）</span></label>
         </div>
@@ -1895,7 +1895,7 @@
             <tr>
               <td><strong>血脂與居家血壓 722</strong></td>
               <td>血脂每 6–12 月；血壓正常每年／高血壓每 3–6 月</td>
-              <td>體重明顯下降時須密切監測血壓以適時調降降壓藥。</td>
+              <td>體重明顯下降時須密切監測血壓以適時調降血壓藥。</td>
             </tr>
             <tr>
               <td><strong>腎功能 eGFR &amp; UACR</strong></td>
@@ -1961,7 +1961,7 @@
           <div style="grid-column: span 3;">臨床分期：<span id="p-pe-stage">☐ 第一期（無 ORCD）　☐ 第二期（輕中度 ORCD）　☐ 第三期（重度 ORCD）</span> ｜ 小腿圍：<span id="p-pe-calf">______</span></div>
         </div>
         <div style="font-size:10.5pt; line-height:1.5; margin-top:4pt; border-top:1pt dashed #CBD5E1; padding-top:4pt;">
-          <div><strong>就診動機／目標：</strong><span id="p-in-motive">___________________________________________</span>　<strong>起病與變化：</strong><span id="p-in-onset">___________________________</span></div>
+          <div><strong>就診動機／目標：</strong><span id="p-in-motive">___________________________________________</span>　<strong>開始時期與變化：</strong><span id="p-in-onset">___________________________</span></div>
           <div><strong>過往減重與復胖史：</strong><span id="p-in-past">_____________________________________</span>　<strong>家族史：</strong><span id="p-in-fhx">_______________________________</span></div>
         </div>
       </div>
@@ -2030,7 +2030,7 @@
 
       <div class="ps-block">
         <div class="ps-block-title">
-          <span>四、醫師理學檢查：繼發性肥胖與共病徵象</span>
+          <span>四、醫師理學檢查：次發性肥胖與共病徵象</span>
           <span class="ps-block-sub">異常發現請勾選並安排對應檢查</span>
         </div>
         <div class="ps-chk-grid-2">
