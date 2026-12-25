@@ -828,7 +828,7 @@
     }
 
     /* =========================================================
-       A4 醫師臨床路徑 完整多頁速查手冊 (@media print)
+       A4 醫師臨床路徑 8 頁完整決策手冊 (@media print)
        ========================================================= */
     .print-sheet {
       display: none;
@@ -837,26 +837,61 @@
       text-align: left;
     }
 
+    .ps-page-1,
+    .ps-page-2,
+    .ps-page-3,
+    .ps-page-4,
+    .ps-page-5,
+    .ps-page-6,
+    .ps-page-7 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-8 {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    .ps-page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.8pt solid var(--primary);
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+      font-size: 10pt;
+      font-weight: 800;
+      color: var(--primary);
+      gap: 8pt;
+    }
+
+    .ps-page-num {
+      color: #1F2937;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
     .ps-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       border-bottom: 2.5pt solid var(--primary);
-      padding-bottom: 5pt;
-      margin-bottom: 7pt;
+      padding-bottom: 4.5pt;
+      margin-bottom: 6pt;
       gap: 10pt;
     }
 
     .ps-title {
       margin: 0 0 2pt;
-      font-size: 19pt;
+      font-size: 17.5pt;
       font-weight: 800;
       color: var(--primary);
-      line-height: 1.24;
+      line-height: 1.22;
     }
 
     .ps-sub {
-      font-size: 10.2pt;
+      font-size: 9.6pt;
       color: #1F2937;
     }
 
@@ -865,22 +900,22 @@
       background: var(--primary-soft);
       border: 1.5pt solid var(--primary);
       border-radius: 6pt;
-      padding: 4pt 9pt;
-      font-size: 10.2pt;
+      padding: 3.5pt 8pt;
+      font-size: 9.8pt;
       white-space: nowrap;
       color: #000000;
     }
 
     .ps-target-box strong {
-      font-size: 12pt;
+      font-size: 11.2pt;
       color: var(--primary);
     }
 
     .ps-block {
       border: 1.2pt solid #6B7280;
       border-radius: 6pt;
-      padding: 6.5pt 8.5pt;
-      margin-bottom: 7.5pt;
+      padding: 5pt 7pt;
+      margin-bottom: 5pt;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -897,7 +932,7 @@
 
     .ps-block-title {
       margin: 0 0 4pt;
-      font-size: 13.8pt;
+      font-size: 12.6pt;
       font-weight: 800;
       color: var(--primary);
       display: flex;
@@ -911,25 +946,143 @@
     }
 
     .ps-block-sub {
-      font-size: 10.2pt;
+      font-size: 9.4pt;
       font-weight: 700;
       color: #1F2937;
+    }
+
+    .ps-danger-box {
+      border: 1.8pt solid #B91C1C;
+      border-left: 5pt solid #B91C1C;
+      border-radius: 5pt;
+      background: #FEF2F2;
+      padding: 4.5pt 7pt;
+      margin-bottom: 6pt;
+      font-size: 9.8pt;
+      line-height: 1.42;
+      color: #111827;
+    }
+
+    .ps-danger-box strong {
+      color: #7F1D1D;
+    }
+
+    .ps-warn-box {
+      border: 1.4pt solid #D97706;
+      border-left: 4.5pt solid #D97706;
+      border-radius: 5pt;
+      background: #FFFBEB;
+      padding: 4.5pt 7pt;
+      margin-top: 5pt;
+      font-size: 9.6pt;
+      line-height: 1.42;
+      color: #111827;
+    }
+
+    .ps-info-box {
+      border: 1.2pt solid #94A3B8;
+      border-left: 4.5pt solid var(--primary);
+      border-radius: 5pt;
+      background: #F8FAFC;
+      padding: 4.5pt 7pt;
+      margin-top: 5pt;
+      font-size: 9.5pt;
+      line-height: 1.42;
+      color: #111827;
+    }
+
+    .ps-formula-box {
+      border: 1.8pt solid var(--primary);
+      border-radius: 6pt;
+      background: var(--primary-soft);
+      padding: 5.5pt 8pt;
+      margin-bottom: 6pt;
+      font-size: 10.2pt;
+      line-height: 1.45;
+      color: #000000;
+    }
+
+    .ps-formula-eq {
+      display: inline-block;
+      margin: 2pt 0;
+      padding: 2.5pt 7pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      border: 1pt solid var(--primary);
+      font-weight: 800;
+      font-size: 10.6pt;
+      color: var(--primary-dark);
+    }
+
+    .ps-three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5pt;
+      margin-bottom: 5pt;
+    }
+
+    .ps-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5.5pt;
+      margin-bottom: 5pt;
+    }
+
+    .ps-card {
+      border: 1pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 4.5pt 6pt;
+      background: #FFFFFF;
+      font-size: 9.5pt;
+      line-height: 1.4;
+    }
+
+    .ps-card-title {
+      font-weight: 800;
+      font-size: 10.2pt;
+      color: var(--primary);
+      margin-bottom: 2pt;
+    }
+
+    .ps-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.5pt;
+      margin-top: 3pt;
+    }
+
+    .ps-kv-cell {
+      border: 1pt solid #94A3B8;
+      border-radius: 4pt;
+      padding: 3pt 5.5pt;
+      background: #FFFFFF;
+      font-size: 9.5pt;
+      line-height: 1.36;
+    }
+
+    .ps-list {
+      margin: 2pt 0 0;
+      padding-left: 14pt;
+      font-size: 9.6pt;
+      line-height: 1.42;
+    }
+
+    .ps-list li {
+      margin-bottom: 2.5pt;
     }
 
     .ps-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 10pt;
-      line-height: 1.38;
+      font-size: 9.4pt;
+      line-height: 1.36;
     }
 
-    .ps-table thead,
-    .ps-log-table thead {
+    .ps-table thead {
       display: table-header-group;
     }
 
-    .ps-table tr,
-    .ps-log-table tr {
+    .ps-table tr {
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -937,7 +1090,7 @@
     .ps-table th,
     .ps-table td {
       border: 1pt solid #374151;
-      padding: 3.5pt 4.5pt;
+      padding: 2.5pt 4pt;
       text-align: left;
       vertical-align: top;
     }
@@ -951,15 +1104,15 @@
     .ps-s-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 5pt;
+      gap: 4.5pt;
     }
 
     .ps-s-item {
       border: 1.2pt solid #94A3B8;
       border-radius: 5pt;
-      padding: 4.5pt 6.5pt;
+      padding: 4pt 6pt;
       background: #FFFFFF;
-      font-size: 10.8pt;
+      font-size: 9.8pt;
       line-height: 1.38;
     }
 
@@ -978,8 +1131,8 @@
     }
 
     .ps-badge {
-      font-size: 9.2pt;
-      padding: 1pt 5pt;
+      font-size: 8.8pt;
+      padding: 1pt 4.5pt;
       border-radius: 4pt;
       background: #FFFFFF;
       color: #000000;
@@ -988,37 +1141,19 @@
       white-space: nowrap;
     }
 
-    .ps-log-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 10.5pt;
-    }
-
-    .ps-log-table th,
-    .ps-log-table td {
-      border: 1pt solid #374151;
-      padding: 3pt 4pt;
-      text-align: center;
-      height: 30pt;
-    }
-
-    .ps-log-table th {
-      background: var(--primary-soft);
-      color: #000000;
-      font-weight: 700;
-      height: 24pt;
-    }
-
     .ps-footer {
       text-align: left;
-      font-size: 10.2pt;
+      font-size: 8.8pt;
+      line-height: 1.4;
       color: #1F2937;
-      margin-top: 4pt;
+      margin-top: 5pt;
+      padding-top: 4pt;
+      border-top: 1pt solid #94A3B8;
     }
 
     @page {
       size: A4 portrait;
-      margin: 14mm;
+      margin: 12mm;
     }
 
     @media print {
@@ -1033,7 +1168,7 @@
         margin: 0 !important;
         padding: 0 !important;
         font-size: 13pt !important;
-        line-height: 1.55 !important;
+        line-height: 1.5 !important;
       }
 
       .screen-only {
@@ -3203,469 +3338,888 @@
   </div>
 
   <!-- =========================================================
-       視圖二：A4 醫師臨床路徑完整多頁速查手冊 (@media print)
+       視圖二：A4 醫師臨床路徑 8 頁完整決策手冊 (@media print)
        ========================================================= -->
-  <section class="print-sheet" aria-label="A4 心房顫動醫師臨床路徑完整速查手冊">
-    <header class="ps-header">
-      <div>
-        <h1 class="ps-title">心房顫動 (AF) 醫師臨床路徑完整速查手冊</h1>
-        <div class="ps-sub">2024 ESC AF-CARE × 2023 ACC/AHA × 2026 APHRS 4 部曲 × EHRA × THRS/TSOC × 台灣健保規範（完整多頁 A4 列印版）</div>
-      </div>
-      <div class="ps-target-box">
-        急性不穩定 → 立即 DCCV<br />
-        <strong>CG CrCl 精準調劑量</strong>
-      </div>
-    </header>
+  <section class="print-sheet" aria-label="A4 心房顫動醫師臨床路徑 8 頁完整決策手冊">
 
-    <div class="ps-block">
-      <div class="ps-block-title">
-        <span>一、本次門診策略分流、DOAC 試算與健保核對摘要</span>
-        <span class="ps-block-sub">診間即時帶入</span>
+    <!-- 第 1 頁：全局總地圖、急性處置、大字決策樹 SVG 與 CHA₂DS₂-VA(Sc) 計分表 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">心房顫動 (AF) 醫師臨床路徑完整決策手冊</h1>
+          <div class="ps-sub">2024 ESC AF-CARE × 2023 ACC/AHA × 2026 APHRS 4 部曲 × 2021 EHRA × THRS/TSOC × 台灣健保｜第 1 頁／共 8 頁</div>
+        </div>
+        <div class="ps-target-box">
+          急性不穩定 → 立即 DCCV<br />
+          <strong>CG CrCl 精準調劑量</strong>
+        </div>
+      </header>
+
+      <div class="ps-block" style="padding:4.5pt 7pt;">
+        <div class="ps-block-title" style="font-size:11.2pt; margin-bottom:2.5pt;">
+          <span>診間即時帶入摘要（未勾選時顯示臨床核心提醒）</span>
+        </div>
+        <div style="font-size:9.3pt; line-height:1.4;">
+          <div><strong>Rate vs. Rhythm 判讀：</strong><span id="psRrSummary">尚未勾選分流條件（不穩定先 DCCV；Early AF ≤12 月、HFrEF/TIC 或明顯症狀優先考量 Rhythm Control）</span></div>
+          <div><strong>CG CrCl 與 DOAC 試算：</strong><span id="psDoacSummary">尚未試算（請依 Cockcroft-Gault CrCl 核對劑量，切勿無實證低劑量）</span></div>
+          <div><strong>台灣健保 DOAC 核對：</strong><span id="psNhiSummary">尚未勾選健保給付條件</span></div>
+        </div>
       </div>
-      <div style="font-size:10.5pt; line-height:1.45;">
-        <div><strong>Rate vs. Rhythm 判讀：</strong><span id="psRrSummary">尚未勾選分流條件（不穩定先 DCCV；Early AF ≤12 月、HFrEF/TIC 或明顯症狀優先考量 Rhythm Control）</span></div>
-        <div><strong>CG CrCl 與 DOAC 試算：</strong><span id="psDoacSummary">尚未試算（請依 Cockcroft-Gault CrCl 核對劑量，切勿無實證低劑量）</span></div>
-        <div><strong>台灣健保 DOAC 核對：</strong><span id="psNhiSummary">尚未勾選健保給付條件</span></div>
+
+      <div class="ps-block" style="padding:4.5pt 6.5pt;">
+        <div class="ps-block-title" style="margin-bottom:3pt;">
+          <span>一、圖 1：AF 門診／急診臨床處置判斷邏輯決策樹（Step 0 急症 → 三軌並行）</span>
+          <span class="ps-block-sub">對應網頁 ① 步驟一</span>
+        </div>
+        <div class="ps-svg-wrap" style="margin:0; padding:3pt;">
+          <svg viewBox="0 0 680 402" role="img" aria-label="AF 門診與急診臨床處置判斷邏輯決策樹">
+            <defs>
+              <marker id="psDtArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              </marker>
+              <marker id="psDtArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C" />
+              </marker>
+            </defs>
+
+            <!-- 頂端確診 -->
+            <rect x="130" y="4" width="420" height="32" rx="8" fill="#701A75" />
+            <text x="340" y="26" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">確診 AF（12 導程或單導程 ECG ≥ 30 秒）</text>
+            <line x1="340" y1="36" x2="340" y2="50" stroke="#334155" stroke-width="2" marker-end="url(#psDtArr)" />
+
+            <!-- Step 0 判斷 -->
+            <rect x="65" y="52" width="550" height="34" rx="17" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2.2" />
+            <text x="340" y="74" text-anchor="middle" fill="#7F1D1D" font-size="14.8" font-weight="800">Step 0：血行動力學不穩定？（休克／肺水腫／缺血胸痛／意識變）</text>
+
+            <!-- 左右分支箭頭 -->
+            <path d="M 210 86 L 210 98 L 165 98 L 165 111" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#psDtArrRed)" />
+            <rect x="172" y="89" width="32" height="17" rx="4" fill="#B91C1C" />
+            <text x="188" y="102" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">是</text>
+
+            <path d="M 470 86 L 470 98 L 515 98 L 515 111" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#psDtArr)" />
+            <rect x="476" y="89" width="32" height="17" rx="4" fill="#15803D" />
+            <text x="492" y="102" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">否</text>
+
+            <!-- 左：急症 DCCV -->
+            <rect x="8" y="114" width="318" height="60" rx="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2" />
+            <text x="167" y="135" text-anchor="middle" fill="#7F1D1D" font-size="15" font-weight="800">立即同步直流電擊整流 (DCCV)</text>
+            <text x="167" y="153" text-anchor="middle" fill="#111827" font-size="13.5">&gt;24h(ESC) / ≥48h(ACC) 或不明者：</text>
+            <text x="167" y="169" text-anchor="middle" fill="#111827" font-size="13.5">TEE 或抗凝 ≥3 週；轉復後抗凝 ≥4 週</text>
+
+            <!-- 右：穩定三軌 -->
+            <rect x="342" y="114" width="330" height="60" rx="8" fill="#EDF4F8" stroke="#1B4965" stroke-width="2" />
+            <text x="507" y="137" text-anchor="middle" fill="#123347" font-size="15" font-weight="800">穩定 → AF-CARE / ABC 三軌並行</text>
+            <text x="507" y="159" text-anchor="middle" fill="#1F2937" font-size="13.5" font-weight="700">[A] 防中風　｜　[R] 控率/律　｜　[C]+[E] 共病</text>
+
+            <!-- 三軌連線 -->
+            <path d="M 507 174 L 507 187 M 114 187 L 566 187" fill="none" stroke="#334155" stroke-width="2" />
+            <line x1="114" y1="187" x2="114" y2="200" stroke="#334155" stroke-width="2" marker-end="url(#psDtArr)" />
+            <line x1="340" y1="187" x2="340" y2="200" stroke="#334155" stroke-width="2" marker-end="url(#psDtArr)" />
+            <line x1="566" y1="187" x2="566" y2="200" stroke="#334155" stroke-width="2" marker-end="url(#psDtArr)" />
+
+            <!-- Track A -->
+            <rect x="8" y="202" width="212" height="194" rx="8" fill="#FDF4FF" stroke="#701A75" stroke-width="2" />
+            <rect x="8" y="202" width="212" height="28" rx="8" fill="#701A75" />
+            <rect x="8" y="218" width="212" height="12" fill="#701A75" />
+            <text x="114" y="222" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">[A] 防中風抗凝路徑</text>
+            <text x="17" y="250" fill="#7F1D1D" font-size="13.8" font-weight="800">• 機械瓣膜 / 中重度 MS：</text>
+            <text x="25" y="269" fill="#7F1D1D" font-size="13.8" font-weight="700">僅 Warfarin（禁 DOAC）</text>
+            <text x="17" y="294" fill="#111827" font-size="13.8" font-weight="700">• 非瓣膜 → 首選 DOAC</text>
+            <text x="25" y="313" fill="#1F2937" font-size="13.5">依 CHA₂DS₂-VA(Sc) 分數</text>
+            <text x="25" y="332" fill="#1F2937" font-size="13.5">CG CrCl 精準調量（詳 P4）</text>
+            <text x="17" y="357" fill="#111827" font-size="13.5">• 抗凝禁忌／出血史評 LAAO</text>
+            <text x="17" y="381" fill="#701A75" font-size="13.8" font-weight="800">• HAS-BLED 修正（禁停藥）</text>
+
+            <!-- Track R -->
+            <rect x="234" y="202" width="212" height="194" rx="8" fill="#EDF4F8" stroke="#1B4965" stroke-width="2" />
+            <rect x="234" y="202" width="212" height="28" rx="8" fill="#1B4965" />
+            <rect x="234" y="218" width="212" height="12" fill="#1B4965" />
+            <text x="340" y="222" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">[R] 心率 vs. 心律控制</text>
+            <text x="243" y="250" fill="#1E3A8A" font-size="13.8" font-weight="800">• 先穩心室率（查 TTE）</text>
+            <text x="251" y="269" fill="#7F1D1D" font-size="13.5" font-weight="700">LVEF ≤40% 禁 Dilti/Vera</text>
+            <text x="243" y="294" fill="#0C4A6E" font-size="13.8" font-weight="800">• Rhythm（≤12月/症狀/心衰）</text>
+            <text x="251" y="313" fill="#1F2937" font-size="13.5">無 SHD：Ic / Drone / PVI</text>
+            <text x="251" y="332" fill="#1F2937" font-size="13.5">HFrEF：Amio 或 HFrEF 消融</text>
+            <text x="243" y="357" fill="#0F172A" font-size="13.8" font-weight="800">• Rate（無症狀/高齡/永久）</text>
+            <text x="251" y="381" fill="#1F2937" font-size="13.5">&lt;110 → &lt;80 → Ablate &amp; Pace</text>
+
+            <!-- Track C+E -->
+            <rect x="460" y="202" width="212" height="194" rx="8" fill="#E9F7F4" stroke="#1F7A6E" stroke-width="2" />
+            <rect x="460" y="202" width="212" height="28" rx="8" fill="#1F7A6E" />
+            <rect x="460" y="218" width="212" height="12" fill="#1F7A6E" />
+            <text x="566" y="222" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">[C]+[E] 上游共病與追蹤</text>
+            <text x="469" y="250" fill="#134E4A" font-size="13.8" font-weight="700">• 血壓 &lt;130/80・減重 ≥10%</text>
+            <text x="469" y="272" fill="#134E4A" font-size="13.8" font-weight="700">• 限酒 ≤3杯/週（戒酒最佳）</text>
+            <text x="469" y="294" fill="#111827" font-size="13.5">• OSA 篩檢治療 (CPAP)</text>
+            <text x="469" y="316" fill="#111827" font-size="13.5">• 心衰 GDMT・控糖・戒菸</text>
+            <text x="469" y="338" fill="#111827" font-size="13.5">• 2026 APHRS：心理與失智</text>
+            <text x="469" y="363" fill="#1F7A6E" font-size="13.8" font-weight="800">• 每 4–12 月重評分數</text>
+            <text x="477" y="382" fill="#1F7A6E" font-size="13.5" font-weight="700">追腎間隔 ≈ CrCl ÷ 10 月</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、中風風險計分：CHA₂DS₂-VA (ESC) × VASc (APHRS)</span>
+          <span class="ps-block-sub">紙本直接算分決定抗凝</span>
+        </div>
+        <div class="ps-kv-grid">
+          <div class="ps-kv-cell"><strong>C</strong> 心衰竭或 LVEF ≤40%（<strong>+1</strong>）</div>
+          <div class="ps-kv-cell"><strong>S₂</strong> 曾中風／TIA／血栓栓塞（<strong>+2</strong>）</div>
+          <div class="ps-kv-cell"><strong>H</strong> 高血壓病史或用藥中（<strong>+1</strong>）</div>
+          <div class="ps-kv-cell"><strong>V</strong> 血管疾病：MI／PAD／主動脈斑塊（<strong>+1</strong>）</div>
+          <div class="ps-kv-cell"><strong>A₂</strong> 年齡 ≥ 75 歲（<strong>+2</strong>，與 65–74 互斥）</div>
+          <div class="ps-kv-cell"><strong>A</strong> 年齡 65–74 歲（<strong>+1</strong>）</div>
+          <div class="ps-kv-cell"><strong>D</strong> 糖尿病（<strong>+1</strong>）</div>
+          <div class="ps-kv-cell"><strong>Sc</strong> 女性（<strong>+1</strong>；2024 ESC 移除，2026 APHRS 保留）</div>
+        </div>
+        <div class="ps-info-box" style="margin-top:4pt; font-size:9.3pt;">
+          <strong>抗凝門檻判讀：</strong><strong>CHA₂DS₂-VA ≥ 2 分</strong>（或 VASc 男 ≥2／女 ≥3）→ <strong>Class I 強烈建議 OAC（首選 DOAC）</strong>；<strong>1 分</strong>（或 VASc 男 1／女 2）→ <strong>Class IIa 考慮 OAC</strong>；<strong>0 分</strong> → 不抗凝（Class III 過度治療）。<strong>鐵則：</strong>機械瓣膜或中重度 MS 不看分數一律用 Warfarin；台灣健保給付條件另見第 5 頁。
+        </div>
       </div>
     </div>
 
-    <div class="ps-block ps-allow-break">
-      <div class="ps-block-title">
-        <span>一之二、AF 臨床分型與處置路徑速查（2024 ESC × 2026 APHRS）</span>
+    <!-- 第 2 頁：AF 分型進展軸 SVG、mEHRA 症狀分級、Rate vs. Rhythm 4 維度決策表與進階實作 -->
+    <div class="ps-page-2">
+      <div class="ps-page-head">
+        <span>心房顫動 (AF) 醫師臨床路徑決策手冊｜分型進展、mEHRA 與 Rate vs. Rhythm 分流</span>
+        <span class="ps-page-num">第 2 頁／共 8 頁</span>
       </div>
-      <div class="ps-svg-wrap">
-        <svg viewBox="0 0 920 226" role="img" aria-label="AF 臨床處置簡明流程圖">
-          <rect x="10" y="8" width="215" height="40" rx="6" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" />
-          <text x="117" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#000000">確診 AF（ECG ≥30 秒）</text>
-          <text x="117" y="40" text-anchor="middle" font-size="10.2" fill="#1F2937">評估血行動力學是否穩定</text>
 
-          <line x1="225" y1="28" x2="275" y2="28" stroke="#000000" stroke-width="1.6" />
-          <polygon points="275,24 285,28 275,32" fill="#000000" />
-          <rect x="285" y="8" width="255" height="40" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.8" />
-          <text x="412" y="25" text-anchor="middle" font-size="11.2" font-weight="800" fill="#7F1D1D">不穩定 → 立即同步 DCCV</text>
-          <text x="412" y="40" text-anchor="middle" font-size="10" fill="#1F2937">&gt;24h(ESC)/≥48h(ACC)：TEE或抗凝≥3週</text>
+      <div class="ps-block" style="padding:4.5pt 6.5pt;">
+        <div class="ps-block-title" style="margin-bottom:3pt;">
+          <span>三、圖 2：AF 分型進展軸 × 對應治療與健保路徑</span>
+          <span class="ps-block-sub">對應網頁 ① 步驟二（ESC × APHRS）</span>
+        </div>
+        <div class="ps-svg-wrap" style="margin:0; padding:3pt;">
+          <svg viewBox="0 0 680 302" role="img" aria-label="AF 臨床分型進展軸與對應治療健保路徑圖">
+            <defs>
+              <linearGradient id="psAfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0369A1" />
+                <stop offset="50%" stop-color="#701A75" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+            </defs>
 
-          <line x1="540" y1="28" x2="590" y2="28" stroke="#000000" stroke-width="1.6" />
-          <polygon points="590,24 600,28 590,32" fill="#000000" />
-          <rect x="600" y="8" width="310" height="40" rx="6" fill="#EDF4F8" stroke="#1B4965" stroke-width="1.8" />
-          <text x="755" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#123347">穩定 → AF-CARE / ABC 三軌並行</text>
-          <text x="755" y="40" text-anchor="middle" font-size="10" fill="#1F2937">[A] 防中風　｜　[R] 控心率/心律　｜　[C]+[E] 共病追蹤</text>
+            <!-- 頂部進展條 -->
+            <rect x="8" y="4" width="664" height="26" rx="13" fill="url(#psAfGrad)" />
+            <text x="340" y="22" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="800">心房基質重塑與纖維化漸增、恢復竇律成功率遞減　───→（初診先查 TSH / TTE 再分類）</text>
 
-          <rect x="10" y="64" width="290" height="114" rx="6" fill="#FFFFFF" stroke="#701A75" stroke-width="1.6" />
-          <rect x="10" y="64" width="290" height="24" rx="6" fill="#701A75" />
-          <text x="155" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">[A] 防中風抗凝路徑</text>
-          <text x="20" y="106" font-size="10.2" fill="#000000">• 機械瓣膜/中重度 MS → 僅 Warfarin</text>
-          <text x="20" y="124" font-size="10.2" fill="#000000">• 非瓣膜 → CHA₂DS₂-VA/VASc 首選 DOAC</text>
-          <text x="20" y="142" font-size="10.2" fill="#000000">• CG CrCl 調量；禁忌／出血史評 LAAO</text>
-          <text x="20" y="160" font-size="10.2" font-weight="700" fill="#701A75">• HAS-BLED (2026 Class I) 修正因子</text>
+            <!-- 第一排 3 張卡 -->
+            <rect x="8" y="36" width="214" height="106" rx="9" fill="#FEF3C7" stroke="#B45309" stroke-width="2" />
+            <text x="115" y="56" text-anchor="middle" fill="#78350F" font-size="15.5" font-weight="800">1. 亞臨床 / DDAF</text>
+            <text x="115" y="75" text-anchor="middle" fill="#1F2937" font-size="13.5">心律器／穿戴無症狀偵測</text>
+            <text x="115" y="94" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">4S-DDAF (2026 Class IIa)</text>
+            <text x="115" y="113" text-anchor="middle" fill="#1F2937" font-size="13.5">波形時長 (≥24h)×分數評抗凝</text>
+            <text x="115" y="132" text-anchor="middle" fill="#92400E" font-size="13.2" font-weight="700">6分–24h 依中風史個別 SDM</text>
 
-          <rect x="315" y="64" width="290" height="114" rx="6" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.6" />
-          <rect x="315" y="64" width="290" height="24" rx="6" fill="#1B4965" />
-          <text x="460" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">[R] 心率 vs. 心律控制</text>
-          <text x="325" y="106" font-size="10.2" fill="#000000">• 先穩心室率（HFrEF 嚴禁 Dilti/Vera）</text>
-          <text x="325" y="124" font-size="10.2" fill="#000000">• Rhythm：陣發/≤12月/症狀重/HFrEF</text>
-          <text x="325" y="142" font-size="10.2" fill="#000000">　(無SHD: Ic/Drone/PVI；HFrEF: Amio/PVI)</text>
-          <text x="325" y="160" font-size="10.2" fill="#000000">• Rate：&lt;110→&lt;80→Ablate &amp; Pace</text>
+            <rect x="233" y="36" width="214" height="106" rx="9" fill="#E0F2FE" stroke="#0369A1" stroke-width="2" />
+            <text x="340" y="56" text-anchor="middle" fill="#0C4A6E" font-size="15.5" font-weight="800">2. 陣發性 AF (3A)</text>
+            <text x="340" y="75" text-anchor="middle" fill="#1F2937" font-size="13.5">≤ 7 天自停或介入轉復</text>
+            <text x="340" y="94" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">有症狀一線 PVI (Class I)</text>
+            <text x="340" y="113" text-anchor="middle" fill="#1F2937" font-size="13.5">無 SHD 可採 PIP 口袋用藥</text>
+            <text x="340" y="132" text-anchor="middle" fill="#0369A1" font-size="13.5" font-weight="800">✅ Cryo 健保自付差額適用</text>
 
-          <rect x="620" y="64" width="290" height="114" rx="6" fill="#FFFFFF" stroke="#1F7A6E" stroke-width="1.6" />
-          <rect x="620" y="64" width="290" height="24" rx="6" fill="#1F7A6E" />
-          <text x="765" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">[C]+[E] 上游共病與追蹤</text>
-          <text x="630" y="106" font-size="10.2" fill="#000000">• 血壓 &lt;130/80、減重 ≥10%、限酒戒酒</text>
-          <text x="630" y="124" font-size="10.2" fill="#000000">• OSA 篩檢治療、心衰竭 GDMT、控糖</text>
-          <text x="630" y="142" font-size="10.2" fill="#000000">• 2026 APHRS：心理健康與失智預防</text>
-          <text x="630" y="160" font-size="10.2" font-weight="700" fill="#1F7A6E">• 每 4–12 月重評分數／CrCl÷10月追腎</text>
+            <rect x="458" y="36" width="214" height="106" rx="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2" />
+            <text x="565" y="56" text-anchor="middle" fill="#4C1D95" font-size="15.5" font-weight="800">3. 持續性 AF (3B)</text>
+            <text x="565" y="75" text-anchor="middle" fill="#1F2937" font-size="13.5">連續發作 &gt; 7 天始轉復</text>
+            <text x="565" y="94" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">≤12 月評估早期節律控制</text>
+            <text x="565" y="113" text-anchor="middle" fill="#1F2937" font-size="13.5">DCCV＋AAD 或 3D RFA/PFA</text>
+            <text x="565" y="132" text-anchor="middle" fill="#B91C1C" font-size="13.5" font-weight="800">❌ Cryo 健保不適用</text>
 
-          <rect x="10" y="188" width="900" height="28" rx="5" fill="#FDF4FF" stroke="#701A75" stroke-width="1.5" />
-          <text x="460" y="206" text-anchor="middle" font-size="10.8" font-weight="800" fill="#4A044E">鐵則：不論分型或消融成功與否，長期抗凝永遠獨立依 CHA₂DS₂-VA / CHA₂DS₂-VASc 分數決定（消融術後至少抗凝 2–3 個月）</text>
-        </svg>
+            <!-- 第二排 3 張卡 -->
+            <rect x="8" y="150" width="214" height="106" rx="9" fill="#FCE7F3" stroke="#9D174D" stroke-width="2" />
+            <text x="115" y="170" text-anchor="middle" fill="#831843" font-size="15.5" font-weight="800">4. 長期持續性 (3C)</text>
+            <text x="115" y="189" text-anchor="middle" fill="#1F2937" font-size="13.5">連續 ≥ 12 月仍擬節律控制</text>
+            <text x="115" y="208" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">進階 RFA/PFA 或混合外科</text>
+            <text x="115" y="227" text-anchor="middle" fill="#1F2937" font-size="13.5">心房重塑顯著、PVI 勝率降</text>
+            <text x="115" y="246" text-anchor="middle" fill="#831843" font-size="13.5" font-weight="700">LA 過大重評轉 Rate Control</text>
+
+            <rect x="233" y="150" width="214" height="106" rx="9" fill="#E2E8F0" stroke="#334155" stroke-width="2" />
+            <text x="340" y="170" text-anchor="middle" fill="#0F172A" font-size="15.5" font-weight="800">5. 永久性 (Stage 4)</text>
+            <text x="340" y="189" text-anchor="middle" fill="#1F2937" font-size="13.5">醫病共識不再恢復竇律</text>
+            <text x="340" y="208" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">純 Rate (&lt;110→&lt;80)＋抗凝</text>
+            <text x="340" y="227" text-anchor="middle" fill="#B91C1C" font-size="13.5" font-weight="800">不用 AAD・不建議電燒</text>
+            <text x="340" y="246" text-anchor="middle" fill="#334155" font-size="13.2" font-weight="700">難治過快 → Ablate &amp; Pace</text>
+
+            <rect x="458" y="150" width="214" height="106" rx="9" fill="#E9F7F4" stroke="#1F7A6E" stroke-width="2" />
+            <text x="565" y="170" text-anchor="middle" fill="#134E4A" font-size="15.5" font-weight="800">6. 次發性 / 術後 POAF</text>
+            <text x="565" y="189" text-anchor="middle" fill="#1F2937" font-size="13.5">甲亢・敗血症・酒精・術後</text>
+            <text x="565" y="208" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">優先矯正急性可逆誘因</text>
+            <text x="565" y="227" text-anchor="middle" fill="#1F2937" font-size="13.5">POAF ≥24–48h 評短期抗凝</text>
+            <text x="565" y="246" text-anchor="middle" fill="#134E4A" font-size="13.2" font-weight="700">5 年復發率高須長期追蹤</text>
+
+            <!-- 底部鐵則 -->
+            <rect x="8" y="264" width="664" height="32" rx="8" fill="#701A75" />
+            <text x="340" y="285" text-anchor="middle" fill="#FFFFFF" font-size="14.2" font-weight="800">鐵則：不論分型或消融成功與否，長期抗凝永遠獨立依 CHA₂DS₂-VA / VASc 分數決定</text>
+          </svg>
+        </div>
       </div>
-      <table class="ps-table">
-        <thead>
-          <tr>
-            <th style="width:22%;">AF 臨床分型</th>
-            <th style="width:32%;">定義（2024 ESC / 2026 APHRS）</th>
-            <th style="width:46%;">對應處置與健保重點</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>初診 AF</strong></td><td>首次 ECG 確診</td><td>先穩心室率、查可逆誘因 (TSH) 與 TTE，再行分類。</td></tr>
-          <tr><td><strong>陣發性 (≤7 天, 3A)</strong></td><td>自停或介入轉復（多 48h 內）</td><td>有症狀可一線 PVI (Class I)；<strong>Cryo 健保差額適用</strong>。</td></tr>
-          <tr><td><strong>持續性 (&gt;7 天, 3B)</strong></td><td>連續 &gt;7 天始轉復</td><td>≤12 月評估早期節律／DCCV／RFA・PFA；<strong>Cryo 不適用</strong>。</td></tr>
-          <tr><td><strong>長期持續 (≥12 月, 3C)</strong></td><td>≥12 月仍擬節律控制</td><td>進階 RFA/PFA 或混合外科消融，或轉 Rate Control。</td></tr>
-          <tr><td><strong>永久性 (Stage 4)</strong></td><td>共識不再恢復竇律</td><td>純 Rate (&lt;110 bpm)＋抗凝；不用 AAD、不消融。</td></tr>
-          <tr><td><strong>亞臨床 (DDAF / AHRE)</strong></td><td>心律器或穿戴無症狀偵測</td><td><strong>4S-DDAF (2026 Class IIa)</strong>：波形時長 (≥24h)×分數權衡抗凝。</td></tr>
-          <tr><td><strong>次發性 / POAF</strong></td><td>術後、甲亢、敗血症等誘發</td><td>先矯正誘因；POAF ≥24–48h 評估短期抗凝並長期追蹤。</td></tr>
-        </tbody>
-      </table>
-      <div style="font-size:9.6pt; line-height:1.42; margin-top:4pt; padding:4pt 6pt; border:1pt solid #94A3B8; border-radius:4pt; background:#F8FAFC;">
-        <strong>實作速查｜</strong>① <strong>4S-DDAF：</strong>&lt;6 分通常不抗凝；6 分–24h 視中風史與高分個別 SDM（NOAH/ARTESiA）；≥24h 傾向抗凝。　② <strong>PIP 口袋用藥（無 SHD 陣發 AF）：</strong>首劑須院內 ECG 監測，服前 30 分先給 AV 阻斷劑，Flecainide 200/300 mg 或 Propafenone 450/600 mg（24h 限 1 次）。　③ <strong>擇期 DCCV：</strong>&gt;24h(ESC)/≥48h(ACC) 須抗凝 ≥3 週或 TEE 排除血栓，轉復後抗凝 ≥4 週。　④ <strong>mEHRA 症狀分級：</strong>1 無症狀、2a 不困擾、<strong>≥2b 明顯困擾（升級 Rhythm／消融分水嶺）</strong>、3–4 影響日常活動。
-      </div>
-    </div>
 
-    <div class="ps-block ps-allow-break">
-      <div class="ps-block-title">
-        <span>二、急性處置、心率藥／AAD 分流與導管非藥物處置</span>
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>四、mEHRA 1–4 症狀分級（2b 為升級節律／消融分水嶺）</span>
+          <span class="ps-block-sub">對應網頁 ① 步驟三</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:13%;">mEHRA</th>
+              <th style="width:15%;">症狀程度</th>
+              <th style="width:34%;">對日常生活影響</th>
+              <th style="width:38%;">臨床處置意義</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1 級</strong></td><td>無症狀</td><td>完全無不適。</td><td>多採 Rate Control（除非 ≤12 月高風險或疑似 HFrEF/TIC）。</td></tr>
+            <tr><td><strong>2a 級</strong></td><td>輕微症狀</td><td>日常不受影響，<strong>病人不覺得困擾</strong>。</td><td>妥善 Rate Control（&lt;110 bpm）多數已足夠。</td></tr>
+            <tr><td><strong>2b 級</strong></td><td>中度症狀</td><td>日常可進行，但<strong>病人明顯覺得困擾</strong>。</td><td><strong>關鍵分水嶺！</strong>積極討論 <strong>Rhythm Control（AAD 或 PVI）</strong>。</td></tr>
+            <tr><td><strong>3–4 級</strong></td><td>嚴重／失能</td><td>日常受影響 (3) 或無法進行正常活動 (4)。</td><td>優先 Rhythm／消融；難治過快不適節律者考慮 Ablate &amp; Pace。</td></tr>
+          </tbody>
+        </table>
       </div>
-      <table class="ps-table">
-        <thead>
-          <tr>
-            <th style="width:22%;">臨床情境</th>
-            <th style="width:43%;">推薦藥物／處置</th>
-            <th style="width:35%;">關鍵禁忌與轉復／術後抗凝備註</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Step 0 急性不穩定</strong></td>
-            <td>立即同步直流電擊整流 (DCCV)，同步評估抗凝</td>
-            <td>發作 &gt;24h（2024 ESC；2023 ACC/AHA ≥48h）或不明者須 TEE／抗凝 ≥3 週，術後至少 4 週。</td>
-          </tr>
-          <tr>
-            <td><strong>Rate（LVEF &gt;40%）</strong></td>
-            <td>Beta-blocker、Diltiazem / Verapamil 或 Digoxin</td>
-            <td>寬鬆目標 &lt;110 bpm（RACE II；有症狀採 &lt;80）；忌隨意併 BB＋CCB 防高度 AVB。</td>
-          </tr>
-          <tr>
-            <td><strong>Rate（LVEF ≤40%）</strong></td>
-            <td>Beta-blocker 及／或 Digoxin（必要時短期 Amiodarone）</td>
-            <td><strong>嚴禁 Diltiazem／Verapamil</strong>（負性肌力惡化心衰竭）。</td>
-          </tr>
-          <tr>
-            <td><strong>AAD（無結構心臟病）</strong></td>
-            <td>Flecainide／Propafenone（＋AV 阻斷劑）、Dronedarone；Sotalol (Class IIb)</td>
-            <td>Class Ic 禁用於 CAD／LVH／心衰竭；Sotalol 須嚴密追蹤 QTc、血鉀與腎功能。</td>
-          </tr>
-          <tr>
-            <td><strong>AAD（CAD / HFrEF）</strong></td>
-            <td>CAD / HFmrEF：Dronedarone 或 Amiodarone｜<strong>HFrEF：僅 Amiodarone</strong></td>
-            <td><strong>HFrEF 嚴禁 Class Ic 與 Dronedarone</strong>；Amiodarone 追蹤甲狀腺／肝／肺。</td>
-          </tr>
-          <tr>
-            <td><strong>非藥物（PVI / LAAO / AVNA）</strong></td>
-            <td>陣發性 AF 一線 PVI（Class I；3D RFA / Cryo / PFA）；抗凝禁忌者 LAAO；難治過快行 AVNA＋CRT/CSP</td>
-            <td>Cryo／PFA 自付差額（<strong>2026 APHRS：PFA 傳統 3 月空白期須重評</strong>）；LAAO 事前審查；<strong>術後抗凝至少 2 月 (ESC/APHRS)／3 月 (ACC)</strong>。</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
 
-    <div class="ps-block ps-allow-break">
-      <div class="ps-block-title">
-        <span>三、四大 DOAC 劑量選擇與 CKD 5 層 CrCl 調整總表</span>
-        <span class="ps-block-sub">追蹤間隔月數 ≈ CrCl ÷ 10（CrCl ≥60 至少年檢 1 次）</span>
-      </div>
-      <table class="ps-table">
-        <thead>
-          <tr>
-            <th style="width:14%;">CG CrCl (mL/min)</th>
-            <th style="width:22%;">Apixaban (腎排 ~27%)</th>
-            <th style="width:22%;">Edoxaban (腎排 ~50%)</th>
-            <th style="width:21%;">Rivaroxaban (腎排 ~35%)</th>
-            <th style="width:21%;">Dabigatran (腎排 ~80%)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>&gt; 95</strong></td>
-            <td>5 mg BID（符 ≥2/3 準則：Age ≥80、Wt ≤60、Scr ≥1.5 用 2.5 mg BID）</td>
-            <td><strong>不建議／健保排除</strong>（腎清除過快降療效）</td>
-            <td>20 mg QD（台灣核准 15–20 mg，隨晚餐）</td>
-            <td>150 mg BID（Age ≥80 或高出血風險用 110 mg BID）</td>
-          </tr>
-          <tr>
-            <td><strong>50 – 95</strong></td>
-            <td>5 mg BID（符 ≥2/3 準則用 2.5 mg BID）</td>
-            <td>60 mg QD（Wt ≤60 kg 或強效 P-gp 抑制劑減為 30 mg QD）</td>
-            <td>20 mg QD（台灣核准 15–20 mg，隨晚餐）</td>
-            <td>150 mg BID（Age ≥80、併 Verapamil 或高出血風險用 110 mg BID）</td>
-          </tr>
-          <tr>
-            <td><strong>30 – 49</strong>（或 50）</td>
-            <td>5 mg BID（符 ≥2/3 準則用 2.5 mg BID）</td>
-            <td><strong>30 mg QD</strong>（CrCl 15–50）</td>
-            <td><strong>15 mg QD</strong>（台灣核准 10–15 mg；15 mg 隨餐）</td>
-            <td><strong>110 mg BID</strong>（避併強效 P-gp）</td>
-          </tr>
-          <tr>
-            <td><strong>15 – 29</strong></td>
-            <td><strong>2.5 mg BID</strong></td>
-            <td><strong>30 mg QD</strong>（≥80 歲高出血評估 15 mg QD）</td>
-            <td><strong>15 mg QD</strong>（台灣核准 10–15 mg，審慎使用）</td>
-            <td><strong>禁用（不給付）</strong></td>
-          </tr>
-          <tr>
-            <td><strong>&lt; 15 或透析</strong></td>
-            <td><strong>健保排除</strong>（透析個案由心/腎專科評估 2.5 BID 或 Warfarin）</td>
-            <td><strong>禁用／健保排除</strong></td>
-            <td><strong>禁用／健保排除</strong></td>
-            <td><strong>禁用</strong></td>
-          </tr>
-        </tbody>
-      </table>
-      <div style="font-size:9.6pt; margin-top:4pt; color:#1F2937;">
-        <strong>服藥／處置備註：</strong>Dabigatran 膠囊<strong>不可剝開／管灌</strong>且具專用反轉劑 Idarucizumab；Rivaroxaban 15/20 mg 須隨晚餐吸收（10 mg 不受飲食影響）；切勿無實證自行低劑量處方。
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>五、Rate vs. Rhythm 4 維度決策對照 ＆ 進階實作速查</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">臨床評估維度</th>
+              <th style="width:40%;">傾向 Rhythm Control（恢復／維持竇律）</th>
+              <th style="width:40%;">傾向 Rate Control（控制心室速率）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>確診時間與型態</strong></td><td><strong>≤12 個月內新診斷</strong>（EAST-AFNET 4 降心血管事件）、陣發性 AF</td><td>長期持續性（&gt;1 年）或醫病共識第 4 期永久性 AF</td></tr>
+            <tr><td><strong>症狀與生活品質</strong></td><td>控速後仍明顯不適（<strong>mEHRA ≥2b</strong>）、運動耐力受限</td><td>無症狀（mEHRA 1）或控速後緩解（mEHRA 1–2a）</td></tr>
+            <tr><td><strong>左室與左房結構</strong></td><td><strong>合併 HFrEF 或疑似頻脈心肌病變 (TIC)</strong>、LA 未重度擴大</td><td>左心房重度擴大（<strong>LA &gt;50–55 mm</strong>）或嚴重器質瓣膜病</td></tr>
+            <tr><td><strong>年齡與共病耐受</strong></td><td>較年輕、共病少、期待減少長期藥物或能配合消融</td><td>高齡衰弱多重共病、AAD 副作用或多次消融復發</td></tr>
+          </tbody>
+        </table>
+        <div class="ps-info-box">
+          <strong>進階實作速查｜① 4S-DDAF（亞臨床 AF）：</strong>&lt;6 分通常不抗凝；6 分–24h 依中風史與高分（≥4）個別 SDM（NOAH/ARTESiA）；≥24h 傾向啟動 OAC。　<strong>② 擇期 DCCV：</strong>發作 &gt;24h(ESC)/≥48h(ACC) 或不明須抗凝 ≥3 週（DOAC 確服藥／Warfarin INR ≥2.0）或 TEE/CT 排除血栓，轉復後抗凝 ≥4 週。　<strong>③ 次發／POAF：</strong>先補 K⁺/Mg²⁺、治甲亢/感染；持續 ≥24–48h 與外科共商短期抗凝並納入長期 ECG 追蹤。
+        </div>
       </div>
     </div>
 
-    <div class="ps-block ps-allow-break">
-      <div class="ps-block-title">
-        <span>四、強效 P-gp（與 CYP3A4）藥物交互作用參考表（2021 EHRA &amp; 台灣仿單）</span>
+    <!-- 第 3 頁：非藥物介入（PVI/LAAO/AVNA）＆ 心率藥／AAD 藥物分流 -->
+    <div class="ps-page-3">
+      <div class="ps-page-head">
+        <span>心房顫動 (AF) 醫師臨床路徑決策手冊｜非藥物介入決策 ＆ 心率／AAD 分流</span>
+        <span class="ps-page-num">第 3 頁／共 8 頁</span>
       </div>
-      <table class="ps-table">
-        <thead>
-          <tr>
-            <th style="width:24%;">交互作用分類</th>
-            <th style="width:28%;">常見代表藥物</th>
-            <th style="width:48%;">對四大 DOAC 之臨床處置建議</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Edoxaban 指定減半 P-gp 抑制劑</strong></td>
-            <td>Cyclosporine、Dronedarone、Erythromycin、Ketoconazole</td>
-            <td>併上述任一藥時 <strong>Edoxaban 必降 30 mg QD</strong>；Cyclo／系統性 Keto 對 Dabigatran 屬禁用／極高風險。</td>
-          </tr>
-          <tr>
-            <td><strong>心血管常用 P-gp 抑制劑</strong></td>
-            <td>Verapamil、Dronedarone、Amiodarone、Quinidine</td>
-            <td><strong>Dabigatran：</strong>禁併 Dronedarone；併 Verapamil 必降 110 mg BID 並錯開 2 小時。Dronedarone 併 Rivaroxaban 慎用。</td>
-          </tr>
-          <tr>
-            <td><strong>雙重強效抑制 (P-gp + CYP3A4)</strong></td>
-            <td>Paxlovid (Ritonavir)、Itraconazole、Voriconazole、Clarithromycin、Tacrolimus</td>
-            <td><strong>Paxlovid：</strong>5 天療程及前後須暫停 DOAC（依 CrCl 調整）或改抗病毒藥；系統性 Azole 多與 DOAC 禁用。</td>
-          </tr>
-          <tr>
-            <td><strong>強效誘導劑（紅燈禁用）</strong></td>
-            <td>Rifampin、Carbamazepine、Phenytoin、Phenobarbital、聖約翰草</td>
-            <td><strong>全面禁用於所有 DOAC</strong>（濃度驟降 &gt;50%）；須使用時改採 Warfarin 並嚴密追蹤 INR。</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
 
-    <div class="ps-block ps-allow-break">
-      <div class="ps-block-title">
-        <span>四之二、出血風險管理：HAS-BLED × 2024 ESC / 2026 APHRS</span>
-        <span class="ps-block-sub">2026 APHRS HAS-BLED Class I；高分 ≠ 停藥理由（Class III）</span>
-      </div>
-      <table class="ps-table">
-        <thead>
-          <tr>
-            <th style="width:26%;">因子分類與口訣</th>
-            <th style="width:36%;">定義與臨床指標</th>
-            <th style="width:38%;">門診處置與 DOAC 選藥連動</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. 可修正因子 (Class I)</strong></td>
-            <td><strong>H</strong> SBP &gt;160、<strong>L</strong> INR 不穩 (TTR &lt;60–70%)、<strong>D</strong> NSAIDs／抗血小板藥或飲酒 ≥8 杯／週</td>
-            <td>控壓 &lt;130/80、停非必要 NSAIDs／抗血小板藥、限酒戒酒；TTR 不穩改選 DOAC。</td>
-          </tr>
-          <tr>
-            <td><strong>2. 部分可修正／需追蹤</strong></td>
-            <td><strong>A</strong> 腎肝異常（透析／Scr ≥2.26；肝硬化或 Bil &gt;2× ＋ ALT/AST &gt;3×）、<strong>B</strong> 貧血／既知出血灶</td>
-            <td>治療 GI 出血灶並<strong>併 PPI</strong>；CrCl ÷ 10 月定期追蹤；嚴重肝腎避禁忌 DOAC。</td>
-          </tr>
-          <tr>
-            <td><strong>3. 不可修正因子</strong></td>
-            <td><strong>S</strong> 過去中風、<strong>B</strong> 重大出血史、<strong>E</strong> 高齡 (&gt;65 歲)</td>
-            <td><strong>勿單憑高分停 OAC（Class III）</strong>；≥3 分時 Dabigatran 選 110 BID、GI 高風險考慮 Apixaban ＋ PPI、忌無實證減半 Xa。</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>六、非藥物介入決策：PVI 導管消融、LAAO 與 Ablate &amp; Pace</span>
+          <span class="ps-block-sub">對應網頁 ②</span>
+        </div>
+        <div class="ps-three-col">
+          <div class="ps-card">
+            <div class="ps-card-title">1. 心導管消融術 (PVI)</div>
+            • <strong>陣發性一線 (2024 ESC Class I)：</strong>有症狀可直接 SDM 作第一線節律控制。<br />
+            • <strong>AAD 失敗／不耐受：</strong>對 ≥1 種 Class I/III AAD 不佳。<br />
+            • <strong>合併 HFrEF (≤40%)：</strong>精選病患降住院與死亡並改善 LVEF。
+          </div>
+          <div class="ps-card">
+            <div class="ps-card-title">2. 左心耳封堵術 (LAAO)</div>
+            • <strong>指引 (ACC Class 2a)：</strong>高血栓風險但具長期 OAC 絕對禁忌或重大出血（ICH／反覆 GI）。<br />
+            • <strong>台灣健保：</strong>抗凝禁忌或規則服藥仍中風（<strong>須事前審查</strong>）。<br />
+            • <strong>術後：</strong>仍須短期抗血栓 45 天–6 月至內皮化。
+          </div>
+          <div class="ps-card">
+            <div class="ps-card-title">3. AVNA＋起搏 / 外科 Maze</div>
+            • <strong>Ablate &amp; Pace：</strong>藥物難治快速心室率且不適節律控制者（年長／HFrEF），行房室結消融搭 <strong>CRT 或 CSP</strong>。<br />
+            • <strong>外科／混合消融：</strong>因瓣膜/CABG 開胸併行，或導管多次失敗之難治持續性 AF。
+          </div>
+        </div>
 
-    <div class="ps-block ps-allow-break">
-      <div class="ps-block-title">
-        <span>五、台灣健保 AF 藥品（2.1.4.2–2.1.4.4 / 2.1.5）與介入特材給付規範總表</span>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:19%;">台灣消融方式</th>
+              <th style="width:30%;">臨床特色與適用性</th>
+              <th style="width:27%;">主要風險與限制</th>
+              <th style="width:24%;">台灣健保給付規範</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>傳統 3D 射頻電燒 (RFA)</strong></td>
+              <td>逐點熱能消融，適應範圍最廣（陣發、持續、心房撲動／複雜基質）。</td>
+              <td>時間較長；極少數心包填塞、肺靜脈狹窄或食道傷害。</td>
+              <td><strong>健保基本給付</strong>手術與傳統導管；壓力感應／高密度標測導管自付差額。</td>
+            </tr>
+            <tr>
+              <td><strong>冷凍球囊消融 (Cryo)</strong></td>
+              <td>單次定位球囊冷凍隔離肺靜脈，標準化、較省時。</td>
+              <td>膈神經暫時麻痺；<strong>重度二尖瓣病變或 LA &gt;55 mm 健保不適用</strong>。</td>
+              <td><strong>健保自付差額特材</strong>（限陣發性 AF 肺靜脈隔離）。</td>
+            </tr>
+            <tr>
+              <td><strong>脈衝場消融 (PFA)</strong></td>
+              <td>非熱能電穿孔具心肌選擇性，大幅降食道與膈神經傷害、時間最短。</td>
+              <td>冠脈痙攣（近峽部預給 NTG）、溶血（大量消融補水）。<strong>2026 APHRS：傳統 3 月空白期須重評</strong>。</td>
+              <td><strong>健保自付差額特材</strong>（限 AF 肺靜脈隔離，須簽署同意書）。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ps-danger-box" style="margin-top:5pt; margin-bottom:0;">
+          <strong>消融術後抗凝鐵則：</strong>不論 RFA／Cryo／PFA，<strong>術後至少維持 OAC 2 個月（2024 ESC／2026 APHRS Class I）／3 個月（2023 ACC Class I）</strong>；長期是否續用永遠只看 CHA₂DS₂-VA(Sc) 分數，嚴禁以「無症狀或轉竇律」停藥。
+        </div>
       </div>
-      <div style="font-size:9.6pt; line-height:1.4; margin-bottom:4pt;">
-        <div><strong>共通適應症門檻（NVAF ≥1 項）：</strong>①曾中風／全身性栓塞、②LVEF &lt;40%、③有症狀心衰竭 (NYHA ≥II)、④<strong>≥75 歲</strong>、⑤年齡＋DM/HTN/CAD（詳下表）。</div>
-        <div><strong>共通排除條件（符合任一不給付）：</strong>嚴重瓣膜病（中重度 MS/機械瓣膜）、14 天內中風／6 月內嚴重中風、高出血風險、活動肝病／懷孕、逾各藥 CrCl 極限。</div>
-      </div>
-      <table class="ps-table">
-        <thead>
-          <tr>
-            <th style="width:18%;">成分／健保條文</th>
-            <th style="width:16%;">50–64 歲<br />＋DM/HTN/CAD</th>
-            <th style="width:14%;">65–74 歲<br />＋DM/HTN/CAD</th>
-            <th style="width:22%;">CrCl 健保給付範圍</th>
-            <th style="width:30%;">每日粒數上限與注意事項</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Rivaroxaban (2.1.4.2)</strong></td>
-            <td><strong>✅ 符合給付</strong></td>
-            <td>✅ 符合</td>
-            <td><strong>CrCl ≥15 mL/min</strong>（&lt;15 不給付）</td>
-            <td>每日 1 次限 1 粒；<strong>務必隨晚餐服用</strong>。</td>
-          </tr>
-          <tr>
-            <td><strong>Apixaban (2.1.4.3)</strong></td>
-            <td><strong>❌ 不符（須 ≥65 歲）</strong></td>
-            <td>✅ 符合</td>
-            <td><strong>CrCl ≥15 mL/min</strong>（&lt;15 不給付）</td>
-            <td>每日 2 次每次限 1 粒（每日最多 2 粒）。</td>
-          </tr>
-          <tr>
-            <td><strong>Edoxaban (2.1.4.4)</strong></td>
-            <td><strong>❌ 不符（須 ≥65 歲）</strong></td>
-            <td>✅ 符合</td>
-            <td><strong>CrCl 15–95</strong>（<strong>&gt;95 或 &lt;15 皆不給付</strong>）</td>
-            <td>每日 1 次限 1 粒；15 mg QD 已獲 TFDA 核准，申報依健保最新公告。</td>
-          </tr>
-          <tr>
-            <td><strong>Dabigatran (2.1.5)</strong></td>
-            <td><strong>❌ 不符（須 ≥65 歲）</strong></td>
-            <td>✅ 符合</td>
-            <td><strong>CrCl ≥30 mL/min</strong>（<strong>&lt;30 禁用不給付</strong>）</td>
-            <td>150/110 mg 每日 2 次限 1 粒（75 mg 每次限 2 粒）；禁剝開／管灌。</td>
-          </tr>
-          <tr>
-            <td><strong>消融 / LAAO 特材</strong></td>
-            <td colspan="2">藥物難治／一線消融；LAAO 限抗凝禁忌或規則服藥仍中風</td>
-            <td>3D RFA 健保基本給付；Cryo / PFA <strong>自付差額</strong></td>
-            <td>LAAO 須<strong>事前審查</strong>；Cryo 限陣發性（重度 MV 病變／LA &gt;55 mm 不適用）。</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
 
-    <div class="ps-block ps-lifestyle">
-      <div class="ps-block-title">
-        <span>六、★ 上游共病介入 AF-CARE [C]（粗框 ☑ 為本次優先處置）</span>
-        <span class="ps-block-sub" id="psGoalSummary">未勾選優先項</span>
-      </div>
-      <div class="ps-s-grid">
-        <div class="ps-s-item" id="ps-item-H"><div class="ps-s-head"><span><span id="ps-mark-H">☐</span> H 血壓 &lt;130/80</span><span class="ps-badge" id="ps-badge-H" style="display:none;">優先處置</span></div><div>降低心房壓力並減少抗凝血 ICH 風險。</div></div>
-        <div class="ps-s-item" id="ps-item-W"><div class="ps-s-head"><span><span id="ps-mark-W">☐</span> W 減重 ≥10%</span><span class="ps-badge" id="ps-badge-W" style="display:none;">優先處置</span></div><div>降低 AF 負荷與電燒復發（必要時轉介減重）。</div></div>
-        <div class="ps-s-item" id="ps-item-A"><div class="ps-s-head"><span><span id="ps-mark-A">☐</span> A 限酒 ≤3 杯/週</span><span class="ps-badge" id="ps-badge-A" style="display:none;">優先處置</span></div><div>陣發性／電燒後建議完全戒酒最佳。</div></div>
-        <div class="ps-s-item" id="ps-item-O"><div class="ps-s-head"><span><span id="ps-mark-O">☐</span> O 篩檢治療 OSA</span><span class="ps-badge" id="ps-badge-O" style="display:none;">優先處置</span></div><div>STOP-Bang 篩檢與 PSG；CPAP 降低復發。</div></div>
-        <div class="ps-s-item" id="ps-item-F"><div class="ps-s-head"><span><span id="ps-mark-F">☐</span> F 心衰竭 GDMT＋控糖</span><span class="ps-badge" id="ps-badge-F" style="display:none;">優先處置</span></div><div>完整 HFrEF 四大支柱＋穩定血糖防重塑。</div></div>
-        <div class="ps-s-item" id="ps-item-E"><div class="ps-s-head"><span><span id="ps-mark-E">☐</span> E 運動・戒菸・心理／失智預防</span><span class="ps-badge" id="ps-badge-E" style="display:none;">優先處置</span></div><div>150–300 分/週＋戒菸；2026 APHRS 納入心理健康與失智預防。</div></div>
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>七、心率控制（依 LVEF）與抗心律不整藥 AAD（依 SHD）分流</span>
+          <span class="ps-block-sub">對應網頁 ③A / ③B</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">臨床分層情境</th>
+              <th style="width:41%;">首選／推薦藥物</th>
+              <th style="width:35%;">關鍵禁忌與監測要點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rate｜LVEF &gt; 40%</strong></td>
+              <td>Beta-blocker、Diltiazem／Verapamil 或 Digoxin</td>
+              <td>寬鬆目標 <strong>&lt;110 bpm</strong>（RACE II；有症狀調至 <strong>&lt;80</strong>）；忌隨意併 BB＋Non-DHP CCB 防高度 AVB。</td>
+            </tr>
+            <tr>
+              <td><strong>Rate｜LVEF ≤ 40% (HFrEF)</strong></td>
+              <td>Beta-blocker 及／或 Digoxin（必要時短期 Amiodarone）</td>
+              <td><strong>嚴禁 Diltiazem／Verapamil</strong>（負性肌力惡化心衰竭）。</td>
+            </tr>
+            <tr>
+              <td><strong>AAD｜無結構性心臟病</strong></td>
+              <td><strong>Flecainide／Propafenone</strong>（Class I，必併 AV 阻斷劑）、<strong>Dronedarone</strong>（Class I）；Sotalol（2024 ESC 降為 Class IIb）</td>
+              <td>Class Ic 禁用於 CAD／LVH／心衰；Sotalol 須嚴密追蹤 QTc、血鉀與腎功能。</td>
+            </tr>
+            <tr>
+              <td><strong>AAD｜CAD / 瓣膜 / HFmrEF</strong></td>
+              <td><strong>Dronedarone</strong> 或 <strong>Amiodarone</strong></td>
+              <td><strong>嚴禁 Class Ic</strong>；Dronedarone 禁用於永久性 AF 與失代償心衰。</td>
+            </tr>
+            <tr>
+              <td><strong>AAD｜HFrEF (LVEF ≤40%)</strong></td>
+              <td><strong>僅 Amiodarone (Class I)</strong>（台灣無 Dofetilide）</td>
+              <td><strong>嚴禁 Class Ic 與 Dronedarone</strong>；Amiodarone 定期追蹤 TFT／LFT／CXR／PFT。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ps-info-box">
+          <strong>口袋用藥 Pill-in-the-Pocket (PIP) 安全處方條件：</strong>限偶發、穩定且<strong>確定無 SHD</strong> 之陣發性 AF；<strong>首劑必於院內 ECG 監測</strong>通過始可帶回；每次服藥前 <strong>≥30 分鐘先服短效 AV 阻斷劑</strong>（防 1:1 心房撲動），<strong>24h 限 1 次</strong>。單次劑量：<strong>Flecainide 200 mg</strong>（&lt;70 kg）／<strong>300 mg</strong>（≥70 kg）；<strong>Propafenone 450 mg</strong>（&lt;70 kg）／<strong>600 mg</strong>（≥70 kg）。
+        </div>
       </div>
     </div>
 
-    <div class="ps-block ps-allow-break">
-      <div class="ps-block-title">
-        <span>七、特殊族群 DOAC 選擇（完整 8 大族群）與 Lixiana 15 mg QD 專區</span>
+    <!-- 第 4 頁：CG CrCl 手算公式、四大 DOAC 減量準則總表與 CKD 5 層調整矩陣 -->
+    <div class="ps-page-4">
+      <div class="ps-page-head">
+        <span>心房顫動 (AF) 醫師臨床路徑決策手冊｜CG CrCl 公式、四大 DOAC 劑量與 CKD 5 層調整</span>
+        <span class="ps-page-num">第 4 頁／共 8 頁</span>
       </div>
-      <table class="ps-table">
-        <thead>
-          <tr>
-            <th style="width:22%;">特殊族群</th>
-            <th style="width:40%;">推薦用藥策略</th>
-            <th style="width:38%;">關鍵臨床禁忌與注意事項</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. CKD 與透析</strong></td>
-            <td>CrCl 15–49 優先 Apixaban 或減量 Edoxaban 30 / Rivaroxaban 15；CrCl ≥30 可用 Dabigatran 110。</td>
-            <td>CrCl &lt;15／透析：台灣健保排除 DOAC；Edoxaban 與 Rivaroxaban 禁用；Dabigatran CrCl &lt;30 禁用。</td>
-          </tr>
-          <tr>
-            <td><strong>2. 高齡衰弱與跌倒</strong></td>
-            <td>勿僅因年齡／跌倒停 OAC；新啟用首選 DOAC（優先 Apixaban 或 Dabigatran 110）。</td>
-            <td><strong>FRAIL-AF：</strong>原 Warfarin TTR 穩定（≥70%）之衰弱長者不建議貿然轉換 DOAC；優先防跌。</td>
-          </tr>
-          <tr>
-            <td><strong>3. 腸胃道 (GI) 出血史</strong></td>
-            <td>確認病灶治癒後盡快復藥；優先 <strong>Apixaban</strong> 或 <strong>Dabigatran 110 BID</strong>（或 LAAO）。</td>
-            <td><strong>必併 PPI</strong>；避用 NSAIDs；Dabigatran 150 及 Rivaroxaban 20 相對具較高 GI 出血訊號。</td>
-          </tr>
-          <tr>
-            <td><strong>4. 冠心病 ACS / PCI</strong></td>
-            <td>三藥併用（DOAC＋Clopidogrel＋Aspirin）≤1 週–1 月 → 雙聯至 6–12 月 → 12 月後單用 DOAC。</td>
-            <td>抗血小板首選 <strong>Clopidogrel</strong>（避用 Prasugrel/Ticagrelor）；Rivaroxaban 併雙重抗血小板常考慮 15 mg QD。</td>
-          </tr>
-          <tr>
-            <td><strong>5. 瓣膜性心臟病</strong></td>
-            <td>輕中度 AR/MR、AS 及生物瓣膜術後穩定（&gt;3 月）：優先選用 DOAC。</td>
-            <td><strong>機械瓣膜</strong>與<strong>中重度二尖瓣狹窄</strong>：<strong>嚴禁所有 DOAC</strong>，唯一標準為 Warfarin。</td>
-          </tr>
-          <tr>
-            <td><strong>6. 肝病 Child-Pugh</strong></td>
-            <td>Class A：四大 DOAC 皆可用；Class B：謹慎考慮 Apixaban / Dabigatran / Edoxaban。</td>
-            <td>Child-Pugh B 併凝血異常或 <strong>Class C 禁用所有 DOAC</strong>（Rivaroxaban 於 B/C 禁用）。</td>
-          </tr>
-          <tr>
-            <td><strong>7. 圍手術期停復藥</strong></td>
-            <td>依出血風險與腎功能停藥（低風險不停或 24h；高風險多 48h，Dabigatran 併腎衰竭 72–96h）。</td>
-            <td><strong>絕對不需肝素橋接 (No Heparin Bridging)</strong>，橋接僅增出血風險；術後止血穩定 24–72h 復藥。</td>
-          </tr>
-          <tr>
-            <td><strong>8. 極端體重/癌症/懷孕</strong></td>
-            <td>體重 &gt;120 kg 或 BMI &gt;40：優先 Apixaban 或 Rivaroxaban；癌症 AF 用 Xa 抑制劑須查化療互動。</td>
-            <td><strong>懷孕與哺乳期禁用所有 DOAC</strong>（改 LMWH）；極端低體重 (&lt;50 kg) 或雙重抑制劑須查濃度風險。</td>
-          </tr>
-        </tbody>
-      </table>
-      <div style="font-size:9.8pt; margin-top:4pt; padding:4pt 6pt; border:1pt solid #94A3B8; border-radius:4pt; background:#FFFBEB;">
-        <strong>Lixiana (Edoxaban) 15 mg QD (ELDERCARE-AF × 2026 APHRS Class IIa × 台灣 TFDA 核准)：</strong>限 <strong>≥80 歲</strong>不適或拒用標準劑量且符合 ≥1 項高出血風險（CrCl 15–30、關鍵/GI 出血史、體重 ≤45 kg、須持續 NSAIDs、併用抗血小板）；<strong>嚴禁用於可耐受 60/30 mg 者</strong>。
+
+      <div class="ps-formula-box">
+        <div><strong>八、DOAC 劑量計算唯一基準：Cockcroft-Gault CrCl 公式（切勿以 eGFR 替代）</strong></div>
+        <div class="ps-formula-eq">CG CrCl (mL/min) ＝ [ (140 − 年齡) × 實際體重 (kg) ] ÷ ( 72 × 血清肌酸酐 Scr mg/dL ) × ( 女性 0.85 )</div>
+        <div style="font-size:9.4pt; margin-top:2pt;">
+          <strong>2021 EHRA 腎功能追蹤間隔公式：</strong>抽血間隔月數 ≈ <strong>CrCl ÷ 10</strong>（例：CrCl 40 → 每 4 月抽血；CrCl ≥60 至少每年 1 次）。<strong>嚴禁無實證自行低劑量處方 (Off-label underdosing)</strong>，會顯著拉高中風風險且未降低大出血。
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>九、四大 DOAC 劑量選擇、減量準則與反轉劑總表（NVAF 適用）</span>
+          <span class="ps-block-sub">對應網頁 ③C</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:17%;">藥名（機轉／腎排%）</th>
+              <th style="width:14%;">標準劑量</th>
+              <th style="width:31%;">精準減量準則（仿單／指引）</th>
+              <th style="width:19%;">禁用與健保排除</th>
+              <th style="width:19%;">服藥重點與反轉劑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Apixaban</strong><br />艾必克凝 Eliquis<br />Xa｜腎排 ~27%</td>
+              <td><strong>5 mg BID</strong></td>
+              <td><strong>2.5 mg BID：</strong>符合 <strong>≥ 2/3 項</strong>（Age ≥80、Wt ≤60 kg、Scr ≥1.5）或 <strong>CrCl 15–29</strong>。</td>
+              <td>CrCl &lt;15（健保排除）；機械瓣膜、中重度 MS。</td>
+              <td>餐前餐後皆可；GI 出血風險最低；急症輔以 4F-PCC（Andexanet 台灣未普及）。</td>
+            </tr>
+            <tr>
+              <td><strong>Edoxaban</strong><br />里先安 Lixiana<br />Xa｜腎排 ~50%</td>
+              <td><strong>60 mg QD</strong></td>
+              <td><strong>30 mg QD：</strong>符合 <strong>≥ 1 項</strong>（CrCl 15–50、Wt ≤60 kg、指定強效 P-gp 抑制劑）。<br /><strong>15 mg QD：</strong>≥80 歲不適標準量（見 P7）。</td>
+              <td><strong>CrCl &gt;95</strong> 或 &lt;15（健保／仿單排除）；機械瓣膜、中重度 MS。</td>
+              <td>每日 1 次不受飲食影響；嚴禁將 15 mg 用於可耐受標準量者。</td>
+            </tr>
+            <tr>
+              <td><strong>Rivaroxaban</strong><br />拜瑞妥 Xarelto<br />Xa｜腎排 ~35%</td>
+              <td><strong>20 mg QD</strong><br />（台灣核准 15–20 mg）</td>
+              <td><strong>15 mg QD：</strong><strong>CrCl 15–50</strong>（台灣仿單／TSOC 核准 <strong>10–15 mg QD</strong>；15–30 審慎使用；併 DAPT 常考 15 mg）。</td>
+              <td>CrCl &lt;15；Child-Pugh B/C 肝病；機械瓣膜、中重度 MS。</td>
+              <td><strong>15/20 mg 必隨晚餐服用</strong>（空腹吸收驟降；10 mg 不受食物影響）。</td>
+            </tr>
+            <tr>
+              <td><strong>Dabigatran</strong><br />普栓達 Pradaxa<br />DTI｜腎排 ~80%</td>
+              <td><strong>150 mg BID</strong></td>
+              <td><strong>110 mg BID：</strong>Age ≥80（75–79 視出血評估）、CrCl 30–49、併 Verapamil、高出血／GI 出血史。</td>
+              <td><strong>CrCl &lt;30 禁用</strong>；禁併 Dronedarone；機械瓣膜、中重度 MS。</td>
+              <td>膠囊<strong>不可剝開／磨粉／管灌</strong>；具專用反轉劑 <strong>Idarucizumab</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>十、慢性腎臟病（CKD 5 層 CG CrCl）DOAC 劑量調整矩陣</span>
+          <span class="ps-block-sub">對應網頁 ③D</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:14%;">CG CrCl (mL/min)</th>
+              <th style="width:22%;">Apixaban (腎排 ~27%)</th>
+              <th style="width:22%;">Edoxaban (腎排 ~50%)</th>
+              <th style="width:21%;">Rivaroxaban (腎排 ~35%)</th>
+              <th style="width:21%;">Dabigatran (腎排 ~80%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>&gt; 95</strong></td>
+              <td>5 mg BID（符 ≥2/3 減量準則用 2.5 mg BID）</td>
+              <td><strong>不建議／健保排除</strong>（腎清除過快降療效）</td>
+              <td>20 mg QD（台灣核准 15–20 mg，隨晚餐）</td>
+              <td>150 mg BID（Age ≥80 或高出血風險用 110 mg BID）</td>
+            </tr>
+            <tr>
+              <td><strong>50 – 95</strong></td>
+              <td>5 mg BID（符 ≥2/3 準則：Age ≥80、Wt ≤60、Scr ≥1.5 用 2.5 mg BID）</td>
+              <td>60 mg QD（Wt ≤60 kg 或強效 P-gp 抑制劑減為 30 mg QD）</td>
+              <td>20 mg QD（台灣核准 15–20 mg，隨晚餐）</td>
+              <td>150 mg BID（Age ≥80、併 Verapamil 或高出血風險用 110 mg BID）</td>
+            </tr>
+            <tr>
+              <td><strong>30 – 49</strong>（或 50）</td>
+              <td>5 mg BID（符 ≥2/3 準則用 2.5 mg BID）</td>
+              <td><strong>30 mg QD</strong>（CrCl 15–50）</td>
+              <td><strong>15 mg QD</strong>（台灣核准 10–15 mg；15 mg 隨餐）</td>
+              <td><strong>110 mg BID</strong>（避併強效 P-gp 抑制劑）</td>
+            </tr>
+            <tr>
+              <td><strong>15 – 29</strong></td>
+              <td><strong>2.5 mg BID</strong></td>
+              <td><strong>30 mg QD</strong>（≥80 歲高出血依 ELDERCARE-AF 評 15 mg）</td>
+              <td><strong>15 mg QD</strong>（台灣核准 10–15 mg，審慎使用）</td>
+              <td><strong>禁用（健保不給付）</strong></td>
+            </tr>
+            <tr>
+              <td><strong>&lt; 15 或透析</strong></td>
+              <td><strong>健保排除</strong>（透析個案由心/腎專科評估 2.5 BID 或 Warfarin）</td>
+              <td><strong>禁用／健保排除</strong></td>
+              <td><strong>禁用／健保排除</strong></td>
+              <td><strong>禁用</strong></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
-    <div class="ps-block ps-allow-break">
-      <div class="ps-block-title">
-        <span>八、台灣與亞太實務 vs. 歐美指引異同摘要 ＆ AF-CARE [E] 追蹤紀錄表</span>
-        <span class="ps-block-sub">每 6–12 月重評 CrCl、Hb、CHA₂DS₂-VA、HAS-BLED</span>
+    <!-- 第 5 頁：強效 P-gp 交互作用與台灣健保給付總表 -->
+    <div class="ps-page-5">
+      <div class="ps-page-head">
+        <span>心房顫動 (AF) 醫師臨床路徑決策手冊｜P-gp 交互作用與台灣健保給付規範</span>
+        <span class="ps-page-num">第 5 頁／共 8 頁</span>
       </div>
-      <table class="ps-table" style="margin-bottom:6pt;">
-        <thead>
-          <tr>
-            <th style="width:20%;">臨床面向</th>
-            <th style="width:38%;">歐美指引（2024 ESC / 2023 ACC/AHA）</th>
-            <th style="width:42%;">台灣與亞太實務（THRS / TSOC / APHRS / 健保）</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>風險分層與重評</strong></td><td>2024 ESC 採 CHA₂DS₂-VA（65–74 1 分、≥75 2 分）。</td><td><strong>2026 APHRS 保留 CHA₂DS₂-VASc (Class I)</strong>，建議每 4–12 月重評；健保 50–64 歲僅給付 Rivaroxaban。</td></tr>
-          <tr><td><strong>出血與 15 mg DOAC</strong></td><td>ESC 淡化單一分數 (Class III 禁停藥)，罕提極低劑量。</td><td><strong>2026 APHRS：HAS-BLED Class I、Edoxaban 15 mg Class IIa</strong>；台灣 TFDA 已核准 15 mg。</td></tr>
-          <tr><td><strong>穿戴與亞臨床 AF</strong></td><td>歐美對廣泛篩檢保守，個案評估。</td><td><strong>2026 APHRS 穿戴篩檢 Class IIa＋4S-DDAF 架構</strong>整合 NOAH-AFNET 6／ARTESiA 實證。</td></tr>
-          <tr><td><strong>照護與心理失智</strong></td><td>2024 ESC 推 AF-CARE 架構。</td><td><strong>2026 APHRS ABC 路徑＋Part IV</strong> 納心理健康、失智預防與多重用藥。</td></tr>
-          <tr><td><strong>CKD / 透析 / 影像</strong></td><td>ACC 透析 Apixaban 2b；ESC 轉復時窗 &gt;24h。</td><td>健保排除 CrCl &lt;15／透析與 Edoxaban &gt;95；2025 THRS 影像共識規範血栓排除。</td></tr>
-          <tr><td><strong>AAD / 消融 / LAAO</strong></td><td>含 Dofetilide/Vernakalant；3 月空白期。</td><td>無 Dofetilide/Vernakalant；Cryo/PFA 自付差額、LAAO 事前審查；<strong>PFA 空白期須重評</strong>。</td></tr>
-        </tbody>
-      </table>
 
-      <table class="ps-log-table">
-        <thead>
-          <tr>
-            <th style="width:16%;">追蹤時點</th>
-            <th style="width:20%;">CG CrCl / Scr</th>
-            <th style="width:18%;">Hb / 肝功能</th>
-            <th style="width:24%;">目前用藥與劑量確認</th>
-            <th style="width:22%;">共病／出血／順從性</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>初診／調藥</td><td>CrCl ____ (Scr ___)</td><td>Hb ___ / ALT ___</td><td></td><td></td></tr>
-          <tr><td>第 3 個月</td><td>CrCl ____ (Scr ___)</td><td>Hb ___ / ALT ___</td><td></td><td></td></tr>
-          <tr><td>第 6 個月</td><td>CrCl ____ (Scr ___)</td><td>Hb ___ / ALT ___</td><td></td><td></td></tr>
-          <tr><td>第 12 個月</td><td>CrCl ____ (Scr ___)</td><td>Hb ___ / ALT ___</td><td></td><td></td></tr>
-        </tbody>
-      </table>
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>十一、強效 P-gp（與 CYP3A4）藥物交互作用參考表</span>
+          <span class="ps-block-sub">2021 EHRA &amp; 台灣仿單（對應網頁 ③E）</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">交互作用分類</th>
+              <th style="width:28%;">常見代表藥物</th>
+              <th style="width:48%;">對四大 DOAC 之臨床處置建議</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Edoxaban 指定減半 P-gp 抑制劑</strong></td>
+              <td>Cyclosporine、Dronedarone、Erythromycin、Ketoconazole</td>
+              <td>併上述任一藥時 <strong>Edoxaban 必降 30 mg QD</strong>；Cyclo／系統性 Keto 對 Dabigatran 屬禁用／極高風險。</td>
+            </tr>
+            <tr>
+              <td><strong>心血管常用 P-gp 抑制劑</strong></td>
+              <td>Verapamil、Dronedarone、Amiodarone、Quinidine</td>
+              <td><strong>Dabigatran：</strong>禁併 Dronedarone；併 Verapamil 必降 <strong>110 mg BID 並錯開 2 小時</strong>。Amiodarone 多為黃燈留意出血；Dronedarone 併 Rivaroxaban 慎用。</td>
+            </tr>
+            <tr>
+              <td><strong>雙重強效抑制 (P-gp + CYP3A4)</strong></td>
+              <td><strong>Paxlovid (Ritonavir)</strong>、Itraconazole、Voriconazole、Clarithromycin、Tacrolimus</td>
+              <td><strong>Paxlovid：</strong>5 天療程及前後須暫停 DOAC（依 CrCl 調整）或改抗病毒藥；系統性 Azole 多與 DOAC 禁用。</td>
+            </tr>
+            <tr>
+              <td><strong>強效誘導劑（紅燈禁用）</strong></td>
+              <td>Rifampin、Carbamazepine、Phenytoin、Phenobarbital、聖約翰草</td>
+              <td><strong>全面禁用於所有 DOAC</strong>（血中濃度驟降 &gt;50%）；必須使用時改採 <strong>Warfarin</strong> 並嚴密追蹤 INR。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>十二、台灣健保 AF 藥品（2.1.4.2–2.1.4.4 / 2.1.5）與介入特材給付規範</span>
+          <span class="ps-block-sub">對應網頁 ③F</span>
+        </div>
+        <div style="font-size:9.3pt; line-height:1.42; margin-bottom:5pt;">
+          <div><strong>共通適應症門檻（18 歲以上 NVAF 符合 ≥1 項）：</strong>①曾中風／全身性栓塞、②LVEF &lt;40%、③有症狀心衰竭 (NYHA ≥II)、④<strong>≥75 歲</strong>、⑤年齡＋DM/HTN/CAD（詳下表）。</div>
+          <div><strong>共通排除條件（符任一即不給付）：</strong>嚴重瓣膜病（中重度 MS/機械瓣膜）、14 天內中風／6 月內嚴重中風、明顯出血風險、活動肝病／懷孕、逾各藥 CrCl 極限。</div>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:19%;">成分／健保條文</th>
+              <th style="width:15%;">50–64 歲<br />＋DM/HTN/CAD</th>
+              <th style="width:13%;">65–74 歲<br />＋DM/HTN/CAD</th>
+              <th style="width:23%;">CrCl 健保給付範圍</th>
+              <th style="width:30%;">每日粒數上限與申報重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rivaroxaban (2.1.4.2)</strong></td>
+              <td><strong>✅ 符合給付</strong></td>
+              <td>✅ 符合</td>
+              <td><strong>CrCl ≥15 mL/min</strong>（&lt;15 不給付）</td>
+              <td>每日 1 次限 1 粒；<strong>15/20 mg 必隨晚餐</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>Apixaban (2.1.4.3)</strong></td>
+              <td><strong>❌ 須 ≥65 歲</strong></td>
+              <td>✅ 符合</td>
+              <td><strong>CrCl ≥15 mL/min</strong>（&lt;15 不給付）</td>
+              <td>每日 2 次每次限 1 粒（每日最多 2 粒）。</td>
+            </tr>
+            <tr>
+              <td><strong>Edoxaban (2.1.4.4)</strong></td>
+              <td><strong>❌ 須 ≥65 歲</strong></td>
+              <td>✅ 符合</td>
+              <td><strong>CrCl 15–95</strong>（<strong>&gt;95 或 &lt;15 不給付</strong>）</td>
+              <td>每日 1 次限 1 粒；15 mg 已獲 TFDA 核准，申報依最新公告。</td>
+            </tr>
+            <tr>
+              <td><strong>Dabigatran (2.1.5)</strong></td>
+              <td><strong>❌ 須 ≥65 歲</strong></td>
+              <td>✅ 符合</td>
+              <td><strong>CrCl ≥30 mL/min</strong>（<strong>&lt;30 禁用不給付</strong>）</td>
+              <td>150/110 mg 每日 2 次限 1 粒（75 mg 每次限 2 粒）；禁剝開管灌。</td>
+            </tr>
+            <tr>
+              <td><strong>消融 / LAAO 特材</strong></td>
+              <td colspan="2">一線或藥物難治消融；LAAO 限抗凝禁忌或規則服藥仍中風</td>
+              <td>3D RFA 基本給付；Cryo / PFA <strong>自付差額</strong></td>
+              <td>LAAO 須<strong>事前審查</strong>；Cryo 限陣發性（重度 MV／LA &gt;55 mm 不適用）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="ps-block ps-allow-break">
-      <div class="ps-block-title">
-        <span>附錄：常見臨床縮寫速查（Glossary）</span>
+    <!-- 第 6 頁：HAS-BLED 出血管理、★ 上游共病介入 AF-CARE [C] 與特殊族群 DOAC 選擇（1–4） -->
+    <div class="ps-page-6">
+      <div class="ps-page-head">
+        <span>心房顫動 (AF) 醫師臨床路徑決策手冊｜HAS-BLED、上游共病 [C] 與特殊族群（上）</span>
+        <span class="ps-page-num">第 6 頁／共 8 頁</span>
       </div>
-      <div style="font-size:9.3pt; line-height:1.46; color:#1F2937;">
-        <strong>分型偵測：</strong>AF 心房顫動｜NVAF 非瓣膜性 AF｜DDAF 裝置偵測亞臨床 AF｜AHRE 心房高頻率發作｜POAF 術後 AF｜4S-DDAF (Strip, Symptoms, Stroke, Score)。<br />
-        <strong>治療介入：</strong>AAD 抗心律不整藥｜PIP 口袋用藥 (Pill-in-the-Pocket)｜DCCV 同步直流電擊整流｜PVI 肺靜脈隔離｜RFA 射頻電燒｜Cryo 冷凍球囊｜PFA 脈衝場消融｜LAAO 左心耳封堵術｜AVNA 房室結消融｜CRT 再同步化｜CSP 傳導系統起搏。<br />
-        <strong>結構檢查：</strong>SHD 結構性心臟病｜CAD 冠心病｜LVEF 左心室射出分率｜HFrEF ≤40% / HFmrEF 41–49%｜LA 左心房｜LVH 左心室肥厚｜TIC 頻脈誘發心肌病變｜VHD 瓣膜病｜MS 二尖瓣狹窄｜TTE/TEE 經胸前/經食道心超｜OSA 睡眠呼吸中止｜GDMT 指引導向藥物治療。<br />
-        <strong>抗凝藥理：</strong>OAC 口服抗凝劑｜DOAC 直接口服抗凝劑｜VKA Warfarin｜INR/TTR 凝血比值/目標時間比例｜CG CrCl 肌酸酐清除率｜P-gp 外排幫浦｜PPI 質子幫浦抑制劑｜NSAIDs 非類固醇止痛藥｜ICH 顱內出血｜GI 腸胃道。<br />
-        <strong>學會評分：</strong>ESC 歐洲心臟學會｜ACC/AHA/HRS 美國學會｜APHRS 亞太心律學會｜THRS/TSOC 台灣心律／心臟學會｜TFDA 食藥署｜EHRA 歐洲心律學會／症狀分級。
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>十三、出血風險管理：HAS-BLED（2026 APHRS Class I｜高分 ≠ 停藥 Class III）</span>
+          <span class="ps-block-sub">對應網頁 ③G</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">因子分類與口訣</th>
+              <th style="width:37%;">定義與臨床指標</th>
+              <th style="width:39%;">門診處置與 DOAC 選藥連動</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 可修正因子 (Class I)</strong></td>
+              <td><strong>H</strong> SBP &gt;160、<strong>L</strong> INR 不穩 (TTR &lt;60–70%)、<strong>D</strong> 非必要 NSAIDs／抗血小板藥或飲酒 ≥8 杯／週</td>
+              <td>控壓 <strong>&lt;130/80</strong>、停非必要 NSAIDs／逾時抗血小板藥、限酒戒酒；Warfarin TTR 不穩改選 DOAC。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 部分可修正／追蹤</strong></td>
+              <td><strong>A</strong> 腎肝異常（透析／Scr ≥2.26；肝硬化或 Bil &gt;2×＋ALT/AST &gt;3×）、<strong>B</strong> 貧血／既知出血灶</td>
+              <td>治療 GI 出血灶並<strong>併 PPI</strong>；每 CrCl÷10 月追蹤；嚴重肝腎避禁忌 DOAC。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 不可修正因子</strong></td>
+              <td><strong>S</strong> 過去中風、<strong>B</strong> 重大出血史、<strong>E</strong> 高齡 (&gt;65 歲)</td>
+              <td><strong>禁以高分停 OAC（Class III）</strong>；≥3 分提早 1–3 月追 Hb/CrCl、Dabigatran 選 110 BID、GI 高風險考慮 Apixaban＋PPI。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle">
+        <div class="ps-block-title">
+          <span>十四、★ 上游共病與非藥物核心介入 AF-CARE [C]（粗框 ☑ 為優先處置）</span>
+          <span class="ps-block-sub" id="psGoalSummary">未勾選優先項</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-H"><div class="ps-s-head"><span><span id="ps-mark-H">☐</span> H 血壓 &lt;130/80（耐受 120–129）</span><span class="ps-badge" id="ps-badge-H" style="display:none;">優先處置</span></div><div>降低心房壓力與纖維化，大幅減少抗凝血 ICH 與 GI 出血風險。</div></div>
+          <div class="ps-s-item" id="ps-item-W"><div class="ps-s-head"><span><span id="ps-mark-W">☐</span> W 過重／肥胖實證減重 ≥10%</span><span class="ps-badge" id="ps-badge-W" style="display:none;">優先處置</span></div><div>LEGACY 實證顯著降低 AF 負荷與電燒復發（必要時轉介減重／GLP-1 RA）。</div></div>
+          <div class="ps-s-item" id="ps-item-A"><div class="ps-s-head"><span><span id="ps-mark-A">☐</span> A 酒精介入 ≤3 標準杯/週</span><span class="ps-badge" id="ps-badge-A" style="display:none;">優先處置</span></div><div>2024 ESC Class I；陣發性或電燒後病患建議完全戒酒最佳。</div></div>
+          <div class="ps-s-item" id="ps-item-O"><div class="ps-s-head"><span><span id="ps-mark-O">☐</span> O 篩檢治療 OSA</span><span class="ps-badge" id="ps-badge-O" style="display:none;">優先處置</span></div><div>STOP-Bang 篩檢與轉介 PSG；CPAP 治療併電燒顯著降低復發。</div></div>
+          <div class="ps-s-item" id="ps-item-F"><div class="ps-s-head"><span><span id="ps-mark-F">☐</span> F 心衰竭 GDMT＋控糖達標</span><span class="ps-badge" id="ps-badge-F" style="display:none;">優先處置</span></div><div>完整 HFrEF 四大支柱（ARNI/ACEi、BB、MRA、SGLT2i）＋穩定血糖防重塑。</div></div>
+          <div class="ps-s-item" id="ps-item-E"><div class="ps-s-head"><span><span id="ps-mark-E">☐</span> E 有氧・戒菸・心理／失智預防</span><span class="ps-badge" id="ps-badge-E" style="display:none;">優先處置</span></div><div>150–300 分/週中等有氧＋戒菸；2026 APHRS 納心理健康與失智預防。</div></div>
+        </div>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>十五、特殊族群 DOAC 選擇與臨床陷阱速查（1–4）</span>
+          <span class="ps-block-sub">對應網頁 ⑤</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:21%;">特殊族群</th>
+              <th style="width:41%;">推薦用藥策略（2024 ESC × EHRA × 健保）</th>
+              <th style="width:38%;">關鍵臨床禁忌與注意事項</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 慢性腎臟病 (CKD) 與透析</strong></td>
+              <td><strong>CrCl 15–49：</strong>優先腎排最低之 <strong>Apixaban</strong>，或減量 Edoxaban 30／Rivaroxaban 15；CrCl ≥30 可用 Dabigatran 110。</td>
+              <td><strong>CrCl &lt;15／透析：</strong>健保排除 DOAC；Edoxaban/Rivaroxaban 禁用；Dabigatran &lt;30 禁用。透析個案由心/腎專科評估。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 高齡衰弱與跌倒風險</strong></td>
+              <td><strong>切勿僅因年齡／跌倒停 OAC。</strong>新啟用首選 DOAC（優先 Apixaban 或 Dabigatran 110）。</td>
+              <td><strong>FRAIL-AF：</strong>原 Warfarin 且 TTR 穩定（≥70%）之衰弱長者<strong>不建議貿然轉 DOAC</strong>；優先防跌與盤點多重用藥。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 腸胃道 (GI) 出血病史</strong></td>
+              <td>病灶治癒後盡快復藥；優先 <strong>Apixaban</strong> 或 <strong>Dabigatran 110 BID</strong>（或評 LAAO）。</td>
+              <td><strong>必併 PPI</strong>；避用 NSAIDs；Dabigatran 150 及 Rivaroxaban 20 相對具較高 GI 出血訊號。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 冠心病 ACS / PCI（支架術後）</strong></td>
+              <td>三藥併用（DOAC＋Clopidogrel＋Aspirin）<strong>≤1 週–1 月</strong> → <strong>DOAC＋Clopidogrel 雙聯</strong>至 6–12 月 → 12 月後<strong>單用 DOAC</strong>。</td>
+              <td>抗血小板首選 <strong>Clopidogrel</strong>（避用 Prasugrel／Ticagrelor）；Rivaroxaban 併 DAPT 常考慮暫用 15 mg QD。</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
-    <div class="ps-footer">
-      出處：2024 ESC AF-CARE (PMID: 39210723)、2023 ACC/AHA (PMID: 38033089)、2026 APHRS Part I–IV (PMID: 42923148/42923502/42923076/42923086)、2021 EHRA (PMID: 33895845)、2016 THRS/TSOC (PMID: 27890386)、2025 THRS 影像共識 (PMID: 40740204)、2026 JACC Asia (PMID: 43033164) 暨台灣健保署規範。
+    <!-- 第 7 頁：特殊族群 DOAC（5–8）、EHRA 圍手術期停藥時數表與 Lixiana 15 mg 專區 -->
+    <div class="ps-page-7">
+      <div class="ps-page-head">
+        <span>心房顫動 (AF) 醫師臨床路徑決策手冊｜特殊族群（下）、圍手術期停復藥與 Lixiana 15 mg</span>
+        <span class="ps-page-num">第 7 頁／共 8 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>十六、特殊族群 DOAC 選擇與臨床陷阱速查（5–8）</span>
+          <span class="ps-block-sub">對應網頁 ⑤（續）</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:21%;">特殊族群</th>
+              <th style="width:41%;">推薦用藥策略</th>
+              <th style="width:38%;">關鍵臨床禁忌與注意事項</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>5. 瓣膜性心臟病 (VHD)</strong></td>
+              <td>輕中度 AR/MR、AS 及<strong>生物瓣膜術後穩定（&gt;3 月）</strong>：優先選用 DOAC。</td>
+              <td><strong>機械性心臟瓣膜</strong>與<strong>中重度二尖瓣狹窄</strong>：<strong>嚴禁所有 DOAC</strong>，唯一標準為 <strong>Warfarin</strong>（依瓣膜維持目標 INR）。</td>
+            </tr>
+            <tr>
+              <td><strong>6. 肝病 Child-Pugh A/B/C</strong></td>
+              <td><strong>Class A：</strong>四大 DOAC 皆可用。<strong>Class B：</strong>謹慎考慮 Apixaban、Dabigatran 或 Edoxaban（先查 PT/INR 與血小板）。</td>
+              <td><strong>Class B 併凝血異常或 Class C 禁用所有 DOAC</strong>（Rivaroxaban 於 Child-Pugh B/C 禁用）。須與肝膽科共評。</td>
+            </tr>
+            <tr>
+              <td><strong>7. 圍手術期停藥與復藥</strong></td>
+              <td>依出血風險與 CG CrCl 決定停藥時數（詳下表）；止血穩定後 <strong>24–72 小時內盡快復藥</strong>。</td>
+              <td><strong>DOAC 圍手術期絕對不需肝素橋接 (No Heparin Bridging)</strong>，橋接僅顯著增加大出血而不降血栓。</td>
+            </tr>
+            <tr>
+              <td><strong>8. 極端體重 / 癌症 / 懷孕</strong></td>
+              <td>體重 &gt;120 kg 或 BMI &gt;40：優先 <strong>Apixaban 或 Rivaroxaban</strong>；癌症 AF 用 Xa 抑制劑須核對化療 P-gp/CYP3A4 互動。</td>
+              <td><strong>懷孕與哺乳期禁用所有 DOAC</strong>（改採 LMWH）。極端低體重（&lt;50 kg）或併雙重強效抑制劑須查濃度風險。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>十七、2021 EHRA 圍手術期 DOAC 術前最後一劑停藥時數速查</span>
+          <span class="ps-block-sub">嚴禁肝素橋接｜止血穩 24–72h 復藥</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">CG CrCl (mL/min)</th>
+              <th style="width:20%;">Xa 抑制劑<br />低出血風險手術</th>
+              <th style="width:20%;">Xa 抑制劑<br />高出血風險手術</th>
+              <th style="width:20%;">Dabigatran<br />低出血風險手術</th>
+              <th style="width:20%;">Dabigatran<br />高出血風險手術</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>≥ 80</strong></td>
+              <td>術前停 <strong>≥ 24 小時</strong></td>
+              <td>術前停 <strong>≥ 48 小時</strong></td>
+              <td>術前停 <strong>≥ 24 小時</strong></td>
+              <td>術前停 <strong>≥ 48 小時</strong></td>
+            </tr>
+            <tr>
+              <td><strong>50 – 79</strong></td>
+              <td>術前停 <strong>≥ 24 小時</strong></td>
+              <td>術前停 <strong>≥ 48 小時</strong></td>
+              <td>術前停 <strong>≥ 36 小時</strong></td>
+              <td>術前停 <strong>≥ 72 小時</strong></td>
+            </tr>
+            <tr>
+              <td><strong>30 – 49</strong></td>
+              <td>術前停 <strong>≥ 24 小時</strong></td>
+              <td>術前停 <strong>≥ 48 小時</strong></td>
+              <td>術前停 <strong>≥ 48 小時</strong></td>
+              <td>術前停 <strong>≥ 96 小時</strong></td>
+            </tr>
+            <tr>
+              <td><strong>15 – 29</strong></td>
+              <td>術前停 <strong>≥ 36 小時</strong></td>
+              <td>術前停 <strong>≥ 48 小時</strong></td>
+              <td colspan="2"><strong>禁用（CrCl &lt;30 不適用 Dabigatran）</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ps-info-box">
+          <strong>微出血風險處置（如 1–3 顆單純拔牙、白內障、淺層皮膚切開）：</strong>可不停藥或僅跳過術前當次劑量（避開血中波峰期執行），局部壓迫止血即可；椎管內麻醉（脊髓／硬膜外）一律比照<strong>高出血風險</strong>處理。
+        </div>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0; border:1.8pt solid #D97706; background:#FFFBEB;">
+        <div class="ps-block-title" style="color:#92400E;">
+          <span>十八、Lixiana (Edoxaban) 15 mg QD 適用族群專區</span>
+          <span class="ps-block-sub">ELDERCARE-AF × 2026 APHRS Class IIa × TFDA 核准</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>核心適用對象：</strong>年齡 <strong>≥ 80 歲</strong>之非瓣膜性 AF (NVAF) 病患，因高出血風險<strong>不適合或拒用標準劑量（60/30 mg）</strong>者（2026 APHRS Part II 給予 <strong>Class IIa, LOE B</strong>，優於不治療或單用抗血小板藥）。</li>
+          <li><strong>ELDERCARE-AF 高出血風險 5 大認定條件（符合 ≥ 1 項）：</strong>① 重度腎功能不全（<strong>CrCl 15–30 mL/min</strong>）、② 曾有重要器官／關鍵部位或腸胃道 (GI) 出血病史、③ <strong>極低體重（≤ 45 kg）</strong>、④ 須持續使用 <strong>NSAIDs</strong>、⑤ 目前併用<strong>抗血小板藥物</strong>。</li>
+          <li><strong>臨床效益與嚴禁誤用：</strong>ELDERCARE-AF 顯示 15 mg QD 較安慰劑顯著降中風／栓塞（2.3% vs 6.7%/年，HR 0.34）且重大出血無顯著增加；台灣 TFDA 已核准納入仿單。<strong>嚴禁用於原本可耐受 60/30 mg 標準劑量者</strong>；健保申報依最新公告核對。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 第 8 頁：台灣／亞太 vs. 歐美指引 7 大異同、常見縮寫速查與參考文獻 -->
+    <div class="ps-page-8">
+      <div class="ps-page-head">
+        <span>心房顫動 (AF) 醫師臨床路徑決策手冊｜台灣／亞太指引異同 ＆ 縮寫速查</span>
+        <span class="ps-page-num">第 8 頁／共 8 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>十九、台灣與亞太臨床實務 vs. 歐美最新指引 7 大異同對照</span>
+          <span class="ps-block-sub">對應網頁 ⑥（每 4–12 月動態重評）</span>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:19%;">臨床面向</th>
+              <th style="width:37%;">歐美最新指引（2024 ESC / 2023 ACC/AHA）</th>
+              <th style="width:44%;">台灣與亞太實務（2026 APHRS / THRS / 健保）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 風險評分與年齡門檻</strong></td>
+              <td>2024 ESC 改採 <strong>CHA₂DS₂-VA</strong>（移除女性；≥2 Class I、1 分 Class IIa；65–74 1 分、≥75 2 分）。</td>
+              <td><strong>2026 APHRS 保留 CHA₂DS₂-VASc (Class I)</strong>，建議每 4–12 月重評；<strong>台灣健保 50–64 歲併 DM/HTN/CAD 僅給付 Rivaroxaban (2.1.4.2)</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 出血管理與 15 mg DOAC</strong></td>
+              <td>ESC 不強制單一出血分數（Class III 禁以分數停藥），極少納入極低劑量 DOAC。</td>
+              <td>東亞 Warfarin 腦出血高 2–4 倍；<strong>2026 APHRS 給 HAS-BLED Class I、Edoxaban 15 mg Class IIa</strong>（台灣 TFDA 已核准，限不適標準量高齡者）。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 穿戴篩檢與亞臨床 AF</strong></td>
+              <td>對無症狀廣泛篩檢保守，裝置偵測 AF 依個案時長與分數評估。</td>
+              <td><strong>2026 APHRS 肯定穿戴篩檢 (Class IIa)</strong>（≥75 歲或 ≥65 歲併危險因子/OSA）＋ <strong>4S-DDAF 架構 (Class IIa)</strong>整合 NOAH/ARTESiA 實證。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 整合照護與心理／失智</strong></td>
+              <td>2024 ESC 推動 <strong>AF-CARE</strong> 四步架構，以共病 [C] 置首。</td>
+              <td><strong>2026 APHRS 採 ABC 路徑＋Part IV</strong> 明確將<strong>心理健康（壓力／焦慮／憂鬱）、失智預防與多重用藥盤點</strong>列為核心。</td>
+            </tr>
+            <tr>
+              <td><strong>5. 腎功能與透析給付</strong></td>
+              <td>2023 ACC 依 FDA 對透析用 Apixaban 給 Class 2b；ESC 對 CrCl &lt;15 保守。</td>
+              <td><strong>台灣健保排除 CrCl &lt;15／透析使用所有 DOAC</strong>；Edoxaban <strong>&gt;95</strong> 不給付；Dabigatran <strong>&lt;30</strong> 禁用不給付。</td>
+            </tr>
+            <tr>
+              <td><strong>6. 心臟影像與轉復時窗</strong></td>
+              <td>2024 ESC 將未抗凝安全轉復時窗縮短為 <strong>&gt;24h</strong>（ACC 維持 ≥48h）。</td>
+              <td><strong>2025 THRS/TSOC 影像共識</strong>建立本土 TTE（左房容積與應變）、TEE、心臟 CT/MRI 標準流程，涵蓋血栓排除與 PVI/LAAO 追蹤。</td>
+            </tr>
+            <tr>
+              <td><strong>7. AAD / 消融 / LAAO</strong></td>
+              <td>歐美有 Dofetilide／Vernakalant；陣發 PVI 一線 Class I；傳統 3 月空白期。</td>
+              <td>台灣無 Dofetilide／Vernakalant（HFrEF 實務僅 Amiodarone）；Cryo/PFA <strong>自付差額</strong>、LAAO <strong>事前審查</strong>；<strong>2026 APHRS 提醒 PFA 3 月空白期須重評</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>附錄：常見臨床縮寫速查（Glossary）</span>
+        </div>
+        <div style="font-size:9.1pt; line-height:1.45; color:#1F2937;">
+          <strong>分型偵測：</strong>AF 心房顫動｜NVAF 非瓣膜性 AF｜DDAF 裝置偵測亞臨床 AF｜AHRE 心房高頻率發作｜POAF 術後 AF｜4S-DDAF (Strip, Symptoms, Stroke, Score)。<br />
+          <strong>治療介入：</strong>AAD 抗心律不整藥｜PIP 口袋用藥 (Pill-in-the-Pocket)｜DCCV 同步直流電擊整流｜PVI 肺靜脈隔離｜RFA 射頻電燒｜Cryo 冷凍球囊｜PFA 脈衝場消融｜LAAO 左心耳封堵術｜AVNA 房室結消融｜CRT 再同步化｜CSP 傳導系統起搏。<br />
+          <strong>結構檢查：</strong>SHD 結構性心臟病｜CAD 冠心病｜LVEF 左心室射出分率｜HFrEF ≤40% / HFmrEF 41–49%｜LA 左心房｜LVH 左心室肥厚｜TIC 頻脈誘發心肌病變｜VHD 瓣膜病｜MS 二尖瓣狹窄｜TTE/TEE 經胸前/經食道心超｜OSA 睡眠呼吸中止｜GDMT 指引導向藥物治療。<br />
+          <strong>抗凝藥理：</strong>OAC 口服抗凝劑｜DOAC 直接口服抗凝劑｜VKA Warfarin｜INR/TTR 凝血比值/目標時間比例｜CG CrCl 肌酸酐清除率｜P-gp 外排幫浦｜PPI 質子幫浦抑制劑｜NSAIDs 非類固醇止痛藥｜ICH 顱內出血｜GI 腸胃道。<br />
+          <strong>學會評分：</strong>ESC 歐洲心臟學會｜ACC/AHA/HRS 美國學會｜APHRS 亞太心律學會｜THRS/TSOC 台灣心律／心臟學會｜TFDA 食藥署｜mEHRA 歐洲心律學會症狀分級。
+        </div>
+      </div>
+
+      <div class="ps-footer">
+        出處：2024 ESC AF-CARE (PMID: 39210723)、2023 ACC/AHA (PMID: 38033089)、2026 APHRS Part I–IV (PMID: 42923148/42923502/42923076/42923086)、2021 EHRA (PMID: 33895845)、2016 THRS/TSOC (PMID: 27890386)、2025 THRS 影像共識 (PMID: 40740204)、2026 JACC Asia (PMID: 43033164) 暨台灣健保署規範｜供醫師臨床輔助決策參考。
+      </div>
     </div>
   </section>
 
@@ -4277,8 +4831,8 @@
         }
       }
 
-      // 攤平舊頁容器，支援單頁流式（如 AF pathway）與多頁（2 頁／4 頁）架構
-      const pageContainerSel = ".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6, .ps-appendix";
+      // 攤平舊頁容器，支援單頁流式與多頁（2／4／6／8 頁）架構
+      const pageContainerSel = ".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6, .ps-page-7, .ps-page-8, .ps-appendix";
       const topPageEls = Array.from(clone.children).filter((ch) => ch.matches && ch.matches(pageContainerSel));
       let flowItems = [];
       if (topPageEls.length > 0) {

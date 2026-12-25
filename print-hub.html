@@ -1847,8 +1847,8 @@
       { id: "dyslipidemia", group: "metabolic", title: "高血脂與血脂管理衛教", type: "疾病衛教", color: "#881337", href: "modules/dyslipidemia.html", kw: "LDL TG 膽固醇 三酸甘油酯 Statin EPA Vascepa Omacor 脂妙清 魚油" },
       { id: "dyslipidemia-meds-sdm", group: "metabolic", title: "進階／自費高血脂藥物 SDM", type: "醫病共享決策 SDM", color: "#881337", href: "modules/dyslipidemia-meds-sdm.html", kw: "Inclisiran 樂脂益 Nilemdo 寧脂德 Bempedoic PCSK9i 瑞百安 保脂通 Statin不耐受 自費" },
       { id: "nilemdo", group: "metabolic", title: "Nilemdo 寧脂德（Bempedoic acid）藥物衛教", type: "疾病衛教", color: "#881337", href: "modules/nilemdo.html", kw: "Nilemdo 寧脂德 Bempedoic 肌肉痠痛 Statin不耐受 痛風 尿酸 Simvastatin 自費" },
-      { id: "atrial-fibrillation", group: "metabolic", title: "心房顫動 (AF) 診斷與治療 SDM", type: "醫病共享決策 SDM", color: "#701A75", href: "modules/atrial-fibrillation.html", kw: "心房顫動 AF 心律不整 中風 抗凝血 DOAC NOAC CHA2DS2-VA HAS-BLED 電燒 消融 PFA 冷凍球囊 左心耳 LAAO SDM" },
-      { id: "atrial-fibrillation-pathway", group: "metabolic", title: "心房顫動 (AF) 醫師臨床路徑 (Pathway)", type: "疾病衛教", color: "#701A75", pages: 6, seniorPagesHint: 28, badge: "醫師路徑", badgeKind: "info", href: "modules/atrial-fibrillation-pathway.html", kw: "心房顫動 AF 臨床路徑 Rate Rhythm AAD DOAC Cockcroft-Gault CrCl CKD FRAIL-AF PCI Child-Pugh 圍手術期 Lixiana 15mg ELDERCARE-AF P-gp Paxlovid 健保給付 腎功能調整" },
+      { id: "atrial-fibrillation", group: "metabolic", title: "心房顫動 (AF) 診斷與治療 SDM", type: "醫病共享決策 SDM", color: "#701A75", pages: 4, seniorPagesHint: 14, href: "modules/atrial-fibrillation.html", kw: "心房顫動 AF 心律不整 中風 抗凝血 DOAC NOAC CHA2DS2-VA HAS-BLED 電燒 消融 PFA 冷凍球囊 左心耳 LAAO SDM" },
+      { id: "atrial-fibrillation-pathway", group: "metabolic", title: "心房顫動 (AF) 醫師臨床路徑 (Pathway)", type: "疾病衛教", color: "#701A75", pages: 8, seniorPagesHint: 40, badge: "醫師路徑", badgeKind: "info", href: "modules/atrial-fibrillation-pathway.html", kw: "心房顫動 AF 臨床路徑 Rate Rhythm AAD DOAC Cockcroft-Gault CrCl CKD FRAIL-AF PCI Child-Pugh 圍手術期 Lixiana 15mg ELDERCARE-AF P-gp Paxlovid 健保給付 腎功能調整" },
       { id: "gout", group: "metabolic", title: "高尿酸與痛風衛教", type: "疾病衛教", color: "#9A3412", href: "modules/gout.html", kw: "尿酸 痛風 普林 果糖 啤酒" },
       { id: "diabetes", group: "metabolic", title: "糖尿病居家照護衛教", type: "疾病衛教", color: "#3730A3", href: "modules/diabetes.html", kw: "DM 血糖 HbA1c 15-15" },
       { id: "diabetes-nutrition", group: "metabolic", title: "糖尿病個人化營養建議", type: "營養專篇", color: "#3730A3", href: "modules/diabetes-nutrition.html", kw: "211 醣類代換 隱藏澱粉 外食" },
@@ -2503,7 +2503,7 @@
       let totalPrintedPages = 0;
 
       wrappers.forEach((wrap, idx) => {
-        const explicitPages = Array.from(wrap.querySelectorAll(".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6"));
+        const explicitPages = Array.from(wrap.querySelectorAll(".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6, .ps-page-7, .ps-page-8"));
         let topicPages = 0;
 
         if (explicitPages.length > 0) {
@@ -2770,8 +2770,8 @@
         }
       }
 
-      // 攤平舊頁容器，支援單頁流式（如 AF pathway）與多頁（2 頁／4 頁）架構
-      const pageContainerSel = ".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6, .ps-appendix";
+      // 攤平舊頁容器，支援單頁流式與多頁（2／4／6／8 頁）架構
+      const pageContainerSel = ".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6, .ps-page-7, .ps-page-8, .ps-appendix";
       const topPageEls = Array.from(clone.children).filter((ch) => ch.matches && ch.matches(pageContainerSel));
       let flowItems = [];
       if (topPageEls.length > 0) {

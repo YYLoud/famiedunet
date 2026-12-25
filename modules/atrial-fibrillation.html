@@ -830,7 +830,9 @@
       text-align: left;
     }
 
-    .ps-page-1 {
+    .ps-page-1,
+    .ps-page-2,
+    .ps-page-3 {
       break-after: page;
       page-break-after: always;
     }
@@ -841,7 +843,7 @@
       align-items: center;
       border-bottom: 2pt solid var(--primary);
       padding-bottom: 4pt;
-      margin-bottom: 7pt;
+      margin-bottom: 8pt;
       font-size: 13pt;
       font-weight: 800;
       color: var(--primary);
@@ -858,14 +860,14 @@
       justify-content: space-between;
       align-items: flex-end;
       border-bottom: 2.5pt solid var(--primary);
-      padding-bottom: 5pt;
-      margin-bottom: 8pt;
+      padding-bottom: 6pt;
+      margin-bottom: 9pt;
       gap: 10pt;
     }
 
     .ps-title {
       margin: 0 0 2pt;
-      font-size: 20pt;
+      font-size: 19.5pt;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.25;
@@ -895,8 +897,8 @@
     .ps-block {
       border: 1.2pt solid #6B7280;
       border-radius: 6pt;
-      padding: 7pt 9pt;
-      margin-bottom: 7pt;
+      padding: 6.5pt 9pt;
+      margin-bottom: 6.5pt;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -908,7 +910,7 @@
 
     .ps-block-title {
       margin: 0 0 4pt;
-      font-size: 14.5pt;
+      font-size: 14pt;
       font-weight: 800;
       color: var(--primary);
       display: flex;
@@ -922,34 +924,90 @@
     }
 
     .ps-block-sub {
-      font-size: 10.5pt;
+      font-size: 10.2pt;
       font-weight: 700;
       color: #1F2937;
+    }
+
+    .ps-three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6pt;
+      margin: 4pt 0 6pt;
+    }
+
+    .ps-3-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 5.5pt 7pt;
+      background: #FAF5FF;
+      font-size: 10.6pt;
+      line-height: 1.4;
+    }
+
+    .ps-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.5pt 7pt;
+      margin-top: 4pt;
+      font-size: 10.5pt;
+      line-height: 1.38;
+    }
+
+    .ps-kv-cell {
+      border: 1pt solid #CBD5E1;
+      border-radius: 4pt;
+      padding: 3.5pt 6pt;
+      background: #FFFFFF;
+    }
+
+    .ps-svg-wrap {
+      margin: 4pt 0 1pt;
+      border: 1pt solid #CBD5E1;
+      border-radius: 6pt;
+      padding: 3pt;
+      background: #FFFFFF;
+    }
+
+    .ps-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
     }
 
     .ps-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 10.4pt;
-      line-height: 1.36;
+      font-size: 10.2pt;
+      line-height: 1.35;
     }
 
     .ps-table th,
     .ps-table td {
       border: 1pt solid #374151;
-      padding: 3.5pt 4.5pt;
+      padding: 3.5pt 4.8pt;
       text-align: left;
       vertical-align: top;
     }
 
+    .ps-page-2 .ps-list {
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+
+    .ps-page-2 .ps-list li {
+      margin-bottom: 2pt;
+    }
+
     .ps-cw-strip {
-      margin-top: 5pt;
-      padding: 4pt 7pt;
-      border: 1.2pt solid #92400E;
-      border-radius: 5pt;
+      margin-top: 6pt;
+      padding: 7pt 9pt;
+      border: 1.5pt solid #92400E;
+      border-radius: 6pt;
       background: #FFFBEB;
-      font-size: 9.8pt;
-      line-height: 1.38;
+      font-size: 11pt;
+      line-height: 1.48;
       color: #000000;
     }
 
@@ -967,16 +1025,16 @@
     .ps-s-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 5pt;
+      gap: 6pt;
     }
 
     .ps-s-item {
       border: 1.2pt solid #94A3B8;
       border-radius: 5pt;
-      padding: 5pt 7pt;
+      padding: 6pt 8pt;
       background: #FFFFFF;
-      font-size: 11.2pt;
-      line-height: 1.42;
+      font-size: 11.4pt;
+      line-height: 1.45;
     }
 
     .ps-s-item.ps-priority {
@@ -990,7 +1048,7 @@
       align-items: center;
       gap: 4pt;
       font-weight: 700;
-      margin-bottom: 1pt;
+      margin-bottom: 2pt;
     }
 
     .ps-badge {
@@ -1007,47 +1065,53 @@
     .ps-two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7pt;
-      margin-bottom: 7pt;
+      gap: 8pt;
+      margin-bottom: 8pt;
     }
 
     .ps-list {
-      margin: 2pt 0 0;
+      margin: 3pt 0 0;
       padding-left: 16pt;
-      font-size: 11.2pt;
-      line-height: 1.44;
+      font-size: 11.4pt;
+      line-height: 1.48;
     }
 
     .ps-list li {
-      margin-bottom: 2pt;
+      margin-bottom: 3pt;
+    }
+
+    .ps-note-line {
+      border-bottom: 1pt dashed #4B5563;
+      height: 24pt;
+      margin-top: 2pt;
     }
 
     .ps-log-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11pt;
+      font-size: 11.2pt;
     }
 
     .ps-log-table th,
     .ps-log-table td {
       border: 1pt solid #374151;
-      padding: 3pt 4pt;
+      padding: 4pt 5pt;
       text-align: center;
-      height: 30pt;
+      height: 32pt;
     }
 
     .ps-log-table th {
       background: var(--primary-soft);
       color: #000000;
       font-weight: 700;
-      height: 24pt;
+      height: 26pt;
     }
 
     .ps-footer {
       text-align: left;
       font-size: 10.5pt;
       color: #1F2937;
-      margin-top: 4pt;
+      margin-top: 6pt;
     }
 
     @page {
@@ -2012,13 +2076,13 @@
 
     <main class="main-content">
       <section class="hero">
-        <span class="hero-badge">2024 ESC AF-CARE × 2023 ACC/AHA × 2026 APHRS × TSOC/THRS × Choosing Wisely｜診斷流程與治療 SDM</span>
+        <span class="hero-badge">2024 ESC AF-CARE × 2023 ACC/AHA × 2026 APHRS × TSOC/THRS｜聰明就醫與醫病共享決策 (SDM)</span>
         <h1>心房顫動 (AF)：診斷流程與治療醫病共享決策 (SDM)</h1>
         <div class="hero-kpi">
           <div class="kpi-pill">心電圖（≥30 秒不規則且無 P 波）正式確診</div>
           <div class="kpi-pill">AF-CARE：先控共病 → 防中風 → 減症狀 → 動態追蹤</div>
           <div class="kpi-pill">合適抗凝血劑可降低約 2/3 中風風險</div>
-          <div class="kpi-pill">Choosing Wisely 明智選擇（先避迷思）× SDM 雙軸決策</div>
+          <div class="kpi-pill">聰明就醫（先避開常見迷思）× 醫病共享決策 (SDM)</div>
         </div>
       </section>
 
@@ -2165,7 +2229,7 @@
         </div>
 
         <div class="callout-info">
-          <strong>💡 Choosing Wisely 檢查原則（避免過度檢查）：</strong>病情穩定且無新症狀時，<strong>不需每年例行重複昂貴或具輻射的高階心臟影像／壓力測試</strong>；穿戴裝置警訊須經正規心電圖（≥30 秒）確診，切勿單憑手錶就焦慮用藥。
+          <strong>💡 聰明就醫檢查原則（避免不必要的重複檢查）：</strong>病情穩定且沒有新症狀時，<strong>不需要每年例行重複做昂貴或有輻射的高階心臟掃描／壓力測試</strong>；智慧手錶跳出警訊後，仍須經正規心電圖（≥30 秒）確診，切勿單憑手錶就焦慮吃藥。
         </div>
       </article>
 
@@ -2198,31 +2262,34 @@
           尚未勾選風險因子。勾選上方項目後，這裡會即時計算 <strong>CHA₂DS₂-VA</strong> 分數、推估年化中風風險、2024 ESC 建議等級與台灣健保給付參考。
         </div>
 
-        <div class="cw-panel" aria-label="Choosing Wisely 明智選擇 5 大必避地雷守則">
+        <div class="cw-panel" aria-label="聰明就醫：決定治療前必避開的 5 個常見迷思">
           <div class="cw-head">
-            <h3>💡 Choosing Wisely 明智選擇：進入 SDM 前，先避開這 5 個地雷</h3>
-            <span class="cw-badge">ACC / HRS × 醫策會明智選擇</span>
+            <h3>💡 聰明就醫「明智選擇」：決定治療前，先避開這 5 個常見迷思</h3>
+            <span class="cw-badge">避免無效或過度的醫療處置</span>
           </div>
+          <p style="margin:0 0 10px; font-size:0.86rem; color:#4C1D95; line-height:1.58;">
+            <strong>什麼是「聰明就醫（明智選擇）」？</strong>這是國際心臟醫學會與台灣醫策會推廣的就醫觀念，提醒大家：<strong>不是檢查越多、藥吃越多或動手術就一定更好</strong>，有些做法對防中風沒有幫助，反而增加出血風險或花費。與醫師討論治療前，請先避開這 5 個常見誤解：
+          </p>
           <div class="cw-grid">
             <div class="cw-item">
-              <strong>❌ 不單用阿斯匹靈 (Aspirin) 預防 AF 中風</strong>
-              實證顯示單用阿斯匹靈防中風效果微弱，出血風險卻接近抗凝血劑，國際指引明確不建議取代抗凝劑。
+              <strong>❌ 迷思 1：吃阿斯匹靈 (Aspirin) 就能預防心房顫動中風</strong>
+              實證顯示單吃阿斯匹靈對心房顫動防中風的效果很弱，出血風險卻接近抗凝血劑，國際指引明確不建議拿它來取代抗凝血劑。
             </div>
             <div class="cw-item">
-              <strong>❌ 不為了「以後免吃抗凝劑」而選擇電燒／PFA</strong>
-              ACC/HRS Choosing Wisely 核心建議：導管消融主軸是減輕症狀與維持竇律，術後能否停用抗凝劑仍完全取決於 CHA₂DS₂-VA 分數。
+              <strong>❌ 迷思 2：去做電燒／消融手術，以後就不用吃抗凝血劑</strong>
+              心導管消融主要是為了減輕心悸不適、恢復正常心跳；術後能不能停吃抗凝血劑，仍完全看您的中風風險分數（CHA₂DS₂-VA），而不是「覺得沒再亂跳」。
             </div>
             <div class="cw-item">
-              <strong>❌ 不因怕出血自行剝半吃，或高 HAS-BLED 就拒藥</strong>
-              自行減半會讓防中風破功卻仍承受出血風險；HAS-BLED ≥3 不是停藥理由，而是提醒控好血壓 (&lt;130/80)、停用 NSAIDs 與限酒。
+              <strong>❌ 迷思 3：怕出血就自己把藥剝半吃，或直接拒絕吃藥</strong>
+              自行剝半減量會讓防中風保護力大打折扣，卻還是要承受出血風險；若擔心出血，正確做法是控好血壓 (&lt;130/80)、少亂吃止痛藥與限酒，由醫師評估合適劑量。
             </div>
             <div class="cw-item">
-              <strong>❌ 極低風險（CHA₂DS₂-VA = 0 分）不吃抗凝劑「保心安」</strong>
-              2024 ESC 明確指出 0 分極低風險例行服抗凝劑「出血風險大於防中風好處」，屬過度治療，定期追蹤重評即可。
+              <strong>❌ 迷思 4：中風風險 0 分也想吃抗凝血劑「保心安」</strong>
+              若中風風險分數為 0 分（極低風險），長期吃抗凝血劑的出血風險反而大於防中風的好處，屬於過度治療，定期回診追蹤、年齡或共病改變時再重評即可。
             </div>
             <div class="cw-item cw-full">
-              <strong>❌ 穩定無新症狀不例行重複高階心臟影像、不單靠手錶確診</strong>
-              避免無症狀下重複心臟負荷影像或電腦斷層造成醫療浪費與輻射暴露；所有治療決策須以正規心電圖確診為基礎。
+              <strong>❌ 迷思 5：病情穩定也年年做高階心臟掃描，或單憑手錶就自行用藥</strong>
+              沒有新症狀時不需例行重複昂貴或有輻射的心臟影像檢查；智慧手錶只是篩檢提醒，所有用藥決定都應以正規心電圖確診為基礎。
             </div>
           </div>
         </div>
@@ -2350,7 +2417,7 @@
         </div>
 
         <div class="callout-danger">
-          <strong>Choosing Wisely 關鍵底線（常見誤解）：</strong>請勿僅為了「以後停吃抗凝血劑」而選擇導管消融；即使電燒／脈衝場消融非常成功、恢復正常心律，<strong>是否續用抗凝血劑仍完全取決於您的 CHA₂DS₂-VA 中風分數</strong>，絕不可因「感覺沒再亂跳」就自行停藥！
+          <strong>聰明就醫關鍵提醒（常見誤解）：</strong>請勿僅為了「以後不用再吃抗凝血劑」而選擇心導管消融；即使電燒／脈衝場消融非常成功、恢復正常心律，<strong>是否續用抗凝血劑仍完全取決於您的 CHA₂DS₂-VA 中風風險分數</strong>，絕不可因「感覺沒再亂跳」就自行停藥！
         </div>
 
         <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">您在決定治療方案時，最在意哪些個人價值與考量？（可複選，同步至列印單）：</p>
@@ -2363,7 +2430,7 @@
           <label class="check-item"><input type="checkbox" id="pref-bleed" onchange="updateAfSdm()" /><span>擔心瘀青、腸胃或腦出血風險，想仔細評估安全性</span></label>
         </div>
 
-        <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">聰明就醫 5 問（Choosing Wisely Taiwan｜勾選進診間最想問醫師的問題，將同步印在 A4 決策單）：</p>
+        <p style="margin:14px 0 4px; font-weight:700; color:var(--primary);">聰明就醫 5 問（看診前先勾選最想問醫師的問題，將同步印在 A4 決策單）：</p>
         <div class="check-grid">
           <label class="check-item"><input type="checkbox" id="cw-q1" onchange="updateAfSdm()" /><span>1. 我真的需要這項檢查或處置（如自費貼片、導管消融或 LAAO）嗎？</span></label>
           <label class="check-item"><input type="checkbox" id="cw-q2" onchange="updateAfSdm()" /><span>2. 這個藥物或手術有哪些主要風險、出血或副作用？</span></label>
@@ -2507,101 +2574,208 @@
   <!-- =========================================================
        視圖二：A4 長者友善 2 頁病患重點列印單 (@media print)
        ========================================================= -->
-  <section class="print-sheet" aria-label="A4 心房顫動診斷與治療 SDM 重點單">
-    <!-- 第 1 頁 -->
+  <section class="print-sheet" aria-label="A4 心房顫動民眾照護與治療選擇 4 頁手冊">
+    <!-- 第 1 頁：認識心房顫動、4+1 類型圖解、三大治療目標與中風風險自評 -->
     <div class="ps-page-1">
       <header class="ps-header">
         <div>
-          <h1 class="ps-title">心房顫動 (AF) 診斷與治療共享決策 (SDM) 單</h1>
-          <div class="ps-sub">依據 2024 ESC AF-CARE × 2023 ACC/AHA × 2026 APHRS × TSOC/THRS × Choosing Wisely｜通用決策單（第 1 頁／共 2 頁）</div>
+          <h1 class="ps-title">心房顫動 (AF) 民眾照護與治療選擇手冊</h1>
+          <div class="ps-sub">依據 2024 ESC AF-CARE × 2023 ACC/AHA × 2026 APHRS × 台灣指引｜第 1 頁／共 4 頁（建議雙面列印為 2 張 A4）</div>
         </div>
         <div class="ps-target-box">
-          AF-CARE 四步驟<br />
-          <strong>防中風 × 控症狀 × 顧共病</strong>
+          三大照護核心<br />
+          <strong>防中風 × 控心跳 × 顧共病</strong>
         </div>
       </header>
 
       <div class="ps-block">
         <div class="ps-block-title">
-          <span>一、我的診斷進度、中風風險與討論意向</span>
-          <span class="ps-block-sub">診間與醫師核對用</span>
+          <span>一、什麼是心房顫動？為什麼會增加腦中風風險？</span>
+          <span class="ps-block-sub">確診須靠正規心電圖（≥30 秒）</span>
         </div>
-        <div style="font-size:10.8pt; line-height:1.42;">
-          <div><strong>診斷檢查進度：</strong><span id="psDiagSummary">尚未勾選（需完成：☐ 心電圖 ≥30秒　☐ TSH／肝腎抽血　☐ 心臟超音波）</span></div>
-          <div><strong>CHA₂DS₂-VA 中風風險：</strong><span id="psScoreSummary">尚未勾選（0 分低風險；1 分醫病討論考慮抗凝；≥2 分強烈建議抗凝保護）</span></div>
-          <div><strong>最在意的治療考量：</strong><span id="psPrefSummary">尚未勾選（防中風／免抽血／減輕心悸／費用考量／出血安全）</span></div>
-          <div><strong>我想問醫師（聰明就醫 5 問）：</strong><span id="psCwQuestions">尚未勾選（必要性／風險／替代方案／暫緩後果／健保與自付費用）</span></div>
-          <div><strong>本次初步意向：</strong><span id="psDecisionText">____________________________________________________________</span></div>
+        <ul class="ps-list">
+          <li><strong>為什麼心跳亂又容易中風：</strong>心臟上方的「心房」電路訊號混亂，導致心跳忽快忽慢、心房像顫抖一樣無法把血擠乾淨；血液滯留在心房小口袋（<strong>左心耳</strong>）容易凝結成血塊，一旦隨血流沖到腦部就會造成<strong>缺血性腦中風</strong>（風險約為一般人 5 倍）。</li>
+          <li><strong>常見症狀與無症狀提醒：</strong>可能出現心悸、胸悶、走路易喘、頭暈或疲倦，但<strong>約 1/3 患者幾乎沒有感覺</strong>，中風風險卻一樣存在；智慧手錶只是提醒工具，仍須由醫師做正規心電圖確診。</li>
+        </ul>
+        <div class="ps-svg-wrap">
+          <svg viewBox="0 0 640 250" role="img" aria-label="心房顫動常見4加1類型白話視覺階梯圖">
+            <!-- 頂部 +1 提醒條 -->
+            <rect x="8" y="4" width="624" height="32" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+            <text x="320" y="25" text-anchor="middle" fill="#78350F" font-size="14.2" font-weight="800">＋1 無症狀／智慧手錶偵測型：須請醫師做心電圖確認，不單憑手錶自行用藥</text>
+
+            <!-- 上排左：陣發性 -->
+            <rect x="8" y="44" width="306" height="78" rx="10" fill="#E0F2FE" stroke="#0369A1" stroke-width="2" />
+            <text x="22" y="70" fill="#0C4A6E" font-size="17.5" font-weight="800">1. 陣發性</text>
+            <rect x="122" y="51" width="114" height="24" rx="12" fill="#0369A1" />
+            <text x="179" y="68" text-anchor="middle" fill="#FFFFFF" font-size="13.2" font-weight="700">≤ 7 天內自停</text>
+            <text x="22" y="94" fill="#1F2937" font-size="13.8" font-weight="700">偶爾亂跳、常自己停下來</text>
+            <text x="22" y="113" fill="#0C4A6E" font-size="13.2" font-weight="700">處置：討論用藥或第一線導管消融</text>
+
+            <!-- 上排右：持續性 -->
+            <rect x="326" y="44" width="306" height="78" rx="10" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2" />
+            <text x="340" y="70" fill="#4C1D95" font-size="17.5" font-weight="800">2. 持續性</text>
+            <rect x="440" y="51" width="110" height="24" rx="12" fill="#6D28D9" />
+            <text x="495" y="68" text-anchor="middle" fill="#FFFFFF" font-size="13.2" font-weight="700">持續 &gt; 7 天</text>
+            <text x="340" y="94" fill="#1F2937" font-size="13.8" font-weight="700">連續亂跳停不下來、須介入轉回</text>
+            <text x="340" y="113" fill="#4C1D95" font-size="13.2" font-weight="700">處置：穩心跳＋藥物／電擊／電燒</text>
+
+            <!-- 下排左：長期持續性 -->
+            <rect x="8" y="130" width="306" height="78" rx="10" fill="#FCE7F3" stroke="#9D174D" stroke-width="2" />
+            <text x="22" y="156" fill="#831843" font-size="17.5" font-weight="800">3. 長期持續性</text>
+            <rect x="156" y="137" width="106" height="24" rx="12" fill="#9D174D" />
+            <text x="209" y="154" text-anchor="middle" fill="#FFFFFF" font-size="13.2" font-weight="700">持續 ≥ 1 年</text>
+            <text x="22" y="180" fill="#1F2937" font-size="13.8" font-weight="700">連續亂跳已超過一年</text>
+            <text x="22" y="199" fill="#831843" font-size="13.2" font-weight="700">處置：依心房大小商議拉回或控速</text>
+
+            <!-- 下排右：永久性 -->
+            <rect x="326" y="130" width="306" height="78" rx="10" fill="#E2E8F0" stroke="#334155" stroke-width="2" />
+            <text x="340" y="156" fill="#0F172A" font-size="17.5" font-weight="800">4. 永久性</text>
+            <rect x="440" y="137" width="100" height="24" rx="12" fill="#334155" />
+            <text x="490" y="154" text-anchor="middle" fill="#FFFFFF" font-size="13.2" font-weight="700">和平共處</text>
+            <text x="340" y="180" fill="#1F2937" font-size="13.8" font-weight="700">醫病共識不再強求拉回正常節律</text>
+            <text x="340" y="199" fill="#0F172A" font-size="13.2" font-weight="700">處置：專心控心跳不飆快 (&lt;110)</text>
+
+            <!-- 底部防護條 -->
+            <rect x="8" y="216" width="624" height="30" rx="8" fill="#701A75" />
+            <text x="320" y="236" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">🛡️ 不論哪一型，「評估預防中風」與「護心生活（控壓／減重／戒酒）」都是共同第一步！</text>
+          </svg>
         </div>
       </div>
 
       <div class="ps-block" style="margin-bottom:0;">
         <div class="ps-block-title">
-          <span>二、防中風與控症狀 SDM 選項精要（☑ 討論｜★ 契合實證）</span>
+          <span>二、治療的 3 大目標與中風風險自評（CHA₂DS₂-VA）</span>
+          <span class="ps-block-sub">滿分 8 分｜帶回家也可自行核對</span>
+        </div>
+        <div class="ps-three-col">
+          <div class="ps-3-item">
+            <strong>① 首要目標：預防腦中風</strong><br />
+            依下方中風風險分數決定是否服抗凝血劑；合適保護可降低約 <strong>2/3</strong> 中風風險。
+          </div>
+          <div class="ps-3-item">
+            <strong>② 控制心跳與改善症狀</strong><br />
+            分兩條路：讓心跳別飆太快（<strong>速率控制</strong>），或拉回正常規律心跳（<strong>節律控制</strong>）。
+          </div>
+          <div class="ps-3-item">
+            <strong>③ 控制共病與護心生活</strong><br />
+            穩定血壓、減重、戒酒、控糖、查睡眠呼吸中止，從源頭減少復發與出血。
+          </div>
+        </div>
+        <div style="font-size:10.8pt; font-weight:700; color:#111827; margin-top:2pt;">中風風險 7 項因子自評（符合請打勾加總）：</div>
+        <div class="ps-kv-grid">
+          <div class="ps-kv-cell">☐ <strong>C</strong> 心臟衰竭或心臟收縮無力（<strong>+1 分</strong>）</div>
+          <div class="ps-kv-cell">☐ <strong>H</strong> 高血壓或正服降血壓藥（<strong>+1 分</strong>）</div>
+          <div class="ps-kv-cell">☐ <strong>A₂</strong> 年齡 ≥ 75 歲（<strong>+2 分</strong>，與 65–74 互斥）</div>
+          <div class="ps-kv-cell">☐ <strong>D</strong> 糖尿病（<strong>+1 分</strong>）</div>
+          <div class="ps-kv-cell">☐ <strong>S₂</strong> 曾腦中風、小中風或血栓（<strong>+2 分</strong>）</div>
+          <div class="ps-kv-cell">☐ <strong>V</strong> 血管疾病：心梗／周邊動脈／主動脈斑塊（<strong>+1 分</strong>）</div>
+          <div class="ps-kv-cell" style="grid-column:span 2;">☐ <strong>A</strong> 年齡 65–74 歲（<strong>+1 分</strong>）　｜　<strong>判讀：</strong>0 分通常不需吃藥；<strong>1 分</strong>與醫師討論；<strong>≥ 2 分</strong>強烈建議抗凝血保護。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁：6 大治療選擇白話比較 ＋ 聰明就醫 4 大必記原則 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>心房顫動民眾照護與治療選擇手冊｜治療選項比較與聰明就醫</span>
+        <span class="ps-page-num">第 2 頁／共 4 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>三、防中風與控症狀：6 大治療選擇白話比較（☑ 討論｜★ 契合實證）</span>
           <span class="ps-block-sub">依 2024 ESC 與台灣健保規範</span>
         </div>
         <table class="ps-table">
           <thead>
             <tr>
               <th style="width:10%;">討論</th>
-              <th style="width:24%;">治療軸線與選項</th>
-              <th style="width:18%;">台灣健保／費用</th>
-              <th style="width:48%;">核心優點、適用條件與重要注意</th>
+              <th style="width:24%;">治療方向與選項</th>
+              <th style="width:17%;">台灣健保／費用</th>
+              <th style="width:49%;">白話重點、適用條件與重要注意事項</th>
             </tr>
           </thead>
           <tbody>
             <tr id="ps-row-doac">
               <td id="ps-chk-doac">☐</td>
-              <td><strong>防中風｜DOAC</strong><br />普栓達／拜瑞妥／艾必克凝／里先安</td>
+              <td><strong>防中風｜新型口服抗凝血劑</strong><br />(DOAC) 普栓達／拜瑞妥／艾必克凝／里先安</td>
               <td>符風險門檻<br />健保給付</td>
-              <td><strong>首選：</strong>腦出血風險比傳統藥低約一半、免常規抽血驗 INR。依腎功能 (CrCl) 調整劑量；<strong>禁用於機械瓣膜、中重度二尖瓣狹窄、CrCl &lt;15</strong>。</td>
+              <td><strong>多數民眾首選：</strong>腦出血風險比傳統藥低約一半、免常規抽血驗凝血、飲食限制少。須依腎功能調整劑量；<strong>機械性人工瓣膜、中重度二尖瓣狹窄、洗腎或極重度腎衰竭不適用</strong>。</td>
             </tr>
             <tr id="ps-row-warfarin">
               <td id="ps-chk-warfarin">☐</td>
-              <td><strong>防中風｜Warfarin</strong><br />傳統維生素 K 拮抗劑</td>
+              <td><strong>防中風｜傳統口服抗凝血劑</strong><br />(Warfarin) 脈化寧／可邁丁</td>
               <td>健保給付</td>
-              <td><strong>機械瓣膜、中重度二尖瓣狹窄唯一選擇</strong>；洗腎或重度腎病評估使用。須定期驗 INR (2.0–3.0) 且維持深綠色蔬菜定量攝取。</td>
+              <td><strong>機械性人工瓣膜、中重度二尖瓣狹窄的唯一選擇</strong>；洗腎或重度腎病亦由醫師評估使用。須定期抽血追蹤凝血數值 (INR 2.0–3.0)，深綠色蔬菜維持每日固定份量即可。</td>
             </tr>
             <tr id="ps-row-laao">
               <td id="ps-chk-laao">☐</td>
-              <td><strong>防中風｜左心耳封堵術</strong><br />LAAO 微創導管</td>
+              <td><strong>防中風｜左心耳封堵術</strong><br />(LAAO) 微創心導管封堵</td>
               <td>符條件健保<br />未符則自費</td>
-              <td>適合高血栓風險但<strong>具抗凝禁忌／曾嚴重出血</strong>，或<strong>規則服藥仍中風</strong>者。術後短期仍須配合抗血小板或抗凝治療。</td>
+              <td>用微創導管把心房最容易長血塊的「左心耳」小口袋封起來。適合中風風險高，但<strong>曾嚴重出血／腦出血不能長期吃抗凝血劑，或規律服藥仍中風</strong>者；術後短期仍須配合用藥。</td>
             </tr>
             <tr id="ps-row-rate">
               <td id="ps-chk-rate">☐</td>
-              <td><strong>控症狀｜心跳速率控制</strong><br />Beta-blocker / CCB / Digoxin</td>
+              <td><strong>控心跳｜穩心跳口服藥</strong><br />（速率控制：乙型阻斷劑等）</td>
               <td>健保口服藥</td>
-              <td>初期靜止心跳目標 <strong>&lt;110 次／分</strong>（有症狀再調至 &lt;80）。LVEF ≤40% 心衰竭禁用 Diltiazem／Verapamil。適合輕症或永久性 AF。</td>
+              <td>讓靜止心跳穩在<strong>每分鐘 110 次以下</strong>（若有不適可再調至 &lt;80），不強求拉回正常節律。適合症狀輕微或永久性心房顫動；心臟收縮無力者須避開特定鈣離子阻斷劑。</td>
             </tr>
             <tr id="ps-row-aad">
               <td id="ps-chk-aad">☐</td>
-              <td><strong>控症狀｜抗心律不整藥</strong><br />維持正常竇性心律</td>
+              <td><strong>控節律｜維持正常心跳藥</strong><br />（抗心律不整口服藥）</td>
               <td>健保口服藥</td>
-              <td>診斷 1 年內早期節律控制有助預後。Flecainide／Propafenone 限無結構心臟病；Amiodarone 須定期追蹤甲狀腺、肝與肺。</td>
+              <td>設法恢復並維持正常規律心跳，<strong>確診 1 年內早期評估效果較佳</strong>。醫師會依心臟超音波選藥；若使用臟得樂 (Amiodarone) 須定期追蹤甲狀腺、肝與肺功能。</td>
             </tr>
             <tr id="ps-row-ablation">
               <td id="ps-chk-ablation">☐</td>
-              <td><strong>控症狀｜心導管消融術</strong><br />3D 電燒／冷凍／PFA</td>
-              <td>健保／部分<br />自付差額</td>
-              <td><strong>陣發性 AF 可作第一線治療</strong>；3D 射頻基本導管健保給付，特殊導管／冷凍球囊／PFA 採自付差額。<strong>術後至少 2–3 個月必服抗凝，長期仍依中風分數決定！</strong></td>
+              <td><strong>控節律｜心導管消融手術</strong><br />3D 電燒／冷凍球囊／脈衝場</td>
+              <td>基本健保／<br />特材自付差額</td>
+              <td>以微創導管隔絕心房亂放電路徑，<strong>陣發性心房顫動可作為第一線治療</strong>；基本 3D 導管健保給付，特殊導管／冷凍／脈衝場採自付差額。<strong>術後至少 2–3 個月必吃抗凝血劑，長期能否停藥仍看中風分數！</strong></td>
             </tr>
           </tbody>
         </table>
-        <div class="ps-cw-strip"><strong>Choosing Wisely 明智選擇必記底線：</strong>① 不以阿斯匹靈取代抗凝血劑　② 不為「以後停藥」而電燒，術後停藥看分數　③ 不自行剝半減量；0 分不亂吃、穩定不例行做高階影像。</div>
+      </div>
+
+      <div class="ps-block" style="margin-bottom:0; border:1.5pt solid #92400E; background:#FFFBEB;">
+        <div class="ps-block-title" style="color:#92400E;">
+          <span>四、💡 聰明就醫 4 大必記原則（避免無效或過度的檢查與用藥）</span>
+        </div>
+        <ul class="ps-list">
+          <li><strong>① 別用阿斯匹靈取代抗凝血劑：</strong>阿斯匹靈對心房顫動防中風的效果很弱，出血風險卻與抗凝血劑相近，切勿拿來取代正規抗凝血劑。</li>
+          <li><strong>② 別為了「以後不用吃藥」去電燒：</strong>心導管消融主要是改善心悸與不適；術後能否停吃抗凝血劑，仍完全看您的中風風險分數，絕不可因「覺得沒再亂跳」就自行停藥。</li>
+          <li><strong>③ 別怕出血自行把藥剝半，0 分也別硬吃：</strong>自行減半會讓防中風保護力破功卻仍承受出血風險；中風風險 0 分者出血風險大於好處，不需吃藥「保心安」。</li>
+          <li><strong>④ 病情穩定不需年年做高階心臟掃描：</strong>無新症狀時不必例行重複昂貴或有輻射的心臟影像檢查；智慧手錶警訊須經正規心電圖確診再決定用藥。</li>
+        </ul>
       </div>
     </div>
 
-    <!-- 第 2 頁 -->
-    <div class="ps-page-2">
+    <!-- 第 3 頁：我的門診評估、聰明就醫 5 問與決定傾向 ＋ 護心生活處方 -->
+    <div class="ps-page-3">
       <div class="ps-page-2-head">
-        <span>心房顫動居家照護：生活處方、用藥安全與 7 天紀錄表</span>
-        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+        <span>心房顫動民眾照護與治療選擇手冊｜門診討論與護心生活處方</span>
+        <span class="ps-page-num">第 3 頁／共 4 頁</span>
       </div>
 
-      <div class="ps-block ps-lifestyle">
+      <div class="ps-block">
         <div class="ps-block-title">
-          <span>三、★ 護心與防復發生活處方（粗框 ☑ 為優先目標）</span>
+          <span>五、我的門診診斷進度、中風風險與討論意向</span>
+          <span class="ps-block-sub">帶進診間與醫師核對用</span>
+        </div>
+        <div style="font-size:11.2pt; line-height:1.52;">
+          <div><strong>診斷檢查進度：</strong><span id="psDiagSummary">尚未勾選（需完成：☐ 心電圖 ≥30秒　☐ 甲狀腺／肝腎抽血　☐ 心臟超音波）</span></div>
+          <div><strong>CHA₂DS₂-VA 中風風險：</strong><span id="psScoreSummary">尚未勾選（0 分低風險；1 分醫病討論考慮抗凝；≥2 分強烈建議抗凝保護）</span></div>
+          <div><strong>最在意的治療考量：</strong><span id="psPrefSummary">尚未勾選（防中風／免抽血／減輕心悸／費用考量／出血安全）</span></div>
+          <div><strong>我想問醫師（聰明就醫 5 問）：</strong><span id="psCwQuestions">尚未勾選（必要性／風險／替代方案／暫緩後果／健保與自付費用）</span></div>
+          <div><strong>本次初步意向：</strong><span id="psDecisionText">____________________________________________________________</span></div>
+        </div>
+        <div style="margin-top:6pt; font-size:10.8pt; font-weight:700; color:#374151;">其他想與醫師／家人討論的備忘（可手寫）：</div>
+        <div class="ps-note-line"></div>
+        <div class="ps-note-line"></div>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>六、★ 護心與防復發生活處方（粗框 ☑ 為優先目標）</span>
           <span class="ps-block-sub" id="psGoalSummary">請勾選優先實行項目</span>
         </div>
         <div class="ps-s-grid">
@@ -2631,30 +2805,38 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- 第 4 頁：抗凝血用藥安全、緊急警訊與 7 天居家紀錄表 -->
+    <div class="ps-page-4">
+      <div class="ps-page-2-head">
+        <span>心房顫動民眾照護與治療選擇手冊｜用藥安全、警訊與 7 天紀錄</span>
+        <span class="ps-page-num">第 4 頁／共 4 頁</span>
+      </div>
 
       <div class="ps-two-col">
         <div class="ps-block" style="margin-bottom:0;">
-          <div class="ps-block-title" style="font-size:13.5pt;"><span>四、抗凝血用藥安全 4 守則</span></div>
+          <div class="ps-block-title" style="font-size:13.8pt;"><span>七、抗凝血用藥安全 4 守則</span></div>
           <ul class="ps-list">
-            <li><strong>不自行停藥／減量：</strong>忘記吃接近下次時跳過，<strong>勿吃雙倍</strong>。</li>
-            <li><strong>拔牙／手術前：</strong>提前詢問處方醫師是否暫停 1–2 天以上。</li>
-            <li><strong>避互動出血：</strong>勿擅服止痛藥 (NSAIDs) 或不明活血偏方。</li>
-            <li><strong>定期抽血追蹤：</strong>每 6–12 個月查腎功能 (CrCl) 與血紅素。</li>
+            <li><strong>不自行停藥／減量：</strong>忘記吃接近下次時跳過，<strong>絕不吃雙倍</strong>。</li>
+            <li><strong>拔牙／手術／胃大腸鏡前：</strong>提前詢問處方醫師是否暫停 1–2 天以上。</li>
+            <li><strong>避開增加出血藥物：</strong>勿擅自服用常見消炎止痛藥 (NSAIDs) 或不明活血偏方。</li>
+            <li><strong>定期抽血追蹤：</strong>每 6–12 個月查腎功能與血紅素，確保劑量安全。</li>
           </ul>
         </div>
         <div class="ps-block" style="margin-bottom:0; border:2pt solid #B91C1C; background:#FEF2F2;">
-          <div class="ps-block-title" style="font-size:13.5pt; color:#B91C1C;"><span>五、緊急警訊（立即就醫／119）</span></div>
+          <div class="ps-block-title" style="font-size:13.8pt; color:#B91C1C;"><span>八、緊急警訊（立即就醫／119）</span></div>
           <ul class="ps-list">
-            <li><strong>中風 FAST：</strong>臉歪、單側手腳無力麻木、口齒不清。</li>
-            <li><strong>嚴重出血：</strong>黑便血便、血尿、咳吐血、撞頭後劇烈頭痛。</li>
-            <li><strong>心臟警訊：</strong>劇烈胸痛冒冷汗、嚴重喘、昏厥或心跳 &gt;130。</li>
+            <li><strong>中風徵兆 FAST：</strong>突然臉歪嘴斜、單側手腳無力麻木、口齒不清。</li>
+            <li><strong>嚴重出血：</strong>解黑便／血便、血尿、咳血吐血、撞到頭後劇烈頭痛或意識改變。</li>
+            <li><strong>心臟警訊：</strong>劇烈胸痛冒冷汗、嚴重喘不過氣、昏厥或心跳持續 &gt;130 次／分。</li>
           </ul>
         </div>
       </div>
 
-      <div class="ps-block" style="margin-bottom:4pt;">
+      <div class="ps-block" style="margin-bottom:6pt;">
         <div class="ps-block-title">
-          <span>六、7 天居家血壓、脈搏與心律症狀紀錄表（回診請攜回）</span>
+          <span>九、7 天居家血壓、脈搏與心律症狀紀錄表（回診請攜回）</span>
           <span class="ps-block-sub">靜坐 5 分鐘後量測</span>
         </div>
         <table class="ps-log-table">
@@ -2680,7 +2862,7 @@
       </div>
 
       <div class="ps-footer">
-        出處：2024 ESC/EACTS、2023 ACC/AHA/ACCP/HRS、2026 APHRS 亞太心房顫動指引、TSOC/THRS 指引暨健保給付規範、ACC/HRS Choosing Wisely × 醫策會聰明就醫 5 問｜僅供醫療衛教參考。
+        出處：2024 ESC/EACTS、2023 ACC/AHA/ACCP/HRS、2026 APHRS 亞太心房顫動指引、TSOC/THRS 指引暨健保給付規範、ACC/HRS Choosing Wisely × 醫策會聰明就醫 5 問｜僅供醫療衛教參考，個別診斷與用藥請遵照醫師指示。
       </div>
     </div>
   </section>
