@@ -1,0 +1,3637 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高血脂藥物衛教指南｜用藥時機、常見藥名、停藥迷思與副作用真相</title>
+  <style>
+    :root {
+      --primary: #881337;
+      --primary-dark: #5B0B24;
+      --primary-soft: #FFF1F2;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --orange: #C2410C;
+      --orange-soft: #FFEDD5;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(136, 19, 55, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       雙欄佈局：左側固定導覽列 + 右側主內容區
+       ========================================================= */
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: auto;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    button, a, label, input, select {
+      touch-action: manipulation;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(136, 19, 55, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       右側主內容區
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #9F1239 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.54rem;
+      line-height: 1.28;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .tag.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .tag.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #F9FAFB;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .info-card p {
+      margin: 0 0 5px;
+      font-size: 0.89rem;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+    }
+
+    .compact-list li {
+      margin-bottom: 5px;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .pill-badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .pill-badge.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* 實證量化護心效益 + 白話解說 */
+    .benefit-box {
+      margin-top: 10px;
+      margin-bottom: 14px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .benefit-head {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 8px 0 10px;
+    }
+
+    .benefit-kpi {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 4px solid var(--primary);
+      border-radius: 9px;
+      padding: 10px 9px;
+      text-align: center;
+    }
+
+    .benefit-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .benefit-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .plain-talk-box {
+      background: #FFFFFF;
+      border: 1.5px dashed var(--primary);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-top: 8px;
+      font-size: 0.89rem;
+      line-height: 1.62;
+    }
+
+    .plain-talk-box strong.pt-title {
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.94rem;
+    }
+
+    .benefit-cite {
+      margin-top: 7px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* 6 級心血管風險分層 */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tier-card {
+      border-radius: 10px;
+      padding: 11px 10px;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tier-card.is-active {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+      border-color: #111827;
+    }
+
+    .tier-zero { background: #F1F5F9; color: #334155; }
+    .tier-low { background: var(--ok-soft); color: #14532D; }
+    .tier-mod { background: #E0F2FE; color: #0C4A6E; }
+    .tier-high { background: var(--warn-soft); color: #78350F; }
+    .tier-vhigh { background: var(--orange-soft); color: #7C2D12; }
+    .tier-ext { background: var(--danger-soft); color: #7F1D1D; }
+
+    .tier-card h4 {
+      margin: 0 0 3px;
+      font-size: 0.9rem;
+    }
+
+    .tier-val {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .tier-note {
+      font-size: 0.76rem;
+      opacity: 0.95;
+      line-height: 1.45;
+    }
+
+    .calc-box {
+      background: var(--primary-soft);
+      border: 1px solid #FECDD3;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .calc-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .input-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .input-group input,
+    .input-group select {
+      min-height: 44px;
+      padding: 7px 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: 1.5px solid #94A3B8;
+      border-radius: 8px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .input-group input {
+      width: 130px;
+    }
+
+    .calc-result {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 10px 13px;
+      border-left: 5px solid var(--primary);
+      font-size: 0.9rem;
+    }
+
+    /* 表格 */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      line-height: 1.52;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .data-table tbody tr:nth-child(even) {
+      background: #FAFBFD;
+    }
+
+    .drug-name-chip {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 1px 6px;
+      margin: 1px 2px 2px 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* 特殊專題框 */
+    .sub-feature {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-top: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 14px 15px;
+      margin-top: 14px;
+    }
+
+    .sub-feature h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      color: var(--primary);
+    }
+
+    /* 提醒框 */
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .callout-ok {
+      background: var(--ok-soft);
+      border-left: 5px solid var(--ok);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border-left: 5px solid var(--warn);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1.5px solid #FCA5A5;
+      border-left: 5px solid var(--danger);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* 長期服藥雙欄對照 */
+    .stance-banner {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+      line-height: 1.58;
+    }
+
+    .stance-banner strong {
+      font-size: 1.02rem;
+    }
+
+    /* 紅麴 vs 燕麥片卡片 */
+    .alt-card {
+      border-radius: 11px;
+      padding: 14px 15px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+    }
+
+    .alt-card.alt-no {
+      border-color: #FCA5A5;
+      border-top: 5px solid var(--danger);
+      background: #FFFBFB;
+    }
+
+    .alt-card.alt-part {
+      border-color: #FCD34D;
+      border-top: 5px solid var(--warn);
+      background: #FFFEF7;
+    }
+
+    .alt-card h4 {
+      margin: 0 0 7px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* ④ ★ 安心用藥檢核卡片（翡翠綠） */
+    .lifestyle-summary {
+      background: #FFFFFF;
+      border: 1.5px solid var(--lifestyle-accent);
+      border-radius: 11px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-chip {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .s-card.selected {
+      border-color: var(--lifestyle-accent);
+      box-shadow: 0 4px 12px rgba(31, 122, 110, 0.14);
+      background: #FAFFFE;
+    }
+
+    .s-letter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+
+    .s-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s-title {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--lifestyle);
+    }
+
+    .s-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .goal-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #94A3B8;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.87rem;
+      user-select: none;
+    }
+
+    .s-card.selected .goal-toggle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      border-color: var(--lifestyle);
+    }
+
+    .goal-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: #FFFFFF;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 副作用卡片 */
+    .se-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .se-card.se-ok {
+      border-left-color: var(--ok);
+    }
+
+    .se-card.se-warn {
+      border-left-color: var(--warn);
+    }
+
+    .se-card h4 {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .se-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.58;
+      color: #1F2937;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 6px;
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 4pt;
+      margin-bottom: 8pt;
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 6pt;
+      margin-bottom: 8pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 2pt;
+      font-size: 19pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.24;
+    }
+
+    .ps-sub {
+      font-size: 10.2pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      text-align: right;
+      background: var(--primary-soft);
+      border: 1.5pt solid var(--primary);
+      border-radius: 6pt;
+      padding: 4.5pt 9pt;
+      font-size: 10.8pt;
+      white-space: nowrap;
+      color: #000000;
+    }
+
+    .ps-target-box strong {
+      font-size: 12.5pt;
+      color: var(--primary);
+    }
+
+    .ps-patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #F9FAFB;
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 5.5pt 9pt;
+      margin-bottom: 8pt;
+      font-size: 11.2pt;
+      gap: 5pt;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 7pt 9.5pt;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 5pt;
+      font-size: 13.8pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .ps-2-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6pt;
+      font-size: 10.8pt;
+      line-height: 1.44;
+    }
+
+    .ps-2-item {
+      border: 1pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 5pt 7pt;
+      background: #F8FAFC;
+    }
+
+    .ps-benefit-strip {
+      margin-top: 5pt;
+      padding: 4.5pt 7pt;
+      background: var(--primary-soft);
+      border: 1pt solid var(--primary);
+      border-radius: 5pt;
+      font-size: 10.6pt;
+      line-height: 1.42;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 5pt;
+      padding: 5.5pt 7.5pt;
+      background: #FFFFFF;
+      font-size: 10.8pt;
+      line-height: 1.44;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 2.5pt;
+      font-size: 11.4pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 9.5pt;
+      padding: 1pt 5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.4pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.8pt;
+      line-height: 1.38;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 3.8pt 5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .ps-list {
+      margin: 2pt 0 0;
+      padding-left: 15pt;
+      font-size: 10.5pt;
+      line-height: 1.44;
+    }
+
+    .ps-list li {
+      margin-bottom: 2.5pt;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 3.5pt 4.5pt;
+      text-align: center;
+      height: 26pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: 700;
+      height: 22pt;
+    }
+
+    .ps-date-slot {
+      display: block;
+      font-size: 9.5pt;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    .ps-footer {
+      text-align: left;
+      font-size: 9.4pt;
+      color: #1F2937;
+      margin-top: 4pt;
+      line-height: 1.38;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media screen and (max-width: 960px) {
+      .tier-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 860px) {
+      .layout-shell {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        max-height: none;
+        overflow: visible;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 6px;
+      }
+      .sidebar-brand {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 4px;
+        padding-bottom: 2px;
+      }
+      .nav-list::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 6px;
+      }
+      .sidebar-actions::-webkit-scrollbar {
+        display: none;
+      }
+      .btn-print,
+      .btn-home {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .main-content {
+        padding: 14px 12px 36px;
+        width: 100%;
+      }
+      .section-card {
+        scroll-margin-top: 118px;
+      }
+      .grid-2, .grid-3, .tier-grid, .life-grid {
+        grid-template-columns: 1fr;
+      }
+      .table-wrap table {
+        min-width: 560px;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      html {
+        font-size: 16px;
+      }
+      .sidebar {
+        position: static;
+        padding: 10px 12px;
+      }
+      .section-card {
+        scroll-margin-top: 14px;
+        padding: 15px 14px;
+      }
+      .hero {
+        padding: 16px 15px;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .benefit-grid {
+        grid-template-columns: 1fr;
+      }
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px;
+        max-width: 100%;
+      }
+      .input-group input:not([type="checkbox"]):not([type="radio"]),
+      .input-group select {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+
+    /* === SENIOR-FRIENDLY LARGE PRINT START === */
+    .btn-print-senior {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--lifestyle, #1F7A6E);
+      background: #FFFFFF;
+      color: var(--lifestyle, #1F7A6E);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.25;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-print-senior:hover {
+      background: var(--lifestyle, #1F7A6E);
+      color: #FFFFFF;
+    }
+
+    .btn-print-senior-inline {
+      width: auto;
+      padding: 10px 18px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    @media screen and (max-width: 860px) {
+      .sidebar-actions .btn-print-senior {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .btn-print-senior-inline {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 8px;
+      }
+    }
+
+    /* 離屏量測與列印共用（必須放在頂層 CSS，確保螢幕量測與 @media print 幾何完全一致） */
+    .senior-print-host {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .senior-print-host.measuring {
+      display: block !important;
+      position: fixed !important;
+      left: -99999px !important;
+      top: 0 !important;
+      width: 180mm !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      z-index: -1 !important;
+    }
+
+    .senior-print-sheet {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, sans-serif !important;
+      font-size: 16pt !important;
+      line-height: 1.72 !important;
+      letter-spacing: 0.03em !important;
+      color: #000000 !important;
+      text-align: left !important;
+      background: #FFFFFF !important;
+      zoom: 1 !important;
+      width: 100% !important;
+    }
+
+    .senior-print-sheet * {
+      box-sizing: border-box;
+      zoom: 1 !important;
+    }
+
+    .senior-print-sheet small,
+    .senior-print-sheet sub,
+    .senior-print-sheet sup {
+      font-size: 13pt !important;
+    }
+
+    .ps-senior-page {
+      display: flow-root;
+      width: 100%;
+      background: #FFFFFF;
+      color: #000000;
+      padding: 0 0 1pt 0;
+      margin: 0;
+    }
+
+    .ps-senior-page > :last-child {
+      margin-bottom: 0 !important;
+    }
+
+    .ps-sr-running-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10pt;
+      border-bottom: 2.2pt solid var(--primary, #1B4965);
+      padding-bottom: 5pt;
+      margin: 0 0 11pt 0;
+      font-size: 13.5pt;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--primary-dark, var(--primary, #1B4965));
+    }
+
+    .ps-sr-rh-num {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #000000;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .senior-print-sheet .ps-header {
+      display: block !important;
+      border-bottom: 3pt solid var(--primary, #1B4965) !important;
+      padding: 0 0 10pt 0 !important;
+      margin: 0 0 12pt 0 !important;
+      text-align: left !important;
+    }
+
+    .senior-print-sheet .ps-title {
+      margin: 0 0 6pt 0 !important;
+      font-size: 23pt !important;
+      font-weight: 900 !important;
+      line-height: 1.3 !important;
+      color: var(--primary-dark, var(--primary, #1B4965)) !important;
+    }
+
+    .senior-print-sheet .ps-sub {
+      font-size: 13.5pt !important;
+      line-height: 1.55 !important;
+      color: #1F2937 !important;
+      font-weight: 700 !important;
+      margin: 0 !important;
+    }
+
+    .ps-sr-badge-tag {
+      display: inline-block;
+      background: var(--lifestyle, #1F7A6E);
+      color: #FFFFFF !important;
+      padding: 2pt 8pt;
+      border-radius: 4pt;
+      font-size: 13pt !important;
+      font-weight: 800;
+      margin-right: 6pt;
+      vertical-align: baseline;
+    }
+
+    .ps-sr-page-total {
+      display: inline-block;
+      margin-top: 4pt;
+      font-size: 13.5pt !important;
+      font-weight: 800;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-target-box {
+      display: block !important;
+      width: 100% !important;
+      text-align: left !important;
+      white-space: normal !important;
+      margin: 9pt 0 0 0 !important;
+      padding: 9pt 12pt !important;
+      border: 2pt solid var(--primary, #1B4965) !important;
+      border-radius: 7pt !important;
+      background: var(--primary-soft, #EDF4F8) !important;
+      font-size: 15.5pt !important;
+      line-height: 1.55 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-target-box strong {
+      font-size: 17.5pt !important;
+      color: var(--primary-dark, var(--primary, #1B4965)) !important;
+    }
+
+    .senior-print-sheet .ps-patient-bar {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 6pt !important;
+      padding: 10pt 12pt !important;
+      margin: 0 0 12pt 0 !important;
+      border: 1.8pt solid #1F2937 !important;
+      border-radius: 7pt !important;
+      background: #F9FAFB !important;
+      font-size: 15.5pt !important;
+      line-height: 1.65 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-block {
+      border: 1.6pt solid #374151 !important;
+      border-radius: 8pt !important;
+      padding: 11pt 13pt !important;
+      margin: 0 0 12pt 0 !important;
+      background: #FFFFFF !important;
+      break-inside: auto !important;
+      page-break-inside: auto !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-lifestyle {
+      border: 2.4pt solid #1F7A6E !important;
+      background: #F4FBF9 !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-danger {
+      border: 2.4pt solid #B91C1C !important;
+      border-left: 7pt solid #B91C1C !important;
+      background: #FEF2F2 !important;
+    }
+
+    .senior-print-sheet .ps-block-title {
+      margin: 0 0 9pt 0 !important;
+      padding: 0 0 5pt 0 !important;
+      border-bottom: 1.4pt solid #CBD5E1 !important;
+      font-size: 18pt !important;
+      font-weight: 900 !important;
+      line-height: 1.38 !important;
+      color: var(--primary-dark, var(--primary, #1B4965)) !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: baseline !important;
+      gap: 6pt !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E !important;
+      border-bottom-color: #99F6E4 !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-danger .ps-block-title {
+      color: #991B1B !important;
+      border-bottom-color: #FCA5A5 !important;
+    }
+
+    .senior-print-sheet .ps-block-sub {
+      font-size: 13.5pt !important;
+      font-weight: 700 !important;
+      color: #1F2937 !important;
+      line-height: 1.4 !important;
+    }
+
+    /* 單欄化所有多欄內容網格，減少長者視線跳躍 */
+    .senior-print-sheet .ps-s-grid,
+    .senior-print-sheet .ps-two-col,
+    .senior-print-sheet .ps-three-col,
+    .senior-print-sheet .ps-722-grid,
+    .senior-print-sheet .ps-2-grid,
+    .senior-print-sheet .ps-211-grid,
+    .senior-print-sheet .ps-3-grid,
+    .senior-print-sheet .ps-4-grid,
+    .senior-print-sheet .ps-pmr-grid,
+    .senior-print-sheet .ps-fu-grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 9pt !important;
+    }
+
+    /* 簡短勾選或基本欄位改為寬鬆 2 欄 */
+    .senior-print-sheet .ps-kv-grid,
+    .senior-print-sheet .ps-meta-grid,
+    .senior-print-sheet .ps-chk-grid,
+    .senior-print-sheet .ps-chk-grid-2 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8pt 12pt !important;
+      font-size: 14.5pt !important;
+      line-height: 1.6 !important;
+    }
+
+    .senior-print-sheet .ps-s-item,
+    .senior-print-sheet .ps-722-item,
+    .senior-print-sheet .ps-2-item,
+    .senior-print-sheet .ps-211-item,
+    .senior-print-sheet .ps-3-item,
+    .senior-print-sheet .ps-4-item,
+    .senior-print-sheet .ps-mini-box,
+    .senior-print-sheet .ps-pmr-col,
+    .senior-print-sheet .ps-fu-chip {
+      font-size: 15.5pt !important;
+      line-height: 1.66 !important;
+      padding: 9pt 11pt !important;
+      border: 1.5pt solid #4B5563 !important;
+      border-radius: 7pt !important;
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      margin: 0 !important;
+    }
+
+    .senior-print-sheet .ps-s-head {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 6pt !important;
+      font-size: 16.5pt !important;
+      font-weight: 900 !important;
+      line-height: 1.4 !important;
+      margin: 0 0 5pt 0 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-s-item.ps-priority {
+      border: 2.8pt solid #000000 !important;
+      border-left: 7pt solid #1F7A6E !important;
+      background: #E9F7F4 !important;
+    }
+
+    .senior-print-sheet .ps-badge,
+    .senior-print-sheet .ps-order-tag {
+      font-size: 13pt !important;
+      line-height: 1.3 !important;
+      padding: 2pt 8pt !important;
+      border-radius: 4pt !important;
+      border: 1.6pt solid #000000 !important;
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      font-weight: 800 !important;
+      white-space: nowrap !important;
+    }
+
+    .senior-print-sheet .ps-kv-cell {
+      font-size: 14.5pt !important;
+      line-height: 1.55 !important;
+      padding: 6pt 8pt !important;
+      border: 1.2pt solid #6B7280 !important;
+      border-radius: 5pt !important;
+      color: #000000 !important;
+      background: #FFFFFF !important;
+    }
+
+    .senior-print-sheet .ps-list {
+      margin: 5pt 0 0 0 !important;
+      padding-left: 20pt !important;
+      font-size: 15.5pt !important;
+      line-height: 1.7 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-list li {
+      margin-bottom: 6pt !important;
+      font-size: 15.5pt !important;
+      line-height: 1.7 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet p {
+      font-size: 15.5pt !important;
+      line-height: 1.68 !important;
+      margin: 5pt 0 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-reminder,
+    .senior-print-sheet .ps-note,
+    .senior-print-sheet .ps-benefit-strip,
+    .senior-print-sheet .ps-cw-strip,
+    .senior-print-sheet .ps-flow-bar,
+    .senior-print-sheet .ps-6wk-note,
+    .senior-print-sheet .ps-fu-note,
+    .senior-print-sheet .ps-relax-sub,
+    .senior-print-sheet .ps-phenotype,
+    .senior-print-sheet .ps-exec-line {
+      font-size: 15pt !important;
+      line-height: 1.66 !important;
+      color: #000000 !important;
+      padding: 8pt 10pt !important;
+      margin: 8pt 0 0 0 !important;
+    }
+
+    .senior-print-sheet .ps-danger-box {
+      border: 2.4pt solid #B91C1C !important;
+      border-left: 7pt solid #B91C1C !important;
+      background: #FEF2F2 !important;
+      padding: 10pt 12pt !important;
+      border-radius: 7pt !important;
+      font-size: 15.5pt !important;
+      line-height: 1.68 !important;
+      color: #000000 !important;
+      margin: 8pt 0 0 0 !important;
+    }
+
+    .senior-print-sheet .ps-footer,
+    .senior-print-sheet .ps-sources {
+      font-size: 13pt !important;
+      line-height: 1.55 !important;
+      color: #1F2937 !important;
+      border-top: 1.3pt solid #6B7280 !important;
+      padding-top: 7pt !important;
+      margin-top: 8pt !important;
+    }
+
+    .senior-print-sheet .ps-svg-wrap {
+      margin: 6pt 0 !important;
+    }
+
+    .senior-print-sheet .ps-svg-wrap svg {
+      max-width: 100% !important;
+      width: 100% !important;
+      height: auto !important;
+      display: block !important;
+      margin: 6pt auto !important;
+    }
+
+    .senior-print-sheet .ps-blank {
+      display: inline-block;
+      min-width: 58pt;
+      border-bottom: 1.4pt solid #000000;
+    }
+
+    .senior-print-sheet .ps-blank-sm {
+      display: inline-block;
+      min-width: 34pt;
+      border-bottom: 1.4pt solid #000000;
+    }
+
+    .senior-print-sheet .ps-note-line {
+      border-bottom: 1.3pt dashed #374151 !important;
+      min-height: 44pt !important;
+      height: auto !important;
+      font-size: 14.5pt !important;
+      line-height: 1.62 !important;
+      padding: 6pt 8pt !important;
+      margin: 4pt 0 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-bp-line,
+    .senior-print-sheet .ps-hr-line {
+      font-size: 13pt !important;
+      line-height: 1.45 !important;
+      white-space: normal !important;
+      color: #111827 !important;
+      margin-bottom: 3pt !important;
+    }
+
+    .senior-print-sheet .ps-pmr-col ol,
+    .senior-print-sheet .ps-pmr-col ul {
+      margin: 5pt 0 0 0 !important;
+      padding-left: 20pt !important;
+      font-size: 15pt !important;
+      line-height: 1.65 !important;
+    }
+
+    .senior-print-sheet .ps-pmr-col li {
+      margin-bottom: 4pt !important;
+      font-size: 15pt !important;
+      line-height: 1.65 !important;
+    }
+
+    .senior-print-sheet .ps-myth-table td {
+      font-size: 14.5pt !important;
+      line-height: 1.55 !important;
+      padding: 7pt 8pt !important;
+    }
+
+    .senior-print-sheet .ps-check-mark {
+      font-size: 16pt !important;
+    }
+
+    /* 寬表格轉化之垂直堆疊大字卡片 */
+    .ps-sr-table-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+      margin-top: 6pt;
+    }
+
+    .ps-sr-row-card {
+      border: 1.6pt solid #374151;
+      border-radius: 7pt;
+      overflow: hidden;
+      background: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-sr-row-card.ps-sr-row-priority {
+      border: 2.8pt solid #000000;
+      border-left: 7pt solid #1F7A6E;
+      background: #F4FBF9;
+    }
+
+    .ps-sr-row-head {
+      background: var(--primary-soft, #EDF4F8);
+      color: #000000;
+      font-size: 16pt;
+      font-weight: 900;
+      line-height: 1.45;
+      padding: 7pt 11pt;
+      border-bottom: 1.4pt solid #4B5563;
+    }
+
+    .ps-sr-row-body {
+      padding: 8pt 11pt;
+      display: flex;
+      flex-direction: column;
+      gap: 5pt;
+    }
+
+    .ps-sr-field {
+      font-size: 15pt;
+      line-height: 1.62;
+      color: #000000;
+    }
+
+    .ps-sr-label {
+      font-weight: 900;
+      color: var(--primary-dark, var(--primary, #1B4965));
+    }
+
+    /* 保留表格（<=3 欄或精簡數值表）與手寫紀錄表 */
+    .senior-print-sheet .ps-table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      font-size: 14.5pt !important;
+      line-height: 1.55 !important;
+      margin-top: 6pt !important;
+    }
+
+    .senior-print-sheet .ps-table th,
+    .senior-print-sheet .ps-table td {
+      border: 1.3pt solid #1F2937 !important;
+      padding: 7pt 8pt !important;
+      font-size: 14.5pt !important;
+      line-height: 1.55 !important;
+      color: #000000 !important;
+      vertical-align: top !important;
+      word-break: break-word !important;
+    }
+
+    .senior-print-sheet .ps-table th {
+      background: var(--primary-soft, #EDF4F8) !important;
+      font-weight: 800 !important;
+    }
+
+    .senior-print-sheet .ps-table.ps-table-green th {
+      background: #E9F7F4 !important;
+      color: #134E4A !important;
+    }
+
+    .senior-print-sheet .ps-table tbody tr:nth-child(even) {
+      background: #F8FAFC !important;
+    }
+
+    .senior-print-sheet .ps-log-table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      font-size: 13.5pt !important;
+      line-height: 1.42 !important;
+      margin-top: 6pt !important;
+      table-layout: fixed !important;
+    }
+
+    .senior-print-sheet .ps-log-table th {
+      border: 1.4pt solid #111827 !important;
+      background: var(--primary-soft, #EDF4F8) !important;
+      color: #000000 !important;
+      font-size: 13.5pt !important;
+      font-weight: 800 !important;
+      line-height: 1.32 !important;
+      padding: 6pt 4pt !important;
+      height: auto !important;
+      text-align: center !important;
+      word-break: break-word !important;
+    }
+
+    .senior-print-sheet .ps-log-table td {
+      border: 1.4pt solid #111827 !important;
+      padding: 6pt 5pt !important;
+      font-size: 13.5pt !important;
+      line-height: 1.4 !important;
+      height: 42pt !important;
+      color: #000000 !important;
+      vertical-align: middle !important;
+      word-break: break-word !important;
+    }
+
+    .senior-print-sheet .ps-log-table.ps-sr-wide-log th,
+    .senior-print-sheet .ps-log-table.ps-sr-wide-log td {
+      font-size: 13pt !important;
+      padding: 5pt 3pt !important;
+    }
+
+    .senior-print-sheet .ps-date-slot {
+      font-size: 13pt !important;
+    }
+
+    /* 偶數頁專用：回診提問與回家備忘筆記頁 */
+    .ps-senior-memo-box {
+      border: 2pt solid var(--primary, #1B4965);
+      border-radius: 9pt;
+      padding: 16pt 18pt;
+      background: #FFFFFF;
+    }
+
+    .ps-senior-memo-title {
+      margin: 0 0 6pt 0;
+      font-size: 19pt;
+      font-weight: 900;
+      color: var(--primary-dark, var(--primary, #1B4965));
+      border-bottom: 2pt solid var(--primary-soft, #EDF4F8);
+      padding-bottom: 6pt;
+    }
+
+    .ps-senior-memo-sub {
+      font-size: 13.5pt;
+      color: #374151;
+      line-height: 1.5;
+      margin: 0 0 12pt 0;
+    }
+
+    .ps-senior-memo-visit {
+      font-size: 15pt;
+      font-weight: 700;
+      line-height: 1.7;
+      padding: 9pt 12pt;
+      border: 1.5pt solid #374151;
+      border-radius: 6pt;
+      background: #F9FAFB;
+      margin-bottom: 14pt;
+    }
+
+    .ps-senior-memo-lines {
+      margin: 0 0 14pt 0;
+    }
+
+    .ps-senior-memo-line {
+      height: 44pt;
+      border-bottom: 1.4pt dashed #4B5563;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 5pt;
+      font-size: 13.5pt;
+      color: #4B5563;
+    }
+
+    .ps-senior-memo-tip {
+      border: 2pt solid #1F7A6E;
+      border-left: 7pt solid #1F7A6E;
+      border-radius: 7pt;
+      background: #F4FBF9;
+      padding: 11pt 13pt;
+      font-size: 14.5pt;
+      line-height: 1.68;
+      color: #000000;
+    }
+
+    .ps-senior-memo-compact {
+      border: 1.8pt solid var(--primary, #1B4965);
+      border-radius: 8pt;
+      padding: 11pt 13pt;
+      margin: 12pt 0 10pt 0;
+      background: #FFFFFF;
+    }
+
+    .ps-senior-memo-compact-title {
+      font-size: 16pt;
+      font-weight: 900;
+      color: var(--primary-dark, var(--primary, #1B4965));
+      margin: 0 0 6pt 0;
+    }
+
+    .ps-senior-memo-compact .ps-senior-memo-line {
+      height: 36pt;
+    }
+
+    @media print {
+      body.print-senior-mode {
+        font-size: 16pt !important;
+        line-height: 1.72 !important;
+      }
+      body.print-senior-mode .screen-only,
+      body.print-senior-mode .print-sheet,
+      body.print-senior-mode .full-manual-print {
+        display: none !important;
+      }
+      body.print-senior-mode #seniorPrintHost {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: static !important;
+        visibility: visible !important;
+      }
+      body.print-senior-mode .ps-senior-page {
+        break-after: page;
+        page-break-after: always;
+      }
+      body.print-senior-mode .ps-senior-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+    /* === SENIOR-FRIENDLY LARGE PRINT END === */
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       視圖一：診間高血脂藥物衛教介面 (@media screen)
+       ========================================================= -->
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>高血脂藥物衛教</h2>
+          <span>2026 健保新制・台灣常用藥名</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#timing-goals" data-section="timing-goals">① 時機・目的・目標</a>
+          <a class="nav-link" href="#drug-classes" data-section="drug-classes">② 常見藥物與 EPA</a>
+          <a class="nav-link" href="#long-term" data-section="long-term">③ 停藥・紅麴・燕麥</a>
+          <a class="nav-link lifestyle-link" href="#med-action" data-section="med-action">④ ★ 安心用藥檢核</a>
+          <a class="nav-link" href="#side-effects" data-section="side-effects">⑤ 副作用與飲食禁忌</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <button class="btn-print-senior" type="button" onclick="printSeniorVersion()">👓 長者大字列印版</button>
+          <a class="btn btn-home" href="dyslipidemia.html">← 高血脂總覽</a>
+          <a class="btn btn-home" href="dyslipidemia-meds-sdm.html">→ 進階／自費藥物 SDM</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">實證指引：台灣血脂管理臨床路徑共識（TSOC）暨 2026/09 健保 6 級給付新制</span>
+        <h1>高血脂藥物衛教指南</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">用藥目的：<strong>穩定血管斑塊・預防心肌梗塞與中風</strong></div>
+          <div class="kpi-pill">治療目標：<strong>LDL-C 依風險 55–160 mg/dL</strong></div>
+          <div class="kpi-pill">檢驗正常：<strong>不可自行停藥，防數週內反彈</strong></div>
+          <div class="kpi-pill">追蹤週期：<strong>調藥 6–8 週複驗血脂</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 用藥時機、用藥目的與治療目標 -->
+      <article id="timing-goals" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 高血脂用藥的時機、目的與治療目標</h2>
+          <span class="tag">不只讓紅字變黑字</span>
+        </div>
+
+        <p style="margin-top:0;">
+          人體約 <strong>7–8 成的膽固醇是由肝臟自行製造</strong>，只有 2–3 成來自食物。當壞膽固醇（<strong>LDL-C</strong>）長期偏高，會鑽進動脈血管壁形成油垢「斑塊」。降血脂藥物的核心目的，不只是讓抽血報告變漂亮，更是為了<strong>讓斑塊縮小、變硬穩定、不容易突然破裂形成血栓堵住血管</strong>。
+        </p>
+
+        <div class="benefit-box">
+          <div class="benefit-head">❤️ 權威實證：壞膽固醇 (LDL-C) 每降約 40 mg/dL，身體多了多少保護？</div>
+          <div class="benefit-grid">
+            <div class="benefit-kpi">
+              <div class="benefit-val">重大血管事件 ↓ 22%</div>
+              <div class="benefit-label">心肌梗塞、中風、裝支架或冠心病死亡</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">冠心病死亡 ↓ 20%</div>
+              <div class="benefit-label">減少心臟血管堵塞致死的風險</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">總中風 ↓ 17%</div>
+              <div class="benefit-label">保護腦血管，降低缺血性中風</div>
+            </div>
+            <div class="benefit-kpi">
+              <div class="benefit-val">全因死亡 ↓ 10%</div>
+              <div class="benefit-label">整體平安長壽機會明顯提升</div>
+            </div>
+          </div>
+          <div class="plain-talk-box">
+            <strong class="pt-title">🗣️ 白話解說：這些百分比對您實際代表什麼？</strong>
+            <ul class="compact-list" style="margin-bottom:0;">
+              <li><strong>「每降約 40 mg/dL」是什麼感覺？</strong>例如原本壞膽固醇是 <strong>140</strong>，吃藥降到 <strong>100</strong>（少了 40），就是幫血管「減壓一個大檔次」。如果是從 160 降到 80（少了 80），保護力還會再往上疊加！</li>
+              <li><strong>「重大血管事件 ↓ 22%」</strong>＝ 未來發生心肌梗塞、腦中風或必須住院裝心導管支架的機率，<strong>減少超過五分之一</strong>。</li>
+              <li><strong>「冠心病死亡 ↓ 20%／全因死亡 ↓ 10%」</strong>＝ 這不是只有檢驗單上的數字變好看，而是<strong>真的能少掉兩成因心臟病過世的風險，連整體死亡率也下降一成</strong>，而且吃得越早、控制越穩，累積的護心效果越明顯。</li>
+            </ul>
+          </div>
+          <div class="benefit-cite">實證來源：Cholesterol Treatment Trialists' (CTT) Collaboration, <em>The Lancet</em> 2010; 376:1670–1681（26 項隨機對照試驗、170,000 人統合分析；每降 1.0 mmol/L 約等於 38.7 mg/dL）。</div>
+        </div>
+
+        <h3 style="margin:14px 0 8px; font-size:1.03rem; color:var(--primary);">什麼時候需要開始吃藥？（2026/09/01 健保 6 級風險分層新制）</h3>
+        <div class="tier-grid">
+          <div class="tier-card tier-zero" id="card-zero">
+            <h4>0 項風險因子</h4>
+            <div class="tier-val">&lt; 160 mg/dL</div>
+            <div class="tier-note">先生活調整 3–6 個月，仍 ≥ 160 再評估用藥</div>
+          </div>
+          <div class="tier-card tier-low" id="card-low">
+            <h4>低風險（1 項）</h4>
+            <div class="tier-val">&lt; 130 mg/dL</div>
+            <div class="tier-note">先生活調整 3–6 個月，仍 ≥ 130 再評估用藥</div>
+          </div>
+          <div class="tier-card tier-mod" id="card-mod">
+            <h4>中風險（≥ 2 項）</h4>
+            <div class="tier-val">&lt; 115 mg/dL</div>
+            <div class="tier-note">先生活調整 3–6 個月，仍 ≥ 115 再評估用藥</div>
+          </div>
+          <div class="tier-card tier-high" id="card-high">
+            <h4>高風險</h4>
+            <div class="tier-val">&lt; 100 mg/dL</div>
+            <div class="tier-note">糖尿病、CKD、LDL ≥ 190 或 CAC ≥ 400：<strong>生活＋藥物並行</strong></div>
+          </div>
+          <div class="tier-card tier-vhigh" id="card-vhigh">
+            <h4>非常高風險</h4>
+            <div class="tier-val">&lt; 70 mg/dL</div>
+            <div class="tier-note">已確診 ASCVD（心肌梗塞／支架／中風／周邊動脈）：<strong>立即積極用藥</strong></div>
+          </div>
+          <div class="tier-card tier-ext" id="card-ext">
+            <h4>極高風險</h4>
+            <div class="tier-val">&lt; 55 mg/dL</div>
+            <div class="tier-note">ASCVD 合併近期梗塞、多支血管病變或糖尿病：<strong>強效或合併降脂</strong></div>
+          </div>
+        </div>
+        <div class="callout-info" style="margin-top:6px;">
+          <strong>📋 健保 6 項主要心血管風險因子：</strong>① 高血壓　② 年齡（男 ≥ 45 歲、女 ≥ 55 歲）　③ 早發性冠心病家族史（男 ≤ 55 歲、女 ≤ 65 歲）　④ 好膽固醇偏低（HDL-C 男 &lt; 40、女 &lt; 50 mg/dL）　⑤ 抽菸　⑥ 代謝症候群（5 項符 3 項）。<br />
+          <span style="font-size:0.82rem; color:var(--muted);">註：三酸甘油酯 (TG) 理想值為 <strong>&lt; 150 mg/dL</strong>；若 <strong>TG ≥ 500 mg/dL</strong> 須積極藥物並嚴格戒酒戒甜食以預防急性胰臟炎。2026/09/01 起多數降膽固醇藥依上述表一給付，少數健保署公告之指定品項維持舊制表二，實際用藥由醫師評估。</span>
+        </div>
+
+        <div class="calc-box">
+          <strong style="color:var(--primary); display:block; margin-bottom:6px;">診間用藥時機與目標判讀器（同步帶入 A4 列印單；未填寫則保留手寫底線）</strong>
+          <div class="calc-inputs">
+            <div class="input-group">
+              <label for="riskSelect">心血管風險分層</label>
+              <select id="riskSelect" onchange="evaluateLipids()">
+                <option value="">請選擇風險分層</option>
+                <option value="zero">0 項風險因子（目標 &lt; 160）</option>
+                <option value="low">低風險 1 項（目標 &lt; 130）</option>
+                <option value="mod">中風險 ≥ 2 項（目標 &lt; 115）</option>
+                <option value="high">高風險（糖／腎／LDL≥190，目標 &lt; 100）</option>
+                <option value="vhigh">非常高風險（確診 ASCVD，目標 &lt; 70）</option>
+                <option value="ext">極高風險（多重共病 ASCVD，目標 &lt; 55）</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="ldlInput">LDL-C (mg/dL)</label>
+              <input id="ldlInput" type="number" min="10" max="600" placeholder="選填" oninput="evaluateLipids()" />
+            </div>
+            <div class="input-group">
+              <label for="tgInput">TG (mg/dL)</label>
+              <input id="tgInput" type="number" min="10" max="3000" placeholder="選填" oninput="evaluateLipids()" />
+            </div>
+            <button class="btn btn-sm" type="button" onclick="clearLipids()">清空</button>
+          </div>
+          <div class="calc-result" id="lipidResult">
+            選擇風險分層（及選填檢驗數值）後即時判讀控制目標與是否建議用藥。
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 常見降血脂藥物、好處與台灣常見中文商品名 -->
+      <article id="drug-classes" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 常見降血脂藥物、好處與台灣常見藥名</h2>
+          <span class="tag">藥袋對照一次看懂</span>
+        </div>
+
+        <p style="margin-top:0; font-size:0.9rem;">
+          台灣醫院與診所除了原廠藥外，也有許多健保合格學名藥（<strong>主成分與療效相同，外觀或中文名可能不同</strong>）。以下列出台灣臨床最常見、市佔率高的降血脂藥中文商品名範例供您對照藥袋：
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:19%;">藥物分類</th>
+                <th style="width:24%;">主要好處與保護力</th>
+                <th style="width:13%;">預期降幅</th>
+                <th style="width:28%;">台灣常見／高市佔中文商品名範例</th>
+                <th style="width:16%;">健保與定位</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Statin 類</strong><br /><span style="font-size:0.78rem; color:var(--muted);">（史他汀類，HMG-CoA 還原酶抑制劑）</span></td>
+                <td>減少肝臟製造膽固醇、抗發炎並穩定斑塊；<strong>預防心肌梗塞、中風與死亡實證最完整</strong>。</td>
+                <td>LDL-C<br />↓ <strong>30%–55%</strong><br /><span style="font-size:0.76rem; color:var(--muted);">（依劑量強度）</span></td>
+                <td>
+                  <span class="drug-name-chip">立普妥 Lipitor</span>
+                  <span class="drug-name-chip">妥寧 Tulip</span>
+                  <span class="drug-name-chip">冠脂妥 Crestor</span>
+                  <span class="drug-name-chip">諾脂替 Roty</span>
+                  <span class="drug-name-chip">力清之 Livalo</span>
+                  <span class="drug-name-chip">平脂 Zulitor</span>
+                  <span class="drug-name-chip">益脂可 Lescol XL</span>
+                  <span class="drug-name-chip">美百樂鎮 Mevalotin</span>
+                  <br /><span style="font-size:0.78rem; color:var(--muted);">＊血壓＋血脂二合一複方：<strong>脂脈優 Caduet</strong>（Amlodipine＋Atorvastatin）</span>
+                </td>
+                <td><strong>第一線核心首選</strong><br />健保依 6 級分層給付</td>
+              </tr>
+              <tr>
+                <td><strong>2. Ezetimibe 與 Statin 單錠複方</strong><br /><span style="font-size:0.78rem; color:var(--muted);">（膽固醇吸收抑制劑）</span></td>
+                <td>減少小腸吸收膽固醇；與 Statin 雙重阻斷（<strong>肝少造＋腸少吸</strong>），副作用極少，單錠複方可少吞一顆藥。</td>
+                <td>單用 LDL-C<br />↓ <strong>18%–20%</strong><br />併 Statin 再<br />↓ <strong>18%–25%</strong></td>
+                <td>
+                  單方：<span class="drug-name-chip">怡妥錠 Ezetrol</span><br />
+                  雙效複方：
+                  <span class="drug-name-chip">優泰脂 Atozet</span>
+                  <span class="drug-name-chip">脂瑞妥 Cretrol</span>
+                  <span class="drug-name-chip">維妥力 Vytorin</span>
+                </td>
+                <td>2026/09 新制：Statin 治療 <strong>6–8 週</strong>未達標即可評估加用</td>
+              </tr>
+              <tr>
+                <td><strong>3. Fibrate 類</strong><br /><span style="font-size:0.78rem; color:var(--muted);">（纖維酸鹽衍生物）</span></td>
+                <td>加速分解血中三酸甘油酯、略升好膽固醇；Fenofibrate 另具輕度降尿酸附加好處。</td>
+                <td>TG<br />↓ <strong>30%–50%</strong></td>
+                <td>
+                  <span class="drug-name-chip">弗尼利脂寧 Lipanthyl</span>
+                  <span class="drug-name-chip">清血微粒 Low-Lip</span>
+                  <span class="drug-name-chip">脂佳／洛脂 Gemfibrozil</span>
+                  <br /><span style="font-size:0.76rem; color:var(--warn);">（Gemfibrozil 避免併用 Statin）</span>
+                </td>
+                <td>主攻嚴重高 TG（≥ 500 防急性胰臟炎），<strong>不取代 Statin</strong></td>
+              </tr>
+              <tr>
+                <td><strong>4. 處方級 Omega-3</strong><br /><span style="font-size:0.78rem; color:var(--muted);">（藥品級魚油製劑）</span></td>
+                <td>降低肝臟合成三酸甘油酯；<strong>高純度純 EPA</strong> 於特定高風險者具明確降低心肌梗塞與中風實證（詳見下方專區）。</td>
+                <td>TG<br />↓ <strong>18%–30%</strong></td>
+                <td>
+                  混合型處方魚油：<span class="drug-name-chip">脂妙清 Omacor</span><br />
+                  <span style="font-size:0.76rem; color:var(--muted);">純 EPA 處方藥（如 Vascepa 類）：<strong>台灣目前尚未正式上市</strong></span>
+                </td>
+                <td>台灣目前多為<strong>全額自費處方藥</strong>；市售魚油不可取代</td>
+              </tr>
+              <tr>
+                <td><strong>5. 進階針劑與不耐受新藥</strong><br /><span style="font-size:0.78rem; color:var(--muted);">（PCSK9i／siRNA／ACL 抑制劑）</span></td>
+                <td>強效清除血中 LDL-C 或僅於肝臟活化（<strong>大幅避開 Statin 肌肉痛</strong>），適合極高風險未達標或不耐受者。</td>
+                <td>針劑 LDL-C<br />↓ <strong>50%–60%</strong><br />口服新藥單用<br />↓ <strong>約 21%</strong></td>
+                <td>
+                  2 週針：<span class="drug-name-chip">瑞百安 Repatha</span>
+                  <span class="drug-name-chip">保脂通 Praluent</span><br />
+                  半年針：<span class="drug-name-chip">樂脂益 Leqvio</span><br />
+                  口服不耐受新藥：<span class="drug-name-chip">寧脂德 Nilemdo</span>
+                </td>
+                <td>三款針劑（2026/12 起含樂脂益）符條件可申請<strong>健保事前審查三擇一</strong>；寧脂德目前自費</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="dyslipidemia-meds-sdm.html">→ 比較進階／自費降血脂藥 SDM（瑞百安・保脂通・樂脂益・寧脂德）</a>
+          <a class="btn btn-sm" style="color:var(--primary); border-color:var(--border);" href="nilemdo.html">→ 看 Nilemdo 寧脂德完整專介</a>
+        </div>
+
+        <!-- 特別專區：EPA 在心血管健康的角色 & 純 EPA vs EPA+DHA 差異 -->
+        <div class="sub-feature">
+          <h3>🐟 特別解析：EPA 在心血管健康的角色，以及「純 EPA」vs.「同時含 EPA＋DHA 魚油」差在哪？</h3>
+          <p style="margin:0 0 8px; font-size:0.9rem;">
+            很多人問：「我都吃魚油了，為什麼還要吃降血脂藥？」或「魚油裡的 EPA 和 DHA 有什麼不一樣？」重點在於<strong>純度、劑量與是否含 DHA</strong>：
+          </p>
+          <ul class="compact-list" style="margin-bottom:10px;">
+            <li><strong>EPA 在心血管健康扮演什麼角色？</strong>EPA（二十碳五烯酸）在<strong>足量高純度使用下（例如每日 4 公克純 EPA 處方藥）</strong>，不只是降低三酸甘油酯，還具有<strong>抗血管發炎、穩定動脈硬化斑塊、減少血栓形成</strong>的作用。大型臨床試驗（<strong>REDUCE-IT</strong>, <em>NEJM</em> 2019）證實：已經在吃 Statin、但三酸甘油酯仍偏高（135–499 mg/dL）的心血管高風險患者，額外加上純 EPA 處方藥後，<strong>心肌梗塞、中風與心血管死亡等重大事件可再降低約四分之一（25%）</strong>。</li>
+            <li><strong>為什麼「同時含 EPA＋DHA」效果不同？</strong>DHA（二十二碳六烯酸）對大腦與視網膜有益，但在高劑量降血脂時，研究觀察到<strong>含 DHA 的魚油可能讓壞膽固醇（LDL-C）微幅上升</strong>；而且在同樣每日 4 公克劑量的大型心血管試驗（<strong>STRENGTH</strong>, <em>JAMA</em> 2020）中，混合型 EPA＋DHA 並<strong>沒有</strong>降低心肌梗塞或中風的發生率。</li>
+          </ul>
+
+          <div class="table-wrap" style="margin-bottom:8px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:22%;">魚油／Omega-3 類型</th>
+                  <th style="width:20%;">成分與常見代表</th>
+                  <th style="width:20%;">對 TG 與 LDL-C 的影響</th>
+                  <th style="width:24%;">護心（防梗塞／中風）實證</th>
+                  <th style="width:14%;">台灣現況</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>高純度純 EPA 處方藥</strong></td>
+                  <td><strong>≥ 96% 純 EPA 乙酯</strong>（不含 DHA）；每日 4 g<br /><span style="font-size:0.76rem; color:var(--muted);">Vascepa／Epadel 類</span></td>
+                  <td>降 TG 約 <strong>18%–20%</strong>；<strong>不會使 LDL-C 反彈升高</strong>。</td>
+                  <td><strong>有明確實證</strong>（REDUCE-IT）：在 Statin 基礎上重大心血管事件 <strong>↓ 25%</strong>。</td>
+                  <td><strong>台灣目前尚未取得 TFDA 藥證上市</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>混合型處方魚油</strong></td>
+                  <td>每 1 g 含 EPA 460 mg＋DHA 380 mg（每日 2–4 g）<br /><span style="font-size:0.76rem; color:var(--muted);"><strong>脂妙清 Omacor</strong></span></td>
+                  <td>降 TG 約 <strong>20%–30%</strong>（主攻 TG ≥ 500 防胰臟炎）；含 DHA <strong>可能微升 LDL-C</strong>。</td>
+                  <td>大型試驗（STRENGTH）<strong>未證實</strong>額外降低心肌梗塞或中風。</td>
+                  <td><strong>台灣有藥證</strong>，目前為全額自費處方藥</td>
+                </tr>
+                <tr>
+                  <td><strong>市售保健魚油膠囊</strong></td>
+                  <td>EPA＋DHA 混合，濃度與比例參差（一般保健劑量遠低於 4 g）</td>
+                  <td>一般劑量降 TG 幅度有限。</td>
+                  <td><strong>無大型降低心肌梗塞／中風臨床實證</strong>，<strong>絕不可取代 Statin</strong>。</td>
+                  <td>一般自費保健食品</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout-info" style="margin-top:0;">
+            <strong>💓 高劑量 Omega-3 安全性提醒：</strong>研究（如 REDUCE-IT）觀察到每日 4 g 處方 Omega-3 會<strong>略微增加心房顫動 (AF) 住院比例（約 3.1% vs 2.1%）</strong>，且具輕微抗血小板出血傾向。若有心律不整病史、正服用抗凝血藥或即將手術，務必先與醫師討論。
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 要吃一輩子嗎？檢驗正常可以停藥嗎？紅麴與燕麥片可以取代嗎？ -->
+      <article id="long-term" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 要吃一輩子嗎？血脂正常可以停藥嗎？</h2>
+          <span class="tag warn">診間最常見疑惑</span>
+        </div>
+
+        <div class="stance-banner">
+          <strong>核心答案：檢驗血脂正常＝「藥物正在穩定保護血管」，不是高血脂已經根治！切勿自行停藥。</strong><br />
+          就像<strong>戴老花眼鏡看清楚字</strong>或<strong>開車繫安全帶</strong>一樣，高血脂藥是持續幫您擋住風險的保護傘。因為人體 7–8 成膽固醇是由肝臟自行製造（受體質、年齡與基因影響），一旦自行停藥，<strong>肝臟在數週至 2–3 個月內就會讓壞膽固醇反彈回升</strong>；高風險族群突然停藥，心肌梗塞、中風與死亡風險都會明顯升高。
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="info-card" style="border-top:4px solid var(--primary);">
+            <h3>🔒 強烈建議長期穩定服藥的族群</h3>
+            <ul class="compact-list">
+              <li>曾發生<strong>心肌梗塞、放支架、繞道手術、腦中風或周邊動脈疾病</strong>。</li>
+              <li>合併<strong>糖尿病</strong>或<strong>慢性腎臟病 (CKD)</strong>。</li>
+              <li><strong>家族性高膽固醇血症</strong>或原始 LDL-C ≥ 190 mg/dL。</li>
+            </ul>
+            <p style="font-size:0.84rem; color:var(--muted); margin-top:6px;">
+              ※ 這類族群即使 LDL-C 降到 55–70 以下，仍代表處於安全保護範圍，<strong>不需要也不建議因為「太低」就停藥</strong>。
+            </p>
+          </div>
+          <div class="info-card" style="border-top:4px solid var(--ok);">
+            <h3>🔄 有機會與醫師討論減量追蹤的族群</h3>
+            <ul class="compact-list">
+              <li><strong>低風險初級預防者</strong>（無心血管病史、無糖尿病或腎病）。</li>
+              <li>成功<strong>大幅減重（如 ≥ 10%）</strong>並長期落實低飽和脂肪飲食與運動。</li>
+              <li>原本造成血脂高的<strong>次發性原因已矯正</strong>（如甲狀腺功能低下治癒、戒酒控糖使 TG 大降）。</li>
+            </ul>
+            <p style="font-size:0.84rem; color:var(--ok); margin-top:6px;">
+              ※ 須經醫師評估同意後<strong>嘗試逐步減量，並於 6–8 週抽血複驗</strong>確認沒有反彈，絕不可自己偷偷停吃。
+            </p>
+          </div>
+        </div>
+
+        <!-- 不吃藥改吃紅麴或燕麥片可以嗎？ -->
+        <div class="sub-feature" style="margin-top:0; margin-bottom:14px;">
+          <h3>🌾 民眾最愛問：不想吃西藥，改吃「紅麴」或「燕麥片」可以嗎？</h3>
+          <div class="grid-2">
+            <div class="alt-card alt-no">
+              <h4>
+                <span>改吃「紅麴」取代降血脂藥？</span>
+                <span class="pill-badge danger">❌ 不建議替代</span>
+              </h4>
+              <ul class="compact-list">
+                <li><strong>本質仍是 Statin，只是劑量不穩：</strong>紅麴降膽固醇的有效成分 <strong>Monacolin K</strong>，化學結構其實就是第一代 Statin 藥（Lovastatin）。吃紅麴並不是「沒吃藥」，而是吃到效價落差大、缺少藥品級品管的類似成分。</li>
+                <li><strong>護心實證不足＋花更多錢：</strong>台灣食藥署規定紅麴健康食品每日 Monacolin K 為 <strong>4.8–15 mg</strong>（歐盟 EFSA 已限食品每日 &lt; 3 mg），降幅遠不足以保護糖尿病、腎病或曾中風／梗塞的高風險者，也沒有同等大型降低死亡率的實證。</li>
+                <li><strong>照樣有副作用與食安風險：</strong>同樣可能引起肌肉痠痛或肝指數上升；發酵品管不佳還可能產生傷腎的<strong>橘黴素</strong>（台灣限量 &lt; 2 ppm）或遭污染（如 2024 年日本小林製藥紅麴案驗出「軟毛青黴酸」導致腎損傷）。</li>
+                <li><strong>絕對鐵則：</strong>已吃 Statin 者<strong>絕對不可併用紅麴</strong>（等同重複劑量，恐傷肌傷肝）！</li>
+              </ul>
+            </div>
+
+            <div class="alt-card alt-part">
+              <h4>
+                <span>改吃「燕麥片」取代降血脂藥？</span>
+                <span class="pill-badge warn">⚠️ 是好隊友，非主力</span>
+              </h4>
+              <ul class="compact-list">
+                <li><strong>實證降幅有限（有天花板）：</strong>燕麥的水溶性膳食纖維 <strong>β-葡聚醣</strong> 確實能幫腸道帶走膽酸；美國 FDA 與歐盟 EFSA 認定每天吃足 <strong>3 公克 β-葡聚醣</strong>，大型統合分析顯示平均約可降 <strong>LDL-C 5%–7%</strong>（部分研究約 4%–10%）。</li>
+                <li><strong>誰可以靠燕麥？</strong><strong>0 風險／低～中風險且僅輕微超標者</strong>，在 3–6 個月生活調整觀察期中，搭配少油炸肥肉與運動有機會達標；但<strong>高風險／需要降 30%–50% 以上者</strong>，單靠燕麥遠遠不夠，必須靠藥物當主力。</li>
+                <li><strong>台灣吃燕麥 2 大提醒：</strong>① <strong>選無糖純大燕麥片取代白飯或麵包</strong>，避開三合一調味燕麥飲（含糖奶精反讓三酸甘油酯飆高）；② 高纖可能略影響部分 Statin 吸收，建議<strong>與服藥時間錯開 2–4 小時</strong>（例如早餐吃燕麥、晚上吃藥）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout-info" style="margin-top:0;">
+            <strong>⏰ 什麼時候吃藥最好？忘記吃怎麼辦？</strong><br />
+            長效型藥物（如<strong>立普妥、冠脂妥、力清之</strong>）<strong>一天中固定時段吃即可</strong>，不必為了等睡前反而忘記吃；短效型則依藥袋指示傍晚或睡前吃。若忘記吃，<strong>當天想起就補吃，接近下次服藥時間就跳過，絕不可一次吃雙倍劑量</strong>。
+          </div>
+          <div class="callout-ok" style="margin-top:0;">
+            <strong>🔬 多久要抽血追蹤一次？</strong><br />
+            開始用藥或調整劑量後，請於 <strong>6–8 週</strong>回診抽血確認 LDL-C 是否達標（並視需要檢查肝腎指數或肌酸激酶 CK）。穩定達標後，高風險族群每 <strong>6 個月</strong>、低至中風險每 <strong>6–12 個月</strong>定期追蹤即可。
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 我的安心用藥行動與迷思檢核 (翡翠綠強化區，預設全不勾選) -->
+      <article id="med-action" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 我的安心用藥行動檢核（同步 A4 單張）</h2>
+          <span class="tag lifestyle">勾選帶回家提醒</span>
+        </div>
+
+        <div class="lifestyle-summary">
+          <div class="stat-chip" id="goalCountChip">已選取確認項目：0 項</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" type="button" onclick="clearGoals()">全部取消</button>
+            <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+            <button class="btn-print-senior btn-print-senior-inline" type="button" onclick="printSeniorVersion()">👓 長者大字列印版（偶數頁）</button>
+          </div>
+        </div>
+
+        <div class="life-grid">
+          <div class="s-card" data-key="M1">
+            <div>
+              <div class="s-letter-wrap">
+                <span class="s-letter">標</span>
+                <div>
+                  <h3 class="s-title">記住個人目標與藥袋學名</h3>
+                  <div class="s-sub">血脂達標也不私自停藥</div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.86rem;">確認自己的 LDL-C 目標數字（&lt;160／130／115／100／70／55）；就算抽血變正常，也先與醫師討論再決定是否調整。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M1" onchange="syncGoals()" />
+              <span>設為本次提醒重點（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <div class="s-card" data-key="M2">
+            <div>
+              <div class="s-letter-wrap">
+                <span class="s-letter">時</span>
+                <div>
+                  <h3 class="s-title">固定時段服藥・漏吃不加倍</h3>
+                  <div class="s-sub">善用鬧鐘或每週分裝藥盒</div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.86rem;">長效藥早晚固定吃都有效；忘記吃當日補吃即可，隔天想起絕不一次吞雙倍劑量。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M2" onchange="syncGoals()" />
+              <span>設為本次提醒重點（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <div class="s-card" data-key="M3">
+            <div>
+              <div class="s-letter-wrap">
+                <span class="s-letter">忌</span>
+                <div>
+                  <h3 class="s-title">避開紅麴、葡萄柚與柚子</h3>
+                  <div class="s-sub">預防藥物濃度過高傷肌傷肝</div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.86rem;">絕不自行買紅麴保健品配西藥吃；服用立普妥、維妥力、脂脈優者避免葡萄柚汁與大量吃柚子。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M3" onchange="syncGoals()" />
+              <span>設為本次提醒重點（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <div class="s-card" data-key="M4">
+            <div>
+              <div class="s-letter-wrap">
+                <span class="s-letter">安</span>
+                <div>
+                  <h3 class="s-title">有不適先回診調藥換藥</h3>
+                  <div class="s-sub">別因害怕副作用直接放棄護心</div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.86rem;">若出現明顯雙側肌肉痠痛無力，可回診評估減量、換其他種 Statin 或搭配 Ezetimibe／新藥，選擇非常多。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M4" onchange="syncGoals()" />
+              <span>設為本次提醒重點（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <div class="s-card" data-key="M5">
+            <div>
+              <div class="s-letter-wrap">
+                <span class="s-letter">活</span>
+                <div>
+                  <h3 class="s-title">藥物＋生活飲食雙管齊下</h3>
+                  <div class="s-sub">無糖純燕麥與 Statin 錯開 2–4 小時</div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.86rem;">少吃肥肉油炸與含糖飲、多吃蔬菜與原型好油、每週 ≥ 150 分鐘有氧運動，讓藥物事半功倍。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M5" onchange="syncGoals()" />
+              <span>設為本次提醒重點（同步至 A4 單張）</span>
+            </label>
+          </div>
+
+          <div class="s-card" data-key="M6">
+            <div>
+              <div class="s-letter-wrap">
+                <span class="s-letter">追</span>
+                <div>
+                  <h3 class="s-title">調藥 6–8 週準時抽血複驗</h3>
+                  <div class="s-sub">確認達標與安全性</div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.86rem;">空腹 8–12 小時抽血複驗血脂；看診主動告知其他科別用藥與保健品，避免交互作用。</p>
+            </div>
+            <label class="goal-toggle">
+              <input type="checkbox" class="s-goal-chk" data-key="M6" onchange="syncGoals()" />
+              <span>設為本次提醒重點（同步至 A4 單張）</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ⑤ 副作用真相解析、食物禁忌對照與緊急警訊 -->
+      <article id="side-effects" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 需要擔心副作用嗎？哪些食物不能吃太多？</h2>
+          <span class="tag">實證破除過度恐懼</span>
+        </div>
+
+        <p style="margin-top:0; font-size:0.9rem;">
+          降血脂藥（特別是 Statin 類）是全球使用歷史超過 30 年、安全性極高的慢性病用藥。對大多數需要服藥的人而言，<strong>預防心肌梗塞與腦中風的好處，遠遠大於罕見副作用的風險</strong>：
+        </p>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="se-card se-ok">
+            <h4>
+              <span>1. 肌肉痠痛與橫紋肌溶解</span>
+              <span class="pill-badge ok">嚴重者 &lt; 萬分之一</span>
+            </h4>
+            <p>
+              2022 年《刺胳針》(<em>Lancet</em>) 統合逾 12 萬人雙盲試驗發現，吃 Statin 與吃假藥的人通報肌肉痠痛的比例幾乎一樣（<strong>27.1% vs 26.6%</strong>），代表<strong>超過 9 成的痠痛其實不是藥物害的</strong>（多與日常疲勞、運動或心理預期有關）。真正嚴重的橫紋肌溶解<strong>極罕見（小於萬分之一）</strong>；若真有持續不適，回診調低劑量、換藥或改搭非 Statin 藥物即可改善。
+            </p>
+          </div>
+
+          <div class="se-card se-ok">
+            <h4>
+              <span>2. 會傷肝或讓肝硬化嗎？</span>
+              <span class="pill-badge ok">脂肪肝通常安全</span>
+            </h4>
+            <p>
+              少數人服藥初期肝指數（AST／ALT）會輕微且可逆地上升，真正嚴重的藥物性肝損傷<strong>極為罕見（約 0.001%）</strong>。<strong>有脂肪肝 (MASLD) 的患者使用 Statin 通常不僅安全，還能大幅降低心血管風險！</strong>（僅急性肝炎或肝指數持續超過正常上限 3 倍須由醫師調整）。
+            </p>
+          </div>
+
+          <div class="se-card se-ok">
+            <h4>
+              <span>3. 會傷腎、導致洗腎嗎？</span>
+              <span class="pill-badge ok">不會傷腎！</span>
+            </h4>
+            <p>
+              <strong>Statin 不會傷腎也不會害人洗腎。</strong>相反地，慢性腎臟病 (CKD) 患者正是心血管疾病的高風險族群，規律降血脂反而是國際指引（KDIGO）推薦的關鍵護心治療。（少數 Fibrate 類在重度腎病時須由醫師調整劑量或避免使用。）
+            </p>
+          </div>
+
+          <div class="se-card se-warn">
+            <h4>
+              <span>4. 血糖微升與失智症迷思</span>
+              <span class="pill-badge warn">護心效益遠大於微升</span>
+            </h4>
+            <p>
+              中高強度 Statin 確實可能讓原本血糖就偏高者，每年每千人<strong>多出約 1–2 例新診斷糖尿病</strong>（CTT 2024），但同時預防的梗塞與中風事件遠遠超過此風險（擔憂者可與醫師討論對血糖較友善的 <strong>Pitavastatin 力清之／平脂</strong>）。此外，<strong>美國心臟協會 (AHA) 聲明已明確指出：無證據顯示 Statin 會導致失智或阿茲海默症。</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="callout-warn" style="margin-top:0; margin-bottom:14px;">
+          <strong>🤰 懷孕與哺乳期重要提醒：</strong>Statin 類與 Bempedoic acid（寧脂德）於<strong>懷孕及哺乳期禁用</strong>（膽固醇為胎兒發育必需）。育齡女性若計畫懷孕，請提前與醫師討論暫停或調整用藥；若服藥期間意外發現懷孕，請先停藥並儘速回診評估。
+        </div>
+
+        <!-- 哪些藥要留意哪些食物不可吃太多 -->
+        <h3 style="margin:14px 0 8px; font-size:1.05rem; color:var(--primary);">🍊 服用哪些降血脂藥，需要留意哪些食物不可吃太多？</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:20%;">需留意的食物／保健品</th>
+                <th style="width:27%;">受影響的藥品範例</th>
+                <th style="width:22%;">影響機轉與風險</th>
+                <th style="width:31%;">正確應對方式（不用盲目忌口）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>葡萄柚、柚子（文旦）、苦橙／果汁</strong></td>
+                <td>
+                  <strong>須特別留意：</strong><br />
+                  <span class="drug-name-chip">立普妥</span>
+                  <span class="drug-name-chip">妥寧</span>
+                  <span class="drug-name-chip">脂脈優</span>
+                  <span class="drug-name-chip">優泰脂</span>
+                  <span class="drug-name-chip">維妥力</span><br />
+                  <span style="font-size:0.78rem; color:var(--muted);">（經 CYP3A4 代謝：Atorvastatin、Simvastatin、Lovastatin）</span>
+                </td>
+                <td>含「呋喃香豆素」會抑制腸道代謝酵素<strong>長達 24–72 小時（最長 3 天）</strong>，讓藥效濃度暴增，提高肌肉痛與肝異常風險。</td>
+                <td><strong>錯開 2 小時吃也沒用！</strong>服藥期間避免喝葡萄柚汁；中秋節若吃柚子，以<strong>淺嚐 1–2 瓣為限</strong>，切勿連續多天大吃。<br /><span style="font-size:0.78rem; color:var(--ok);">＊冠脂妥、諾脂替、脂瑞妥、力清之、平脂、美百樂鎮、益脂可及怡妥單方受影響極微。</span></td>
+              </tr>
+              <tr>
+                <td><strong>紅麴保健品</strong><br /><span style="font-size:0.76rem; color:var(--muted);">（紅麴膠囊、納豆紅麴）</span></td>
+                <td><strong>所有 Statin 類藥物</strong>（包含所有單方與複方）</td>
+                <td>紅麴含 Monacolin K（結構等同 Lovastatin），併用等同雙倍劑量，增加<strong>橫紋肌溶解與肝損傷</strong>風險。</td>
+                <td><strong>絕對不可併用！</strong>（若只是料理中偶爾沾少許紅糟肉通常含量極低，但不建議吃紅麴保健膠囊。）</td>
+              </tr>
+              <tr>
+                <td><strong>大量高纖燕麥／燕麥麩皮</strong></td>
+                <td><strong>部分 Statin 類藥物</strong><br /><span style="font-size:0.78rem; color:var(--muted);">（衛福部食藥署提醒；最早於 Lovastatin 觀察到吸收減少）</span></td>
+                <td>大量水溶性纖維與藥物同時進入腸道時，可能包裹吸附部分藥物，略影響吸收效果。</td>
+                <td>燕麥是好食物<strong>不必戒吃</strong>！只需與 Statin 藥物<strong>錯開 2–4 小時</strong>食用（例如早餐吃無糖大燕麥片、晚上吃藥）。</td>
+              </tr>
+              <tr>
+                <td><strong>酒精（啤酒、烈酒、紅白酒）</strong></td>
+                <td><strong>所有 Statin 類、Fibrate 類</strong>（弗尼利脂寧、清血微粒等）</td>
+                <td>酒精會直接推升三酸甘油酯、加重肝臟代謝負擔，並增加胰臟炎風險。</td>
+                <td>平日應節制飲酒；若正在吃 Fibrate 或 <strong>TG ≥ 500 mg/dL 須嚴格禁酒</strong>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted); margin:-4px 0 10px;">
+          💡 <strong>吞藥與隨餐小提醒：</strong>所有降血脂藥都建議搭配<strong>白開水</strong>吞服；<strong>脂妙清 (Omacor)</strong> 等處方魚油與部分 Fibrate 類<strong>隨餐或飯後服用</strong>吸收更好且較不傷胃。就醫看其他科別時，請主動出示藥單（部分抗生素、抗黴菌藥、免疫抑制劑會與 Statin 交互作用）。
+        </p>
+
+        <div class="callout-danger">
+          <strong>🚨 出現以下警訊，請立即聯絡醫師或急診就醫：</strong>
+          <ul class="compact-list" style="margin-top:4px; margin-bottom:0;">
+            <li><strong>用藥安全紅旗：</strong>不明原因<strong>雙側大腿、肩膀或全身劇烈肌肉痠痛無力</strong>，尤其合併<strong>茶色／深褐色尿液</strong>；或出現<strong>皮膚眼白發黃（黃疸）、右上腹痛、極度疲倦</strong>；或服藥期間發現懷孕。</li>
+            <li><strong>急性血管紅旗：</strong>突發<strong>劇烈胸痛胸悶冒冷汗、呼吸困難、單側手腳無力、口齒不清</strong>，請立刻撥打 <strong>119</strong> 就醫！</li>
+          </ul>
+        </div>
+      </article>
+
+      <section class="section-card" aria-label="相關整合衛教" style="padding:14px 18px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <span style="font-size:0.9rem;"><strong>延伸閱讀與互連衛教：</strong>高血脂飲食運動總覽、進階針劑／自費藥物 SDM、寧脂德專介與保健食品實證指南</span>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a class="btn-home" style="width:auto; padding:7px 13px;" href="dyslipidemia.html">高血脂總覽 →</a>
+            <a class="btn-home" style="width:auto; padding:7px 13px;" href="dyslipidemia-meds-sdm.html">進階藥物 SDM →</a>
+            <a class="btn-home" style="width:auto; padding:7px 13px;" href="nilemdo.html">寧脂德專介 →</a>
+            <a class="btn-home" style="width:auto; padding:7px 13px;" href="metabolic-syndrome-supplements.html">保健食品指南 →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        參考實證：台灣血脂管理臨床路徑共識（TSOC 暨九大醫學會，2025）、衛福部健保署 2026/09 暨 2026/12 降血脂藥物給付修訂公告、衛福部食藥署與藥害救濟基金會宣導、CTT Collaboration（<em>Lancet</em> 2010／2022／2024）、REDUCE-IT（<em>NEJM</em> 2019）、STRENGTH（<em>JAMA</em> 2020）、AHA Statin Safety &amp; Omega-3 Statements、EFSA／FDA 燕麥 β-葡聚醣審查。<br />
+        本網頁僅供一般民眾衛教參考，個別用藥與調整請遵照醫師指導。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 標準精簡 2 頁病患重點列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="高血脂藥物衛教 A4 重點單">
+    <!-- 第 1 頁 -->
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">高血脂藥物衛教重點單</h1>
+          <div class="ps-sub">依《台灣血脂管理臨床路徑共識》暨 2026/09 健保新制編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          個人化 LDL-C 目標：<strong id="psTargetVal">依風險分層設定</strong><br />
+          <span>三酸甘油酯 (TG)：<strong>&lt; 150 mg/dL</strong></span>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <span><strong>本次門診參考數值：</strong><span id="psLipidText">風險分層：________｜LDL-C：____｜TG：____ mg/dL</span></span>
+        <span><strong>追蹤提醒：</strong>調藥後 6–8 週複驗</span>
+      </div>
+
+      <!-- 一、用藥時機、目的與停藥／紅麴／燕麥迷思 -->
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、用藥時機、護心目的與常見迷思解答</span>
+          <span class="ps-block-sub">6 級 LDL-C 目標：160 / 130 / 115 / 100 / 70 / 55</span>
+        </div>
+        <div class="ps-2-grid">
+          <div class="ps-2-item"><strong>何時要用藥？</strong>0 項／低／中風險先生活調整 3–6 個月，未達標再用藥；<strong>高風險（糖、腎、LDL≥190）、心血管病史或 TG ≥ 500</strong> 建議及早與生活調整並行。</div>
+          <div class="ps-2-item"><strong>血脂正常要停藥嗎？</strong><strong>切勿自行停藥！</strong>正常代表藥物保護有效；7–8 成膽固醇由肝臟製造，停藥數週內易反彈升高心血管風險。低風險大幅改善者可與醫師討論減量追蹤。</div>
+          <div class="ps-2-item"><strong>可改吃「紅麴」嗎？</strong><strong>❌ 不建議！</strong>紅麴含 Monacolin K（等同 Statin 成分），劑量不穩且無同等護心實證，仍有肌肝風險與橘黴素疑慮；<strong>絕對不可與 Statin 併用</strong>。</div>
+          <div class="ps-2-item"><strong>可改吃「燕麥片」嗎？</strong><strong>⚠️ 是好隊友非主力。</strong>每天 3 g β-葡聚醣平均降 LDL-C 約 5%–7%，無法取代高風險處方藥；請選無糖純大燕麥片，並與 Statin 錯開 2–4 小時。</div>
+        </div>
+        <div class="ps-benefit-strip"><strong>❤️ 白話看護心實證（CTT 17 萬人研究）：</strong>壞膽固醇 (LDL-C) 每降約 <strong>40 mg/dL</strong>（如從 140 降到 100），發生心肌梗塞、中風或裝支架的機率就<strong>少超過五分之一（↓ 22%）</strong>、心臟病死亡 <strong>↓ 20%</strong>、總中風 <strong>↓ 17%</strong>、整體死亡 <strong>↓ 10%</strong>！</div>
+      </div>
+
+      <!-- 二、★ 安心用藥 6 大行動檢核 -->
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 我的安心用藥行動檢核（黑粗框為本次優先提醒）</span>
+          <span class="ps-block-sub" id="psGoalSummary">請勾選本次優先留意項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-M1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 記住目標・達標不私停藥</span><span class="ps-badge" style="display:none;">優先提醒</span></div>
+            <div>確認個人 LDL-C 目標與藥袋學名，抽血變正常也請與醫師討論再調整。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 固定時段・漏吃不加倍</span><span class="ps-badge" style="display:none;">優先提醒</span></div>
+            <div>長效藥早晚固定吃都有效；忘記吃當日補吃，絕不一次吞雙倍劑量。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 避開紅麴・葡萄柚・柚子</span><span class="ps-badge" style="display:none;">優先提醒</span></div>
+            <div>不併用紅麴保健品；吃立普妥、維妥力、脂脈優避免葡萄柚汁與大量柚子。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 有不適先回診調藥換藥</span><span class="ps-badge" style="display:none;">優先提醒</span></div>
+            <div>若有持續雙側肌肉痠痛無力，可回診評估減量、換藥或改搭其他機轉藥物。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 藥物＋飲食運動雙管齊下</span><span class="ps-badge" style="display:none;">優先提醒</span></div>
+            <div>少油炸肥肉與含糖飲、每週 ≥ 150 分鐘有氧；無糖燕麥與 Statin 錯開 2–4 時。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 調藥 6–8 週準時複驗</span><span class="ps-badge" style="display:none;">優先提醒</span></div>
+            <div>空腹 8–12 小時抽血複驗血脂，並主動出示目前全部處方與保健品清單。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 頁 -->
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>高血脂藥物衛教重點單｜常見藥名・EPA 魚油・副作用與飲食禁忌</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <!-- 三、台灣常見降血脂藥名速查表（4 欄，長者版自動轉為垂直卡片） -->
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、台灣常見降血脂藥物與中文商品名速查</span></div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">藥物分類</th>
+              <th style="width:27%;">主要作用與好處</th>
+              <th style="width:31%;">台灣常見中文商品名範例</th>
+              <th style="width:22%;">使用重點與健保定位</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Statin 類</strong></td>
+              <td>降 LDL-C 30–55%，穩定斑塊、降心肌梗塞與中風實證最強。</td>
+              <td>立普妥、妥寧、冠脂妥、諾脂替、力清之、平脂、益脂可、美百樂鎮（血壓血脂複方：脂脈優）</td>
+              <td>第一線核心首選，健保依 6 級分層給付；學名藥主成分與療效相同。</td>
+            </tr>
+            <tr>
+              <td><strong>Ezetimibe 及複方</strong></td>
+              <td>阻斷腸道吸收；單用降 18–20%，併 Statin 再降 18–25%。</td>
+              <td>單方：怡妥錠；雙效複方：優泰脂、脂瑞妥、維妥力</td>
+              <td>副作用極少；Statin 治療 6–8 週未達標可依規定評估加用。</td>
+            </tr>
+            <tr>
+              <td><strong>Fibrate 類</strong></td>
+              <td>主攻降三酸甘油酯 TG 30–50%（Fenofibrate 略降尿酸）。</td>
+              <td>弗尼利脂寧、清血微粒、脂佳／洛脂（Gemfibrozil 避併 Statin）</td>
+              <td>用於 TG ≥ 500 防急性胰臟炎，不可取代 Statin。</td>
+            </tr>
+            <tr>
+              <td><strong>處方級 Omega-3</strong></td>
+              <td><strong>純 EPA</strong>（每日 4g）穩定斑塊、不升 LDL-C、護心事件 ↓ 25%；<strong>混合 EPA+DHA</strong> 降 TG 但可能微升 LDL-C 且未證實降梗塞中風。</td>
+              <td>混合型處方：<strong>脂妙清 Omacor</strong>（自費）<br />純 EPA（Vascepa 類）：<strong>台灣尚未正式上市</strong></td>
+              <td>市售魚油濃度不足，絕不可取代 Statin；高劑量須留意心房顫動與出血風險。</td>
+            </tr>
+            <tr>
+              <td><strong>進階針劑／新藥</strong></td>
+              <td>針劑降 LDL-C 50–60%；口服新藥避開骨骼肌活化免肌肉痛。</td>
+              <td>2 週針：瑞百安、保脂通；半年針：樂脂益；口服：寧脂德</td>
+              <td>三款針劑（2026/12 起含樂脂益）符條件可申請健保事前審查三擇一；寧脂德自費。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 四、副作用真相與食物交互作用 -->
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、副作用真相（別過度恐懼）與飲食交互作用禁忌</span></div>
+        <ul class="ps-list">
+          <li><strong>肌肉痠痛與橫紋肌溶解：</strong>雙盲試驗證實逾 9 成痠痛非藥物引起，嚴重橫紋肌溶解極罕見（&lt; 萬分之一）。</li>
+          <li><strong>肝・腎・血糖・失智：</strong>嚴重肝傷極罕見（約 0.001%），<strong>脂肪肝吃 Statin 通常安全護心</strong>；<strong>不會傷腎洗腎</strong>；血糖可能極輕微上升（護心好處遠大於風險）；<strong>無證據顯示會導致失智</strong>；<strong>懷孕及哺乳期禁用 Statin 與寧脂德</strong>。</li>
+          <li><strong>葡萄柚／柚子禁忌（24–72 小時，錯開 2 小時沒用）：</strong>吃<strong>立普妥、妥寧、脂脈優、優泰脂、維妥力</strong>者應避免葡萄柚汁，中秋吃柚子限 1–2 瓣。冠脂妥、力清之、美百樂鎮、益脂可、怡妥影響極微。</li>
+          <li><strong>其他食物與飲酒：</strong><strong>紅麴保健品</strong>禁與所有 Statin 併用；<strong>大量無糖燕麥</strong>與部分 Statin 錯開 2–4 小時；吃 Fibrate 或 TG ≥ 500 <strong>嚴格戒酒</strong>；脂妙清與部分 Fibrate 隨餐吃吸收更佳且護胃。</li>
+        </ul>
+      </div>
+
+      <!-- 五、緊急警訊 -->
+      <div class="ps-block" style="border:2pt solid #B91C1C; background:#FEF2F2;">
+        <div class="ps-block-title" style="color:#B91C1C;"><span>五、🚨 何時應聯絡醫師或立即就醫？</span></div>
+        <ul class="ps-list">
+          <li><strong>用藥紅旗：</strong>不明原因<strong>雙側大腿或全身劇烈肌肉痠痛無力＋茶色尿</strong>、<strong>皮膚眼白發黃（黃疸）</strong>或發現懷孕。</li>
+          <li><strong>血管急性紅旗：</strong><strong>劇烈胸痛胸悶冒冷汗、呼吸困難、單側手腳無力、口齒不清</strong> → 立刻撥打 <strong>119</strong>！</li>
+        </ul>
+      </div>
+
+      <!-- 六、追蹤紀錄表 -->
+      <div class="ps-block" style="margin-bottom:4pt;">
+        <div class="ps-block-title">
+          <span>六、我的降血脂用藥與血脂追蹤紀錄表（回診請攜回）</span>
+          <span class="ps-block-sub">單位：mg/dL</span>
+        </div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:17%;">抽血日期</th>
+              <th style="width:15%;">LDL-C (壞)</th>
+              <th style="width:14%;">TG (三酸)</th>
+              <th style="width:14%;">HDL-C (好)</th>
+              <th style="width:24%;">目前藥名與劑量</th>
+              <th style="width:16%;">身體狀況備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><span class="ps-date-slot">(　/　/　)</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        依據：《台灣血脂管理臨床路徑共識》暨 2026/09 健保 6 級新制、CTT 統合分析、REDUCE-IT／STRENGTH 試驗、食藥署與藥害救濟基金會宣導編製｜僅供衛教參考，個別用藥請遵醫囑。
+      </div>
+    </div>
+  </section>
+
+  <!-- SENIOR-PRINT-HOST -->
+  <section id="seniorPrintHost" class="senior-print-host" aria-label="長者友善大字列印版"></section>
+
+  <script>
+    const RISK_TIERS = {
+      zero:  { cardId: "card-zero",  name: "0 項風險因子", target: 160, color: "#475569", pathway: "先積極執行 3–6 個月飲食與運動調整，若 LDL-C 仍 ≥ 160 mg/dL 再與醫師討論啟動藥物。" },
+      low:   { cardId: "card-low",   name: "低風險",       target: 130, color: "#15803D", pathway: "先積極執行 3–6 個月飲食與運動調整，若仍 ≥ 130 mg/dL 再評估用藥。" },
+      mod:   { cardId: "card-mod",   name: "中風險",       target: 115, color: "#0369A1", pathway: "先執行 3–6 個月生活處方，若仍 ≥ 115 mg/dL 再評估啟動降血脂藥。" },
+      high:  { cardId: "card-high",  name: "高風險",       target: 100, color: "#B45309", pathway: "屬高風險族群，建議生活處方與降血脂藥物並行，目標 LDL-C < 100 mg/dL。" },
+      vhigh: { cardId: "card-vhigh", name: "非常高風險",   target: 70,  color: "#C2410C", pathway: "已確診心血管動脈硬化疾病，應立即使用中高強度 Statin（必要時合併用藥），目標 < 70 mg/dL。" },
+      ext:   { cardId: "card-ext",   name: "極高風險",     target: 55,  color: "#B91C1C", pathway: "多重共病極高風險，須積極強效或合併降脂治療（含 Ezetimibe 或針劑評估），目標 < 55 mg/dL。" }
+    };
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.section))
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function clearLipids() {
+      document.getElementById("riskSelect").value = "";
+      document.getElementById("ldlInput").value = "";
+      document.getElementById("tgInput").value = "";
+      evaluateLipids();
+    }
+
+    function evaluateLipids() {
+      const riskTier = document.getElementById("riskSelect").value;
+      const rawLdl = document.getElementById("ldlInput").value.trim();
+      const rawTg = document.getElementById("tgInput").value.trim();
+      const ldl = rawLdl === "" ? NaN : parseFloat(rawLdl);
+      const tg = rawTg === "" ? NaN : parseFloat(rawTg);
+
+      const resultBox = document.getElementById("lipidResult");
+      const psTargetVal = document.getElementById("psTargetVal");
+      const psLipidText = document.getElementById("psLipidText");
+
+      Object.values(RISK_TIERS).forEach((t) => {
+        const card = document.getElementById(t.cardId);
+        if (card) card.classList.remove("is-active");
+      });
+
+      const tier = RISK_TIERS[riskTier] || null;
+      const hasLdl = Number.isFinite(ldl) && ldl > 0;
+      const hasTg = Number.isFinite(tg) && tg > 0;
+
+      if (!tier && !hasLdl && !hasTg) {
+        resultBox.style.borderLeftColor = "var(--primary)";
+        resultBox.innerHTML = "選擇風險分層（及選填檢驗數值）後即時判讀控制目標與是否建議用藥。";
+        psTargetVal.textContent = "依風險分層設定";
+        psLipidText.textContent = "風險分層：________｜LDL-C：____｜TG：____ mg/dL";
+        return;
+      }
+
+      if ((Number.isFinite(ldl) && (ldl < 10 || ldl > 600)) || (Number.isFinite(tg) && (tg < 10 || tg > 3000))) {
+        resultBox.style.borderLeftColor = "var(--warn)";
+        resultBox.innerHTML = "請確認輸入數值合理範圍（LDL-C 10–600、TG 10–3000 mg/dL）。";
+        return;
+      }
+
+      const msgs = [];
+      let borderColor = "var(--primary)";
+
+      if (tier) {
+        const card = document.getElementById(tier.cardId);
+        if (card) card.classList.add("is-active");
+        borderColor = tier.color;
+        psTargetVal.textContent = "< " + tier.target + " mg/dL（" + tier.name + "）";
+
+        if (hasLdl) {
+          if (ldl < tier.target) {
+            msgs.push("<strong style='color:#15803D;'>LDL-C " + ldl + " mg/dL（已達 &lt; " + tier.target + " 目標）</strong>：若目前正在服藥，代表藥物保護有效，<strong>請勿自行停藥</strong>；維持生活處方與定期追蹤。");
+          } else {
+            const diff = Math.round(ldl - tier.target);
+            msgs.push("<strong style='color:" + tier.color + ";'>LDL-C " + ldl + " mg/dL（高於 " + tier.name + "目標 &lt; " + tier.target + "，距目標約 " + diff + " mg/dL）</strong>：" + tier.pathway);
+          }
+        } else {
+          msgs.push("<strong style='color:" + tier.color + ";'>" + tier.name + "（目標 LDL-C &lt; " + tier.target + " mg/dL）</strong>：" + tier.pathway);
+        }
+      } else {
+        psTargetVal.textContent = "依風險分層設定";
+        if (hasLdl && ldl >= 190) {
+          borderColor = "#B45309";
+          msgs.push("<strong style='color:#B45309;'>LDL-C ≥ 190 mg/dL（屬高風險）</strong>：建議評估家族性高膽固醇血症，並與生活處方並行啟動降血脂藥物（目標 &lt; 100）。");
+        } else if (hasLdl) {
+          msgs.push("已輸入 LDL-C " + ldl + " mg/dL，請於左側選擇風險分層以確認個人化目標與用藥時機。");
+        }
+      }
+
+      if (hasTg) {
+        if (tg >= 500) {
+          borderColor = "#B91C1C";
+          msgs.push("<strong style='color:#B91C1C;'>TG " + tg + " mg/dL（≥ 500 極高）</strong>：急性胰臟炎風險高！務必嚴格戒酒戒甜食少油，並由醫師評估降三酸甘油酯藥物（如 Fibrate 或處方 Omega-3）。");
+        } else if (tg >= 150) {
+          msgs.push("<strong style='color:#B45309;'>TG " + tg + " mg/dL（偏高，目標 &lt; 150）</strong>：優先戒含糖飲、減精緻澱粉與酒精並增加有氧運動。");
+        } else {
+          msgs.push("TG " + tg + " mg/dL（理想 &lt; 150）。");
+        }
+      }
+
+      resultBox.style.borderLeftColor = borderColor;
+      resultBox.innerHTML = msgs.join("<br />");
+
+      const tierPart = tier ? tier.name : "________";
+      const ldlPart = hasLdl ? ldl : "____";
+      const tgPart = hasTg ? tg : "____";
+      psLipidText.textContent = "風險：" + tierPart + "｜LDL-C：" + ldlPart + "｜TG：" + tgPart + " mg/dL";
+    }
+
+    function syncGoals() {
+      const chks = document.querySelectorAll(".s-goal-chk");
+      let count = 0;
+
+      chks.forEach((chk) => {
+        const key = chk.dataset.key;
+        const screenCard = document.querySelector('.s-card[data-key="' + key + '"]');
+        const printItem = document.getElementById("ps-item-" + key);
+        if (!screenCard || !printItem) return;
+        const printMark = printItem.querySelector(".ps-check-mark");
+        const printBadge = printItem.querySelector(".ps-badge");
+
+        if (chk.checked) {
+          count += 1;
+          screenCard.classList.add("selected");
+          printItem.classList.add("ps-priority");
+          if (printMark) printMark.textContent = "☑";
+          if (printBadge) printBadge.style.display = "inline-block";
+        } else {
+          screenCard.classList.remove("selected");
+          printItem.classList.remove("ps-priority");
+          if (printMark) printMark.textContent = "☐";
+          if (printBadge) printBadge.style.display = "none";
+        }
+      });
+
+      document.getElementById("goalCountChip").textContent = "已選取確認項目：" + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "粗框標示為本次優先提醒（共 " + count + " 項）"
+        : "請勾選本次優先留意項目";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".s-goal-chk").forEach((chk) => {
+        chk.checked = false;
+      });
+      syncGoals();
+    }
+
+    function fitPrintSheetToTwoPages() {
+      if (document.body.classList.contains("print-senior-mode")) return;
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          const z = Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000);
+          el.style.zoom = String(z);
+        }
+      });
+
+      if (prevStyle) {
+        sheet.setAttribute("style", prevStyle);
+      } else {
+        sheet.removeAttribute("style");
+      }
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
+        el.style.zoom = "";
+      });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    /* === SENIOR-PRINT-ENGINE START === */
+    function _srMeasurePxPerMm() {
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;pointer-events:none;";
+      document.body.appendChild(ruler);
+      const px = ruler.getBoundingClientRect().height / 100;
+      document.body.removeChild(ruler);
+      return px > 0 ? px : 3.7795;
+    }
+
+    function _srStripInlineCramp(rootEl) {
+      const propsToClear = [
+        "fontSize", "lineHeight", "padding", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft",
+        "margin", "marginTop", "marginRight", "marginBottom", "marginLeft",
+        "height", "minHeight", "maxHeight", "zoom", "whiteSpace", "letterSpacing", "gap"
+      ];
+      rootEl.querySelectorAll("[style]").forEach((el) => {
+        if (el.closest("svg")) return;
+        const tag = el.tagName;
+        propsToClear.forEach((p) => {
+          if (el.style[p]) el.style[p] = "";
+        });
+        // 僅保留紀錄表欄位寬度比例，其餘寬度／字距放寬
+        if ((tag !== "TH" && tag !== "TD" && tag !== "COL") || !el.closest(".ps-log-table")) {
+          if (el.style.width && el.style.width.indexOf("%") === -1) el.style.width = "";
+        }
+        // 避免原始 3 欄跨欄 (grid-column: span 3) 在長者 2 欄網格中硬生出隱性第 3 欄
+        if (el.style.gridColumn) {
+          el.style.gridColumn = "1 / -1";
+        }
+        if (el.getAttribute("style") && el.getAttribute("style").trim() === "") {
+          el.removeAttribute("style");
+        }
+      });
+    }
+
+    function _srConvertWideTables(rootEl) {
+      const tables = Array.from(rootEl.querySelectorAll("table.ps-table"));
+      tables.forEach((tbl) => {
+        if (tbl.classList.contains("ps-log-table")) return;
+        // 複雜表頭合併格或跨列合併格保持放大表格呈現
+        if (tbl.querySelector("thead [colspan], thead [rowspan], tbody [rowspan]")) return;
+        const headerRow = tbl.querySelector("thead tr:last-child") || tbl.querySelector("tr");
+        if (!headerRow) return;
+        const ths = Array.from(headerRow.querySelectorAll("th"));
+        const headers = ths.map((th) => th.textContent.replace(/\s+/g, " ").trim());
+        const colCount = headers.length;
+        if (colCount < 4) return;
+        const bodyRows = Array.from(tbl.querySelectorAll("tbody tr"));
+        if (bodyRows.length === 0) return;
+
+        let maxCellLen = 0;
+        bodyRows.forEach((tr) => {
+          Array.from(tr.cells).forEach((td) => {
+            const len = td.textContent.replace(/\s+/g, " ").trim().length;
+            if (len > maxCellLen) maxCellLen = len;
+          });
+        });
+        if (maxCellLen <= 12) return;
+
+        const firstColShortCheck = bodyRows.every((tr) => {
+          const c0 = tr.cells[0];
+          if (!c0) return false;
+          return c0.textContent.replace(/\s+/g, "").length <= 3;
+        }) && colCount >= 5;
+
+        const cardWrap = document.createElement("div");
+        cardWrap.className = "ps-sr-table-cards";
+
+        bodyRows.forEach((tr) => {
+          const card = document.createElement("div");
+          card.className = "ps-sr-row-card" + (tr.classList.contains("ps-row-priority") ? " ps-sr-row-priority" : "");
+
+          const head = document.createElement("div");
+          head.className = "ps-sr-row-head";
+          const body = document.createElement("div");
+          body.className = "ps-sr-row-body";
+
+          const cells = Array.from(tr.cells);
+          let colIdx = 0;
+          let headDone = false;
+
+          cells.forEach((td, i) => {
+            const span = Math.max(1, td.colSpan || 1);
+            const labelParts = [];
+            for (let s = 0; s < span && (colIdx + s) < headers.length; s++) {
+              if (headers[colIdx + s]) labelParts.push(headers[colIdx + s]);
+            }
+            const label = labelParts.join("／");
+            const valHtml = td.innerHTML.trim();
+
+            if (firstColShortCheck && i === 0) {
+              head.innerHTML = valHtml;
+              colIdx += span;
+              return;
+            }
+            if (firstColShortCheck && i === 1 && !headDone) {
+              head.innerHTML = (head.innerHTML ? head.innerHTML + "　" : "") + valHtml;
+              headDone = true;
+              colIdx += span;
+              return;
+            }
+            if (!firstColShortCheck && i === 0 && !headDone) {
+              head.innerHTML = valHtml;
+              headDone = true;
+              colIdx += span;
+              return;
+            }
+
+            if (valHtml && valHtml !== "—") {
+              const field = document.createElement("div");
+              field.className = "ps-sr-field";
+              field.innerHTML = (label ? '<span class="ps-sr-label">' + label + '：</span>' : "") + valHtml;
+              body.appendChild(field);
+            }
+            colIdx += span;
+          });
+
+          card.appendChild(head);
+          if (body.children.length > 0) card.appendChild(body);
+          cardWrap.appendChild(card);
+        });
+
+        tbl.parentNode.replaceChild(cardWrap, tbl);
+      });
+    }
+
+    function _srCreateRunningHead(topicTitle) {
+      const rh = document.createElement("div");
+      rh.className = "ps-sr-running-head";
+      const left = document.createElement("span");
+      left.textContent = topicTitle;
+      const right = document.createElement("span");
+      right.className = "ps-sr-rh-num";
+      right.textContent = "";
+      rh.appendChild(left);
+      rh.appendChild(right);
+      return rh;
+    }
+
+    function _srCreateMemoPage(topicTitle) {
+      const page = document.createElement("div");
+      page.className = "ps-senior-page ps-senior-memo-page";
+      page.appendChild(_srCreateRunningHead(topicTitle));
+      const box = document.createElement("div");
+      box.className = "ps-senior-memo-box";
+      box.innerHTML =
+        '<h2 class="ps-senior-memo-title">📝 我的回診提問與回家備忘筆記</h2>' +
+        '<p class="ps-senior-memo-sub">此頁為雙面列印專屬筆記頁，確保每份衛教單各自獨立成張、不與其他主題正反混頁，方便您寫下問題帶回門診與醫師討論。</p>' +
+        '<div class="ps-senior-memo-visit">' +
+          '下次預計回診日期：______ 年 ____ 月 ____ 日<br />' +
+          '回診前確認：☐ 帶目前藥袋　☐ 帶健保卡／檢驗單　☐ 帶居家紀錄' +
+        '</div>' +
+        '<div class="ps-senior-memo-lines">' +
+          '<div class="ps-senior-memo-line">1.</div>' +
+          '<div class="ps-senior-memo-line">2.</div>' +
+          '<div class="ps-senior-memo-line">3.</div>' +
+          '<div class="ps-senior-memo-line">4.</div>' +
+          '<div class="ps-senior-memo-line">5.</div>' +
+          '<div class="ps-senior-memo-line">6.</div>' +
+        '</div>' +
+        '<div class="ps-senior-memo-tip">' +
+          '<strong>💡 看診小提醒：</strong>如果這陣子有頭暈、胸悶、喘、出血、血糖偏低，或吃藥後不舒服，都可以先記在上方，回診時直接給醫師看最清楚！' +
+        '</div>';
+      page.appendChild(box);
+      return page;
+    }
+
+    function _srCreateCompactMemo() {
+      const box = document.createElement("div");
+      box.className = "ps-senior-memo-compact";
+      box.innerHTML =
+        '<div class="ps-senior-memo-compact-title">📝 回診提問與回家備忘</div>' +
+        '<div class="ps-senior-memo-line">1.</div>' +
+        '<div class="ps-senior-memo-line">2.</div>' +
+        '<div class="ps-senior-memo-line">3.</div>';
+      return box;
+    }
+
+    function buildSeniorPrintPages(sourceSheet, opts) {
+      opts = opts || {};
+      const measureContainer = opts.measureContainer;
+      const includeAppendix = !!opts.includeAppendix;
+
+      const clone = sourceSheet.cloneNode(true);
+      clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+
+      // 先移除隱藏元素與舊分頁標題，再清除壓縮用內聯樣式
+      clone.querySelectorAll(".ps-mod-hidden, .ps-page-2-head, .ps-page-head").forEach((el) => el.remove());
+      if (!includeAppendix) {
+        clone.querySelectorAll(".ps-appendix").forEach((el) => el.remove());
+      }
+      Array.from(clone.querySelectorAll("[style]")).forEach((el) => {
+        if (el.style && el.style.display === "none") el.remove();
+      });
+
+      _srStripInlineCramp(clone);
+
+      // 標記 6 欄以上寬紀錄表
+      clone.querySelectorAll("table.ps-log-table").forEach((tbl) => {
+        const row = tbl.querySelector("thead tr") || tbl.querySelector("tr");
+        if (row && row.cells && row.cells.length >= 6) {
+          tbl.classList.add("ps-sr-wide-log");
+        }
+      });
+
+      // 將 4 欄以上文字密集比較表轉為單欄垂直堆疊卡片
+      _srConvertWideTables(clone);
+
+      // 擷取標題並更新副標
+      const titleEl = clone.querySelector(".ps-title");
+      const topicTitle = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : "衛教重點單";
+      const headerEl = clone.querySelector(".ps-header");
+      if (headerEl) {
+        const subEl = headerEl.querySelector(".ps-sub");
+        if (subEl) {
+          let cleaned = subEl.textContent
+            .replace(/[（(]\s*第\s*\d+\s*頁\s*[／/]\s*共\s*\d+\s*頁[^）)]*[）)]/g, "")
+            .replace(/[｜|\/／]?\s*第\s*\d+\s*頁\s*[／/]\s*共\s*\d+\s*頁[^｜|）)]*/g, "")
+            .replace(/[（(]?\s*完整多頁\s*A4\s*列印版\s*[）)]?/g, "")
+            .replace(/[｜|]?\s*共\s*\d+\s*頁[^｜|）)]*/g, "")
+            .replace(/^[｜|\s／/]+|[｜|\s／/]+$/g, "")
+            .trim();
+          subEl.innerHTML =
+            (cleaned ? '<span>' + cleaned + '</span><br />' : '') +
+            '<span class="ps-sr-page-total"></span>';
+        }
+      }
+
+      // 攤平舊頁容器，支援單頁流式（如 AF pathway）與多頁（2 頁／4 頁）架構
+      const pageContainerSel = ".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6, .ps-appendix";
+      const topPageEls = Array.from(clone.children).filter((ch) => ch.matches && ch.matches(pageContainerSel));
+      let flowItems = [];
+      if (topPageEls.length > 0) {
+        topPageEls.forEach((pEl) => {
+          Array.from(pEl.children).forEach((ch) => {
+            if (ch.nodeType === 1) flowItems.push(ch);
+          });
+        });
+      } else {
+        flowItems = Array.from(clone.children).filter((ch) => ch.nodeType === 1);
+      }
+
+      const pxPerMm = _srMeasurePxPerMm();
+      const PAGE_BUDGET_PX = 236 * pxPerMm;
+      const FOOTER_MAX_PX = 248 * pxPerMm;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "senior-print-sheet";
+      if (opts.extraClass) wrapper.classList.add(opts.extraClass);
+
+      const prevHostClass = measureContainer.className;
+      measureContainer.innerHTML = "";
+      measureContainer.classList.add("measuring");
+      measureContainer.appendChild(wrapper);
+
+      const pages = [];
+      function newPage() {
+        const p = document.createElement("div");
+        p.className = "ps-senior-page";
+        if (pages.length > 0) {
+          p.appendChild(_srCreateRunningHead(topicTitle));
+        }
+        wrapper.appendChild(p);
+        pages.push(p);
+        return p;
+      }
+
+      let currentPage = newPage();
+
+      function isPageEmpty(p) {
+        return p.children.length === 0 || (p.children.length === 1 && p.firstElementChild.classList.contains("ps-sr-running-head"));
+      }
+
+      function measureStandalone(el) {
+        const scratch = document.createElement("div");
+        scratch.className = "ps-senior-page";
+        scratch.appendChild(el.cloneNode(true));
+        wrapper.appendChild(scratch);
+        const h = scratch.scrollHeight;
+        wrapper.removeChild(scratch);
+        return h;
+      }
+
+      function makeBlockShell(origBlock, isContinuation) {
+        const shell = document.createElement("div");
+        shell.className = origBlock.className;
+        const origTitle = Array.from(origBlock.children).find((c) => c.classList && c.classList.contains("ps-block-title"));
+        if (origTitle) {
+          const tClone = origTitle.cloneNode(true);
+          if (isContinuation) {
+            const firstSpan = tClone.querySelector("span:not(.ps-block-sub):not(.ps-badge)");
+            const target = firstSpan || tClone;
+            if (!/（續）/.test(target.textContent)) {
+              target.textContent = target.textContent.trim() + "（續）";
+            }
+          }
+          shell.appendChild(tClone);
+        }
+        return shell;
+      }
+
+      const GRID_SPLIT_CLASSES = [
+        "ps-s-grid", "ps-two-col", "ps-three-col", "ps-722-grid",
+        "ps-2-grid", "ps-211-grid", "ps-3-grid", "ps-4-grid",
+        "ps-kv-grid", "ps-meta-grid", "ps-chk-grid", "ps-chk-grid-2",
+        "ps-pmr-grid", "ps-fu-grid", "ps-sr-table-cards"
+      ];
+
+      function expandBlockUnits(blockEl) {
+        const units = [];
+        Array.from(blockEl.children).forEach((ch) => {
+          if (ch.classList && ch.classList.contains("ps-block-title")) return;
+          const isGrid = ch.classList && GRID_SPLIT_CLASSES.some((cls) => ch.classList.contains(cls));
+          if (isGrid && ch.children.length > 1) {
+            Array.from(ch.children).forEach((item) => {
+              units.push({ type: "grid", containerTag: ch.tagName, containerClass: ch.className, node: item });
+            });
+          } else if ((ch.tagName === "UL" || ch.tagName === "OL") && ch.children.length > 1) {
+            Array.from(ch.children).forEach((li) => {
+              units.push({ type: "list", containerTag: ch.tagName, containerClass: ch.className, node: li });
+            });
+          } else if (ch.tagName === "TABLE") {
+            const tbody = ch.querySelector("tbody");
+            const rows = tbody ? Array.from(tbody.querySelectorAll("tr")) : [];
+            if (rows.length > 1) {
+              const thead = ch.querySelector("thead");
+              const theadClone = thead ? thead.cloneNode(true) : null;
+              rows.forEach((tr) => {
+                units.push({ type: "table", tableClass: ch.className, theadClone: theadClone, node: tr });
+              });
+            } else {
+              units.push({ type: "atom", node: ch });
+            }
+          } else {
+            units.push({ type: "atom", node: ch });
+          }
+        });
+        return units;
+      }
+
+      function packSplittableBlock(blockEl) {
+        const units = expandBlockUnits(blockEl);
+        if (units.length === 0) {
+          currentPage.appendChild(blockEl);
+          return;
+        }
+
+        let shell = makeBlockShell(blockEl, false);
+        let groupEl = null;
+        let groupKey = "";
+        let placedAny = false;
+        currentPage.appendChild(shell);
+
+        function attachUnit(targetShell, u) {
+          if (u.type === "grid" || u.type === "list") {
+            const key = u.type + "|" + u.containerTag + "|" + u.containerClass;
+            if (!groupEl || groupKey !== key || groupEl.parentNode !== targetShell) {
+              groupEl = document.createElement(u.containerTag);
+              groupEl.className = u.containerClass;
+              targetShell.appendChild(groupEl);
+              groupKey = key;
+            }
+            groupEl.appendChild(u.node);
+            return { container: groupEl, child: u.node, createdGroup: (groupEl.children.length === 1) };
+          } else if (u.type === "table") {
+            const key = "table|" + u.tableClass;
+            if (!groupEl || groupKey !== key || groupEl.parentNode !== targetShell) {
+              const tbl = document.createElement("table");
+              tbl.className = u.tableClass;
+              if (u.theadClone) tbl.appendChild(u.theadClone.cloneNode(true));
+              const tb = document.createElement("tbody");
+              tbl.appendChild(tb);
+              targetShell.appendChild(tbl);
+              groupEl = tb;
+              groupKey = key;
+            }
+            groupEl.appendChild(u.node);
+            return { container: groupEl, child: u.node, createdGroup: (groupEl.children.length === 1) };
+          } else {
+            groupEl = null;
+            groupKey = "";
+            targetShell.appendChild(u.node);
+            return { container: targetShell, child: u.node, createdGroup: false };
+          }
+        }
+
+        units.forEach((u, idx) => {
+          const ref = attachUnit(shell, u);
+          if (currentPage.scrollHeight <= PAGE_BUDGET_PX) {
+            placedAny = true;
+            return;
+          }
+
+          // 若第一項就放不下，把空標題殼整組移至下一頁，絕不留孤兒標題
+          if (!placedAny && pages.length >= 1) {
+            if (currentPage.children.length > (currentPage.firstElementChild && currentPage.firstElementChild.classList.contains("ps-sr-running-head") ? 2 : 1)) {
+              shell.remove();
+              currentPage = newPage();
+              shell = makeBlockShell(blockEl, false);
+              groupEl = null;
+              groupKey = "";
+              currentPage.appendChild(shell);
+              attachUnit(shell, u);
+              placedAny = true;
+              return;
+            } else {
+              // 頁面已空仍超預算，強制保留避免無窮迴圈
+              placedAny = true;
+              return;
+            }
+          }
+
+          // 移除超頁項目，開新頁接續
+          ref.child.remove();
+          if (ref.createdGroup && ref.container && ref.container.parentNode === shell) {
+            ref.container.remove();
+          } else if (ref.createdGroup && ref.container && ref.container.parentNode && ref.container.parentNode.tagName === "TABLE") {
+            ref.container.parentNode.remove();
+          }
+          if (isPageEmpty(currentPage) || shell.children.length === 0) {
+            // 單一項目本身大於整頁
+            attachUnit(shell, u);
+            placedAny = true;
+            return;
+          }
+
+          currentPage = newPage();
+          shell = makeBlockShell(blockEl, true);
+          groupEl = null;
+          groupKey = "";
+          currentPage.appendChild(shell);
+          attachUnit(shell, u);
+          placedAny = true;
+          void idx;
+        });
+      }
+
+      flowItems.forEach((node) => {
+        const isFooter = node.classList && (node.classList.contains("ps-footer") || node.classList.contains("ps-sources"));
+        const budget = isFooter ? FOOTER_MAX_PX : PAGE_BUDGET_PX;
+
+        currentPage.appendChild(node);
+        if (currentPage.scrollHeight <= budget) {
+          return;
+        }
+        currentPage.removeChild(node);
+
+        if (isFooter) {
+          if (!isPageEmpty(currentPage)) currentPage = newPage();
+          currentPage.appendChild(node);
+          return;
+        }
+
+        const wholeH = measureStandalone(node);
+        const remaining = PAGE_BUDGET_PX - currentPage.scrollHeight;
+        const isBlock = node.classList && node.classList.contains("ps-block");
+        const hasLogTable = node.querySelector && !!node.querySelector(".ps-log-table");
+
+        // 非區塊、高度合理或紀錄表區塊：優先整塊移往下一頁，保持視覺完整
+        if (!isBlock || (wholeH <= (PAGE_BUDGET_PX - 16 * pxPerMm) && (hasLogTable || wholeH <= 140 * pxPerMm || remaining < 72 * pxPerMm))) {
+          if (!isPageEmpty(currentPage)) {
+            currentPage = newPage();
+          }
+          if (isBlock && wholeH > PAGE_BUDGET_PX) {
+            packSplittableBlock(node);
+          } else {
+            currentPage.appendChild(node);
+          }
+        } else {
+          packSplittableBlock(node);
+        }
+      });
+
+      // 移除意外產生的完全空白末頁
+      while (pages.length > 1 && isPageEmpty(pages[pages.length - 1])) {
+        const dead = pages.pop();
+        dead.remove();
+      }
+
+      // 強制偶數頁設計：單數頁自動補上實用的回診提問與回家備忘筆記頁
+      let addedMemo = false;
+      if (pages.length % 2 === 1) {
+        const memoPage = _srCreateMemoPage(topicTitle);
+        wrapper.appendChild(memoPage);
+        pages.push(memoPage);
+        addedMemo = true;
+      } else if (pages.length >= 2) {
+        // 偶數末頁若留白較多，放入精巧 3 行回診提問欄（僅在不會溢頁時插入）
+        const lastPage = pages[pages.length - 1];
+        const rh = lastPage.querySelector(".ps-sr-running-head");
+        const rhH = rh ? rh.getBoundingClientRect().height : 0;
+        if ((lastPage.scrollHeight - rhH) < 95 * pxPerMm) {
+          const compactMemo = _srCreateCompactMemo();
+          const ftr = lastPage.querySelector(".ps-footer, .ps-sources");
+          if (ftr) {
+            lastPage.insertBefore(compactMemo, ftr);
+          } else {
+            lastPage.appendChild(compactMemo);
+          }
+          if (lastPage.scrollHeight > PAGE_BUDGET_PX) {
+            compactMemo.remove();
+          }
+        }
+      }
+
+      // 回填準確總頁數與各頁頁眉
+      const total = pages.length;
+      const sheets = total / 2;
+      const totalLabel = wrapper.querySelector(".ps-sr-page-total");
+      if (totalLabel) {
+        totalLabel.textContent = "共 " + total + " 頁（建議雙面列印為 " + sheets + " 張 A4）";
+      }
+      pages.forEach((p, idx) => {
+        const numEl = p.querySelector(".ps-sr-rh-num");
+        if (numEl) {
+          numEl.textContent = "第 " + (idx + 1) + " 頁／共 " + total + " 頁";
+        }
+      });
+
+      measureContainer.className = prevHostClass;
+      return { wrapperEl: wrapper, pageCount: total, addedMemo: addedMemo };
+    }
+
+    function cleanupSeniorPrint() {
+      document.body.classList.remove("print-senior-mode");
+      const host = document.getElementById("seniorPrintHost");
+      if (host) {
+        host.classList.remove("measuring");
+        host.innerHTML = "";
+      }
+    }
+
+    function printSeniorVersion() {
+      if (typeof syncAppendixFlag === "function") syncAppendixFlag();
+      if (typeof syncCustomPrintSheet === "function") syncCustomPrintSheet();
+      if (typeof syncPrintSheets === "function") {
+        try { syncPrintSheets(); } catch (e) {}
+      }
+      if (typeof syncPrintSheet === "function") {
+        try { syncPrintSheet(); } catch (e) {}
+      }
+      document.body.classList.remove("print-full-manual");
+
+      const sourceSheet = document.querySelector("section.print-sheet");
+      const host = document.getElementById("seniorPrintHost");
+      if (!sourceSheet || !host) {
+        window.print();
+        return;
+      }
+
+      buildSeniorPrintPages(sourceSheet, {
+        measureContainer: host,
+        includeAppendix: document.body.classList.contains("print-include-criteria")
+      });
+
+      document.body.classList.add("print-senior-mode");
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          window.print();
+        }, 60);
+      });
+    }
+
+    window.addEventListener("afterprint", cleanupSeniorPrint);
+    if (window.matchMedia) {
+      const _srMql = window.matchMedia("print");
+      const _srListener = (e) => {
+        if (!e.matches && document.body.classList.contains("print-senior-mode")) {
+          setTimeout(cleanupSeniorPrint, 120);
+        }
+      };
+      if (_srMql.addEventListener) _srMql.addEventListener("change", _srListener);
+    }
+    /* === SENIOR-PRINT-ENGINE END === */
+  </script>
+</body>
+</html>

@@ -17,6 +17,7 @@ index.html                              —— 首頁（家醫科臨床分組快
 ├── modules/hypertension-meds.html      —— 高血壓藥物治療與用藥安全           [已完成]
 ├── modules/diabetes.html               —— 糖尿病 (Diabetes)                  [已完成]
 ├── modules/dyslipidemia.html           —— 高血脂 (Dyslipidemia)              [已完成]
+├── modules/dyslipidemia-meds.html      —— 高血脂藥物衛教指南                [已完成]
 ├── modules/dyslipidemia-meds-sdm.html  —— 進階／自費高血脂藥物 SDM            [已完成]
 ├── modules/nilemdo.html                —— Nilemdo 寧脂德藥物衛教              [已完成]
 ├── modules/atrial-fibrillation.html    —— 心房顫動 (AF) 診斷與治療 SDM        [已完成，4 頁 A4 民眾手冊]
@@ -78,6 +79,7 @@ index.html                              —— 首頁（家醫科臨床分組快
 | Phase 2 | 內分泌與代謝 | 疾病衛教 | 糖尿病 | DAROC 糖尿病臨床照護指引 | ABC 目標（A1c/BP/LDL）、空腹低血糖防呆判讀、SMBG 頻率與配對差值、211 餐盤、Acarbose 例外急救、生病日紅旗與年度 6 大篩檢 |
 | **Phase 6** | 內分泌與代謝 | 疾病衛教 | **糖尿病藥物全攻略** | DAROC / ADA 2025-2026 / TFDA / 健保 5.1 / ACR / ASA | 用藥時機目的與長期迷思、8 大類＋複方台灣常見中文商品名（含 Metformin 一般 vs 緩釋）、口服 vs 針劑、健保 5.1（2025/03 SGLT2i 擴大＋2027/01 胰妥讚放寬）vs 自費、顯影劑／大腸鏡／麻醉／生病日停藥速查、SMBG 分層建議與低血糖 15-15 |
 | Phase 2 | 三高與心血管 | 疾病衛教 | 高血脂 | 台灣血脂管理臨床路徑共識 | 減少飽和／反式脂肪、水溶性膳食纖維、減重、戒菸、純 EPA (Vascepa) vs Omacor 魚油比較與有氧運動 |
+| **Phase 6** | 三高與心血管 | 疾病衛教 | **高血脂藥物衛教指南** | 台灣血脂管理臨床路徑共識／2026/09 健保新制／CTT／REDUCE-IT | 用藥時機與 6 級目標判讀器、白話 CTT 護心實證、台灣常見中文商品名範例、停藥與紅麴／燕麥迷思、純 EPA vs 混合 EPA+DHA 魚油比較、副作用真相與食物交互作用（葡萄柚／柚子・紅麴・燕麥・酒精） |
 | **Phase 3** | 三高與心血管 | 醫病共享決策 SDM | **進階／自費高血脂藥物 SDM** | 台灣血脂管理臨床路徑共識／健保署規範 | 比較 PCSK9i（瑞百安／保脂通）、Inclisiran（樂脂益，2026/12 起與 PCSK9i 三擇一納健保）與 Nilemdo（寧脂德口服），含 2026/09 血脂 6 級分層、LDL-C > 100 事前審查與價值澄清 |
 | **Phase 3** | 三高與心血管 | 疾病衛教 | **Nilemdo 寧脂德藥物衛教** | CLEAR Outcomes (NEJM 2023)／台灣共識 | 肝臟專一活化避開 Statin 肌肉痛、單用約降 21%、併 Statin 再降 17–18%、搭 Ezetimibe 共降約 38%、痛風／肌腱／Simvastatin 上限安全檢核與追蹤 |
 | **Phase 4** | 三高與心血管 | 醫病共享決策 SDM | **心房顫動 (AF) 診斷與治療 SDM** | 2024 ESC AF-CARE / 2023 ACC/AHA / TSOC·THRS | 4 步驟確診、CHA₂DS₂-VA 即時算分、DOAC／Warfarin／LAAO 與心率／節律／消融 (PFA) SDM、減重 ≥10%＋限酒＋OSA 篩檢 |
