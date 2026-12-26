@@ -1,0 +1,3247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>糖尿病藥物全攻略：用藥時機、常見藥品、自費與安全監測｜DAROC ＆ ADA 指引</title>
+  <style>
+    :root {
+      --primary: #3730A3;
+      --primary-dark: #251F75;
+      --primary-soft: #EEF2FF;
+      --lifestyle: #1F7A6E;
+      --lifestyle-accent: #2A9D8F;
+      --lifestyle-soft: #E9F7F4;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --text: #111827;
+      --muted: #374151;
+      --border: #94A3B8;
+      --bg: #F6F8FA;
+      --card: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(55, 48, 163, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 14px;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+      padding: 18px 0;
+    }
+
+    .sidebar-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: auto;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 4px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-link.lifestyle-link {
+      color: var(--lifestyle);
+    }
+
+    .nav-link.lifestyle-link:hover,
+    .nav-link.lifestyle-link.active {
+      background: var(--lifestyle-soft);
+      color: var(--lifestyle);
+      border-left-color: var(--lifestyle);
+    }
+
+    .sidebar-actions {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(55, 48, 163, 0.25);
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print-inline {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-home {
+      width: 100%;
+      color: var(--primary);
+      border-color: var(--border);
+      background: #FFFFFF;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 0 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #4338CA 62%, var(--lifestyle) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      line-height: 1.3;
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.83rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #E5E7EB;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    .section-card.lifestyle-focus {
+      border: 2px solid var(--lifestyle-accent);
+      background: linear-gradient(180deg, #F2FBF9 0%, #FFFFFF 120px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .lifestyle-focus .section-header {
+      border-bottom-color: rgba(42, 157, 143, 0.3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .lifestyle-focus .section-title {
+      color: var(--lifestyle);
+    }
+
+    .sub-heading {
+      margin: 14px 0 8px;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lifestyle-focus .sub-heading {
+      color: var(--lifestyle);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag.lifestyle {
+      background: var(--lifestyle);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .info-card p {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+    }
+
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-card ul,
+    .info-card ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.87rem;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-badge.danger { background: var(--danger-soft); color: var(--danger); }
+    .pill-badge.lifestyle { background: var(--lifestyle-soft); color: var(--lifestyle); }
+
+    /* 藥品分類篩選列 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 12px;
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+    }
+
+    .filter-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .med-row-hidden {
+      display: none !important;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #FFFFFF;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .data-table tbody tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      border-bottom: 2px solid #C7D2FE;
+    }
+
+    .drug-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 互動檢核面板 */
+    .calc-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .inline-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .inline-check.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .inline-check input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .result-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary);
+      border-left: 5px solid var(--primary);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.89rem;
+    }
+
+    .result-box.warn { border-color: var(--warn); background: #FFFBEB; }
+    .result-box.danger { border-color: var(--danger); background: #FEF2F2; }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #C7D2FE;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid #EF4444;
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .callout-ok {
+      background: var(--lifestyle-soft);
+      border: 1px solid var(--lifestyle-accent);
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    /* 第 4 章：翡翠綠個人化處方 */
+    .goal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 12px 0 10px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 44px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .goal-card:hover {
+      border-color: var(--lifestyle-accent);
+      background: #F6FCFA;
+    }
+
+    .goal-card.selected {
+      border: 2px solid var(--lifestyle);
+      background: var(--lifestyle-soft);
+    }
+
+    .goal-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--lifestyle);
+      cursor: pointer;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--lifestyle);
+      margin-bottom: 3px;
+    }
+
+    .goal-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .link-card h4 {
+      margin: 4px 0 5px;
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+
+    .link-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= */
+    .print-sheet {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .ps-page-1 {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5pt solid var(--primary);
+      padding-bottom: 5pt;
+      margin-bottom: 7pt;
+      gap: 10pt;
+    }
+
+    .ps-title {
+      margin: 0 0 2pt;
+      font-size: 18.5pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+
+    .ps-sub {
+      font-size: 10pt;
+      color: #1F2937;
+    }
+
+    .ps-target-box {
+      border: 1.8pt solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6pt;
+      padding: 4.5pt 8pt;
+      font-size: 10.5pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ps-patient-bar {
+      background: #F8FAFC;
+      border: 1.2pt solid #64748B;
+      border-radius: 6pt;
+      padding: 5.5pt 8.5pt;
+      margin-bottom: 7pt;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+
+    .ps-block {
+      border: 1.2pt solid #6B7280;
+      border-radius: 6pt;
+      padding: 6.5pt 9pt;
+      margin-bottom: 7pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-block.ps-lifestyle {
+      border: 2pt solid #1F7A6E;
+      background: #F8FCFB;
+    }
+
+    .ps-block-title {
+      margin: 0 0 4pt;
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E;
+    }
+
+    .ps-block-sub {
+      font-size: 9.8pt;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .ps-list {
+      margin: 0;
+      padding-left: 15pt;
+      font-size: 10.8pt;
+      line-height: 1.4;
+    }
+
+    .ps-list li { margin-bottom: 2.5pt; }
+
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.8pt;
+      line-height: 1.32;
+    }
+
+    .ps-table th,
+    .ps-table td {
+      border: 1pt solid #374151;
+      padding: 3.2pt 4.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-table th {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .ps-s-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5pt;
+    }
+
+    .ps-s-item {
+      border: 1.2pt solid #94A3B8;
+      border-radius: 6pt;
+      padding: 4.5pt 7pt;
+      background: #FFFFFF;
+      font-size: 10.4pt;
+      line-height: 1.34;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-s-item.ps-priority {
+      border: 2.2pt solid #000000;
+      background: #E9F7F4;
+    }
+
+    .ps-s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 1.5pt;
+      gap: 4pt;
+    }
+
+    .ps-badge {
+      font-size: 9pt;
+      padding: 1pt 4.5pt;
+      border-radius: 4pt;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5pt solid #000000;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ps-page-2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2pt solid var(--primary);
+      padding-bottom: 4pt;
+      margin-bottom: 7pt;
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ps-page-num {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .ps-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+    }
+
+    .ps-log-table th,
+    .ps-log-table td {
+      border: 1pt solid #374151;
+      padding: 3.5pt 5pt;
+      text-align: left;
+      height: 30pt;
+    }
+
+    .ps-log-table th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      height: 24pt;
+    }
+
+    .ps-danger-box {
+      border: 1.8pt solid #B91C1C;
+      background: #FEF2F2;
+      border-radius: 6pt;
+      padding: 5.5pt 8pt;
+      font-size: 10.2pt;
+      line-height: 1.36;
+      margin-bottom: 6pt;
+    }
+
+    .ps-footer {
+      font-size: 9.8pt;
+      color: #374151;
+      border-top: 1pt solid #CBD5E1;
+      padding-top: 3.5pt;
+      line-height: 1.35;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 13pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .screen-only { display: none !important; }
+      .print-sheet { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    }
+
+    button, a, label, input, select {
+      touch-action: manipulation;
+    }
+
+    @media screen and (max-width: 860px) {
+      .layout-shell { flex-direction: column; padding: 0; gap: 0; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 50;
+      }
+      .sidebar-panel {
+        max-height: none;
+        overflow: visible;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        gap: 6px;
+      }
+      .sidebar-brand { display: none; }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 4px;
+        padding-bottom: 2px;
+      }
+      .nav-list::-webkit-scrollbar { display: none; }
+      .nav-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 5px 9px;
+        font-size: 0.8rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-link.active,
+      .nav-link.lifestyle-link.active {
+        border-left-color: transparent;
+        border-bottom-color: currentColor;
+      }
+      .sidebar-actions {
+        border-top: 0;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 6px;
+      }
+      .sidebar-actions::-webkit-scrollbar { display: none; }
+      .btn-print, .btn-home { width: auto; white-space: nowrap; flex-shrink: 0; padding: 6px 11px; font-size: 0.82rem; }
+      .main-content { padding: 14px 12px 36px; width: 100%; }
+      .section-card { scroll-margin-top: 118px; }
+      .grid-2, .grid-3, .goal-grid { grid-template-columns: 1fr; }
+      .table-wrap table { min-width: 560px; }
+    }
+
+    @media screen and (max-width: 600px) {
+      html { font-size: 16px; }
+      .sidebar { position: static; padding: 10px 12px; }
+      .section-card { scroll-margin-top: 14px; padding: 15px 14px; }
+      .hero { padding: 16px 15px; }
+      .hero h1 { font-size: 1.3rem; }
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px;
+        max-width: 100%;
+      }
+    }
+    /* === SENIOR-FRIENDLY LARGE PRINT START === */
+    .btn-print-senior {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--lifestyle, #1F7A6E);
+      background: #FFFFFF;
+      color: var(--lifestyle, #1F7A6E);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.25;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-print-senior:hover {
+      background: var(--lifestyle, #1F7A6E);
+      color: #FFFFFF;
+    }
+
+    .btn-print-senior-inline {
+      width: auto;
+      padding: 10px 18px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    @media screen and (max-width: 860px) {
+      .sidebar-actions .btn-print-senior {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .btn-print-senior-inline {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 8px;
+      }
+    }
+
+    /* 離屏量測與列印共用（必須放在頂層 CSS，確保螢幕量測與 @media print 幾何完全一致） */
+    .senior-print-host {
+      display: none;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+    }
+
+    .senior-print-host.measuring {
+      display: block !important;
+      position: fixed !important;
+      left: -99999px !important;
+      top: 0 !important;
+      width: 180mm !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      z-index: -1 !important;
+    }
+
+    .senior-print-sheet {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, sans-serif !important;
+      font-size: 16pt !important;
+      line-height: 1.72 !important;
+      letter-spacing: 0.03em !important;
+      color: #000000 !important;
+      text-align: left !important;
+      background: #FFFFFF !important;
+      zoom: 1 !important;
+      width: 100% !important;
+    }
+
+    .senior-print-sheet * {
+      box-sizing: border-box;
+      zoom: 1 !important;
+    }
+
+    .senior-print-sheet small,
+    .senior-print-sheet sub,
+    .senior-print-sheet sup {
+      font-size: 13pt !important;
+    }
+
+    .ps-senior-page {
+      display: flow-root;
+      width: 100%;
+      background: #FFFFFF;
+      color: #000000;
+      padding: 0 0 1pt 0;
+      margin: 0;
+    }
+
+    .ps-senior-page > :last-child {
+      margin-bottom: 0 !important;
+    }
+
+    .ps-sr-running-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10pt;
+      border-bottom: 2.2pt solid var(--primary, #1B4965);
+      padding-bottom: 5pt;
+      margin: 0 0 11pt 0;
+      font-size: 13.5pt;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--primary-dark, var(--primary, #1B4965));
+    }
+
+    .ps-sr-rh-num {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #000000;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .senior-print-sheet .ps-header {
+      display: block !important;
+      border-bottom: 3pt solid var(--primary, #1B4965) !important;
+      padding: 0 0 10pt 0 !important;
+      margin: 0 0 12pt 0 !important;
+      text-align: left !important;
+    }
+
+    .senior-print-sheet .ps-title {
+      margin: 0 0 6pt 0 !important;
+      font-size: 23pt !important;
+      font-weight: 900 !important;
+      line-height: 1.3 !important;
+      color: var(--primary-dark, var(--primary, #1B4965)) !important;
+    }
+
+    .senior-print-sheet .ps-sub {
+      font-size: 13.5pt !important;
+      line-height: 1.55 !important;
+      color: #1F2937 !important;
+      font-weight: 700 !important;
+      margin: 0 !important;
+    }
+
+    .ps-sr-badge-tag {
+      display: inline-block;
+      background: var(--lifestyle, #1F7A6E);
+      color: #FFFFFF !important;
+      padding: 2pt 8pt;
+      border-radius: 4pt;
+      font-size: 13pt !important;
+      font-weight: 800;
+      margin-right: 6pt;
+      vertical-align: baseline;
+    }
+
+    .ps-sr-page-total {
+      display: inline-block;
+      margin-top: 4pt;
+      font-size: 13.5pt !important;
+      font-weight: 800;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-target-box {
+      display: block !important;
+      width: 100% !important;
+      text-align: left !important;
+      white-space: normal !important;
+      margin: 9pt 0 0 0 !important;
+      padding: 9pt 12pt !important;
+      border: 2pt solid var(--primary, #1B4965) !important;
+      border-radius: 7pt !important;
+      background: var(--primary-soft, #EDF4F8) !important;
+      font-size: 15.5pt !important;
+      line-height: 1.55 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-target-box strong {
+      font-size: 17.5pt !important;
+      color: var(--primary-dark, var(--primary, #1B4965)) !important;
+    }
+
+    .senior-print-sheet .ps-patient-bar {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 6pt !important;
+      padding: 10pt 12pt !important;
+      margin: 0 0 12pt 0 !important;
+      border: 1.8pt solid #1F2937 !important;
+      border-radius: 7pt !important;
+      background: #F9FAFB !important;
+      font-size: 15.5pt !important;
+      line-height: 1.65 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-block {
+      border: 1.6pt solid #374151 !important;
+      border-radius: 8pt !important;
+      padding: 11pt 13pt !important;
+      margin: 0 0 12pt 0 !important;
+      background: #FFFFFF !important;
+      break-inside: auto !important;
+      page-break-inside: auto !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-lifestyle {
+      border: 2.4pt solid #1F7A6E !important;
+      background: #F4FBF9 !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-danger {
+      border: 2.4pt solid #B91C1C !important;
+      border-left: 7pt solid #B91C1C !important;
+      background: #FEF2F2 !important;
+    }
+
+    .senior-print-sheet .ps-block-title {
+      margin: 0 0 9pt 0 !important;
+      padding: 0 0 5pt 0 !important;
+      border-bottom: 1.4pt solid #CBD5E1 !important;
+      font-size: 18pt !important;
+      font-weight: 900 !important;
+      line-height: 1.38 !important;
+      color: var(--primary-dark, var(--primary, #1B4965)) !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: baseline !important;
+      gap: 6pt !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-lifestyle .ps-block-title {
+      color: #1F7A6E !important;
+      border-bottom-color: #99F6E4 !important;
+    }
+
+    .senior-print-sheet .ps-block.ps-danger .ps-block-title {
+      color: #991B1B !important;
+      border-bottom-color: #FCA5A5 !important;
+    }
+
+    .senior-print-sheet .ps-block-sub {
+      font-size: 13.5pt !important;
+      font-weight: 700 !important;
+      color: #1F2937 !important;
+      line-height: 1.4 !important;
+    }
+
+    .senior-print-sheet .ps-s-grid,
+    .senior-print-sheet .ps-two-col,
+    .senior-print-sheet .ps-three-col,
+    .senior-print-sheet .ps-722-grid,
+    .senior-print-sheet .ps-2-grid,
+    .senior-print-sheet .ps-211-grid,
+    .senior-print-sheet .ps-3-grid,
+    .senior-print-sheet .ps-4-grid,
+    .senior-print-sheet .ps-pmr-grid,
+    .senior-print-sheet .ps-fu-grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 9pt !important;
+    }
+
+    .senior-print-sheet .ps-kv-grid,
+    .senior-print-sheet .ps-meta-grid,
+    .senior-print-sheet .ps-chk-grid,
+    .senior-print-sheet .ps-chk-grid-2 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8pt 12pt !important;
+      font-size: 14.5pt !important;
+      line-height: 1.6 !important;
+    }
+
+    .senior-print-sheet .ps-s-item,
+    .senior-print-sheet .ps-722-item,
+    .senior-print-sheet .ps-2-item,
+    .senior-print-sheet .ps-211-item,
+    .senior-print-sheet .ps-3-item,
+    .senior-print-sheet .ps-4-item,
+    .senior-print-sheet .ps-mini-box,
+    .senior-print-sheet .ps-pmr-col,
+    .senior-print-sheet .ps-fu-chip {
+      font-size: 15.5pt !important;
+      line-height: 1.66 !important;
+      padding: 9pt 11pt !important;
+      border: 1.5pt solid #4B5563 !important;
+      border-radius: 7pt !important;
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      margin: 0 !important;
+    }
+
+    .senior-print-sheet .ps-s-head {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 6pt !important;
+      font-size: 16.5pt !important;
+      font-weight: 900 !important;
+      line-height: 1.4 !important;
+      margin: 0 0 5pt 0 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-s-item.ps-priority {
+      border: 2.8pt solid #000000 !important;
+      border-left: 7pt solid #1F7A6E !important;
+      background: #E9F7F4 !important;
+    }
+
+    .senior-print-sheet .ps-badge,
+    .senior-print-sheet .ps-order-tag {
+      font-size: 13pt !important;
+      line-height: 1.3 !important;
+      padding: 2pt 8pt !important;
+      border-radius: 4pt !important;
+      border: 1.6pt solid #000000 !important;
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      font-weight: 800 !important;
+      white-space: nowrap !important;
+    }
+
+    .senior-print-sheet .ps-list {
+      margin: 5pt 0 0 0 !important;
+      padding-left: 20pt !important;
+      font-size: 15.5pt !important;
+      line-height: 1.7 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-list li {
+      margin-bottom: 6pt !important;
+      font-size: 15.5pt !important;
+      line-height: 1.7 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet p {
+      font-size: 15.5pt !important;
+      line-height: 1.68 !important;
+      margin: 5pt 0 !important;
+      color: #000000 !important;
+    }
+
+    .senior-print-sheet .ps-danger-box {
+      border: 2.4pt solid #B91C1C !important;
+      border-left: 7pt solid #B91C1C !important;
+      background: #FEF2F2 !important;
+      padding: 10pt 12pt !important;
+      border-radius: 7pt !important;
+      font-size: 15.5pt !important;
+      line-height: 1.68 !important;
+      color: #000000 !important;
+      margin: 8pt 0 0 0 !important;
+    }
+
+    .senior-print-sheet .ps-footer,
+    .senior-print-sheet .ps-sources {
+      font-size: 13pt !important;
+      line-height: 1.55 !important;
+      color: #1F2937 !important;
+      border-top: 1.3pt solid #6B7280 !important;
+      padding-top: 7pt !important;
+      margin-top: 8pt !important;
+    }
+
+    .senior-print-sheet .ps-svg-wrap {
+      margin: 6pt 0 !important;
+    }
+
+    .senior-print-sheet .ps-svg-wrap svg {
+      max-width: 100% !important;
+      width: 100% !important;
+      height: auto !important;
+      display: block !important;
+      margin: 6pt auto !important;
+    }
+
+    .senior-print-sheet .ps-check-mark {
+      font-size: 16pt !important;
+    }
+
+    /* 寬表格轉化之垂直堆疊大字卡片 */
+    .ps-sr-table-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+      margin-top: 6pt;
+    }
+
+    .ps-sr-row-card {
+      border: 1.6pt solid #374151;
+      border-radius: 7pt;
+      overflow: hidden;
+      background: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-sr-row-card.ps-sr-row-priority {
+      border: 2.8pt solid #000000;
+      border-left: 7pt solid #1F7A6E;
+      background: #F4FBF9;
+    }
+
+    .ps-sr-row-head {
+      background: var(--primary-soft, #EDF4F8);
+      color: #000000;
+      font-size: 16pt;
+      font-weight: 900;
+      line-height: 1.45;
+      padding: 7pt 11pt;
+      border-bottom: 1.4pt solid #4B5563;
+    }
+
+    .ps-sr-row-body {
+      padding: 8pt 11pt;
+      display: flex;
+      flex-direction: column;
+      gap: 5pt;
+    }
+
+    .ps-sr-field {
+      font-size: 15pt;
+      line-height: 1.62;
+      color: #000000;
+    }
+
+    .ps-sr-label {
+      font-weight: 900;
+      color: var(--primary-dark, var(--primary, #1B4965));
+    }
+
+    .senior-print-sheet .ps-table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      font-size: 14.5pt !important;
+      line-height: 1.55 !important;
+      margin-top: 6pt !important;
+    }
+
+    .senior-print-sheet .ps-table th,
+    .senior-print-sheet .ps-table td {
+      border: 1.3pt solid #1F2937 !important;
+      padding: 7pt 8pt !important;
+      font-size: 14.5pt !important;
+      line-height: 1.55 !important;
+      color: #000000 !important;
+      vertical-align: top !important;
+      word-break: break-word !important;
+    }
+
+    .senior-print-sheet .ps-table th {
+      background: var(--primary-soft, #EDF4F8) !important;
+      font-weight: 800 !important;
+    }
+
+    .senior-print-sheet .ps-table tbody tr:nth-child(even) {
+      background: #F8FAFC !important;
+    }
+
+    .senior-print-sheet .ps-log-table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      font-size: 13.5pt !important;
+      line-height: 1.42 !important;
+      margin-top: 6pt !important;
+      table-layout: fixed !important;
+    }
+
+    .senior-print-sheet .ps-log-table th {
+      border: 1.4pt solid #111827 !important;
+      background: var(--primary-soft, #EDF4F8) !important;
+      color: #000000 !important;
+      font-size: 13.5pt !important;
+      font-weight: 800 !important;
+      line-height: 1.32 !important;
+      padding: 6pt 4pt !important;
+      height: auto !important;
+      text-align: center !important;
+      word-break: break-word !important;
+    }
+
+    .senior-print-sheet .ps-log-table td {
+      border: 1.4pt solid #111827 !important;
+      padding: 6pt 5pt !important;
+      font-size: 13.5pt !important;
+      line-height: 1.4 !important;
+      height: 42pt !important;
+      color: #000000 !important;
+      vertical-align: middle !important;
+      word-break: break-word !important;
+    }
+
+    .senior-print-sheet .ps-log-table.ps-sr-wide-log th,
+    .senior-print-sheet .ps-log-table.ps-sr-wide-log td {
+      font-size: 13pt !important;
+      padding: 5pt 3pt !important;
+    }
+
+    /* 偶數頁專用：回診提問與回家備忘筆記頁 */
+    .ps-senior-memo-box {
+      border: 2pt solid var(--primary, #1B4965);
+      border-radius: 9pt;
+      padding: 16pt 18pt;
+      background: #FFFFFF;
+    }
+
+    .ps-senior-memo-title {
+      margin: 0 0 6pt 0;
+      font-size: 19pt;
+      font-weight: 900;
+      color: var(--primary-dark, var(--primary, #1B4965));
+      border-bottom: 2pt solid var(--primary-soft, #EDF4F8);
+      padding-bottom: 6pt;
+    }
+
+    .ps-senior-memo-sub {
+      font-size: 13.5pt;
+      color: #374151;
+      line-height: 1.5;
+      margin: 0 0 12pt 0;
+    }
+
+    .ps-senior-memo-visit {
+      font-size: 15pt;
+      font-weight: 700;
+      line-height: 1.7;
+      padding: 9pt 12pt;
+      border: 1.5pt solid #374151;
+      border-radius: 6pt;
+      background: #F9FAFB;
+      margin-bottom: 14pt;
+    }
+
+    .ps-senior-memo-lines {
+      margin: 0 0 14pt 0;
+    }
+
+    .ps-senior-memo-line {
+      height: 44pt;
+      border-bottom: 1.4pt dashed #4B5563;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 5pt;
+      font-size: 13.5pt;
+      color: #4B5563;
+    }
+
+    .ps-senior-memo-tip {
+      border: 2pt solid #1F7A6E;
+      border-left: 7pt solid #1F7A6E;
+      border-radius: 7pt;
+      background: #F4FBF9;
+      padding: 11pt 13pt;
+      font-size: 14.5pt;
+      line-height: 1.68;
+      color: #000000;
+    }
+
+    .ps-senior-memo-compact {
+      border: 1.8pt solid var(--primary, #1B4965);
+      border-radius: 8pt;
+      padding: 11pt 13pt;
+      margin: 12pt 0 10pt 0;
+      background: #FFFFFF;
+    }
+
+    .ps-senior-memo-compact-title {
+      font-size: 16pt;
+      font-weight: 900;
+      color: var(--primary-dark, var(--primary, #1B4965));
+      margin: 0 0 6pt 0;
+    }
+
+    .ps-senior-memo-compact .ps-senior-memo-line {
+      height: 36pt;
+    }
+
+    @media print {
+      body.print-senior-mode {
+        font-size: 16pt !important;
+        line-height: 1.72 !important;
+      }
+      body.print-senior-mode .screen-only,
+      body.print-senior-mode .print-sheet,
+      body.print-senior-mode .full-manual-print {
+        display: none !important;
+      }
+      body.print-senior-mode #seniorPrintHost {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: static !important;
+        visibility: visible !important;
+      }
+      body.print-senior-mode .ps-senior-page {
+        break-after: page;
+        page-break-after: always;
+      }
+      body.print-senior-mode .ps-senior-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+    /* === SENIOR-FRIENDLY LARGE PRINT END === */
+  </style>
+</head>
+<body>
+  <div class="screen-only layout-shell">
+    <aside class="sidebar" aria-label="章節導覽">
+      <div class="sidebar-panel">
+        <div class="sidebar-brand">
+          <h2>糖尿病藥物攻略</h2>
+          <span>DAROC・ADA・健保規範</span>
+        </div>
+
+        <nav class="nav-list" id="sideNav">
+          <a class="nav-link active" href="#timing-goals" data-section="timing-goals">① 時機・目的・長期迷思</a>
+          <a class="nav-link" href="#med-classes" data-section="med-classes">② 常見血糖藥全圖鑑</a>
+          <a class="nav-link" href="#oral-vs-inject-cost" data-section="oral-vs-inject-cost">③ 口服 vs 針劑・健保自費</a>
+          <a class="nav-link lifestyle-link" href="#lifestyle" data-section="lifestyle">④ ★ 量血糖與用藥處方</a>
+          <a class="nav-link" href="#safety-side-effects" data-section="safety-side-effects">⑤ 低血糖・副作用・停藥情境</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 A4 重點單</button>
+          <button class="btn-print-senior" type="button" onclick="printSeniorVersion()">👓 長者大字列印版</button>
+          <a class="btn btn-home" href="diabetes.html">← 糖尿病總覽</a>
+          <a class="btn btn-home" href="diabetes-insulin-sickday.html">→ 胰島素與生病日</a>
+          <a class="btn btn-home" href="glp1-guide.html">→ GLP-1 腸泌素指南</a>
+          <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <span class="hero-badge">共照網核心專篇｜DAROC 臨床照護指引・ADA 2025/2026・台灣健保給付規範</span>
+        <h1>糖尿病藥物全攻略：用藥時機、常見藥名、自費比較與安全監測</h1>
+        <div class="hero-kpi">
+          <div class="kpi-pill">用藥目的：<strong>控糖同時護心護腎</strong></div>
+          <div class="kpi-pill">一般目標：<strong>HbA1c &lt; 7.0%</strong></div>
+          <div class="kpi-pill">低血糖警示：<strong>&lt; 70 mg/dL</strong></div>
+          <div class="kpi-pill">健保現況：<strong>多數核心藥均有給付</strong></div>
+        </div>
+      </section>
+
+      <!-- ① 用藥時機、目的、目標與長期迷思 -->
+      <article id="timing-goals" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">① 用藥時機、目的、治療目標與「需要吃一輩子嗎？」</h2>
+          <span class="tag">越早保護越安心</span>
+        </div>
+
+        <h3 class="sub-heading">一、什麼時候需要開始用藥？（用藥時機）</h3>
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>糖尿病前期 <span class="pill-badge ok">生活優先</span></h3>
+            <p><strong>HbA1c 5.7–6.4%</strong> 或空腹 100–125 mg/dL。首選<strong>飲食減重、運動</strong>逆轉血糖；僅極高風險者（如年輕、過重、合併妊娠糖尿病史）由醫師評估輔助藥物。</p>
+          </div>
+          <div class="info-card">
+            <h3>確診第 2 型糖尿病 <span class="pill-badge">並行啟動</span></h3>
+            <p><strong>HbA1c ≥ 6.5%</strong> 時，多數建議與生活調整<strong>同時啟動第一線用藥</strong>（不必等拖到很高才吃），愈早穩定達標愈能減少「高血糖記憶效應」帶來的血管傷害。</p>
+          </div>
+          <div class="info-card">
+            <h3>極高血糖／合併共病 <span class="pill-badge warn">提早介入</span></h3>
+            <p>初診 <strong>HbA1c ≥ 9–10%</strong> 或有三多一少（多吃多喝多尿、體重減輕）時，可採<strong>短期強化／胰島素</strong>幫胰臟減壓；已有心衰竭、心血管疾病或腎病變時，即早選用護器官藥物。</p>
+          </div>
+        </div>
+
+        <div class="callout-info">
+          <strong>二、用藥的核心目的是什麼？不只是「讓數字變漂亮」！</strong><br />
+          降低血糖數字只是手段，真正目的是<strong>保護全身大小血管與重要器官</strong>——大幅降低<strong>慢性腎臟病洗腎、視網膜病變失明、足部神經病變截肢、心肌梗塞、腦中風與心衰竭</strong>的風險，同時讓過勞的胰臟 β 細胞休息減壓，維持長久生活品質。
+        </div>
+
+        <h3 class="sub-heading">三、個人化治療目標（控糖不是越低越好）</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:24%;">身體狀況與族群</th>
+                <th style="width:16%;">HbA1c 目標</th>
+                <th style="width:24%;">空腹／餐後 2 小時參考</th>
+                <th style="width:36%;">臨床考量與調整原則</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>較嚴格目標</strong><span class="drug-sub">年輕、新診斷、無嚴重共病</span></td>
+                <td><strong>&lt; 6.5%</strong></td>
+                <td>空腹 <strong>80–110</strong><br />餐後 <strong>&lt; 140–160</strong> mg/dL</td>
+                <td>前提是<strong>不發生低血糖</strong>且選用不易低血糖的藥物，早期達標保護眼腎最佳。</td>
+              </tr>
+              <tr>
+                <td><strong>一般成人標準</strong><span class="drug-sub">多數非懷孕第 2 型糖友</span></td>
+                <td><strong>&lt; 7.0%</strong></td>
+                <td>空腹／餐前 <strong>80–130</strong><br />餐後 <strong>&lt; 160</strong>（台灣 DAROC）／<strong>&lt; 180</strong>（美國 ADA）</td>
+                <td>兼顧長期預防併發症與日常安全的標準目標。</td>
+              </tr>
+              <tr>
+                <td><strong>高齡健康長者</strong><span class="drug-sub">共病少、自理與認知佳</span></td>
+                <td><strong>&lt; 7.0–7.5%</strong></td>
+                <td>空腹／餐前 <strong>80–130</strong><br />睡前 <strong>80–180</strong> mg/dL</td>
+                <td>若使用胰島素或磺醯脲類（SU），優先避開夜間與空腹低血糖。</td>
+              </tr>
+              <tr>
+                <td><strong>高齡衰弱／多重共病</strong><span class="drug-sub">曾嚴重低血糖、失智、中重度慢性病</span></td>
+                <td><strong>&lt; 8.0%</strong></td>
+                <td>空腹／餐前 <strong>90–150</strong><br />睡前 <strong>100–180</strong> mg/dL</td>
+                <td><strong>安全優先！</strong>防止低血糖引發跌倒骨折與急診，同時避免高血糖脫水感染。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:0 0 12px; font-size:0.86rem; color:var(--muted);">
+          💡 <strong>ABC 整合控管更完整：</strong>除了 <strong>A（HbA1c 血糖）</strong>，也要同時顧好 <strong>B（血壓 &lt; 130/80 mmHg）</strong>與 <strong>C（壞膽固醇 LDL-C 一般 &lt; 100、心血管高風險 &lt; 70 mg/dL）</strong>，護血管效果才會加倍（懷孕／妊娠糖尿病另有產科專屬較嚴格目標）。
+        </p>
+
+        <h3 class="sub-heading">四、是否需要長期服藥？破解三大常見迷思</h3>
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>吃藥會成癮嗎？ <span class="pill-badge ok">不會</span></h3>
+            <p>血糖藥<strong>沒有成癮性</strong>也不會產生依賴；吃藥是因為身體胰島素阻抗或分泌不足，藥物像「安全輔助」幫身體維持代謝平衡。</p>
+          </div>
+          <div class="info-card">
+            <h3>吃藥會吃壞腎臟？ <span class="pill-badge ok">反而是保護</span></h3>
+            <p><strong>真正傷腎的是長期高血糖！</strong>合格血糖藥不會傷腎；部分藥物（如 SGLT2i 排糖藥、GLP-1）經大型試驗證實能明顯延緩腎功能惡化。</p>
+          </div>
+          <div class="info-card">
+            <h3>一定要吃一輩子嗎？ <span class="pill-badge">可討論減藥</span></h3>
+            <p>多數屬長期慢性保養；但若<strong>早期確診且成功減重、飲食運動達標</strong>，經醫師抽血評估有機會<strong>減藥</strong>甚至達<strong>「糖尿病緩解（Remission）」</strong>。切勿自行停藥！</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 常見血糖用藥全圖鑑 -->
+      <article id="med-classes" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">② 常見血糖用藥全圖鑑（含台灣常見中文商品名與好處）</h2>
+          <span class="tag">8 大類＋常見複方錠</span>
+        </div>
+
+        <p style="margin:0 0 8px; font-size:0.9rem;">
+          現代糖尿病藥物選擇多元，醫師會依照您的<strong>血糖型態、體重、心臟與腎臟狀況、低血糖風險與生活作息</strong>搭配最適合的組合。可點選下方標籤快速篩選：
+        </p>
+
+        <div class="filter-bar" role="group" aria-label="血糖藥物分類篩選">
+          <span class="filter-label">快速篩選：</span>
+          <button type="button" class="filter-btn active" data-filter="all" onclick="filterMeds('all', this)">全部類別（9）</button>
+          <button type="button" class="filter-btn" data-filter="oral" onclick="filterMeds('oral', this)">口服藥</button>
+          <button type="button" class="filter-btn" data-filter="inject" onclick="filterMeds('inject', this)">針劑藥</button>
+          <button type="button" class="filter-btn" data-filter="organ" onclick="filterMeds('organ', this)">具護心護腎實證</button>
+          <button type="button" class="filter-btn" data-filter="hypo" onclick="filterMeds('hypo', this)">低血糖高風險</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="medTable">
+            <thead>
+              <tr>
+                <th style="width:18%;">藥理類別／給藥方式</th>
+                <th style="width:24%;">台灣常見中文商品名舉例<br /><span style="font-weight:600; font-size:0.78rem;">（括號為英文商品名）</span></th>
+                <th style="width:23%;">主要好處<br /><span style="font-weight:600; font-size:0.78rem;">（降糖＋器官保護）</span></th>
+                <th style="width:11%;">低血糖風險</th>
+                <th style="width:24%;">關鍵留意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-tags="oral">
+                <td><strong>雙胍類</strong><span class="drug-sub">Metformin<br />口服（一般／緩釋）</span></td>
+                <td>
+                  <strong>一般型 (IR)：</strong>庫魯化（Glucophage）、泌樂寬（Glibudon）、伏糖（Loditon）、立克醣（Glucomin）、克醣錠（Uformin）<br />
+                  <strong>緩釋型 (XR/ER)：</strong>泌樂寬持續性藥效錠（Glibudon XR）、立克醣緩釋錠（Glucomin XR）、抑糖穩緩釋錠（Metsafe ER）、驅糖樂持續錠（C.T.L. XR）、固糖平持續性藥效錠（Glucofit ER）
+                </td>
+                <td>第 2 型糖尿病<strong>第一線基石</strong>；改善胰島素阻抗、減少肝臟產糖、體重中性、健保普及。</td>
+                <td><span class="pill-badge ok">極低</span></td>
+                <td>一般型隨餐或飯後吃；緩釋型較不傷胃但<strong>不可剝半磨粉</strong>。eGFR &lt; 30 禁用（防堆積致乳酸中毒）；長期使用建議追蹤維生素 B12。</td>
+              </tr>
+              <tr data-tags="oral organ">
+                <td><strong>SGLT2 抑制劑</strong><span class="drug-sub">俗稱「排糖藥」<br />每日 1 次口服</span></td>
+                <td>恩排糖（Jardiance）<br />福適佳（Forxiga）<br />可拿糖（Canaglu）</td>
+                <td>從尿液排出多餘糖與鈉；明確<strong>護腎延緩洗腎</strong>與<strong>降低心衰竭住院</strong>，微降體重與血壓。</td>
+                <td><span class="pill-badge ok">極低</span></td>
+                <td>多喝水、注意會陰清潔防泌尿生殖道感染；<strong>手術或大腸鏡清腸前停 3–4 天</strong>防正血糖酮酸中毒（eDKA）。</td>
+              </tr>
+              <tr data-tags="oral">
+                <td><strong>DPP-4 抑制劑</strong><span class="drug-sub">腸泌素酵素抑制劑<br />每日 1 次口服</span></td>
+                <td>糖漸平（Trajenta）<br />佳糖維（Januvia）<br />高糖優適（Galvus）</td>
+                <td>溫和延長自身腸泌素作用、耐受度佳，適合<strong>高齡長者與腎功能差者</strong>（糖漸平免依腎調量）。</td>
+                <td><span class="pill-badge ok">極低</span></td>
+                <td>降糖幅度溫和；健保原則上與 SGLT2i 擇一，且不得與 GLP-1 針劑併用。偶見關節痛或極罕見胰臟炎。</td>
+              </tr>
+              <tr data-tags="oral inject organ">
+                <td><strong>GLP-1／GIP+GLP-1<br />腸泌素類</strong><span class="drug-sub">每週針劑／每日口服</span></td>
+                <td><strong>每週針劑：</strong>胰妥讚（Ozempic）、易週糖（Trulicity）、猛健樂（Mounjaro，雙效 GIP+GLP-1）<br /><strong>每日口服：</strong>瑞倍適（Rybelsus）</td>
+                <td><strong>強效控糖與顯著減重</strong>；部分具<strong>心血管事件</strong>（如胰妥讚、易週糖）與<strong>腎臟保護實證</strong>（依各藥試驗而異）。</td>
+                <td><span class="pill-badge ok">單用極低</span></td>
+                <td>初期噁心脹氣須階梯加量；瑞倍適須晨起空腹配 ≤ 120 mL 水等 ≥ 30 分鐘；<strong>猛健樂與瑞倍適目前須自費</strong>。無痛麻醉或手術前須主動告知醫師。</td>
+              </tr>
+              <tr data-tags="oral hypo">
+                <td><strong>磺醯脲類（SU）</strong><span class="drug-sub">促胰島素分泌劑<br />每日口服</span></td>
+                <td>瑪爾胰（Amaryl）<br />岱密克龍持續錠（Diamicron MR）</td>
+                <td>直接刺激胰臟分泌胰島素，降糖快且力道強，健保普及。</td>
+                <td><span class="pill-badge danger">高風險</span></td>
+                <td><strong>須準時進食</strong>防低血糖；可能略增體重。高齡、衰弱或腎功能不佳者應特別謹慎或改選低風險藥。</td>
+              </tr>
+              <tr data-tags="oral hypo">
+                <td><strong>格列奈類</strong><span class="drug-sub">Meglitinide<br />餐前口服</span></td>
+                <td>諾和隆（NovoNorm）</td>
+                <td>短效快速刺激餐後胰島素分泌、專降餐後血糖；腎功能不全者亦可用。</td>
+                <td><span class="pill-badge warn">中高風險</span></td>
+                <td>飯前 15–30 分內服用，記住鐵則：<strong>「不吃飯就不吃藥」</strong>，漏餐切勿照吃。</td>
+              </tr>
+              <tr data-tags="oral">
+                <td><strong>胰島素增敏劑</strong><span class="drug-sub">TZD<br />每日 1 次口服</span></td>
+                <td>愛妥糖（Actos）<br />泌特士（Glitos）</td>
+                <td>深層改善胰島素阻抗，對合併<strong>代謝性脂肪肝（MASLD）</strong>者有益。</td>
+                <td><span class="pill-badge ok">極低</span></td>
+                <td>可能造成<strong>下肢水腫、體重增加</strong>；<strong>心衰竭禁用</strong>；停經後女性與骨鬆高風險者留意骨折風險。</td>
+              </tr>
+              <tr data-tags="oral">
+                <td><strong>α-葡萄糖苷酶抑制劑</strong><span class="drug-sub">AGI<br />隨第一口飯口服</span></td>
+                <td>醣祿（Glucobay）</td>
+                <td>延緩小腸分解澱粉，平緩<strong>飯後血糖飆升</strong>（適合米飯麵食為主族群）。</td>
+                <td><span class="pill-badge ok">單用極低</span></td>
+                <td>須<strong>隨第一口飯嚼服</strong>；常見脹氣排氣。⚠️ <strong>併他藥發生低血糖時吃方糖無效，須改吃純葡萄糖錠／液、蜂蜜或牛奶！</strong></td>
+              </tr>
+              <tr data-tags="inject hypo">
+                <td><strong>胰島素與複方針劑</strong><span class="drug-sub">皮下筆針<br />每日 1–4 次</span></td>
+                <td><strong>長效基礎：</strong>蘭德仕（Lantus）、糖德仕（Toujeo）、諾胰保（Tresiba）<br /><strong>速效／預混雙效：</strong>諾和瑞（NovoRapid）、優泌樂（Humalog）、諾和密斯（NovoMix）、諾胰得（Ryzodeg）<br /><strong>基礎＋GLP-1 複方：</strong>爽胰達（Soliqua）</td>
+                <td><strong>降糖力最強且無上限</strong>；直接替胰臟 β 細胞休息；<strong>不傷肝腎</strong>，是懷孕、重度肝腎病與急性高血糖首選。</td>
+                <td><span class="pill-badge danger">高風險</span></td>
+                <td>須規律測糖、準時進食、每次換新針頭與輪替腹部部位防硬塊；未開封冷藏 2–8°C，不可冷凍或託運。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card" style="background:#F8FAFC;">
+            <h3>💊 Metformin 一般型 (IR) vs 緩釋型 (XR/ER) 差在哪？</h3>
+            <ul>
+              <li><strong>一般型（IR）：</strong>藥效釋放快，多每日 1–3 次，務必<strong>隨餐或飯後立即吃</strong>以減少拉肚子、噁心或嘴巴金屬味。</li>
+              <li><strong>緩釋型（XR／ER）：</strong>採緩慢釋放設計，多<strong>每日 1 次隨晚餐服用</strong>，<strong>腸胃不適明顯較少</strong>。</li>
+              <li><strong>緩釋錠小提醒：</strong>須整顆吞服、<strong>不可咬碎磨粉或任意剝半</strong>；少數人糞便中會看到完整「空藥殼」，這是藥物已釋放完畢的正常載體，請勿驚慌。</li>
+            </ul>
+            <p style="font-size:0.79rem; color:var(--muted); margin-top:6px;">※ 提醒：過去曾流通的「扣糖緩釋錠」已於 2021 年自主回收下架；表格僅列台灣現行常見代表品名，各院所可能開立原廠或同成分學名藥，實際請以藥袋為準。</p>
+          </div>
+
+          <div class="info-card" style="background:#EEF2FF; border-color:#C7D2FE;">
+            <h3>🧩 常見「二合一複方口服錠」：一顆抵兩顆更方便</h3>
+            <p>許多糖友同時需要兩種機制搭配，藥廠將兩種成分做成單一藥錠，可減少每日吞藥顆數、提升規律性：</p>
+            <ul>
+              <li><strong>SGLT2i ＋ Metformin：</strong>恩美糖（Jardiance Duo）、釋多糖（Xigduo XR）</li>
+              <li><strong>SGLT2i ＋ DPP-4i：</strong>糖順平（Glyxambi）</li>
+              <li><strong>DPP-4i ＋ Metformin：</strong>糖倍平（Trajenta Duo）、捷糖穩（Janumet）、高糖優美（Galvus Met）</li>
+            </ul>
+            <p style="font-size:0.8rem; color:var(--primary-dark); margin-top:6px;"><strong>安全關鍵：</strong>安排顯影劑檢查、大腸鏡或手術前，請務必請醫師或藥師核對您的複方藥「裡面是否含有 Metformin 或 SGLT2i」。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 口服 vs 針劑・健保與自費 -->
+      <article id="oral-vs-inject-cost" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">③ 何時選口服或針劑？台灣健保給付與自費藥物解析</h2>
+          <span class="tag">不必迷信貴的就是最好</span>
+        </div>
+
+        <h3 class="sub-heading">一、什麼時候選口服藥？什麼時候選針劑藥？</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:20%;">治療路線</th>
+                <th style="width:30%;">適合啟動的時機</th>
+                <th style="width:26%;">主要優點</th>
+                <th style="width:24%;">常見迷思澄清</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>口服降血糖藥</strong><span class="drug-sub">（1–4 種機轉搭配）</span></td>
+                <td>多數<strong>初診、輕中度高血糖</strong>（HbA1c 約 6.5–8.5%）、無明顯急性消瘦症狀、生活自理方便之第 2 型糖友。</td>
+                <td>免打針、攜帶容易、健保給付品項齊全，複方錠也能減少吞藥顆數。</td>
+                <td>口服藥並非越多種越好；超過 3 種仍未達標，反而應評估加用針劑精準控糖。</td>
+              </tr>
+              <tr>
+                <td><strong>腸泌素筆針</strong><span class="drug-sub">（GLP-1 / 雙效週針）</span></td>
+                <td>使用口服藥仍未達標、<strong>合併肥胖過重想減重</strong>、合併<strong>心血管或腎臟風險</strong>，且能接受每週 1 次微細皮下針者。</td>
+                <td><strong>每週只需 1 針</strong>、降糖與減重效果強、單用極少低血糖，且具器官保護實證。</td>
+                <td><strong>不是胰島素！</strong>也不是病情末期；細小筆針僅打入淺層皮下，多數人幾乎無痛感。</td>
+              </tr>
+              <tr>
+                <td><strong>胰島素筆針</strong><span class="drug-sub">（基礎／預混／餐前）</span></td>
+                <td><strong>第 1 型糖尿病</strong>、初診 <strong>HbA1c ≥ 10% 或空腹 ≥ 300</strong> 合併消瘦多尿、3 種以上口服藥仍失控、<strong>懷孕、重度肝腎病、大手術或急性感染</strong>。</td>
+                <td>降糖力最強且無劑量天花板、<strong>不傷肝腎</strong>、能立即解除高血糖毒性讓胰臟休息。</td>
+                <td><strong>打胰島素不會導致洗腎！</strong>初診高血糖短期施打待穩定後，部分患者仍有機會簡化回口服藥。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">二、一定要用自費藥物嗎？台灣健保給付規範一次看懂</h3>
+        <div class="callout-ok" style="margin-top:4px; margin-bottom:12px;">
+          <strong>核心安心結論：大多數糖友「不需要」自費就能把血糖控制得很好！</strong><br />
+          台灣健保已給付絕大多數第一線、護心、護腎與胰島素藥物；是否需要自費，取決於<strong>是否符合健保給付門檻</strong>，以及您與醫師是否討論使用<strong>尚未納入健保的新一代藥物</strong>。
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card" style="border-top:4px solid var(--primary);">
+            <h3>🇹🇼 台灣健保藥物給付規範（第 5.1 節重點）</h3>
+            <ul>
+              <li><strong>第一線原則：</strong>第 2 型糖尿病原則上應<strong>優先使用 Metformin</strong>（或依病情早期使用胰島素）；有過敏、禁忌、不能耐受或控糖未達標時，可使用其他類藥物。</li>
+              <li><strong>口服成分上限：</strong>非先天遺傳性第 2 型糖尿病患者，健保給付之<strong>口服降血糖藥成分最多以 4 種（含 4 種）為限</strong>；使用 3 種仍無法理想控制者，條文建議宜考慮胰島素。</li>
+              <li><strong>SGLT2i 與 DPP-4i：</strong>一般控糖多用於最大耐受劑量 Metformin 仍未達標時，原則上<strong>兩類宜二擇一使用</strong>（特定複方如糖順平另依規定）。<strong>2025/03/01 起健保已擴大給付 SGLT2i</strong>（恩排糖、福適佳）於慢性腎臟病（CKD）與心衰竭族群。</li>
+              <li><strong>GLP-1 針劑（2027/01/01 起放寬）：</strong>經足量口服藥治療 6 個月後，<strong>胰妥讚（Ozempic）</strong>健保門檻由 HbA1c &gt; 8.5% 調降至 <strong>&gt; 8.0%</strong>；另明列 <strong>5 類動脈粥狀硬化重大心血管病史</strong>（心肌梗塞／急性冠心症、冠狀動脈 PCI／CABG、頸或周邊動脈再通術、缺血性腦中風／TIA、有症狀周邊動脈疾病）之二線給付評估。<strong>健保規定 GLP-1 不得與 SGLT2i 或 DPP-4i 併用</strong>，且單純減重不給付。</li>
+            </ul>
+          </div>
+
+          <div class="info-card" style="border-top:4px solid var(--warn);">
+            <h3>💰 哪些情境可能會討論到「自費藥物」？</h3>
+            <ul>
+              <li><strong>目前台灣尚未納健保之新藥：</strong>截至 2026 年底，<strong>口服腸泌素瑞倍適（Rybelsus）</strong>與<strong>雙效 GIP+GLP-1 週針猛健樂（Mounjaro）</strong>均未納入健保給付，不論控糖或減重用途皆須自費。</li>
+              <li><strong>未達健保門檻但想提早加強：</strong>例如 HbA1c 介於 7.2–8.0% 未達健保 GLP-1 門檻、或依實證想同時併用 <strong>SGLT2i（護腎護心衰竭）＋ GLP-1（減重護血管）</strong>時，部分藥項須自費負擔。</li>
+              <li><strong>單純減重／體重管理：</strong>所有瘦瘦針／減重適應症皆屬自費，不包含於糖尿病健保給付範圍。</li>
+              <li><strong>進階監測工具：</strong>非健保條件對象欲配戴連續血糖監測（CGM）感測器亦屬自費。</li>
+            </ul>
+            <div class="callout-warn" style="margin-top:8px; padding:8px 10px; font-size:0.82rem;">
+              實際給付條件與自費價格依<strong>健保署最新公告與各醫療院所收費為準</strong>。處方藥切勿透過網路或非醫療代購管道購買，以免買到偽藥或保存不當失效！
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="color:var(--primary-dark);">🧭 個人化用藥與測糖建議檢核器（預設全未勾選，同步至 A4 單）</strong>
+            <button type="button" class="btn btn-sm" onclick="clearMedCheck()">清空勾選</button>
+          </div>
+          <div style="font-size:0.83rem; font-weight:700; color:var(--muted); margin-bottom:5px;">目前的用藥型態（可複選）：</div>
+          <div class="inline-checks">
+            <label class="inline-check"><input type="checkbox" id="medNoHypo" onchange="evaluateMedCheck()" /><span>非低血糖口服藥（如 Metformin／SGLT2i／DPP-4i）</span></label>
+            <label class="inline-check"><input type="checkbox" id="medSu" onchange="evaluateMedCheck()" /><span>促分泌口服藥（SU 瑪爾胰／岱密克龍 或 諾和隆）</span></label>
+            <label class="inline-check"><input type="checkbox" id="medGlp1" onchange="evaluateMedCheck()" /><span>腸泌素（GLP-1／猛健樂／瑞倍適）</span></label>
+            <label class="inline-check"><input type="checkbox" id="medInsulin" onchange="evaluateMedCheck()" /><span>胰島素筆針</span></label>
+            <label class="inline-check"><input type="checkbox" id="medAdjust" onchange="evaluateMedCheck()" /><span>初診／剛調藥／控糖尚未達標</span></label>
+          </div>
+          <div style="font-size:0.83rem; font-weight:700; color:var(--muted); margin-bottom:5px;">我最在意的治療考量（可複選）：</div>
+          <div class="inline-checks">
+            <label class="inline-check"><input type="checkbox" id="careNhi" onchange="evaluateMedCheck()" /><span>優先善用健保給付藥物</span></label>
+            <label class="inline-check"><input type="checkbox" id="careOrgan" onchange="evaluateMedCheck()" /><span>在意減重與護心護腎</span></label>
+            <label class="inline-check"><input type="checkbox" id="careHypo" onchange="evaluateMedCheck()" /><span>特別擔心低血糖或高齡長者</span></label>
+          </div>
+          <div id="medEvalResult" class="result-box">
+            <strong>📋 建議摘要：</strong>勾選您的用藥型態或在意考量，系統將即時產生對應的<strong>居家量血糖建議頻率</strong>與<strong>門診討論重點</strong>，並同步至 A4 列印單。
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ ★ 自己應該學會量測血糖嗎？與個人化處方 -->
+      <article id="lifestyle" class="section-card lifestyle-focus">
+        <div class="section-header">
+          <h2 class="section-title">④ ★ 自己應該學會量測血糖嗎？安全用藥與監測處方</h2>
+          <span class="tag lifestyle">看得見變化才安心</span>
+        </div>
+
+        <div class="callout-ok" style="margin-top:0; margin-bottom:12px;">
+          <strong>自己應該學會量測血糖嗎？答案是：「應該學會，但不需要每個人都每天一直扎！」</strong><br />
+          HbA1c 只能看 2–3 個月的平均值，學會操作血糖機有 3 大無可取代的價值：
+          <strong>① 看懂飲食與藥效的真實反應</strong>（哪一餐最容易飆糖）；
+          <strong>② 不舒服時第一時間分辨真假低血糖</strong>（頭暈冒冷汗是真的 &lt; 70 嗎？）；
+          <strong>③ 帶紀錄回診，幫助醫師精準「減藥」或「微調劑量」</strong>。
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:32%;">您的目前治療階段與用藥</th>
+                <th style="width:30%;">居家量測（SMBG）建議頻率</th>
+                <th style="width:38%;">量測重點與判讀小技巧</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>單用非低血糖口服藥且穩定期</strong><span class="drug-sub">如 Metformin、SGLT2i、DPP-4i、TZD</span></td>
+                <td><strong>每週 2–4 次「配對血糖」</strong></td>
+                <td>選同一餐測「餐前＋吃第一口後 2 小時」，<strong>理想差值為 30–60 mg/dL</strong>；若常 &gt; 60 可檢視澱粉份量與進食順序。</td>
+              </tr>
+              <tr>
+                <td><strong>剛確診、換藥調劑量或未達標期</strong></td>
+                <td><strong>每日 1–2 次或配對量測</strong></td>
+                <td>交替測早空腹與餐後 2 小時，快速確認新藥效果並防範過低。</td>
+              </tr>
+              <tr>
+                <td><strong>基礎胰島素 或 SU／格列奈類</strong></td>
+                <td><strong>每日 1–2 次</strong>（含懷疑低血糖時）</td>
+                <td>重點觀察<strong>晨起空腹</strong>與<strong>睡前</strong>數值；運動前後或吃得比平常少時加測防低血糖。</td>
+              </tr>
+              <tr>
+                <td><strong>多次胰島素注射 或 血糖起伏大者</strong></td>
+                <td><strong>每日 3–4 次</strong> 或搭配 <strong>CGM</strong></td>
+                <td>掌握三餐與睡前趨勢，亦可與醫師討論配戴連續血糖監測（CGM）減少扎針。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <a class="btn btn-sm" style="color:var(--lifestyle); border-color:var(--lifestyle);" href="diabetes.html#monitor">查看採血量血糖 6 步驟（糖尿病總覽） →</a>
+          <a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="diabetes-cgm.html">認識連續血糖監測 CGM →</a>
+        </div>
+
+        <div class="goal-toolbar">
+          <span style="font-weight:700; color:var(--lifestyle);">勾選本次優先落實的用藥與監測目標（預設全不勾，即時同步至 A4 列印單）：</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="goalCountBadge" class="tag lifestyle">已選 0 項</span>
+            <button type="button" class="btn btn-sm" onclick="clearGoals()">全部清除</button>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <label class="goal-card" for="goal-M1">
+            <input id="goal-M1" class="med-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">1. 按時服藥／施打，不擅自停藥減量</div>
+              <div class="goal-desc">血糖變漂亮是藥效幫忙；忘記吃藥／漏打<strong>絕不一次補雙倍</strong>。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-M2">
+            <input id="goal-M2" class="med-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">2. 核對藥袋確認有無「低血糖風險藥」</div>
+              <div class="goal-desc">看清是否含胰島素、SU（瑪爾胰／岱密克龍）或格列奈類（諾和隆）。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-M3">
+            <input id="goal-M3" class="med-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">3. 學會量血糖，帶配對紀錄回診</div>
+              <div class="goal-desc">依用藥頻率量測餐前／餐後 2 小時並加註當餐吃了什麼。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-M4">
+            <input id="goal-M4" class="med-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">4. 隨身備妥 15g 速效糖防低血糖</div>
+              <div class="goal-desc">服 Acarbose（醣祿）者務必改備<strong>純葡萄糖錠／液或蜂蜜</strong>。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-M5">
+            <input id="goal-M5" class="med-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">5. 檢查、手術或生病前主動詢問暫停藥</div>
+              <div class="goal-desc">打顯影劑、大腸鏡、無痛麻醉、手術或嚴重吐瀉前告知全部用藥（含自費）。</div>
+            </div>
+          </label>
+          <label class="goal-card" for="goal-M6">
+            <input id="goal-M6" class="med-goal-chk" type="checkbox" onchange="syncGoals()" />
+            <div>
+              <div class="goal-title">6. 飲食運動並進＋定期抽血追蹤</div>
+              <div class="goal-desc">每季驗 HbA1c、定期驗腎功能（eGFR／尿蛋白）與長期 Metformin 之 B12。</div>
+            </div>
+          </label>
+        </div>
+      </article>
+
+      <!-- ⑤ 低血糖、其他副作用與停藥情境 -->
+      <article id="safety-side-effects" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⑤ 低血糖急救、其他副作用真相與檢查／手術暫停藥時機</h2>
+          <span class="tag">看懂不恐慌・安全不踩雷</span>
+        </div>
+
+        <div class="callout-danger" style="margin-top:0;">
+          <strong>🚨 一、藥物可能造成的低血糖問題（血糖 &lt; 70 mg/dL）：</strong>
+          <div class="grid-2" style="margin:8px 0;">
+            <div style="background:#FFFFFF; border:1px solid #FECACA; border-radius:8px; padding:9px 11px; font-size:0.86rem;">
+              <strong style="color:#991B1B;">常見低血糖症狀：</strong><br />
+              • <strong>初期警訊：</strong>發抖、冒冷汗、心悸、飢餓感、焦慮、嘴唇手腳發麻。<br />
+              • <strong>腦部缺糖：</strong>頭暈、視力模糊、口齒不清、躁動嗜睡、意識不清或昏迷。<br />
+              • <strong>無自覺低血糖：</strong>長期糖友可能沒感覺就直接低於 70，回診請告訴醫師放寬目標。
+            </div>
+            <div style="background:#FFFFFF; border:1px solid #FECACA; border-radius:8px; padding:9px 11px; font-size:0.86rem;">
+              <strong style="color:#991B1B;">哪些人與藥物容易低血糖？</strong><br />
+              • <strong>高風險藥：</strong><strong>胰島素、SU（瑪爾胰／岱密克龍）、格列奈類（諾和隆）</strong>。<br />
+              • <strong>極低風險藥（單用）：</strong>Metformin、SGLT2i、DPP-4i、GLP-1、TZD、醣祿。<br />
+              • <strong>誘發因素：</strong>延遲吃飯／吃太少、空腹喝酒、突然長時間運動、高齡或腎肝功能退化。
+            </div>
+          </div>
+          <div style="background:#FFFFFF; border:1px solid #FECACA; border-radius:8px; padding:6px; margin-top:6px;">
+            <svg viewBox="0 0 680 256" role="img" aria-label="低血糖 15-15 與昏迷緊急處置流程圖" style="display:block; width:100%; height:auto;">
+              <defs>
+                <marker id="hypoArrM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                </marker>
+                <marker id="hypoArrRedM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C" />
+                </marker>
+              </defs>
+              <rect x="70" y="4" width="540" height="34" rx="8" fill="#B91C1C" />
+              <text x="340" y="26" text-anchor="middle" fill="#FFFFFF" font-size="15.2" font-weight="800">懷疑低血糖（出現症狀 或 血糖 &lt; 70 mg/dL）→ 先確認意識是否清醒？</text>
+              <path d="M 230 38 L 230 50 L 205 50 L 205 62" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#hypoArrM)" />
+              <rect x="148" y="40" width="94" height="19" rx="4" fill="#15803D" />
+              <text x="195" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">意識清醒</text>
+              <path d="M 480 38 L 480 50 L 545 50 L 545 62" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#hypoArrRedM)" />
+              <rect x="472" y="40" width="136" height="19" rx="4" fill="#B91C1C" />
+              <text x="540" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">意識不清／昏迷</text>
+
+              <rect x="8" y="65" width="404" height="66" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="2" />
+              <text x="210" y="85" text-anchor="middle" fill="#14532D" font-size="14.5" font-weight="800">① 立刻吃 15 克速效糖（勿吃巧克力／餅乾）</text>
+              <text x="210" y="104" text-anchor="middle" fill="#1F2937" font-size="13.2">3–4 顆方糖、120–150 mL 含糖果汁、或 1 匙蜂蜜</text>
+              <text x="210" y="122" text-anchor="middle" fill="#B91C1C" font-size="13" font-weight="800">⚠️ 服 Acarbose（醣祿）須改吃純葡萄糖錠/液或蜂蜜/牛奶</text>
+
+              <line x1="210" y1="131" x2="210" y2="147" stroke="#334155" stroke-width="2" marker-end="url(#hypoArrM)" />
+              <rect x="8" y="150" width="404" height="32" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" />
+              <text x="210" y="171" text-anchor="middle" fill="#1E3A8A" font-size="14.2" font-weight="800">② 等待 15 分鐘後重測指尖血糖（CGM 用戶亦須指尖血確認）</text>
+
+              <line x1="110" y1="182" x2="110" y2="198" stroke="#B91C1C" stroke-width="2" marker-end="url(#hypoArrRedM)" />
+              <line x1="310" y1="182" x2="310" y2="198" stroke="#15803D" stroke-width="2" marker-end="url(#hypoArrM)" />
+              <rect x="8" y="201" width="196" height="50" rx="7" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6" />
+              <text x="106" y="221" text-anchor="middle" fill="#991B1B" font-size="13.8" font-weight="800">仍 &lt; 70 mg/dL</text>
+              <text x="106" y="241" text-anchor="middle" fill="#1F2937" font-size="12.8">重複補 15g 糖；不升速就醫</text>
+              <rect x="214" y="201" width="198" height="50" rx="7" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6" />
+              <text x="313" y="221" text-anchor="middle" fill="#14532D" font-size="13.8" font-weight="800">已回升 ≥ 70 mg/dL</text>
+              <text x="313" y="241" text-anchor="middle" fill="#1F2937" font-size="12.6">距餐 &gt;1h 補小點心；開車 ≥90</text>
+
+              <rect x="424" y="65" width="248" height="186" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2.2" />
+              <rect x="424" y="65" width="248" height="30" rx="8" fill="#991B1B" />
+              <rect x="424" y="83" width="248" height="12" fill="#991B1B" />
+              <text x="548" y="86" text-anchor="middle" fill="#FFFFFF" font-size="14.8" font-weight="800">❌ 嚴禁灌食或餵水！</text>
+              <text x="436" y="118" fill="#7F1D1D" font-size="14" font-weight="800">① 立即側臥防嗆咳窒息</text>
+              <text x="436" y="146" fill="#7F1D1D" font-size="14" font-weight="800">② 立刻撥打 119 送急診</text>
+              <text x="436" y="174" fill="#1F2937" font-size="13.2" font-weight="700">③ 若家屬已備妥注射型升糖素</text>
+              <text x="444" y="194" fill="#1F2937" font-size="13">（GlucaGen 昇糖精）依醫囑施打</text>
+              <text x="436" y="222" fill="#4B5563" font-size="12.5">註：鼻噴式升糖素台灣目前未上市</text>
+              <text x="436" y="240" fill="#4B5563" font-size="12.5">事後務必回診檢討用藥與目標</text>
+            </svg>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">二、其他副作用需要擔心嗎？（常見可緩解 vs 警覺紅旗）</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:20%;">藥物類別</th>
+                <th style="width:32%;">常見、多數可緩解的不適</th>
+                <th style="width:24%;">實用舒緩與預防對策</th>
+                <th style="width:24%;">須警覺就醫之少見紅旗</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Metformin</strong></td>
+                <td>初期腹瀉、脹氣、噁心、口有金屬味（通常 1–2 週適應）。</td>
+                <td>改隨餐／飯後吃、從低劑量慢加，或請醫師評估換成<strong>緩釋錠（XR/ER）</strong>；長期服藥定期驗維生素 B12。</td>
+                <td>重度脫水或 eGFR &lt; 30 未停藥時之極罕見<strong>乳酸中毒</strong>（喘、嗜睡、劇烈肌肉痠痛）。</td>
+              </tr>
+              <tr>
+                <td><strong>SGLT2i 排糖藥</strong></td>
+                <td>輕微頻尿、口渴、生殖泌尿道念珠菌搔癢或感染。</td>
+                <td>足量喝白開水、如廁後維持乾爽清潔（勿憋尿）；初期 eGFR 輕微下降多屬保護性生理變化。</td>
+                <td><strong>正血糖酮酸中毒（eDKA）</strong>：即使血糖 &lt; 250，若噁心嘔吐、腹痛、呼吸深快請立即急診！</td>
+              </tr>
+              <tr>
+                <td><strong>GLP-1 ／ 雙效腸泌素</strong></td>
+                <td>噁心、飽脹、胃食道逆流、便祕或腹瀉（加量期最明顯）。</td>
+                <td>細嚼慢嚥七分飽、避開油膩甜食、階梯式慢慢加量；<strong>猛健樂可能降低口服避孕藥效</strong>（起始或加量後 4 週須加阻隔避孕）。</td>
+                <td>劇烈持續上腹痛傳到背後（防急性胰臟炎）、突發單眼視力模糊（速看眼科防極罕見 NAION）；備孕前須提前停藥。</td>
+              </tr>
+              <tr>
+                <td><strong>TZD 增敏劑</strong></td>
+                <td>雙腳踝輕微水腫、體重略增。</td>
+                <td>少鹽飲食、定期觀察腳背壓陷與體重變化。</td>
+                <td>突然明顯水腫、躺下喘（心衰竭徵兆須即刻回診）；骨鬆跌倒骨折風險。</td>
+              </tr>
+              <tr>
+                <td><strong>AGI（醣祿）</strong></td>
+                <td>腸道脹氣、排氣增加、軟便。</td>
+                <td>從低劑量開始並少吃過量精緻甜食，多數可漸緩解。</td>
+                <td>持續嚴重腹痛腹瀉或皮膚眼白變黃（肝指數異常）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">三、特別重點：哪些健康檢查、手術或生病情境需要「暫停血糖藥」？</h3>
+        <p style="margin:0 0 8px; font-size:0.87rem; color:var(--muted);">
+          <strong>請勿自己亂停，但也絕不要忘了主動告訴醫師！</strong>遇到下列 5 種情境，請帶著藥袋（<strong>特別包含自費取得的減重／控糖針劑</strong>）提早確認停復藥日期：
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">檢查／手術／生病情境</th>
+                <th style="width:22%;">須特別留意暫停之藥物</th>
+                <th style="width:36%;">停藥原則與醫學原因（實證依據）</th>
+                <th style="width:20%;">站內延伸閱讀</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>注射含碘顯影劑檢查</strong><span class="drug-sub">打顯影劑 CT、血管攝影</span></td>
+                <td><strong>Metformin</strong> 單方及所有含此成分複方（如恩美糖、釋多糖、糖倍平、捷糖穩）</td>
+                <td>Metformin 不傷腎，但靠腎臟排出。依<strong>台灣放射線醫學會／ACR 共識</strong>：eGFR ≥ 45（或 ≥ 30 且無急性腎損傷）風險極低，部分醫院仍採保守做法於<strong>檢查當日起暫停 48 小時</strong>；<strong>eGFR 偏低或高風險者須停 48 小時並確認腎功能穩定再復藥</strong>。</td>
+                <td><a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="ct-contrast-sdm.html">對比劑 SDM →</a></td>
+              </tr>
+              <tr>
+                <td><strong>大腸鏡清腸、胃鏡、<br />需空腹之手術</strong></td>
+                <td><strong>SGLT2i 排糖藥</strong>（恩排糖、福適佳、可拿糖及含排糖藥複方）</td>
+                <td>清腸脫水＋長時間空腹易誘發<strong>正血糖酮酸中毒（eDKA）</strong>。依 <strong>US FDA／ADA 指引</strong>：不論控糖或心腎用途，須於<strong>檢查／手術前至少 3 天（72 小時）起停藥</strong>（Ertugliflozin 須前 4 天），術後恢復正常進食補水再復藥。</td>
+                <td><a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="colonoscopy-prep-sdm.html">清腸 SDM →</a></td>
+              </tr>
+              <tr>
+                <td><strong>無痛舒眠腸胃鏡、<br />全身麻醉手術</strong></td>
+                <td><strong>GLP-1 ／ 雙效腸泌素</strong>（胰妥讚、易週糖、猛健樂、瑞倍適等）</td>
+                <td>延緩胃排空恐增加麻醉逆流與吸入性肺炎風險。依 <strong>2024–2025 ASA／AGA／ASGE 共識</strong>採風險分層（穩定無症狀者常採前 24 小時清流質；剛加量、有腸胃症狀或依院所規範須停藥者，<strong>每週針劑停 1 週、每日劑型當日停</strong>）。<strong>⚠️ 自費取藥常不在健保雲端藥歷，務必主動告知！</strong></td>
+                <td><a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="sedated-endoscopy-sdm.html">無痛鏡檢 SDM →</a></td>
+              </tr>
+              <tr>
+                <td><strong>一般空腹抽血／健檢當日早上</strong></td>
+                <td><strong>SU、格列奈類、餐前速效胰島素</strong></td>
+                <td>空腹未進食時服用／施打易致<strong>低血糖</strong>；一般建議檢查當日早上先暫停，抽血完進食後再恢復（<strong>長效基礎胰島素勿擅自全停</strong>，依醫囑評估）。</td>
+                <td><span style="font-size:0.8rem; color:var(--muted);">依檢查單或主治醫囑確認</span></td>
+              </tr>
+              <tr>
+                <td><strong>生病日（SADMANS）</strong><span class="drug-sub">發燒、嚴重嘔吐腹瀉、脫水無法進食</span></td>
+                <td><strong>SGLT2i、Metformin、SU</strong>（併 ACEI/ARB、利尿劑、NSAIDs 止痛藥）</td>
+                <td>嚴重吐瀉脫水無法進食時，請立即聯絡醫師評估暫停 <strong>SADMANS</strong> 以防 eDKA、乳酸中毒或低血糖；<strong>基礎胰島素絕不可擅自停打</strong>，每 4 小時測糖補水。</td>
+                <td><a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="diabetes-insulin-sickday.html">生病日應變 →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">延伸共照專題推薦</h3>
+        <div class="grid-3">
+          <div class="link-card">
+            <div>
+              <span class="pill-badge">核心總覽</span>
+              <h4>糖尿病居家照護總覽</h4>
+              <p>ABC 控制目標、採血 6 步驟、血糖判讀器與年度 6 大篩檢。</p>
+            </div>
+            <a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="diabetes.html">開啟糖尿病總覽 →</a>
+          </div>
+          <div class="link-card">
+            <div>
+              <span class="pill-badge">針劑實作</span>
+              <h4>胰島素注射與生病日應變</h4>
+              <p>筆針 6 步驟、腹部輪替圖、台灣保存天數（28/42/56 天）與漏打查詢。</p>
+            </div>
+            <a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="diabetes-insulin-sickday.html">開啟胰島素專篇 →</a>
+          </div>
+          <div class="link-card">
+            <div>
+              <span class="pill-badge">腸泌素專篇</span>
+              <h4>GLP-1 腸泌素指南</h4>
+              <p>猛健樂、週纖達、胰妥讚、瑞倍適施打步驟、避孕與 NAION 護眼提醒。</p>
+            </div>
+            <a class="btn btn-sm" style="color:var(--primary); border-color:var(--primary);" href="glp1-guide.html">開啟 GLP-1 指南 →</a>
+          </div>
+        </div>
+
+        <div style="text-align:right; margin-top:14px;">
+          <button class="btn btn-print btn-print-inline" type="button" onclick="window.print()">🖨️ 列印這份 A4 重點單</button>
+          <button class="btn-print-senior btn-print-senior-inline" type="button" onclick="printSeniorVersion()">👓 長者大字列印版（偶數頁）</button>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        <strong>權威參考依據：</strong>
+        中華民國糖尿病學會（DAROC）《第 2 型糖尿病臨床照護指引》｜美國糖尿病協會（ADA）2025/2026 Standards of Care in Diabetes｜衛福部食品藥物管理署（TFDA）藥品許可證與仿單｜衛福部中央健康保險署（NHI）《藥品給付規定》第 5.1 節（含 2025/03 SGLT2i 擴大與 2027/01/01 GLP-1 放寬公告）｜台灣放射線醫學會／美國放射學會（ACR）含碘對比劑共識｜美國麻醉醫學會（ASA）／AGA／ASGE 2024–2025 GLP-1 圍手術期多學會共識｜US FDA SGLT2i 術前停藥安全警訊。<br />
+        ※ 本頁僅供健康衛教參考，實際用藥品項、劑量調整、停復藥時機與健保／自費費用請依醫師與藥師指示及各院所最新公告為準。
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       視圖二：A4 長者友善 2 頁病患衛教列印單 (@media print)
+       ========================================================= -->
+  <section class="print-sheet" aria-label="糖尿病藥物全攻略 A4 重點單">
+    <div class="ps-page-1">
+      <header class="ps-header">
+        <div>
+          <h1 class="ps-title">糖尿病藥物全攻略：安全用藥與監測單</h1>
+          <div class="ps-sub">依 DAROC・ADA 2025/2026 指引・健保第 5.1 節暨檢查停藥共識編製｜第 1 頁／共 2 頁</div>
+        </div>
+        <div class="ps-target-box">
+          用藥核心原則：<br />
+          <strong>控糖・護心腎・防低血糖</strong>
+        </div>
+      </header>
+
+      <div class="ps-patient-bar">
+        <strong>本次個人化摘要：</strong><span id="psSummaryText">尚未勾選用藥型態（提醒：糖尿病藥物不會成癮也不傷腎，切勿自行停藥；安排檢查或手術前務必主動核對全部用藥）。</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title">
+          <span>一、台灣常見血糖藥物與主要好處速查</span>
+          <span class="ps-block-sub">僅列代表商品名；實際請以藥袋為準</span>
+        </div>
+        <ul class="ps-list" style="margin-bottom:4pt;">
+          <li><strong>為何吃藥？</strong>保護腎臟、眼睛、神經與心腦血管（不只看數字）。<strong>一般目標：</strong>HbA1c &lt; 7.0%（高齡衰弱放寬 &lt; 8.0%）。<strong>要吃一輩子嗎？</strong>無成癮性且不傷腎；早期減重達標經醫師評估有機會減藥或緩解，<strong>絕不擅停</strong>。</li>
+        </ul>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">藥理類別</th>
+              <th style="width:31%;">台灣常見中文商品名舉例</th>
+              <th style="width:24%;">主要好處與低血糖風險</th>
+              <th style="width:25%;">關鍵留意事項</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>雙胍類 Metformin</strong><br />（一般／緩釋錠）</td>
+              <td>一般：庫魯化、泌樂寬、伏糖、立克醣、克醣錠<br />緩釋：泌樂寬持續性、抑糖穩、驅糖樂</td>
+              <td>第一線基石、改善阻抗<br />低血糖風險：<strong>極低</strong></td>
+              <td>一般型隨餐吃；緩釋型不傷胃但<strong>禁剝半磨粉</strong>。eGFR &lt; 30 禁用。</td>
+            </tr>
+            <tr>
+              <td><strong>SGLT2i 排糖藥</strong><br />（每日口服）</td>
+              <td>恩排糖（Jardiance）、福適佳（Forxiga）、可拿糖（Canaglu）</td>
+              <td><strong>護腎延洗腎・護心衰竭</strong>、微減重；低血糖：<strong>極低</strong></td>
+              <td>多喝水防感染；<strong>大腸鏡／手術前停 3–4 天</strong>防 eDKA。</td>
+            </tr>
+            <tr>
+              <td><strong>DPP-4 抑制劑</strong><br />（每日口服）</td>
+              <td>糖漸平（Trajenta）、佳糖維（Januvia）、高糖優適（Galvus）</td>
+              <td>溫和穩定、適合高齡腎病<br />低血糖風險：<strong>極低</strong></td>
+              <td>健保與 SGLT2i 擇一，不得併 GLP-1。</td>
+            </tr>
+            <tr>
+              <td><strong>GLP-1／雙效腸泌素</strong><br />（週針／口服）</td>
+              <td>胰妥讚（Ozempic）、易週糖（Trulicity）、瑞倍適（口服）、猛健樂（雙效週針）</td>
+              <td><strong>強效控糖・明顯減重</strong>・護心腎（依藥品）；單用低血糖：<strong>極低</strong></td>
+              <td>瑞倍適與猛健樂目前須自費；麻醉鏡檢前須主動告知。</td>
+            </tr>
+            <tr>
+              <td><strong>SU／格列奈類</strong><br />（口服促分泌）</td>
+              <td>瑪爾胰、岱密克龍持續錠；諾和隆（餐前）</td>
+              <td>降糖快且健保普及<br />低血糖風險：<strong>高風險</strong></td>
+              <td>準時進食；諾和隆「不吃飯不吃藥」，高齡慎用。</td>
+            </tr>
+            <tr>
+              <td><strong>TZD ／ AGI</strong><br />（每日／隨餐口服）</td>
+              <td>愛妥糖、泌特士（TZD）；醣祿（AGI）</td>
+              <td>TZD 改善脂肪肝；醣祿降餐後糖；單用低血糖：<strong>極低</strong></td>
+              <td>TZD 心衰竭禁用；<strong>醣祿低血糖須吃純葡萄糖／蜂蜜</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>胰島素／複方針劑</strong><br />（皮下筆針）</td>
+              <td>蘭德仕、糖德仕、諾胰保；諾和瑞、諾和密斯、諾胰得；爽胰達（複方）</td>
+              <td><strong>降糖最強・不傷肝腎</strong><br />低血糖風險：<strong>高風險</strong></td>
+              <td>打針≠洗腎！輪替腹部、不可冷凍託運、準時進食。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
+        <div class="ps-block-title">
+          <span>二、★ 本次安全用藥與量血糖優先目標</span>
+          <span class="ps-block-sub" id="psGoalSummary">可勾選欲優先落實之項目</span>
+        </div>
+        <div class="ps-s-grid">
+          <div class="ps-s-item" id="ps-item-M1">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 按時用藥不擅停</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>漏吃／漏打絕不補雙倍劑量。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M2">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 核對低血糖風險藥</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>確認有無胰島素、SU 或諾和隆。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M3">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 記錄配對血糖帶回診</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>記餐前＋餐後 2h（理想差 30–60）。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M4">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 隨身備 15g 速效糖</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>服醣祿者改備純葡萄糖錠／蜂蜜。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M5">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 檢查／手術前確認停藥</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>主動告知含自費針劑之全部用藥。</div>
+          </div>
+          <div class="ps-s-item" id="ps-item-M6">
+            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 飲食運動＋定期抽血</span><span class="ps-badge" style="display:none;">優先實踐</span></div>
+            <div>追蹤 HbA1c、腎功能與 B12。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-page-2">
+      <div class="ps-page-2-head">
+        <span>糖尿病藥物全攻略｜健保自費・檢查停藥・急救與用藥備忘</span>
+        <span class="ps-page-num">第 2 頁／共 2 頁</span>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>三、口服 vs 針劑、台灣健保／自費重點與量血糖頻率</span></div>
+        <ul class="ps-list">
+          <li><strong>健保規範第 5.1 節：</strong>優先用 Metformin（口服最多 4 種成分）；SGLT2i 與 DPP-4i 宜二擇一（2025/03 起擴大 SGLT2i 於 CKD／心衰竭）。<strong>2027/01/01 起</strong>胰妥讚（Ozempic）門檻降至 <strong>HbA1c &gt; 8.0%</strong> 並明列 5 類心血管病史，但<strong>不得併 SGLT2i 或 DPP-4i</strong>。<strong>大多數人不需自費也能控好糖！</strong>瑞倍適、猛健樂與單純減重目前須自費。</li>
+          <li><strong>口服 vs 針劑：</strong>輕中度多從口服開始（複方錠如恩美糖、釋多糖、糖順平可減顆數）；想減重護器官考慮週針腸泌素；第 1 型、極高血糖（HbA1c ≥ 10%）、3 種口服藥失控、懷孕或大手術則優先用胰島素（短期解除糖毒性後常有機會轉回口服）。</li>
+          <li><strong>要學會量血糖嗎？要，但不必天天一直扎！</strong>非低血糖口服藥穩定期：<strong>每週 2–4 次配對</strong>；調藥或未達標／基礎胰島素／SU：<strong>每日 1–2 次</strong>；多次胰島素：<strong>每日 3–4 次或 CGM</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>四、健康檢查・手術・生病日「暫停血糖藥」速查（勿擅停，主動問！）</span></div>
+        <ul class="ps-list">
+          <li><strong>打含碘顯影劑 CT／血管攝影：</strong><strong>Metformin 單複方</strong> — eGFR ≥ 30 且無 AKI 風險極低，部分醫院保守停 <strong>48 小時</strong>；eGFR 偏低或高風險須停 48 小時並確認腎功能穩定再復藥。</li>
+          <li><strong>大腸鏡清腸、胃鏡、空腹手術：</strong><strong>SGLT2i 排糖藥</strong> — <strong>檢查／手術前停 3 天（Ertugliflozin 停 4 天）</strong>防正血糖酮酸中毒（eDKA），術後正常進食補水再復藥。</li>
+          <li><strong>無痛舒眠鏡檢、全身麻醉手術：</strong><strong>GLP-1／猛健樂／瑞倍適</strong> — 延緩胃排空恐嗆咳；依風險分層（前 24 小時清流質，或週針停 1 週／日劑當日停），<strong>自費針劑不在健保藥歷，務必主動告知！</strong></li>
+          <li><strong>空腹抽血當日：</strong>SU、諾和隆、速效胰島素當日暫停至進食後（基礎長效胰島素勿擅自全停）。<strong>生病吐瀉脫水：</strong>先聯絡醫師暫停 <strong>SADMANS</strong>（SGLT2i、Metformin、SU 等），<strong>絕不擅停基礎胰島素</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="ps-danger-box">
+        <strong>🚨 低血糖（&lt; 70 mg/dL）急救流程 ＆ 副作用警訊：</strong><br />
+        • <strong>症狀：</strong>發抖、冷汗、心悸、頭暈、視糊、口齒不清、昏迷。<strong>常見副作用對策：</strong>Metformin 隨餐或緩釋錠；SGLT2i 多喝水清潔；腸泌素細嚼七分飽（猛健樂留意避孕藥效）。若<strong>持續嘔吐腹痛呼吸深快（即使 SGLT2i 血糖 &lt; 250）、突發視力模糊</strong>速就醫！
+        <div class="ps-svg-wrap" style="margin:3pt 0; padding:2pt; border:1pt solid #FECACA; border-radius:4pt; background:#FFFFFF;">
+          <svg viewBox="0 0 680 112" role="img" aria-label="低血糖 15-15 與昏迷緊急處置流程圖" style="display:block; width:100%; height:auto;">
+            <defs>
+              <marker id="psHypoArrM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              </marker>
+            </defs>
+            <rect x="4" y="4" width="446" height="23" rx="5" fill="#15803D" />
+            <text x="227" y="20" text-anchor="middle" fill="#FFFFFF" font-size="13.8" font-weight="800">意識清醒 → 執行「15-15 法則」</text>
+            <rect x="4" y="32" width="168" height="76" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6" />
+            <text x="88" y="50" text-anchor="middle" fill="#14532D" font-size="13.5" font-weight="800">① 立刻吃 15g 速效糖</text>
+            <text x="88" y="68" text-anchor="middle" fill="#111827" font-size="12.4">方糖3–4顆/果汁120mL</text>
+            <text x="88" y="84" text-anchor="middle" fill="#111827" font-size="12">（勿吃巧克力／餅乾）</text>
+            <text x="88" y="101" text-anchor="middle" fill="#B91C1C" font-size="12" font-weight="800">醣祿改吃純葡萄糖/蜂蜜</text>
+            <line x1="172" y1="70" x2="184" y2="70" stroke="#334155" stroke-width="2" marker-end="url(#psHypoArrM)" />
+            <rect x="186" y="32" width="112" height="76" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" />
+            <text x="242" y="56" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="800">② 等 15 分鐘</text>
+            <text x="242" y="76" text-anchor="middle" fill="#111827" font-size="12.8" font-weight="700">重測指尖血糖</text>
+            <text x="242" y="95" text-anchor="middle" fill="#374151" font-size="12">確認是否 ≥70</text>
+            <line x1="298" y1="70" x2="310" y2="70" stroke="#334155" stroke-width="2" marker-end="url(#psHypoArrM)" />
+            <rect x="312" y="32" width="138" height="76" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+            <text x="381" y="51" text-anchor="middle" fill="#B91C1C" font-size="13" font-weight="800">仍 &lt;70：再補 15g</text>
+            <text x="381" y="67" text-anchor="middle" fill="#374151" font-size="12">（不升速就醫）</text>
+            <text x="381" y="87" text-anchor="middle" fill="#14532D" font-size="13" font-weight="800">≥70：距餐久補點心</text>
+            <text x="381" y="102" text-anchor="middle" fill="#14532D" font-size="12">開車前須 ≥90</text>
+
+            <rect x="460" y="4" width="216" height="104" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2" />
+            <rect x="460" y="4" width="216" height="23" rx="6" fill="#991B1B" />
+            <rect x="460" y="17" width="216" height="10" fill="#991B1B" />
+            <text x="568" y="20" text-anchor="middle" fill="#FFFFFF" font-size="13.8" font-weight="800">意識不清／昏迷</text>
+            <text x="568" y="45" text-anchor="middle" fill="#7F1D1D" font-size="13.5" font-weight="800">❌ 嚴禁灌食或餵水！</text>
+            <text x="568" y="65" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">① 立即側臥防嗆咳</text>
+            <text x="568" y="84" text-anchor="middle" fill="#7F1D1D" font-size="13.2" font-weight="800">② 立刻撥打 119 送醫</text>
+            <text x="568" y="101" text-anchor="middle" fill="#374151" font-size="11.8">（有升糖素依醫囑注射）</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ps-block">
+        <div class="ps-block-title"><span>五、我的目前血糖用藥與檢查停藥／回診提問備忘表</span></div>
+        <table class="ps-log-table">
+          <thead>
+            <tr>
+              <th style="width:28%;">藥名／針劑品名（含自費）</th>
+              <th style="width:22%;">服藥／施打時間與劑量</th>
+              <th style="width:24%;">是否含低血糖風險？</th>
+              <th style="width:26%;">停藥提醒或回診想問的問題</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td></td><td>☐ 是　☐ 否</td><td></td></tr>
+            <tr><td></td><td></td><td>☐ 是　☐ 否</td><td></td></tr>
+            <tr><td></td><td></td><td>☐ 是　☐ 否</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-footer">
+        依據：DAROC 臨床指引、ADA 2025/2026、TFDA 仿單、健保署第 5.1 節（含 2025/03 SGLT2i 擴大與 2027/01/01 GLP-1 放寬）、台灣放射線醫學會／ACR、ASA／AGA／ASGE 2024–2025 共識及 US FDA｜本單僅供衛教參考，實際處方與停藥請遵醫囑。
+      </div>
+    </div>
+  </section>
+
+  <!-- SENIOR-PRINT-HOST -->
+  <section id="seniorPrintHost" class="senior-print-host" aria-label="長者友善大字列印版"></section>
+
+  <script>
+    function filterMeds(tag, btnEl) {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const rows = document.querySelectorAll("#medTable tbody tr");
+      rows.forEach((tr) => {
+        const tags = (tr.getAttribute("data-tags") || "").split(/\s+/);
+        if (tag === "all" || tags.includes(tag)) {
+          tr.classList.remove("med-row-hidden");
+        } else {
+          tr.classList.add("med-row-hidden");
+        }
+      });
+    }
+
+    function evaluateMedCheck() {
+      const ids = ["medNoHypo", "medSu", "medGlp1", "medInsulin", "medAdjust", "careNhi", "careOrgan", "careHypo"];
+      const state = {};
+      let anyChecked = false;
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        const checked = !!(el && el.checked);
+        state[id] = checked;
+        if (checked) anyChecked = true;
+        const lbl = el ? el.closest(".inline-check") : null;
+        if (lbl) lbl.classList.toggle("selected", checked);
+      });
+
+      const box = document.getElementById("medEvalResult");
+      const psSummary = document.getElementById("psSummaryText");
+      if (!anyChecked) {
+        box.className = "result-box";
+        box.innerHTML = "<strong>📋 建議摘要：</strong>勾選您的用藥型態或在意考量，系統將即時產生對應的<strong>居家量血糖建議頻率</strong>與<strong>門診討論重點</strong>，並同步至 A4 列印單。";
+        psSummary.textContent = "尚未勾選用藥型態（提醒：糖尿病藥物不會成癮也不傷腎，切勿自行停藥；安排檢查或手術前務必主動核對全部用藥）。";
+        return;
+      }
+
+      const hints = [];
+      let smbgFreq = "每週 2–4 次配對血糖（餐前＋餐後 2 小時，理想差值 30–60 mg/dL）";
+
+      if (state.medInsulin) {
+        smbgFreq = "每日 1–4 次（視基礎或多次胰島素而定），必要時與醫師討論搭配 CGM";
+        hints.push("<strong>胰島素：</strong>屬低血糖高風險用藥，務必隨身帶 15g 速效糖、學會筆針輪替與保存天數；生病發燒<strong>絕不擅停基礎胰島素</strong>。");
+      } else if (state.medSu) {
+        smbgFreq = "每日 1–2 次（重空腹與不適時），外出或延遲進食格外留意低血糖";
+        hints.push("<strong>促分泌口服藥（SU／諾和隆）：</strong>須準時進食防低血糖；若空腹抽血或食慾不佳，當日應先問醫師是否暫停。");
+      } else if (state.medAdjust) {
+        smbgFreq = "每日 1–2 次或配對量測，追蹤新藥／調量後趨勢";
+      }
+
+      if (state.medGlp1) {
+        hints.push("<strong>腸泌素（GLP-1／猛健樂／瑞倍適）：</strong>進食細嚼慢嚥七分飽可緩解噁心；安排無痛鏡檢或手術前務必主動告知（含自費取藥）。");
+      }
+      if (state.medNoHypo && !state.medInsulin && !state.medSu) {
+        hints.push("<strong>低風險口服藥：</strong>單用不易低血糖；但若含 Metformin（打顯影劑）或 SGLT2i（大腸鏡／手術停 3–4 天），檢查前請先確認停藥天數。");
+      }
+      if (state.careNhi) {
+        hints.push("<strong>健保優先：</strong>可先請醫師核對 Metformin、SGLT2i（2025/03 擴大 CKD／心衰竭）與 2027/01 起放寬門檻（HbA1c &gt; 8.0%）之胰妥讚給付資格。");
+      }
+      if (state.careOrgan) {
+        hints.push("<strong>減重與護心腎：</strong>回診可討論是否適合選用具明確護腎護心實證之 SGLT2i 或兼顧減重控糖之 GLP-1／雙效腸泌素。");
+      }
+      if (state.careHypo) {
+        hints.push("<strong>重視防低血糖：</strong>可與醫師討論適度設定較安全的 HbA1c 目標（如高齡健康 &lt; 7.0–7.5%、衰弱 &lt; 8.0%）並優先選擇不易低血糖藥物。");
+      }
+
+      box.className = (state.medInsulin || state.medSu) ? "result-box warn" : "result-box";
+      box.innerHTML =
+        "<strong>📌 建議居家量測頻率：</strong>" + smbgFreq +
+        "<ul style='margin:6px 0 0; padding-left:18px; font-size:0.86rem;'>" +
+        hints.map((h) => "<li>" + h + "</li>").join("") +
+        "</ul>";
+
+      const plainHints = hints.map((h) => h.replace(/<[^>]+>/g, "")).join("；");
+      psSummary.textContent = "建議測糖：" + smbgFreq + (plainHints ? "｜" + plainHints : "");
+    }
+
+    function clearMedCheck() {
+      ["medNoHypo", "medSu", "medGlp1", "medInsulin", "medAdjust", "careNhi", "careOrgan", "careHypo"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+      evaluateMedCheck();
+    }
+
+    function syncGoals() {
+      let count = 0;
+      document.querySelectorAll(".med-goal-chk").forEach((chk) => {
+        const card = chk.closest(".goal-card");
+        if (card) card.classList.toggle("selected", chk.checked);
+        const key = chk.id.replace("goal-", "");
+        const psItem = document.getElementById("ps-item-" + key);
+        if (psItem) {
+          psItem.classList.toggle("ps-priority", chk.checked);
+          const mark = psItem.querySelector(".ps-check-mark");
+          const badge = psItem.querySelector(".ps-badge");
+          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
+          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
+        }
+        if (chk.checked) count += 1;
+      });
+      document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
+      document.getElementById("psGoalSummary").textContent = count > 0
+        ? "已勾選 " + count + " 項優先目標（黑粗框標示）"
+        : "可勾選欲優先落實之項目";
+    }
+
+    function clearGoals() {
+      document.querySelectorAll(".med-goal-chk").forEach((chk) => { chk.checked = false; });
+      syncGoals();
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".nav-link[data-section]");
+      const sections = Array.from(links).map((l) => document.getElementById(l.dataset.section)).filter(Boolean);
+      function setActive(id) {
+        links.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+      }
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+        sections.forEach((sec) => observer.observe(sec));
+      }
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+        }
+      }, { passive: true });
+    }
+
+    function fitPrintSheetToTwoPages() {
+      if (document.body.classList.contains("print-senior-mode")) return;
+      const sheet = document.querySelector(".print-sheet");
+      if (!sheet) return;
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
+      document.body.appendChild(ruler);
+      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
+      document.body.removeChild(ruler);
+      const safePagePx = 258 * pxPerMm;
+      const prevStyle = sheet.getAttribute("style") || "";
+      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.55;visibility:hidden;";
+      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
+        const el = sheet.querySelector(sel);
+        if (!el) return;
+        el.style.zoom = "";
+        const rawH = el.scrollHeight;
+        if (rawH > safePagePx) {
+          el.style.zoom = String(Math.max(0.72, Math.floor((safePagePx / rawH) * 1000) / 1000));
+        }
+      });
+      if (prevStyle) sheet.setAttribute("style", prevStyle);
+      else sheet.removeAttribute("style");
+    }
+
+    function clearPrintSheetZoom() {
+      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => { el.style.zoom = ""; });
+    }
+
+    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
+    window.addEventListener("afterprint", clearPrintSheetZoom);
+
+    initScrollSpy();
+    syncGoals();
+    /* === SENIOR-PRINT-ENGINE START === */
+    function _srMeasurePxPerMm() {
+      const ruler = document.createElement("div");
+      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;pointer-events:none;";
+      document.body.appendChild(ruler);
+      const px = ruler.getBoundingClientRect().height / 100;
+      document.body.removeChild(ruler);
+      return px > 0 ? px : 3.7795;
+    }
+
+    function _srStripInlineCramp(rootEl) {
+      const propsToClear = [
+        "fontSize", "lineHeight", "padding", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft",
+        "margin", "marginTop", "marginRight", "marginBottom", "marginLeft",
+        "height", "minHeight", "maxHeight", "zoom", "whiteSpace", "letterSpacing", "gap"
+      ];
+      rootEl.querySelectorAll("[style]").forEach((el) => {
+        if (el.closest("svg")) return;
+        const tag = el.tagName;
+        propsToClear.forEach((p) => {
+          if (el.style[p]) el.style[p] = "";
+        });
+        if ((tag !== "TH" && tag !== "TD" && tag !== "COL") || !el.closest(".ps-log-table")) {
+          if (el.style.width && el.style.width.indexOf("%") === -1) el.style.width = "";
+        }
+        if (el.style.gridColumn) {
+          el.style.gridColumn = "1 / -1";
+        }
+        if (el.getAttribute("style") && el.getAttribute("style").trim() === "") {
+          el.removeAttribute("style");
+        }
+      });
+    }
+
+    function _srConvertWideTables(rootEl) {
+      const tables = Array.from(rootEl.querySelectorAll("table.ps-table"));
+      tables.forEach((tbl) => {
+        if (tbl.classList.contains("ps-log-table")) return;
+        if (tbl.querySelector("thead [colspan], thead [rowspan], tbody [rowspan]")) return;
+        const headerRow = tbl.querySelector("thead tr:last-child") || tbl.querySelector("tr");
+        if (!headerRow) return;
+        const ths = Array.from(headerRow.querySelectorAll("th"));
+        const headers = ths.map((th) => th.textContent.replace(/\s+/g, " ").trim());
+        const colCount = headers.length;
+        if (colCount < 4) return;
+        const bodyRows = Array.from(tbl.querySelectorAll("tbody tr"));
+        if (bodyRows.length === 0) return;
+
+        let maxCellLen = 0;
+        bodyRows.forEach((tr) => {
+          Array.from(tr.cells).forEach((td) => {
+            const len = td.textContent.replace(/\s+/g, " ").trim().length;
+            if (len > maxCellLen) maxCellLen = len;
+          });
+        });
+        if (maxCellLen <= 12) return;
+
+        const firstColShortCheck = bodyRows.every((tr) => {
+          const c0 = tr.cells[0];
+          if (!c0) return false;
+          return c0.textContent.replace(/\s+/g, "").length <= 3;
+        }) && colCount >= 5;
+
+        const cardWrap = document.createElement("div");
+        cardWrap.className = "ps-sr-table-cards";
+
+        bodyRows.forEach((tr) => {
+          const card = document.createElement("div");
+          card.className = "ps-sr-row-card" + (tr.classList.contains("ps-row-priority") ? " ps-sr-row-priority" : "");
+
+          const head = document.createElement("div");
+          head.className = "ps-sr-row-head";
+          const body = document.createElement("div");
+          body.className = "ps-sr-row-body";
+
+          const cells = Array.from(tr.cells);
+          let colIdx = 0;
+          let headDone = false;
+
+          cells.forEach((td, i) => {
+            const span = Math.max(1, td.colSpan || 1);
+            const labelParts = [];
+            for (let s = 0; s < span && (colIdx + s) < headers.length; s++) {
+              if (headers[colIdx + s]) labelParts.push(headers[colIdx + s]);
+            }
+            const label = labelParts.join("／");
+            const valHtml = td.innerHTML.trim();
+
+            if (firstColShortCheck && i === 0) {
+              head.innerHTML = valHtml;
+              colIdx += span;
+              return;
+            }
+            if (firstColShortCheck && i === 1 && !headDone) {
+              head.innerHTML = (head.innerHTML ? head.innerHTML + "　" : "") + valHtml;
+              headDone = true;
+              colIdx += span;
+              return;
+            }
+            if (!firstColShortCheck && i === 0 && !headDone) {
+              head.innerHTML = valHtml;
+              headDone = true;
+              colIdx += span;
+              return;
+            }
+
+            if (valHtml && valHtml !== "—") {
+              const field = document.createElement("div");
+              field.className = "ps-sr-field";
+              field.innerHTML = (label ? '<span class="ps-sr-label">' + label + '：</span>' : "") + valHtml;
+              body.appendChild(field);
+            }
+            colIdx += span;
+          });
+
+          card.appendChild(head);
+          if (body.children.length > 0) card.appendChild(body);
+          cardWrap.appendChild(card);
+        });
+
+        tbl.parentNode.replaceChild(cardWrap, tbl);
+      });
+    }
+
+    function _srCreateRunningHead(topicTitle) {
+      const rh = document.createElement("div");
+      rh.className = "ps-sr-running-head";
+      const left = document.createElement("span");
+      left.textContent = topicTitle;
+      const right = document.createElement("span");
+      right.className = "ps-sr-rh-num";
+      right.textContent = "";
+      rh.appendChild(left);
+      rh.appendChild(right);
+      return rh;
+    }
+
+    function _srCreateMemoPage(topicTitle) {
+      const page = document.createElement("div");
+      page.className = "ps-senior-page ps-senior-memo-page";
+      page.appendChild(_srCreateRunningHead(topicTitle));
+      const box = document.createElement("div");
+      box.className = "ps-senior-memo-box";
+      box.innerHTML =
+        '<h2 class="ps-senior-memo-title">📝 我的回診提問與回家備忘筆記</h2>' +
+        '<p class="ps-senior-memo-sub">此頁為雙面列印專屬筆記頁，確保每份衛教單各自獨立成張、不與其他主題正反混頁，方便您寫下問題帶回門診與醫師討論。</p>' +
+        '<div class="ps-senior-memo-visit">' +
+          '下次預計回診日期：______ 年 ____ 月 ____ 日<br />' +
+          '回診前確認：☐ 帶目前藥袋　☐ 帶健保卡／檢驗單　☐ 帶居家紀錄' +
+        '</div>' +
+        '<div class="ps-senior-memo-lines">' +
+          '<div class="ps-senior-memo-line">1.</div>' +
+          '<div class="ps-senior-memo-line">2.</div>' +
+          '<div class="ps-senior-memo-line">3.</div>' +
+          '<div class="ps-senior-memo-line">4.</div>' +
+          '<div class="ps-senior-memo-line">5.</div>' +
+          '<div class="ps-senior-memo-line">6.</div>' +
+        '</div>' +
+        '<div class="ps-senior-memo-tip">' +
+          '<strong>💡 看診小提醒：</strong>如果這陣子有頭暈、胸悶、喘、出血、血糖偏低，或吃藥後不舒服，都可以先記在上方，回診時直接給醫師看最清楚！' +
+        '</div>';
+      page.appendChild(box);
+      return page;
+    }
+
+    function _srCreateCompactMemo() {
+      const box = document.createElement("div");
+      box.className = "ps-senior-memo-compact";
+      box.innerHTML =
+        '<div class="ps-senior-memo-compact-title">📝 回診提問與回家備忘</div>' +
+        '<div class="ps-senior-memo-line">1.</div>' +
+        '<div class="ps-senior-memo-line">2.</div>' +
+        '<div class="ps-senior-memo-line">3.</div>';
+      return box;
+    }
+
+    function buildSeniorPrintPages(sourceSheet, opts) {
+      opts = opts || {};
+      const measureContainer = opts.measureContainer;
+      const includeAppendix = !!opts.includeAppendix;
+
+      const clone = sourceSheet.cloneNode(true);
+      clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+
+      clone.querySelectorAll(".ps-mod-hidden, .ps-page-2-head, .ps-page-head").forEach((el) => el.remove());
+      if (!includeAppendix) {
+        clone.querySelectorAll(".ps-appendix").forEach((el) => el.remove());
+      }
+      Array.from(clone.querySelectorAll("[style]")).forEach((el) => {
+        if (el.style && el.style.display === "none") el.remove();
+      });
+
+      _srStripInlineCramp(clone);
+
+      clone.querySelectorAll("table.ps-log-table").forEach((tbl) => {
+        const row = tbl.querySelector("thead tr") || tbl.querySelector("tr");
+        if (row && row.cells && row.cells.length >= 6) {
+          tbl.classList.add("ps-sr-wide-log");
+        }
+      });
+
+      _srConvertWideTables(clone);
+
+      const titleEl = clone.querySelector(".ps-title");
+      const topicTitle = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : "衛教重點單";
+      const headerEl = clone.querySelector(".ps-header");
+      if (headerEl) {
+        const subEl = headerEl.querySelector(".ps-sub");
+        if (subEl) {
+          let cleaned = subEl.textContent
+            .replace(/[（(]\s*第\s*\d+\s*頁\s*[／/]\s*共\s*\d+\s*頁[^）)]*[）)]/g, "")
+            .replace(/[｜|\/／]?\s*第\s*\d+\s*頁\s*[／/]\s*共\s*\d+\s*頁[^｜|）)]*/g, "")
+            .replace(/[（(]?\s*完整多頁\s*A4\s*列印版\s*[）)]?/g, "")
+            .replace(/[｜|]?\s*共\s*\d+\s*頁[^｜|）)]*/g, "")
+            .replace(/^[｜|\s／/]+|[｜|\s／/]+$/g, "")
+            .trim();
+          subEl.innerHTML =
+            (cleaned ? '<span>' + cleaned + '</span><br />' : '') +
+            '<span class="ps-sr-page-total"></span>';
+        }
+      }
+
+      const pageContainerSel = ".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6, .ps-appendix";
+      const topPageEls = Array.from(clone.children).filter((ch) => ch.matches && ch.matches(pageContainerSel));
+      let flowItems = [];
+      if (topPageEls.length > 0) {
+        topPageEls.forEach((pEl) => {
+          Array.from(pEl.children).forEach((ch) => {
+            if (ch.nodeType === 1) flowItems.push(ch);
+          });
+        });
+      } else {
+        flowItems = Array.from(clone.children).filter((ch) => ch.nodeType === 1);
+      }
+
+      const pxPerMm = _srMeasurePxPerMm();
+      const PAGE_BUDGET_PX = 236 * pxPerMm;
+      const FOOTER_MAX_PX = 248 * pxPerMm;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "senior-print-sheet";
+      if (opts.extraClass) wrapper.classList.add(opts.extraClass);
+
+      const prevHostClass = measureContainer.className;
+      measureContainer.innerHTML = "";
+      measureContainer.classList.add("measuring");
+      measureContainer.appendChild(wrapper);
+
+      const pages = [];
+      function newPage() {
+        const p = document.createElement("div");
+        p.className = "ps-senior-page";
+        if (pages.length > 0) {
+          p.appendChild(_srCreateRunningHead(topicTitle));
+        }
+        wrapper.appendChild(p);
+        pages.push(p);
+        return p;
+      }
+
+      let currentPage = newPage();
+
+      function isPageEmpty(p) {
+        return p.children.length === 0 || (p.children.length === 1 && p.firstElementChild.classList.contains("ps-sr-running-head"));
+      }
+
+      function measureStandalone(el) {
+        const scratch = document.createElement("div");
+        scratch.className = "ps-senior-page";
+        scratch.appendChild(el.cloneNode(true));
+        wrapper.appendChild(scratch);
+        const h = scratch.scrollHeight;
+        wrapper.removeChild(scratch);
+        return h;
+      }
+
+      function makeBlockShell(origBlock, isContinuation) {
+        const shell = document.createElement("div");
+        shell.className = origBlock.className;
+        const origTitle = Array.from(origBlock.children).find((c) => c.classList && c.classList.contains("ps-block-title"));
+        if (origTitle) {
+          const tClone = origTitle.cloneNode(true);
+          if (isContinuation) {
+            const firstSpan = tClone.querySelector("span:not(.ps-block-sub):not(.ps-badge)");
+            const target = firstSpan || tClone;
+            if (!/（續）/.test(target.textContent)) {
+              target.textContent = target.textContent.trim() + "（續）";
+            }
+          }
+          shell.appendChild(tClone);
+        }
+        return shell;
+      }
+
+      const GRID_SPLIT_CLASSES = [
+        "ps-s-grid", "ps-two-col", "ps-three-col", "ps-722-grid",
+        "ps-2-grid", "ps-211-grid", "ps-3-grid", "ps-4-grid",
+        "ps-kv-grid", "ps-meta-grid", "ps-chk-grid", "ps-chk-grid-2",
+        "ps-pmr-grid", "ps-fu-grid", "ps-sr-table-cards"
+      ];
+
+      function expandBlockUnits(blockEl) {
+        const units = [];
+        Array.from(blockEl.children).forEach((ch) => {
+          if (ch.classList && ch.classList.contains("ps-block-title")) return;
+          const isGrid = ch.classList && GRID_SPLIT_CLASSES.some((cls) => ch.classList.contains(cls));
+          if (isGrid && ch.children.length > 1) {
+            Array.from(ch.children).forEach((item) => {
+              units.push({ type: "grid", containerTag: ch.tagName, containerClass: ch.className, node: item });
+            });
+          } else if ((ch.tagName === "UL" || ch.tagName === "OL") && ch.children.length > 1) {
+            Array.from(ch.children).forEach((li) => {
+              units.push({ type: "list", containerTag: ch.tagName, containerClass: ch.className, node: li });
+            });
+          } else if (ch.tagName === "TABLE") {
+            const tbody = ch.querySelector("tbody");
+            const rows = tbody ? Array.from(tbody.querySelectorAll("tr")) : [];
+            if (rows.length > 1) {
+              const thead = ch.querySelector("thead");
+              const theadClone = thead ? thead.cloneNode(true) : null;
+              rows.forEach((tr) => {
+                units.push({ type: "table", tableClass: ch.className, theadClone: theadClone, node: tr });
+              });
+            } else {
+              units.push({ type: "atom", node: ch });
+            }
+          } else {
+            units.push({ type: "atom", node: ch });
+          }
+        });
+        return units;
+      }
+
+      function packSplittableBlock(blockEl) {
+        const units = expandBlockUnits(blockEl);
+        if (units.length === 0) {
+          currentPage.appendChild(blockEl);
+          return;
+        }
+
+        let shell = makeBlockShell(blockEl, false);
+        let groupEl = null;
+        let groupKey = "";
+        let placedAny = false;
+        currentPage.appendChild(shell);
+
+        function attachUnit(targetShell, u) {
+          if (u.type === "grid" || u.type === "list") {
+            const key = u.type + "|" + u.containerTag + "|" + u.containerClass;
+            if (!groupEl || groupKey !== key || groupEl.parentNode !== targetShell) {
+              groupEl = document.createElement(u.containerTag);
+              groupEl.className = u.containerClass;
+              targetShell.appendChild(groupEl);
+              groupKey = key;
+            }
+            groupEl.appendChild(u.node);
+            return { container: groupEl, child: u.node, createdGroup: (groupEl.children.length === 1) };
+          } else if (u.type === "table") {
+            const key = "table|" + u.tableClass;
+            if (!groupEl || groupKey !== key || groupEl.parentNode !== targetShell) {
+              const tbl = document.createElement("table");
+              tbl.className = u.tableClass;
+              if (u.theadClone) tbl.appendChild(u.theadClone.cloneNode(true));
+              const tb = document.createElement("tbody");
+              tbl.appendChild(tb);
+              targetShell.appendChild(tbl);
+              groupEl = tb;
+              groupKey = key;
+            }
+            groupEl.appendChild(u.node);
+            return { container: groupEl, child: u.node, createdGroup: (groupEl.children.length === 1) };
+          } else {
+            groupEl = null;
+            groupKey = "";
+            targetShell.appendChild(u.node);
+            return { container: targetShell, child: u.node, createdGroup: false };
+          }
+        }
+
+        units.forEach((u, idx) => {
+          const ref = attachUnit(shell, u);
+          if (currentPage.scrollHeight <= PAGE_BUDGET_PX) {
+            placedAny = true;
+            return;
+          }
+
+          if (!placedAny && pages.length >= 1) {
+            if (currentPage.children.length > (currentPage.firstElementChild && currentPage.firstElementChild.classList.contains("ps-sr-running-head") ? 2 : 1)) {
+              shell.remove();
+              currentPage = newPage();
+              shell = makeBlockShell(blockEl, false);
+              groupEl = null;
+              groupKey = "";
+              currentPage.appendChild(shell);
+              attachUnit(shell, u);
+              placedAny = true;
+              return;
+            } else {
+              placedAny = true;
+              return;
+            }
+          }
+
+          ref.child.remove();
+          if (ref.createdGroup && ref.container && ref.container.parentNode === shell) {
+            ref.container.remove();
+          } else if (ref.createdGroup && ref.container && ref.container.parentNode && ref.container.parentNode.tagName === "TABLE") {
+            ref.container.parentNode.remove();
+          }
+          if (isPageEmpty(currentPage) || shell.children.length === 0) {
+            attachUnit(shell, u);
+            placedAny = true;
+            return;
+          }
+
+          currentPage = newPage();
+          shell = makeBlockShell(blockEl, true);
+          groupEl = null;
+          groupKey = "";
+          currentPage.appendChild(shell);
+          attachUnit(shell, u);
+          placedAny = true;
+          void idx;
+        });
+      }
+
+      flowItems.forEach((node) => {
+        const isFooter = node.classList && (node.classList.contains("ps-footer") || node.classList.contains("ps-sources"));
+        const budget = isFooter ? FOOTER_MAX_PX : PAGE_BUDGET_PX;
+
+        currentPage.appendChild(node);
+        if (currentPage.scrollHeight <= budget) {
+          return;
+        }
+        currentPage.removeChild(node);
+
+        if (isFooter) {
+          if (!isPageEmpty(currentPage)) currentPage = newPage();
+          currentPage.appendChild(node);
+          return;
+        }
+
+        const wholeH = measureStandalone(node);
+        const remaining = PAGE_BUDGET_PX - currentPage.scrollHeight;
+        const isBlock = node.classList && node.classList.contains("ps-block");
+        const hasLogTable = node.querySelector && !!node.querySelector(".ps-log-table");
+
+        if (!isBlock || (wholeH <= (PAGE_BUDGET_PX - 16 * pxPerMm) && (hasLogTable || wholeH <= 140 * pxPerMm || remaining < 72 * pxPerMm))) {
+          if (!isPageEmpty(currentPage)) {
+            currentPage = newPage();
+          }
+          if (isBlock && wholeH > PAGE_BUDGET_PX) {
+            packSplittableBlock(node);
+          } else {
+            currentPage.appendChild(node);
+          }
+        } else {
+          packSplittableBlock(node);
+        }
+      });
+
+      while (pages.length > 1 && isPageEmpty(pages[pages.length - 1])) {
+        const dead = pages.pop();
+        dead.remove();
+      }
+
+      let addedMemo = false;
+      if (pages.length % 2 === 1) {
+        const memoPage = _srCreateMemoPage(topicTitle);
+        wrapper.appendChild(memoPage);
+        pages.push(memoPage);
+        addedMemo = true;
+      } else if (pages.length >= 2) {
+        const lastPage = pages[pages.length - 1];
+        const rh = lastPage.querySelector(".ps-sr-running-head");
+        const rhH = rh ? rh.getBoundingClientRect().height : 0;
+        if ((lastPage.scrollHeight - rhH) < 95 * pxPerMm) {
+          const compactMemo = _srCreateCompactMemo();
+          const ftr = lastPage.querySelector(".ps-footer, .ps-sources");
+          if (ftr) {
+            lastPage.insertBefore(compactMemo, ftr);
+          } else {
+            lastPage.appendChild(compactMemo);
+          }
+          if (lastPage.scrollHeight > PAGE_BUDGET_PX) {
+            compactMemo.remove();
+          }
+        }
+      }
+
+      const total = pages.length;
+      const sheets = total / 2;
+      const totalLabel = wrapper.querySelector(".ps-sr-page-total");
+      if (totalLabel) {
+        totalLabel.textContent = "共 " + total + " 頁（建議雙面列印為 " + sheets + " 張 A4）";
+      }
+      pages.forEach((p, idx) => {
+        const numEl = p.querySelector(".ps-sr-rh-num");
+        if (numEl) {
+          numEl.textContent = "第 " + (idx + 1) + " 頁／共 " + total + " 頁";
+        }
+      });
+
+      measureContainer.className = prevHostClass;
+      return { wrapperEl: wrapper, pageCount: total, addedMemo: addedMemo };
+    }
+
+    function cleanupSeniorPrint() {
+      document.body.classList.remove("print-senior-mode");
+      const host = document.getElementById("seniorPrintHost");
+      if (host) {
+        host.classList.remove("measuring");
+        host.innerHTML = "";
+      }
+    }
+
+    function printSeniorVersion() {
+      if (typeof syncAppendixFlag === "function") syncAppendixFlag();
+      if (typeof syncCustomPrintSheet === "function") syncCustomPrintSheet();
+      if (typeof syncPrintSheets === "function") {
+        try { syncPrintSheets(); } catch (e) {}
+      }
+      if (typeof syncPrintSheet === "function") {
+        try { syncPrintSheet(); } catch (e) {}
+      }
+      document.body.classList.remove("print-full-manual");
+
+      const sourceSheet = document.querySelector("section.print-sheet");
+      const host = document.getElementById("seniorPrintHost");
+      if (!sourceSheet || !host) {
+        window.print();
+        return;
+      }
+
+      buildSeniorPrintPages(sourceSheet, {
+        measureContainer: host,
+        includeAppendix: document.body.classList.contains("print-include-criteria")
+      });
+
+      document.body.classList.add("print-senior-mode");
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          window.print();
+        }, 60);
+      });
+    }
+
+    window.addEventListener("afterprint", cleanupSeniorPrint);
+    if (window.matchMedia) {
+      const _srMql = window.matchMedia("print");
+      const _srListener = (e) => {
+        if (!e.matches && document.body.classList.contains("print-senior-mode")) {
+          setTimeout(cleanupSeniorPrint, 120);
+        }
+      };
+      if (_srMql.addEventListener) _srMql.addEventListener("change", _srListener);
+    }
+    /* === SENIOR-PRINT-ENGINE END === */
+  </script>
+</body>
+</html>
