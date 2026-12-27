@@ -922,169 +922,36 @@
     .exec-rule-item strong { display: block; color: var(--lifestyle); font-size: 0.82rem; margin-bottom: 2px; }
 
     /* =========================================================
-       視圖二：預設 2 頁 A4 評估處方單 (.print-sheet)
-       相容 print-hub.html 批次擷取
-       ========================================================= */
-    .print-sheet { display: none; }
-    .ps-page-1 { break-after: page; page-break-after: always; }
-    .ps-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10pt;
-      border-bottom: 2pt solid var(--primary);
-      padding-bottom: 7pt;
-      margin-bottom: 9pt;
-    }
-    .ps-title { margin: 0 0 2pt; font-size: 18pt; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
-    .ps-sub { font-size: 10.5pt; color: #374151; }
-    .ps-target-box {
-      border: 1.5pt solid var(--primary);
-      background: var(--primary-soft);
-      border-radius: 6pt;
-      padding: 5pt 9pt;
-      font-size: 10.5pt;
-      line-height: 1.35;
-      min-width: 155pt;
-      text-align: left;
-    }
-    .ps-patient-bar {
-      background: #F3F4F6;
-      border: 1pt solid #9CA3AF;
-      border-radius: 5pt;
-      padding: 5pt 9pt;
-      font-size: 11.5pt;
-      margin-bottom: 8pt;
-      line-height: 1.45;
-    }
-    .ps-page-2-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1.5pt solid var(--primary);
-      padding-bottom: 4pt;
-      margin-bottom: 9pt;
-      font-size: 11pt;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-    .ps-page-num { font-size: 10.5pt; color: #374151; font-weight: 600; }
-    .ps-block {
-      border: 1pt solid #94A3B8;
-      border-radius: 6pt;
-      padding: 8pt 10pt;
-      margin-bottom: 9pt;
-    }
-    .ps-block.ps-lifestyle {
-      border: 1.5pt solid var(--lifestyle);
-      background: var(--lifestyle-soft);
-    }
-    .ps-block-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8pt;
-      font-size: 13.5pt;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 5pt;
-      border-bottom: 0.75pt solid #CBD5E1;
-      padding-bottom: 3pt;
-    }
-    .ps-block.ps-lifestyle .ps-block-title { color: var(--lifestyle); border-bottom-color: #99F6E4; }
-    .ps-block-sub { font-size: 10pt; font-weight: 600; color: #374151; }
-    .ps-list { margin: 0; padding-left: 16pt; font-size: 11.5pt; line-height: 1.48; }
-    .ps-list li { margin-bottom: 2.5pt; }
-    .ps-s-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5pt;
-    }
-    .ps-s-item {
-      border: 1pt solid #64748B;
-      background: #FFFFFF;
-      border-radius: 5pt;
-      padding: 5pt 7pt;
-      font-size: 10.5pt;
-      line-height: 1.38;
-    }
-    .ps-s-item.ps-priority {
-      border: 2pt solid #000000;
-      background: #FFFFFF;
-    }
-    .ps-s-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      margin-bottom: 2pt;
-    }
-    .ps-badge {
-      font-size: 8.5pt;
-      font-weight: 800;
-      border: 1pt solid #000000;
-      padding: 0 4pt;
-      border-radius: 3pt;
-      background: #FFFFFF;
-      color: #000000;
-    }
-    .ps-log-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 10.5pt;
-    }
-    .ps-log-table th, .ps-log-table td {
-      border: 1pt solid #374151;
-      padding: 4pt 5pt;
-      text-align: left;
-      height: 28pt;
-      vertical-align: middle;
-    }
-    .ps-log-table th { background: var(--primary-soft); font-weight: 700; height: 22pt; }
-    .ps-footer { font-size: 9.5pt; color: #374151; margin-top: 6pt; line-height: 1.4; }
-    .ps-flow-bar {
-      background: #F5F3FF;
-      border: 1pt solid #6B21A8;
-      border-radius: 5pt;
-      padding: 4pt 7pt;
-      font-size: 9.8pt;
-      font-weight: 700;
-      color: #111827;
-      line-height: 1.38;
-      margin-top: 4pt;
-    }
-    .ps-6wk-note { font-size: 9.6pt; line-height: 1.4; margin: 0; padding-left: 15pt; }
-    .ps-6wk-note li { margin-bottom: 2pt; }
-    .ps-order-tag {
-      display: inline-block;
-      font-size: 8pt;
-      font-weight: 800;
-      border: 0.75pt solid #4C1D95;
-      color: #4C1D95;
-      border-radius: 3pt;
-      padding: 0 3pt;
-      margin-right: 3pt;
-    }
-
-    /* =========================================================
-       視圖三：完整指導者教案列印 (.full-manual-print)
+       單一完整指導者教案列印 (.full-manual-print，自然分頁)
        ========================================================= */
     .full-manual-print { display: none; }
-    .fm-page-break { break-after: page; page-break-after: always; }
     .fm-cover {
       border-bottom: 2.5pt solid var(--primary);
       padding-bottom: 8pt;
       margin-bottom: 10pt;
+      break-inside: avoid;
     }
-    .fm-cover h1 { margin: 0 0 4pt; font-size: 20pt; color: var(--primary-dark); }
+    .fm-cover h1 { margin: 0 0 4pt; font-size: 19pt; color: var(--primary-dark); }
+    .fm-eval-bar {
+      background: #F3F4F6;
+      border: 1pt solid #9CA3AF;
+      border-radius: 5pt;
+      padding: 6pt 9pt;
+      font-size: 10.5pt;
+      line-height: 1.48;
+      margin-bottom: 8pt;
+      break-inside: avoid;
+    }
     .fm-section-title {
       font-size: 13pt;
       font-weight: 800;
       color: var(--primary-dark);
       border-left: 4pt solid var(--primary);
-      padding: 3pt 8pt;
+      padding: 3.5pt 8pt;
       background: var(--primary-soft);
-      margin: 9pt 0 5pt;
+      margin: 10pt 0 6pt;
+      break-after: avoid;
+      page-break-after: avoid;
     }
     .fm-section-title.teal { color: var(--lifestyle); border-left-color: var(--lifestyle); background: var(--lifestyle-soft); }
     .fm-domain-head {
@@ -1094,7 +961,7 @@
       background: var(--primary-dark);
       padding: 4pt 9pt;
       border-radius: 5pt;
-      margin: 9pt 0 5pt;
+      margin: 10pt 0 6pt;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1102,30 +969,38 @@
       page-break-after: avoid;
     }
     .fm-domain-head.is-walk { background: var(--lifestyle); }
-    .fm-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 7pt; }
-    .fm-table th, .fm-table td { border: 0.9pt solid #374151; padding: 4pt 5pt; text-align: left; vertical-align: top; line-height: 1.38; }
+    .fm-table { width: 100%; border-collapse: collapse; font-size: 10pt; margin-bottom: 8pt; }
+    .fm-table thead { display: table-header-group; }
+    .fm-table tr { break-inside: avoid; page-break-inside: avoid; }
+    .fm-table th, .fm-table td { border: 0.9pt solid #374151; padding: 4.5pt 6pt; text-align: left; vertical-align: top; line-height: 1.42; }
     .fm-table th { background: var(--primary-soft); color: #111827; font-weight: 800; }
-    .fm-rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; margin-bottom: 7pt; }
-    .fm-rule-box { border: 1pt solid #64748B; border-radius: 5pt; padding: 5.5pt 8pt; font-size: 9.8pt; line-height: 1.4; break-inside: avoid; }
+    .fm-rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; margin-bottom: 8pt; }
+    .fm-rule-box { border: 1pt solid #64748B; border-radius: 5pt; padding: 6pt 8pt; font-size: 10pt; line-height: 1.44; break-inside: avoid; page-break-inside: avoid; }
     .fm-rule-box strong { display: block; color: var(--primary-dark); margin-bottom: 2pt; }
-    .fm-6wk-log { width: 100%; border-collapse: collapse; font-size: 9.2pt; margin-top: 5pt; }
-    .fm-6wk-log th, .fm-6wk-log td { border: 0.9pt solid #374151; padding: 4pt 4pt; text-align: left; height: 26pt; vertical-align: middle; }
+    .fm-prio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; margin-bottom: 8pt; }
+    .fm-prio-item { border: 1pt solid #94A3B8; border-radius: 5pt; padding: 5.5pt 8pt; font-size: 10pt; line-height: 1.4; break-inside: avoid; page-break-inside: avoid; }
+    .fm-prio-item.is-prio { border: 2pt solid #000000; background: var(--lifestyle-soft); }
+    .fm-prio-badge { display: inline-block; font-size: 8.5pt; font-weight: 800; border: 1pt solid #000000; padding: 0 4pt; border-radius: 3pt; background: #FFFFFF; color: #000000; margin-left: 4pt; }
+    .fm-6wk-log { width: 100%; border-collapse: collapse; font-size: 9.8pt; margin-top: 5pt; }
+    .fm-6wk-log thead { display: table-header-group; }
+    .fm-6wk-log tr { break-inside: avoid; page-break-inside: avoid; }
+    .fm-6wk-log th, .fm-6wk-log td { border: 0.9pt solid #374151; padding: 4.5pt 5pt; text-align: left; height: 28pt; vertical-align: middle; }
     .fm-6wk-log th { background: var(--primary-soft); font-weight: 800; height: 22pt; }
     .fm-ex-card {
       border: 1.2pt solid #374151;
       border-radius: 6pt;
       padding: 9pt 11pt;
-      margin-bottom: 10pt;
+      margin-bottom: 9pt;
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .fm-ex-card h3 { margin: 0 0 3pt; font-size: 13.5pt; color: var(--primary-dark); }
+    .fm-ex-card h3 { margin: 0 0 3pt; font-size: 13pt; color: var(--primary-dark); }
     .fm-ex-meta { font-size: 10.5pt; color: #111827; font-weight: 700; margin-bottom: 4pt; background: var(--primary-soft); padding: 3pt 6pt; border-radius: 3pt; }
-    .fm-ex-body { font-size: 10.5pt; line-height: 1.45; }
+    .fm-ex-body { font-size: 10.5pt; line-height: 1.46; }
     .fm-ex-body p { margin: 3pt 0; }
     .fm-cite { font-size: 9pt; color: #374151; border-top: 0.75pt dashed #94A3B8; padding-top: 3pt; margin-top: 4pt; }
 
-    @page { size: A4 portrait; margin: 15mm; }
+    @page { size: A4 portrait; margin: 14mm; }
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       html, body {
@@ -1133,13 +1008,11 @@
         color: #000000 !important;
         margin: 0 !important;
         padding: 0 !important;
-        font-size: 13pt !important;
+        font-size: 12pt !important;
         line-height: 1.5 !important;
       }
       .screen-only { display: none !important; }
-      .print-sheet { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-      body.print-full-manual .print-sheet { display: none !important; }
-      body.print-full-manual .full-manual-print { display: block !important; width: 100% !important; }
+      .full-manual-print { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
     }
 
     /* 響應式：iPad 與手機（限定於 @media screen） */
@@ -1209,719 +1082,6 @@
       .hero-banner h1 { font-size: 1.28rem; }
       .week-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    /* === SENIOR-FRIENDLY LARGE PRINT START === */
-    .btn-print-senior {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1.5px solid var(--lifestyle, #1F7A6E);
-      background: #FFFFFF;
-      color: var(--lifestyle, #1F7A6E);
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
-      line-height: 1.25;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-print-senior:hover {
-      background: var(--lifestyle, #1F7A6E);
-      color: #FFFFFF;
-    }
-
-    .btn-print-senior-inline {
-      width: auto;
-      padding: 10px 18px;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-
-    @media screen and (max-width: 860px) {
-      .sidebar-actions .btn-print-senior {
-        width: auto;
-        white-space: nowrap;
-        flex-shrink: 0;
-        padding: 6px 11px;
-        font-size: 0.82rem;
-      }
-    }
-
-    @media screen and (max-width: 600px) {
-      .btn-print-senior-inline {
-        width: 100%;
-        margin-left: 0;
-        margin-top: 8px;
-      }
-    }
-
-    /* 離屏量測與列印共用（必須放在頂層 CSS，確保螢幕量測與 @media print 幾何完全一致） */
-    .senior-print-host {
-      display: none;
-      background: #FFFFFF;
-      color: #000000;
-      text-align: left;
-    }
-
-    .senior-print-host.measuring {
-      display: block !important;
-      position: fixed !important;
-      left: -99999px !important;
-      top: 0 !important;
-      width: 180mm !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-      z-index: -1 !important;
-    }
-
-    .senior-print-sheet {
-      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, sans-serif !important;
-      font-size: 16pt !important;
-      line-height: 1.72 !important;
-      letter-spacing: 0.03em !important;
-      color: #000000 !important;
-      text-align: left !important;
-      background: #FFFFFF !important;
-      zoom: 1 !important;
-      width: 100% !important;
-    }
-
-    .senior-print-sheet * {
-      box-sizing: border-box;
-      zoom: 1 !important;
-    }
-
-    .senior-print-sheet small,
-    .senior-print-sheet sub,
-    .senior-print-sheet sup {
-      font-size: 13pt !important;
-    }
-
-    .ps-senior-page {
-      display: flow-root;
-      width: 100%;
-      background: #FFFFFF;
-      color: #000000;
-      padding: 0 0 1pt 0;
-      margin: 0;
-    }
-
-    .ps-senior-page > :last-child {
-      margin-bottom: 0 !important;
-    }
-
-    .ps-sr-running-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10pt;
-      border-bottom: 2.2pt solid var(--primary, #1B4965);
-      padding-bottom: 5pt;
-      margin: 0 0 11pt 0;
-      font-size: 13.5pt;
-      font-weight: 800;
-      line-height: 1.35;
-      color: var(--primary-dark, var(--primary, #1B4965));
-    }
-
-    .ps-sr-rh-num {
-      font-size: 13.5pt;
-      font-weight: 800;
-      color: #000000;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .senior-print-sheet .ps-header {
-      display: block !important;
-      border-bottom: 3pt solid var(--primary, #1B4965) !important;
-      padding: 0 0 10pt 0 !important;
-      margin: 0 0 12pt 0 !important;
-      text-align: left !important;
-    }
-
-    .senior-print-sheet .ps-title {
-      margin: 0 0 6pt 0 !important;
-      font-size: 23pt !important;
-      font-weight: 900 !important;
-      line-height: 1.3 !important;
-      color: var(--primary-dark, var(--primary, #1B4965)) !important;
-    }
-
-    .senior-print-sheet .ps-sub {
-      font-size: 13.5pt !important;
-      line-height: 1.55 !important;
-      color: #1F2937 !important;
-      font-weight: 700 !important;
-      margin: 0 !important;
-    }
-
-    .ps-sr-badge-tag {
-      display: inline-block;
-      background: var(--lifestyle, #1F7A6E);
-      color: #FFFFFF !important;
-      padding: 2pt 8pt;
-      border-radius: 4pt;
-      font-size: 13pt !important;
-      font-weight: 800;
-      margin-right: 6pt;
-      vertical-align: baseline;
-    }
-
-    .ps-sr-page-total {
-      display: inline-block;
-      margin-top: 4pt;
-      font-size: 13.5pt !important;
-      font-weight: 800;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-target-box {
-      display: block !important;
-      width: 100% !important;
-      text-align: left !important;
-      white-space: normal !important;
-      margin: 9pt 0 0 0 !important;
-      padding: 9pt 12pt !important;
-      border: 2pt solid var(--primary, #1B4965) !important;
-      border-radius: 7pt !important;
-      background: var(--primary-soft, #EDF4F8) !important;
-      font-size: 15.5pt !important;
-      line-height: 1.55 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-target-box strong {
-      font-size: 17.5pt !important;
-      color: var(--primary-dark, var(--primary, #1B4965)) !important;
-    }
-
-    .senior-print-sheet .ps-patient-bar {
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: stretch !important;
-      gap: 6pt !important;
-      padding: 10pt 12pt !important;
-      margin: 0 0 12pt 0 !important;
-      border: 1.8pt solid #1F2937 !important;
-      border-radius: 7pt !important;
-      background: #F9FAFB !important;
-      font-size: 15.5pt !important;
-      line-height: 1.65 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-block {
-      border: 1.6pt solid #374151 !important;
-      border-radius: 8pt !important;
-      padding: 11pt 13pt !important;
-      margin: 0 0 12pt 0 !important;
-      background: #FFFFFF !important;
-      break-inside: auto !important;
-      page-break-inside: auto !important;
-    }
-
-    .senior-print-sheet .ps-block.ps-lifestyle {
-      border: 2.4pt solid #1F7A6E !important;
-      background: #F4FBF9 !important;
-    }
-
-    .senior-print-sheet .ps-block.ps-danger {
-      border: 2.4pt solid #B91C1C !important;
-      border-left: 7pt solid #B91C1C !important;
-      background: #FEF2F2 !important;
-    }
-
-    .senior-print-sheet .ps-block-title {
-      margin: 0 0 9pt 0 !important;
-      padding: 0 0 5pt 0 !important;
-      border-bottom: 1.4pt solid #CBD5E1 !important;
-      font-size: 18pt !important;
-      font-weight: 900 !important;
-      line-height: 1.38 !important;
-      color: var(--primary-dark, var(--primary, #1B4965)) !important;
-      display: flex !important;
-      flex-wrap: wrap !important;
-      justify-content: space-between !important;
-      align-items: baseline !important;
-      gap: 6pt !important;
-    }
-
-    .senior-print-sheet .ps-block.ps-lifestyle .ps-block-title {
-      color: #1F7A6E !important;
-      border-bottom-color: #99F6E4 !important;
-    }
-
-    .senior-print-sheet .ps-block.ps-danger .ps-block-title {
-      color: #991B1B !important;
-      border-bottom-color: #FCA5A5 !important;
-    }
-
-    .senior-print-sheet .ps-block-sub {
-      font-size: 13.5pt !important;
-      font-weight: 700 !important;
-      color: #1F2937 !important;
-      line-height: 1.4 !important;
-    }
-
-    /* 單欄化所有多欄內容網格，減少長者視線跳躍 */
-    .senior-print-sheet .ps-s-grid,
-    .senior-print-sheet .ps-two-col,
-    .senior-print-sheet .ps-three-col,
-    .senior-print-sheet .ps-722-grid,
-    .senior-print-sheet .ps-2-grid,
-    .senior-print-sheet .ps-211-grid,
-    .senior-print-sheet .ps-3-grid,
-    .senior-print-sheet .ps-4-grid,
-    .senior-print-sheet .ps-pmr-grid,
-    .senior-print-sheet .ps-fu-grid {
-      display: grid !important;
-      grid-template-columns: 1fr !important;
-      gap: 9pt !important;
-    }
-
-    /* 簡短勾選或基本欄位改為寬鬆 2 欄 */
-    .senior-print-sheet .ps-kv-grid,
-    .senior-print-sheet .ps-meta-grid,
-    .senior-print-sheet .ps-chk-grid,
-    .senior-print-sheet .ps-chk-grid-2 {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 8pt 12pt !important;
-      font-size: 14.5pt !important;
-      line-height: 1.6 !important;
-    }
-
-    .senior-print-sheet .ps-s-item,
-    .senior-print-sheet .ps-722-item,
-    .senior-print-sheet .ps-2-item,
-    .senior-print-sheet .ps-211-item,
-    .senior-print-sheet .ps-3-item,
-    .senior-print-sheet .ps-4-item,
-    .senior-print-sheet .ps-mini-box,
-    .senior-print-sheet .ps-pmr-col,
-    .senior-print-sheet .ps-fu-chip {
-      font-size: 15.5pt !important;
-      line-height: 1.66 !important;
-      padding: 9pt 11pt !important;
-      border: 1.5pt solid #4B5563 !important;
-      border-radius: 7pt !important;
-      background: #FFFFFF !important;
-      color: #000000 !important;
-      margin: 0 !important;
-    }
-
-    .senior-print-sheet .ps-s-head {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 6pt !important;
-      font-size: 16.5pt !important;
-      font-weight: 900 !important;
-      line-height: 1.4 !important;
-      margin: 0 0 5pt 0 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-s-item.ps-priority {
-      border: 2.8pt solid #000000 !important;
-      border-left: 7pt solid #1F7A6E !important;
-      background: #E9F7F4 !important;
-    }
-
-    .senior-print-sheet .ps-badge,
-    .senior-print-sheet .ps-order-tag {
-      font-size: 13pt !important;
-      line-height: 1.3 !important;
-      padding: 2pt 8pt !important;
-      border-radius: 4pt !important;
-      border: 1.6pt solid #000000 !important;
-      background: #FFFFFF !important;
-      color: #000000 !important;
-      font-weight: 800 !important;
-      white-space: nowrap !important;
-    }
-
-    .senior-print-sheet .ps-kv-cell {
-      font-size: 14.5pt !important;
-      line-height: 1.55 !important;
-      padding: 6pt 8pt !important;
-      border: 1.2pt solid #6B7280 !important;
-      border-radius: 5pt !important;
-      color: #000000 !important;
-      background: #FFFFFF !important;
-    }
-
-    .senior-print-sheet .ps-list {
-      margin: 5pt 0 0 0 !important;
-      padding-left: 20pt !important;
-      font-size: 15.5pt !important;
-      line-height: 1.7 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-list li {
-      margin-bottom: 6pt !important;
-      font-size: 15.5pt !important;
-      line-height: 1.7 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet p {
-      font-size: 15.5pt !important;
-      line-height: 1.68 !important;
-      margin: 5pt 0 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-reminder,
-    .senior-print-sheet .ps-note,
-    .senior-print-sheet .ps-benefit-strip,
-    .senior-print-sheet .ps-cw-strip,
-    .senior-print-sheet .ps-flow-bar,
-    .senior-print-sheet .ps-6wk-note,
-    .senior-print-sheet .ps-fu-note,
-    .senior-print-sheet .ps-relax-sub,
-    .senior-print-sheet .ps-phenotype,
-    .senior-print-sheet .ps-exec-line {
-      font-size: 15pt !important;
-      line-height: 1.66 !important;
-      color: #000000 !important;
-      padding: 8pt 10pt !important;
-      margin: 8pt 0 0 0 !important;
-    }
-
-    .senior-print-sheet .ps-danger-box {
-      border: 2.4pt solid #B91C1C !important;
-      border-left: 7pt solid #B91C1C !important;
-      background: #FEF2F2 !important;
-      padding: 10pt 12pt !important;
-      border-radius: 7pt !important;
-      font-size: 15.5pt !important;
-      line-height: 1.68 !important;
-      color: #000000 !important;
-      margin: 8pt 0 0 0 !important;
-    }
-
-    .senior-print-sheet .ps-footer,
-    .senior-print-sheet .ps-sources {
-      font-size: 13pt !important;
-      line-height: 1.55 !important;
-      color: #1F2937 !important;
-      border-top: 1.3pt solid #6B7280 !important;
-      padding-top: 7pt !important;
-      margin-top: 8pt !important;
-    }
-
-    .senior-print-sheet .ps-svg-wrap {
-      margin: 6pt 0 !important;
-    }
-
-    .senior-print-sheet .ps-svg-wrap svg {
-      max-width: 100% !important;
-      width: 100% !important;
-      height: auto !important;
-      display: block !important;
-      margin: 6pt auto !important;
-    }
-
-    .senior-print-sheet .ps-blank {
-      display: inline-block;
-      min-width: 58pt;
-      border-bottom: 1.4pt solid #000000;
-    }
-
-    .senior-print-sheet .ps-blank-sm {
-      display: inline-block;
-      min-width: 34pt;
-      border-bottom: 1.4pt solid #000000;
-    }
-
-    .senior-print-sheet .ps-note-line {
-      border-bottom: 1.3pt dashed #374151 !important;
-      min-height: 44pt !important;
-      height: auto !important;
-      font-size: 14.5pt !important;
-      line-height: 1.62 !important;
-      padding: 6pt 8pt !important;
-      margin: 4pt 0 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-bp-line,
-    .senior-print-sheet .ps-hr-line {
-      font-size: 13pt !important;
-      line-height: 1.45 !important;
-      white-space: normal !important;
-      color: #111827 !important;
-      margin-bottom: 3pt !important;
-    }
-
-    .senior-print-sheet .ps-pmr-col ol,
-    .senior-print-sheet .ps-pmr-col ul {
-      margin: 5pt 0 0 0 !important;
-      padding-left: 20pt !important;
-      font-size: 15pt !important;
-      line-height: 1.65 !important;
-    }
-
-    .senior-print-sheet .ps-pmr-col li {
-      margin-bottom: 4pt !important;
-      font-size: 15pt !important;
-      line-height: 1.65 !important;
-    }
-
-    .senior-print-sheet .ps-myth-table td {
-      font-size: 14.5pt !important;
-      line-height: 1.55 !important;
-      padding: 7pt 8pt !important;
-    }
-
-    .senior-print-sheet .ps-check-mark {
-      font-size: 16pt !important;
-    }
-
-    /* 寬表格轉化之垂直堆疊大字卡片 */
-    .ps-sr-table-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 9pt;
-      margin-top: 6pt;
-    }
-
-    .ps-sr-row-card {
-      border: 1.6pt solid #374151;
-      border-radius: 7pt;
-      overflow: hidden;
-      background: #FFFFFF;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    .ps-sr-row-card.ps-sr-row-priority {
-      border: 2.8pt solid #000000;
-      border-left: 7pt solid #1F7A6E;
-      background: #F4FBF9;
-    }
-
-    .ps-sr-row-head {
-      background: var(--primary-soft, #EDF4F8);
-      color: #000000;
-      font-size: 16pt;
-      font-weight: 900;
-      line-height: 1.45;
-      padding: 7pt 11pt;
-      border-bottom: 1.4pt solid #4B5563;
-    }
-
-    .ps-sr-row-body {
-      padding: 8pt 11pt;
-      display: flex;
-      flex-direction: column;
-      gap: 5pt;
-    }
-
-    .ps-sr-field {
-      font-size: 15pt;
-      line-height: 1.62;
-      color: #000000;
-    }
-
-    .ps-sr-label {
-      font-weight: 900;
-      color: var(--primary-dark, var(--primary, #1B4965));
-    }
-
-    /* 保留表格（<=3 欄或精簡數值表）與手寫紀錄表 */
-    .senior-print-sheet .ps-table {
-      width: 100% !important;
-      border-collapse: collapse !important;
-      font-size: 14.5pt !important;
-      line-height: 1.55 !important;
-      margin-top: 6pt !important;
-    }
-
-    .senior-print-sheet .ps-table th,
-    .senior-print-sheet .ps-table td {
-      border: 1.3pt solid #1F2937 !important;
-      padding: 7pt 8pt !important;
-      font-size: 14.5pt !important;
-      line-height: 1.55 !important;
-      color: #000000 !important;
-      vertical-align: top !important;
-      word-break: break-word !important;
-    }
-
-    .senior-print-sheet .ps-table th {
-      background: var(--primary-soft, #EDF4F8) !important;
-      font-weight: 800 !important;
-    }
-
-    .senior-print-sheet .ps-table.ps-table-green th {
-      background: #E9F7F4 !important;
-      color: #134E4A !important;
-    }
-
-    .senior-print-sheet .ps-table tbody tr:nth-child(even) {
-      background: #F8FAFC !important;
-    }
-
-    .senior-print-sheet .ps-log-table {
-      width: 100% !important;
-      border-collapse: collapse !important;
-      font-size: 13.5pt !important;
-      line-height: 1.42 !important;
-      margin-top: 6pt !important;
-      table-layout: fixed !important;
-    }
-
-    .senior-print-sheet .ps-log-table th {
-      border: 1.4pt solid #111827 !important;
-      background: var(--primary-soft, #EDF4F8) !important;
-      color: #000000 !important;
-      font-size: 13.5pt !important;
-      font-weight: 800 !important;
-      line-height: 1.32 !important;
-      padding: 6pt 4pt !important;
-      height: auto !important;
-      text-align: center !important;
-      word-break: break-word !important;
-    }
-
-    .senior-print-sheet .ps-log-table td {
-      border: 1.4pt solid #111827 !important;
-      padding: 6pt 5pt !important;
-      font-size: 13.5pt !important;
-      line-height: 1.4 !important;
-      height: 42pt !important;
-      color: #000000 !important;
-      vertical-align: middle !important;
-      word-break: break-word !important;
-    }
-
-    .senior-print-sheet .ps-log-table.ps-sr-wide-log th,
-    .senior-print-sheet .ps-log-table.ps-sr-wide-log td {
-      font-size: 13pt !important;
-      padding: 5pt 3pt !important;
-    }
-
-    .senior-print-sheet .ps-date-slot {
-      font-size: 13pt !important;
-    }
-
-    /* 偶數頁專用：回診提問與回家備忘筆記頁 */
-    .ps-senior-memo-box {
-      border: 2pt solid var(--primary, #1B4965);
-      border-radius: 9pt;
-      padding: 16pt 18pt;
-      background: #FFFFFF;
-    }
-
-    .ps-senior-memo-title {
-      margin: 0 0 6pt 0;
-      font-size: 19pt;
-      font-weight: 900;
-      color: var(--primary-dark, var(--primary, #1B4965));
-      border-bottom: 2pt solid var(--primary-soft, #EDF4F8);
-      padding-bottom: 6pt;
-    }
-
-    .ps-senior-memo-sub {
-      font-size: 13.5pt;
-      color: #374151;
-      line-height: 1.5;
-      margin: 0 0 12pt 0;
-    }
-
-    .ps-senior-memo-visit {
-      font-size: 15pt;
-      font-weight: 700;
-      line-height: 1.7;
-      padding: 9pt 12pt;
-      border: 1.5pt solid #374151;
-      border-radius: 6pt;
-      background: #F9FAFB;
-      margin-bottom: 14pt;
-    }
-
-    .ps-senior-memo-lines {
-      margin: 0 0 14pt 0;
-    }
-
-    .ps-senior-memo-line {
-      height: 44pt;
-      border-bottom: 1.4pt dashed #4B5563;
-      display: flex;
-      align-items: flex-end;
-      padding-bottom: 5pt;
-      font-size: 13.5pt;
-      color: #4B5563;
-    }
-
-    .ps-senior-memo-tip {
-      border: 2pt solid #1F7A6E;
-      border-left: 7pt solid #1F7A6E;
-      border-radius: 7pt;
-      background: #F4FBF9;
-      padding: 11pt 13pt;
-      font-size: 14.5pt;
-      line-height: 1.68;
-      color: #000000;
-    }
-
-    .ps-senior-memo-compact {
-      border: 1.8pt solid var(--primary, #1B4965);
-      border-radius: 8pt;
-      padding: 11pt 13pt;
-      margin: 12pt 0 10pt 0;
-      background: #FFFFFF;
-    }
-
-    .ps-senior-memo-compact-title {
-      font-size: 16pt;
-      font-weight: 900;
-      color: var(--primary-dark, var(--primary, #1B4965));
-      margin: 0 0 6pt 0;
-    }
-
-    .ps-senior-memo-compact .ps-senior-memo-line {
-      height: 36pt;
-    }
-
-    @media print {
-      body.print-senior-mode {
-        font-size: 16pt !important;
-        line-height: 1.72 !important;
-      }
-      body.print-senior-mode .screen-only,
-      body.print-senior-mode .print-sheet,
-      body.print-senior-mode .full-manual-print {
-        display: none !important;
-      }
-      body.print-senior-mode #seniorPrintHost {
-        display: block !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        position: static !important;
-        visibility: visible !important;
-      }
-      body.print-senior-mode .ps-senior-page {
-        break-after: page;
-        page-break-after: always;
-      }
-      body.print-senior-mode .ps-senior-page:last-child {
-        break-after: auto;
-        page-break-after: auto;
-      }
-    }
-    /* === SENIOR-FRIENDLY LARGE PRINT END === */
 
   </style>
 </head>
@@ -1950,9 +1110,7 @@
         </label>
 
         <div class="sidebar-actions">
-          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 2 頁評估處方單</button>
-          <button class="btn-print-senior" type="button" onclick="printSeniorVersion()">👓 長者大字列印版</button>
-          <button class="btn btn-manual" type="button" onclick="printFullManual()">📘 列印完整指導者教案</button>
+          <button class="btn btn-print" type="button" onclick="printFullManual()">📘 列印完整指導者教案</button>
           <a class="btn btn-trainee" id="sideTraineeLink" href="senior-exercise-trainee.html">👤 切換受訓者手冊</a>
           <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
         </div>
@@ -2076,7 +1234,7 @@
               </select>
             </div>
           </div>
-          <div class="source-cite">[1] VIVIFRAIL 設計指南（6m 步速切點：&gt;12s A級、7.5–12s B級、6.0–7.4s C級、&lt;6s D級；近一年 ≥2 次跌倒或 1 次就醫、6m &gt;7.5s 或中度認知退化屬高跌倒風險）。</div>
+          <div class="source-cite">[1] VIVIFRAIL 設計指南（6m 步速切點：&gt;12.0s A級、7.5–12.0s B級、6.0–7.49s C級、&lt;6.0s D級；近一年 ≥2 次跌倒或 1 次就醫、6m &gt;7.5s 或中度認知退化屬高跌倒風險）。</div>
         </div>
 
         <!-- Tier 2 Route A: VIVIFRAIL SPPB -->
@@ -2107,7 +1265,7 @@
               <input id="sppbDirectInput" class="field-input" type="number" step="1" min="0" max="12" placeholder="0–12" oninput="recomputeAll()" />
             </div>
           </div>
-          <div class="source-cite">[1] 設計指南 p. 5–10；[2] E-Book：SPPB 0–3=A、4–6=B、7–9=C、10–12=D；4m &lt;4.82s(4)、4.82–6.20(3)、6.21–8.70(2)、&gt;8.70(1)；5次坐站 &lt;11.19s(4)、11.20–13.69(3)、13.70–16.69(2)、16.70–59(1)。</div>
+          <div class="source-cite">[1] 設計指南 p. 5–10；[2] E-Book：SPPB 0–3=A、4–6=B、7–9=C、10–12=D；4m &lt;4.82s(4)、4.82–6.20(3)、6.21–8.70(2)、&gt;8.70(1)；5次坐站 ≤11.19s(4)、11.20–13.69s(3)、13.70–16.69s(2)、16.70–59.9s(1)、≥60s 或無法完成(0)。</div>
         </div>
 
         <!-- Tier 2 Route B & C: OTAGO 2024 & FaME -->
@@ -2203,7 +1361,7 @@
           <div class="field-group">
             <label for="weekPhaseSelect">訓練週期階段</label>
             <select id="weekPhaseSelect" class="field-select" onchange="recomputeAll(true)">
-              <option value="">-- 預設第 1–6 週（初始期） --</option>
+              <option value="">第 1–6 週（初始）</option>
               <option value="1">第 1–6 週（初始適應期）</option>
               <option value="7">第 7–12 週（進階強化期）</option>
             </select>
@@ -2243,7 +1401,7 @@
                   <li><strong>預設手部支撐 <code>sup</code>：</strong>A 級／L1 → <code>2H</code>（雙手扶）、B 級／L2 → <code>1H</code>（單手扶）、C 級／L3 → <code>1F</code>（單手指尖）、D/E 級／L4 → <code>NS</code>（無支撐）。</li>
                 </ul>
               </li>
-              <li><strong>訓練目的 × 能力矩陣自動精選：</strong>依選取之訓練目的與能力階級產出建議動作清單、週排程與預設支撐階。</li>
+              <li><strong>訓練目的 × 能力矩陣自動精選：</strong>依選取之訓練目的與能力階級產出建議動作清單、週排程與預設支撐階（A/B 級誤選 <code>fit</code> 或 A 級選 <code>bone</code> 時自動啟動低能力防呆降階）。</li>
             </ol>
 
             <h4>二、各訓練目的 × 身體能力的「細項動作選擇對照表」</h4>
@@ -2258,8 +1416,8 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td rowspan="5"><strong>① 衰弱復能</strong><br /><code>frailty</code>｜VIVIFRAIL</td><td><strong>A 級</strong></td><td><code>U1</code> 握力球、<code>U2</code> 舉水瓶、<code>L1</code> 坐姿踢小腿、<code>L7</code> 輔助起身、<code>B6</code> 直線走、<code>C1</code> 步行（肌力進步後啟動）、<code>C2</code> 上臂伸展</td></tr>
-                  <tr><td><strong>B 級</strong></td><td><code>U1</code>、<code>U2</code>、<code>L8</code> 微蹲、<code>B7</code> 腳尖/腳跟走、<code>C1</code>、<code>C2</code></td></tr>
+                  <tr><td rowspan="5"><strong>① 衰弱復能</strong><br /><code>frailty</code>｜VIVIFRAIL</td><td><strong>A 級</strong></td><td><code>U1</code> 握力球、<code>U2</code> 舉水瓶、<code>L1</code> 坐姿踢小腿、<code>L7</code> 輔助起身、<code>B1</code> 前後腳直線站（2H）、<code>C1</code> 步行（肌力進步後啟動）、<code>C2</code> 上臂伸展</td></tr>
+                  <tr><td><strong>B 級</strong></td><td><code>U1</code>、<code>U2</code>、<code>L7</code> 坐站、<code>L8</code> 微蹲、<code>B3</code> 側併步走、<code>C1</code>、<code>C2</code></td></tr>
                   <tr><td><strong>C 級</strong></td><td><code>U3</code> 扭毛巾、<code>U2</code>、<code>L7</code> 坐站、<code>B8</code> 跨障、<code>B5</code> 8 字走、<code>C1</code>、<code>C2</code>、<code>C3</code> 腿後伸展</td></tr>
                   <tr><td><strong>D 級</strong></td><td><code>U3</code>、<code>U2</code>、<code>L7</code>、<code>B9</code> 樓梯、<code>B14</code> 拍氣球、<code>B5</code>、<code>C1</code>、<code>C2</code>、<code>C3</code></td></tr>
                   <tr><td><strong>E-FIT 級</strong></td><td><code>U8</code> 槓鈴二頭彎舉、<code>U9</code> 槓鈴俯身划船、<code>L9</code> 槓鈴深蹲、<code>L10</code> 槓鈴弓箭步、<code>B9</code>、<code>B14</code>、<code>B2</code> 單腳站、<code>C1</code>、<code>C2</code>、<code>C3</code></td></tr>
@@ -2268,17 +1426,19 @@
                   <tr><td><strong>平衡 L2</strong></td><td>＋ <code>B1</code>、<code>B2</code> 單腳站、<code>B3</code> 側併步走、<code>B4</code> 倒退走、<code>B5</code> 8 字走</td></tr>
                   <tr><td><strong>平衡 L3</strong></td><td>＋ <code>B2</code>、<code>B3</code>、<code>B5</code>、<code>B6</code> 直線走、<code>B7</code> 腳尖/腳跟走</td></tr>
                   <tr><td><strong>平衡 L4</strong></td><td>＋ <code>B2</code>、<code>B3</code>、<code>B4</code>、<code>B6</code>、<code>B7</code>、<code>B9</code> 樓梯、<code>B10</code> 倒退直線走</td></tr>
-                  <tr><td rowspan="3"><strong>③ 護骨挺背與起身</strong><br /><code>bone</code>｜FaME</td><td><strong>共同基礎</strong></td><td><code>U4</code> 上背彈力帶、<code>U5</code> 划船、<code>U6</code> 胸推、<code>U7</code> 手腕扭轉、<code>L4</code>、<code>L5</code>、<code>L7</code>、<code>B12</code> 鐘面弓步、<code>B13</code> 上舉踮腳、<code>F5</code> 骨盆底肌、<code>C2</code>、<code>C3</code></td></tr>
+                  <tr><td rowspan="4"><strong>③ 護骨挺背與起身</strong><br /><code>bone</code>｜FaME</td><td><strong>A 級安全降階</strong></td><td><code>U4</code>–<code>U7</code> 上背／划船／胸推／扭腕、<code>L1</code>、<code>L7</code>、<code>F4</code> 仰躺縮腹推牆、<code>F5</code> 骨盆底肌、<code>C2</code>、<code>C3</code>（避開站姿弓步與下地板）</td></tr>
+                  <tr><td><strong>B–E 級基礎</strong></td><td><code>U4</code> 上背彈力帶、<code>U5</code> 划船、<code>U6</code> 胸推、<code>U7</code> 手腕扭轉、<code>L4</code>、<code>L5</code>、<code>L7</code>、<code>B12</code> 鐘面弓步、<code>B13</code> 上舉踮腳、<code>F5</code> 骨盆底肌、<code>C2</code>、<code>C3</code></td></tr>
                   <tr><td><strong>平衡進階</strong></td><td><code>bal ≥ 2</code> 加 <code>B11</code> 單腳擺盪；<code>bal ≥ 3</code> 加 <code>B8</code> 跨障</td></tr>
                   <tr><td><strong>地板篩檢</strong></td><td><strong>無禁忌：</strong>加 <code>F1</code> 5 步驟下地板起身、<code>F2</code> 四足跪姿、<code>F3</code> 俯臥背伸展、<code>F6</code> 側躺髖外展<br /><strong>有禁忌：</strong>自動鎖定 <code>F1–F3</code>、<code>F6</code>，改加 <code>F4</code> 仰躺收腹＋推牆</td></tr>
-                  <tr><td rowspan="7"><strong>④ 全人綜合（推薦）</strong><br /><code>comprehensive</code></td><td><strong>共同基礎</strong></td><td><code>L1</code>、<code>L7</code>、<code>U4</code>、<code>C1</code>、<code>C2</code>、<code>C3</code></td></tr>
-                  <tr><td><strong>A 級</strong></td><td>＋ <code>U1</code>、<code>U2</code>、<code>B6</code></td></tr>
-                  <tr><td><strong>B 級</strong></td><td>＋ <code>L5</code>、<code>L6</code>、<code>U2</code>、<code>B1</code>、<code>B3</code></td></tr>
-                  <tr><td><strong>C 級</strong></td><td>＋ <code>L4</code>、<code>L5</code>、<code>U2</code>、<code>B2</code>、<code>B5</code>、<code>B12</code></td></tr>
-                  <tr><td><strong>D 級</strong></td><td>＋ <code>L4</code>、<code>L5</code>、<code>B2</code>、<code>B9</code>、<code>B12</code>、<code>B14</code>、<code>F5</code></td></tr>
-                  <tr><td><strong>E-FIT 級</strong></td><td>＋ <code>L9</code>、<code>U8</code>、<code>U9</code>、<code>B9</code>、<code>B12</code>、<code>B14</code>、<code>F5</code></td></tr>
+                  <tr><td rowspan="7"><strong>④ 全人綜合（推薦）</strong><br /><code>comprehensive</code></td><td><strong>共同基礎</strong></td><td><code>L7</code>、<code>U4</code>、<code>C1</code>、<code>C2</code>、<code>C3</code>（A–D 級另含 <code>L1</code>；E-FIT 級去冗餘不含 <code>L1</code>）</td></tr>
+                  <tr><td><strong>A 級</strong></td><td>＋ <code>L1</code>、<code>U1</code>、<code>U2</code>、<code>B1</code> 前後腳直線站（2H）</td></tr>
+                  <tr><td><strong>B 級</strong></td><td>＋ <code>L1</code>、<code>L5</code>、<code>L6</code>、<code>U2</code>、<code>B1</code>、<code>B3</code></td></tr>
+                  <tr><td><strong>C 級</strong></td><td>＋ <code>L1</code>、<code>L4</code>、<code>L5</code>、<code>U2</code>、<code>B2</code>、<code>B5</code>、<code>B12</code></td></tr>
+                  <tr><td><strong>D 級</strong></td><td>＋ <code>L1</code>、<code>L4</code>、<code>L5</code>、<code>B2</code>、<code>B9</code>、<code>B12</code>、<code>B14</code>、<code>F5</code></td></tr>
+                  <tr><td><strong>E-FIT 級</strong></td><td>＋ <code>L9</code>、<code>U8</code>、<code>U9</code>、<code>B9</code>、<code>B12</code>、<code>B14</code>、<code>F5</code>（不含 <code>L1</code>）</td></tr>
                   <tr><td><strong>地板禁忌</strong></td><td>若有勾選，額外加 <code>F4</code></td></tr>
-                  <tr><td><strong>⑤ 高體能健壯</strong><br /><code>fit</code>｜E-FIT + L4</td><td><strong>共同基礎</strong></td><td><code>L9</code>、<code>L10</code>、<code>U8</code>、<code>U9</code>、<code>U4</code>、<code>B9</code>、<code>B10</code>、<code>B11</code>、<code>B12</code>、<code>B14</code>、<code>B2</code>、<code>F5</code>、<code>C1</code>、<code>C2</code>、<code>C3</code>（無地板禁忌加 <code>F2</code>、<code>F3</code>、<code>F6</code>；有禁忌換 <code>F4</code>）</td></tr>
+                  <tr><td rowspan="2"><strong>⑤ 高體能健壯</strong><br /><code>fit</code>｜E-FIT + L4</td><td><strong>C–E 級</strong></td><td><code>L9</code>、<code>L10</code>、<code>U8</code>、<code>U9</code>、<code>U4</code>、<code>B9</code>、<code>B10</code>、<code>B11</code>、<code>B12</code>、<code>B14</code>、<code>B2</code>、<code>F5</code>、<code>C1</code>、<code>C2</code>、<code>C3</code>（無地板禁忌加 <code>F2</code>、<code>F3</code>、<code>F6</code>；有禁忌換 <code>F4</code>）</td></tr>
+                  <tr><td><strong>A / B 級防呆</strong></td><td>強制攔截槓鈴（<code>L9/L10/U8/U9</code>）與 <code>B10</code>，降階為 <code>L1</code>、<code>L7</code>、<code>U2</code>、<code>U4</code>、<code>C1–C3</code>（A 級加 <code>U1</code>、<code>B1</code>；B 級加 <code>L5</code>、<code>L6</code>、<code>B1</code>、<code>B3</code>）</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2319,6 +1479,7 @@
           <span>🏋️ 已組裝動作清單（可手動勾選增減・點開看指導口令與常見錯誤）</span>
           <span id="selectedExCount" class="tag">已選 0 項</span>
         </h3>
+        <div id="exListClinicalAlerts"></div>
         <div id="exerciseListHost"></div>
       </article>
 
@@ -2350,7 +1511,7 @@
           </div>
         </div>
 
-        <h3 class="sub-heading" style="color:var(--lifestyle);">高跌倒風險／衰弱跨領域整合處方（勾選項目即時同步至 A4 評估處方單）
+        <h3 class="sub-heading" style="color:var(--lifestyle);">高跌倒風險／衰弱跨領域整合處方（勾選項目即時同步至列印教案與受訓者連結）
           <span id="goalCountBadge" class="tag" style="background:var(--lifestyle-soft);color:var(--lifestyle);border-color:#99F6E4;">已選 0 項</span>
         </h3>
         <div class="priority-grid">
@@ -2473,137 +1634,7 @@
     </main>
   </div>
 
-  <!-- =========================================================
-       視圖二：預設 2 頁 A4 評估處方單 (.print-sheet)
-       ========================================================= -->
-  <section class="print-sheet" aria-label="高齡個人化運動評估與處方 2 頁 A4 單">
-    <div class="ps-page-1">
-      <header class="ps-header">
-        <div>
-          <h1 class="ps-title">高齡個人化運動處方與評估紀錄單（指導者版）</h1>
-          <div class="ps-sub">VIVIFRAIL × OTAGO (2024) × FaME 整合系統｜第 1 頁／共 2 頁</div>
-        </div>
-        <div class="ps-target-box">
-          目前綜合分級：<br />
-          <strong id="psTierBox">尚未完成評估</strong>
-        </div>
-      </header>
-
-      <div class="ps-patient-bar">
-        <strong>篩檢與評估摘要：</strong><span id="psEvalLine">絕對禁忌：無／紅旗：無｜SPPB：__｜6m：__s｜30s坐站：__次｜5x坐站：__s｜平衡：L__｜TUG：__s</span>
-      </div>
-
-      <div class="ps-block">
-        <div class="ps-block-title">
-          <span>一、處方設定與安全狀態</span>
-          <span class="ps-block-sub" id="psGoalLabel">訓練目的：尚未選擇</span>
-        </div>
-        <ul class="ps-list" id="psPrescriptionMeta">
-          <li>週期階段：第 1–6 週｜預設支撐階：自動建議｜坐姿替代：否</li>
-        </ul>
-      </div>
-
-      <div class="ps-block" style="margin-bottom:0;">
-        <div class="ps-block-title">
-          <span>二、本次開立動作處方清單</span>
-          <span class="ps-block-sub" id="psExCount">共 0 項動作</span>
-        </div>
-        <table class="ps-log-table">
-          <thead>
-            <tr>
-              <th style="width:28%;">動作名稱</th>
-              <th style="width:14%;">來源</th>
-              <th style="width:32%;">劑量／支撐設定</th>
-              <th style="width:26%;">重點安全提醒</th>
-            </tr>
-          </thead>
-          <tbody id="psExTableBody">
-            <tr><td colspan="4" style="text-align:center;color:#374151;">尚未選取動作（請於網頁完成評估與目的選擇後列印）</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="ps-page-2">
-      <div class="ps-page-2-head">
-        <span>高齡個人化運動處方單（指導者版）｜跨領域防跌與追蹤紀錄</span>
-        <span class="ps-page-num">第 2 頁／共 2 頁</span>
-      </div>
-
-      <div class="ps-block ps-lifestyle">
-        <div class="ps-block-title">
-          <span>三、★ 跨領域防跌與衰弱整合處置優先項目</span>
-          <span class="ps-block-sub" id="psGoalSummary">請勾選欲優先執行之項目</span>
-        </div>
-        <div class="ps-s-grid">
-          <div class="ps-s-item" id="ps-item-P1">
-            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 蛋白質與運動後營養</span><span class="ps-badge" style="display:none;">優先執行</span></div>
-            <div>MNA 篩檢；營養不良者每日 1.2–1.5 g/kg（留意 CKD），運動後補充。</div>
-          </div>
-          <div class="ps-s-item" id="ps-item-P2">
-            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 維生素 D 與鈣劑評估</span><span class="ps-badge" style="display:none;">優先執行</span></div>
-            <div>缺乏者評估每日補充維生素 D ≥ 800 IU＋足量鈣質。</div>
-          </div>
-          <div class="ps-s-item" id="ps-item-P3">
-            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> STOPP/START 藥物檢視</span><span class="ps-badge" style="display:none;">優先執行</span></div>
-            <div>留意降壓／降糖／鎮靜藥物導致頭暈、低血壓或低血糖。</div>
-          </div>
-          <div class="ps-s-item" id="ps-item-P4">
-            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 居家防跌改造與鞋具</span><span class="ps-badge" style="display:none;">優先執行</span></div>
-            <div>移除地毯電線、裝扶手止滑墊、明亮照明與包覆防滑鞋。</div>
-          </div>
-          <div class="ps-s-item" id="ps-item-P5">
-            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 骨鬆防骨折與視力評估</span><span class="ps-badge" style="display:none;">優先執行</span></div>
-            <div>整合 DXA 檢查／治療與視力、眩暈評估。</div>
-          </div>
-          <div class="ps-s-item" id="ps-item-P6">
-            <div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 整合性老年評估 (CGA)</span><span class="ps-badge" style="display:none;">優先執行</span></div>
-            <div>高風險／認知退化者轉介 CGA 與照護者衛教。</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="ps-block" style="border:1.5pt solid #B91C1C;background:#FEF2F2;">
-        <div class="ps-block-title" style="color:#B91C1C;"><span>四、6 週帶課進退階速查與 9 大立即停止警訊</span></div>
-        <ul class="ps-6wk-note" id="psInstSixWeek" style="margin-bottom:4pt;">
-          <li><strong>6 週節奏：</strong>W1–2 測重建基（穩練 2 週）→ W3–4 <code>1×10→2×10</code> 或減 1 階支撐 → W5–6 穩固並第 6 週重測加水／沙袋。</li>
-          <li><strong>退階路徑：</strong>加手扶階 → 減組數／減重 → 切換 FaME 坐姿替代（膝痛改 L2）；提踵／勾腳尖穩熟數週才解鎖踮腳／腳跟走。</li>
-        </ul>
-        <ul class="ps-list">
-          <li><strong>立即停止就醫：</strong>呼吸困難、胸痛／胸悶、心悸、頭暈／昏厥、無法舒適交談、極度疲勞、唇甲發紺、噁心、皮膚蒼白濕冷，或持續劇烈關節痛。</li>
-        </ul>
-      </div>
-
-      <div class="ps-block" style="margin-bottom:0;">
-        <div class="ps-block-title"><span>五、訪視／重測追蹤紀錄表</span><span class="ps-block-sub">OTAGO 52 週／VIVIFRAIL 12 週／FaME 24 週</span></div>
-        <table class="ps-log-table">
-          <thead>
-            <tr>
-              <th style="width:16%;">時點</th>
-              <th style="width:14%;">日期</th>
-              <th style="width:16%;">形式</th>
-              <th style="width:28%;">關鍵重測（SPPB / 30s坐站 / TUG）</th>
-              <th style="width:26%;">進退階調整／跌倒紀錄</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>基準 / W1</td><td></td><td>☐家訪 ☐門診</td><td></td><td></td></tr>
-            <tr><td>W2–4</td><td></td><td>☐家訪 ☐電訪</td><td></td><td></td></tr>
-            <tr><td>W6 / W8</td><td></td><td>☐家訪 ☐門診</td><td></td><td></td></tr>
-            <tr><td>第 3 個月</td><td></td><td>☐家訪 ☐門診</td><td></td><td></td></tr>
-            <tr><td>第 6 個月</td><td></td><td>☐家訪 ☐門診</td><td></td><td></td></tr>
-            <tr><td>第 12 個月</td><td></td><td>☐家訪 ☐門診</td><td></td><td></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="ps-footer">依據：VIVIFRAIL 設計指南與護照 [1][2]、Otago Exercise Programme (2003/2024) [3][4]、FaME Manual 3 &amp; HEP (2020) [5][6][7]。</div>
-    </div>
-  </section>
-
-  <!-- SENIOR-PRINT-HOST -->
-  <section id="seniorPrintHost" class="senior-print-host" aria-label="長者友善大字列印版"></section>
-
-  <!-- 視圖三：完整指導者教案列印 -->
+  <!-- 單一完整指導者教案列印（自然分頁） -->
   <section id="fullManualPrint" class="full-manual-print" aria-label="完整運動指導者教案列印"></section>
 
   <script>
@@ -3103,10 +2134,10 @@
       return 1;
     }
     function scoreChair5x(sec) {
-      if (sec < 11.19) return 4;
+      if (sec <= 11.19) return 4;
       if (sec <= 13.69) return 3;
       if (sec <= 16.69) return 2;
-      if (sec <= 59) return 1;
+      if (sec < 60) return 1;
       return 0;
     }
     function tierFromSppb(pts) {
@@ -3130,9 +2161,9 @@
 
       if (s.goal === "frailty") {
         if (s.tier === "A") {
-          ["U1", "U2", "L1", "L7", "B6", "C1", "C2"].forEach((x) => set.add(x));
+          ["U1", "U2", "L1", "L7", "B1", "C1", "C2"].forEach((x) => set.add(x));
         } else if (s.tier === "B") {
-          ["U1", "U2", "L8", "B7", "C1", "C2"].forEach((x) => set.add(x));
+          ["U1", "U2", "L7", "L8", "B3", "C1", "C2"].forEach((x) => set.add(x));
         } else if (s.tier === "C") {
           ["U3", "U2", "L7", "B8", "B5", "C1", "C2", "C3"].forEach((x) => set.add(x));
         } else if (s.tier === "D") {
@@ -3169,7 +2200,7 @@
         if (s.tier === "A" || s.tier === "B") {
           // A/B 級防呆：禁止直接開立槓鈴與高難度倒退直線走，自動降階為安全肌力與基礎平衡
           ["L1", "L7", "U2", "U4", "C1", "C2", "C3"].forEach((x) => set.add(x));
-          if (s.tier === "A") { set.add("U1"); set.add("B6"); }
+          if (s.tier === "A") { set.add("U1"); set.add("B1"); }
           else { set.add("L5"); set.add("L6"); set.add("B1"); set.add("B3"); }
           if (s.floorContra) set.add("F4");
         } else {
@@ -3179,9 +2210,10 @@
         }
       } else {
         // comprehensive（預設推薦融合：約 8–10 核心主動作，不堆疊）
-        set.add("L1"); set.add("L7"); set.add("U4"); set.add("C1"); set.add("C2"); set.add("C3");
+        set.add("L7"); set.add("U4"); set.add("C1"); set.add("C2"); set.add("C3");
+        if (s.tier !== "E") set.add("L1");
         if (s.tier === "A") {
-          set.add("U1"); set.add("U2"); set.add("B6");
+          set.add("U1"); set.add("U2"); set.add("B1");
         } else if (s.tier === "B") {
           set.add("L5"); set.add("L6"); set.add("U2"); set.add("B1"); set.add("B3");
         } else if (s.tier === "C") {
@@ -3225,8 +2257,10 @@
 
       const floorAlert = document.getElementById("floorContraAlert");
       floorAlert.style.display = state.floorContra ? "block" : "none";
+      const osteoChecked = Boolean(document.getElementById("floor-1") && document.getElementById("floor-1").checked);
       floorAlert.innerHTML = state.floorContra
-        ? "<strong>🧱 已啟動地板保護模式：</strong>因勾選地板起身禁忌，系統已自動鎖定「安全下地板 5 步驟」與俯臥／跪姿動作，並置換為安全的「仰躺縮腹＋站姿推牆（F4）」。"
+        ? "<strong>🧱 已啟動地板保護模式：</strong>因勾選地板起身禁忌，系統已自動鎖定「安全下地板 5 步驟」與俯臥／跪姿動作（F1–F3、F6），並置換為安全的「仰躺縮腹＋站姿推牆（F4，無脊椎屈曲）」。" +
+          (osteoChecked ? "<br />💡 <strong>骨質疏鬆補充說明：</strong>若長者可安全上下床且無嚴重駝背，背伸展與髖外展可改於床上或站姿替代執行。" : "")
         : "";
 
       // 讀取 3 層彈性評估欄位
@@ -3379,9 +2413,9 @@
       renderSchedule();
       renderInstSessionFlow();
       renderInstSixWeekPlan();
+      renderExListClinicalAlerts();
       renderExercises();
       syncShareLink();
-      syncPrintSheets();
     }
 
     function renderGoalSafetyAlert() {
@@ -3409,6 +2443,28 @@
         el.style.display = "none";
         el.innerHTML = "";
       }
+    }
+
+    function renderExListClinicalAlerts() {
+      const host = document.getElementById("exListClinicalAlerts");
+      if (!host) return;
+      if (state.absLocked || !state.tier || !state.goal) {
+        host.innerHTML = "";
+        return;
+      }
+      const alerts = [];
+      const relArth = Boolean(document.getElementById("rel-5") && document.getElementById("rel-5").checked);
+      const flrArth = Boolean(document.getElementById("floor-2") && document.getElementById("floor-2").checked);
+      if (relArth || flrArth) {
+        alerts.push('<div class="callout-warn" style="margin:6px 0;">🦵 <strong>膝痛／關節炎替代提示：</strong>個案具關節炎／急性發炎，可視疼痛狀況取消 <code>L8/L9</code>，改手動勾選 <code>L2（膝下毛巾等長收縮）</code>。</div>');
+      }
+      if (state.selectedIds.size >= 18) {
+        alerts.push('<div class="callout-info" style="margin:6px 0;">⏱️ <strong>單堂容量與分批導入提示（已選 ' + state.selectedIds.size + ' 項）：</strong>目前動作較多，建議指導員依個案弱點精簡至 3–5 項平衡動作，或拆分為肌力日／平衡地板日，維持單堂 30–45 分鐘。</div>');
+      }
+      if (state.goal === "fall" && (state.bal <= 1 || state.tier === "A")) {
+        alerts.push('<div class="callout-info" style="margin:6px 0;">🪜 <strong>OTAGO L1（A 級）漸進起步提示：</strong>初期可先從坐姿 <code>L1</code>、<code>L7</code> 與 <code>L5/L6</code> 起步，待下肢肌力建立後再逐步加入其餘站姿肌力動作。</div>');
+      }
+      host.innerHTML = alerts.join("");
     }
 
     function renderEvalBanner(notes) {
@@ -3443,7 +2499,12 @@
       const extra = (state.fallRisk && (state.tier === "B" || state.tier === "C"))
         ? "｜因合併跌倒風險，週排程自動強化為「<strong>4 天輪狀圖＋1 天步行</strong>」並建議勾選第 ④ 章跨領域防跌處方。"
         : "";
-      txt.innerHTML = (notes.length ? "依據：" + notes.join("；") + "。" : "目前使用目的預設起點（可補填評估指標進行個人化校準）。") + extra;
+      const fallHistVal = document.getElementById("fallHistSelect") ? document.getElementById("fallHistSelect").value : "";
+      const cogVal = document.getElementById("cogSelect") ? document.getElementById("cogSelect").value : "";
+      const missingRiskPrompt = ((state.tier === "A" || state.tier === "B") && !fallHistVal && !cogVal)
+        ? '<div class="callout-warn" style="margin:8px 0 0;padding:8px 11px;font-size:0.84rem;">💡 <strong>補填提醒：</strong>建議補填「近 1 年跌倒史」與「認知功能」，以確認是否屬高跌倒風險（B+ 強化排程）。</div>'
+        : "";
+      txt.innerHTML = (notes.length ? "依據：" + notes.join("；") + "。" : "目前使用目的預設起點（可補填評估指標進行個人化校準）。") + extra + missingRiskPrompt;
     }
 
     function renderSchedule() {
@@ -3475,8 +2536,8 @@
           { d: "週日", c: "is-rest", t: "休息日" }
         ];
       } else if (state.tier === "A") {
-        note.textContent = "（VIVIFRAIL A 級：每週 5 天輪狀圖；步行待肌力提升後啟動）";
-        days = ["週一","週二","週三","週四","週五"].map((d) => ({ d, c: "is-wheel", t: "全輪狀圖訓練（30–45分）" }))
+        note.textContent = "（VIVIFRAIL A 級：每週 5 天輪狀圖；初期 20–30 分起步，逐步增至 30–45 分）";
+        days = ["週一","週二","週三","週四","週五"].map((d) => ({ d, c: "is-wheel", t: "全輪狀圖（初期 20–30 分起步，漸增至 30–45 分）" }))
           .concat([{ d: "週六", c: "is-rest", t: "休息日" }, { d: "週日", c: "is-rest", t: "休息日" }]);
       } else if (isPlus) {
         note.textContent = state.tugDelay
@@ -3581,8 +2642,8 @@
       renderSchedule();
       renderInstSessionFlow();
       renderInstSixWeekPlan();
+      renderExListClinicalAlerts();
       syncShareLink();
-      syncPrintSheets();
     }
 
     function getCheckedPriorities() {
@@ -3669,21 +2730,9 @@
       document.querySelectorAll(".p-goal-chk").forEach((chk) => {
         const card = chk.closest(".goal-card");
         if (card) card.classList.toggle("selected", chk.checked);
-        const key = chk.id.replace("goal-", "");
-        const psItem = document.getElementById("ps-item-" + key);
-        if (psItem) {
-          psItem.classList.toggle("ps-priority", chk.checked);
-          const mark = psItem.querySelector(".ps-check-mark");
-          const badge = psItem.querySelector(".ps-badge");
-          if (mark) mark.textContent = chk.checked ? "☑" : "☐";
-          if (badge) badge.style.display = chk.checked ? "inline-block" : "none";
-        }
         if (chk.checked) count++;
       });
       document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
-      document.getElementById("psGoalSummary").textContent = count > 0
-        ? "已勾選 " + count + " 項優先執行項目（黑粗框標示）"
-        : "請勾選欲優先執行之項目";
       syncShareLink();
     }
 
@@ -3719,7 +2768,7 @@
       const sessionMin = stages.reduce((acc, st) => acc + st.min, 0);
       const lo = Math.max(15, Math.floor((sessionMin - 3) / 5) * 5);
       const hi = Math.ceil((sessionMin + 4) / 5) * 5;
-      const sessionRange = lo + "–" + hi + " 分鐘";
+      const sessionRange = s.tier === "A" ? "初期 20–30 分起步，逐步增至 30–45 分" : (lo + "–" + hi + " 分鐘");
 
       let walkMin = 0;
       let walkRange = "";
@@ -3857,81 +2906,13 @@
         '</tbody></table></div>';
     }
 
-    function syncPrintSheets() {
-      const displayTier = state.absLocked
-        ? "⛔ 絕對禁忌鎖定"
-        : (state.tier ? ((state.fallRisk && (state.tier === "B" || state.tier === "C")) ? state.tier + "+ 級" : state.tier + (state.tier === "E" ? "-FIT 級" : " 級")) : "尚未完成評估");
-      document.getElementById("psTierBox").textContent = displayTier;
-
-      const goalObj = GOALS.find((g) => g.id === state.goal);
-      document.getElementById("psGoalLabel").textContent = "訓練目的：" + (goalObj ? goalObj.title : "尚未選擇");
-
-      const sppbVal = document.getElementById("sppbDirectInput").value || "—";
-      const w6 = document.getElementById("walk6mInput").value || "—";
-      const c30 = document.getElementById("chair30sInput").value || "—";
-      const c5 = document.getElementById("chair5xInput").value || "—";
-      const tug = document.getElementById("tugInput").value || "—";
-      document.getElementById("psEvalLine").textContent =
-        "絕對禁忌：" + (state.absLocked ? "有（鎖定）" : "無") +
-        "｜紅旗：" + (state.relWarning ? "有（需核可）" : "無") +
-        "｜地板禁忌：" + (state.floorContra ? "有" : "無") +
-        "｜SPPB：" + sppbVal + "｜6m：" + w6 + "s｜30s坐站：" + c30 + "次｜5x坐站：" + c5 + "s｜平衡：L" + state.bal + "｜TUG：" + tug + "s";
-
-      const chosen = EXERCISES.filter((e) => state.selectedIds.has(e.id));
-      const plan = (!state.absLocked && state.tier && state.goal && chosen.length > 0)
-        ? buildSessionPlan(state, chosen)
-        : null;
-
-      document.getElementById("psPrescriptionMeta").innerHTML =
-        "<li><strong>週期階段：</strong>第 " + (state.week >= 7 ? "7–12" : "1–6") + " 週｜<strong>預設支撐：</strong>" + SUPPORT_LABEL[state.sup] +
-        "｜<strong>坐姿替代：</strong>" + (state.seated ? "是" : "否") + "｜<strong>跌倒風險：</strong>" + (state.fallRisk ? "高風險" : "一般") + "</li>" +
-        (plan
-          ? "<li><strong>一週排程：</strong>" + plan.scheduleShort + "｜<strong>單堂約 " + plan.sessionRange + "</strong>（每週總計約 " + plan.weeklyMinRange + "）</li>" +
-            "<li><strong>執行規範：</strong>舉 2–3s／停 2s／放 4–5s・出力吐氣・組間休 1 分・伸展排最後。<div class='ps-flow-bar'>帶課順序：" +
-            plan.stages.map((st) => st.step + "." + st.tag + "(" + st.min + "分)").join(" → ") +
-            (plan.walkStage ? " ｜ 另排步行：" + plan.walkStage.range : "") + "</div></li>"
-          : "") +
-        (state.tugDelay ? "<li><strong>步行提示：</strong>TUG ≥ 12 秒，建議先練 4 週肌力平衡再啟動步行。</li>" : "");
-
-      const instSix = document.getElementById("psInstSixWeek");
-      if (instSix && plan) {
-        const phaseTxt = state.week >= 7
-          ? "<strong>W7–8</strong> 套用新負荷適應 → <strong>W9–10</strong> 動態平衡與每週 ≥150 分 → <strong>W11–12</strong> 完整重測評估升階。"
-          : "<strong>W1–2</strong> 測重建基（穩練 ≥2 週）→ <strong>W3–4</strong> <code>1×10→2×10</code> 或減 1 階支撐" + (state.tugDelay ? "＋<strong>W4 解鎖步行評估</strong>" : "") + " → <strong>W5–6</strong> 穩固並第 6 週重測加水／沙袋。";
-        instSix.innerHTML =
-          "<li><strong>6 週節奏：</strong>" + phaseTxt + "</li>" +
-          "<li><strong>退階與前置：</strong>太難立即「加手扶 → 減組減重 → FaME 坐姿替代（膝痛改 L2）」；先熟提踵／勾腳尖再解鎖踮腳／腳跟走。</li>";
-      }
-
-      document.getElementById("psExCount").textContent = "共 " + chosen.length + " 項動作";
-      const tbody = document.getElementById("psExTableBody");
-      if (state.absLocked) {
-        tbody.innerHTML = '<tr><td colspan="4" style="color:#B91C1C;font-weight:700;">已觸發絕對禁忌症，請先轉介醫師評估，暫緩所有運動。</td></tr>';
-      } else if (chosen.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#374151;">尚未選取動作（請於網頁選擇目的與動作）</td></tr>';
-      } else {
-        const ordered = [];
-        if (plan) {
-          plan.stages.forEach((st) => st.items.forEach((ex) => ordered.push({ ex, tag: st.tag })));
-          if (plan.walkStage) ordered.push({ ex: plan.walkStage.item, tag: "步行" });
-        } else {
-          chosen.forEach((ex) => ordered.push({ ex, tag: "動作" }));
-        }
-        tbody.innerHTML = ordered.map(({ ex, tag }, idx) => {
-          const srcs = ex.sources.map((c) => c === "V" ? "VIVIFRAIL" : (c === "O" ? "OTAGO" : "FaME")).join("/");
-          const dose = state.seated ? ("坐姿替代：" + ex.seated) : ex.dose(state);
-          return "<tr><td><span class='ps-order-tag'>" + (idx + 1) + "." + tag + "</span><strong>" + ex.name + "</strong></td><td>" + srcs + "</td><td>" + dose + "</td><td>" + ex.safety + "</td></tr>";
-        }).join("");
-      }
-    }
-
-    function printFullManual() {
-      if (typeof cleanupSeniorPrint === "function") cleanupSeniorPrint();
+    function buildFullManualHtml() {
       const host = document.getElementById("fullManualPrint");
+      if (!host) return;
       const chosen = EXERCISES.filter((e) => state.selectedIds.has(e.id));
       const list = chosen.length > 0 ? chosen : EXERCISES;
       const goalObj = GOALS.find((g) => g.id === state.goal);
-      const showSrc = document.getElementById("toggleSources").checked;
+      const showSrc = document.getElementById("toggleSources") && document.getElementById("toggleSources").checked;
       const effState = Object.assign({}, state, { tier: state.tier || "C", goal: state.goal || "comprehensive" });
       const plan = buildSessionPlan(effState, list);
       const sixRows = buildSixWeekPlan(effState, plan);
@@ -3939,24 +2920,45 @@
       const equipList = Array.from(new Set(list.map((e) => e.equip).filter((x) => x !== "免器材")));
 
       if (state.absLocked) {
-        host.innerHTML = '<div class="fm-cover"><h1>完整運動指導者教案</h1></div>' +
+        host.innerHTML = '<div class="fm-cover"><h1>高齡個人化運動指導者教案</h1></div>' +
           '<div class="fm-ex-card" style="border-color:#B91C1C;background:#FEF2F2;"><h3 style="color:#B91C1C;">⛔ 已觸發絕對禁忌症，請轉介醫師完整評估後再進行訓練。</h3></div>';
-        document.body.classList.add("print-full-manual");
-        setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove("print-full-manual"), 1200); }, 60);
         return;
       }
 
-      // 第 1 頁：個案摘要、單堂帶課順序與教學執行規範
-      let html = '<div class="fm-page-break">' +
+      const sppbVal = (document.getElementById("sppbDirectInput") && document.getElementById("sppbDirectInput").value) || "—";
+      const w6 = (document.getElementById("walk6mInput") && document.getElementById("walk6mInput").value) || "—";
+      const c30 = (document.getElementById("chair30sInput") && document.getElementById("chair30sInput").value) || "—";
+      const c5 = (document.getElementById("chair5xInput") && document.getElementById("chair5xInput").value) || "—";
+      const tug = (document.getElementById("tugInput") && document.getElementById("tugInput").value) || "—";
+      const evalLine =
+        "絕對禁忌：無｜紅旗：" + (state.relWarning ? "有（須醫師／PT 核可）" : "無") +
+        "｜地板禁忌：" + (state.floorContra ? "有（已置換 F4）" : "無") +
+        "｜SPPB：" + sppbVal + "｜6m：" + w6 + "s｜30s坐站：" + c30 + "次｜5x坐站：" + c5 + "s｜平衡：L" + state.bal + "｜TUG：" + tug + "s";
+
+      const prioItems = Array.from(document.querySelectorAll(".p-goal-chk")).map((chk) => {
+        const card = chk.closest(".goal-card");
+        const title = card ? card.querySelector(".goal-title").textContent : chk.id;
+        const desc = card ? card.querySelector(".goal-desc").textContent : "";
+        return { checked: chk.checked, title, desc };
+      });
+      const prioHtml = '<div class="fm-prio-grid">' + prioItems.map((it) =>
+        '<div class="fm-prio-item' + (it.checked ? ' is-prio' : '') + '">' +
+          '<strong>' + (it.checked ? '☑ ' : '☐ ') + it.title + (it.checked ? '<span class="fm-prio-badge">優先執行</span>' : '') + '</strong>' +
+          '<div>' + it.desc + '</div>' +
+        '</div>'
+      ).join("") + '</div>';
+
+      let html =
         '<div class="fm-cover">' +
-          '<h1>完整運動指導者教案（VIVIFRAIL × OTAGO × FaME）</h1>' +
-          '<div style="font-size:10.5pt;color:#1F2937;line-height:1.48;">' +
+          '<h1>高齡個人化運動指導者完整教案（VIVIFRAIL × OTAGO × FaME）</h1>' +
+          '<div style="font-size:10.5pt;color:#1F2937;line-height:1.5;">' +
             '訓練目的：<strong>' + (goalObj ? goalObj.title : "全動作參考") + '</strong>｜' +
             '分級：<strong>' + effState.tier + (state.fallRisk && (effState.tier === "B" || effState.tier === "C") ? "+" : (effState.tier === "E" ? "-FIT" : "")) + '</strong>｜' +
-            '階段：<strong>' + phaseLabel + '</strong>｜支撐：<strong>' + SUPPORT_LABEL[state.sup] + '</strong><br />' +
-            '單堂預估：<strong>約 ' + plan.sessionRange + '</strong>｜每週總計：<strong>約 ' + plan.weeklyMinRange + '</strong>｜器材：' + (equipList.length ? equipList.join("、") : "穩固椅子與防滑平底鞋") +
+            '階段：<strong>' + phaseLabel + '</strong>｜支撐：<strong>' + SUPPORT_LABEL[state.sup] + '</strong>' + (state.seated ? '（坐姿替代）' : '') + '<br />' +
+            '單堂預估：<strong>' + plan.sessionRange + '</strong>｜每週總計：<strong>約 ' + plan.weeklyMinRange + '</strong>｜器材：' + (equipList.length ? equipList.join("、") : "穩固椅子與防滑平底鞋") +
           '</div>' +
         '</div>' +
+        '<div class="fm-eval-bar"><strong>篩檢與評估摘要：</strong>' + evalLine + '</div>' +
         '<div class="fm-section-title">一、單堂課帶課順序與時間配置表</div>' +
         '<table class="fm-table"><thead><tr><th style="width:11%;">順序</th><th style="width:27%;">教學階段</th><th style="width:15%;">預估分鐘</th><th style="width:47%;">教學目標與注意事項</th></tr></thead><tbody>' +
           plan.stages.map((st) => '<tr><td><strong>第 ' + st.step + ' 步</strong></td><td>' + st.title + '（' + st.items.length + ' 項）</td><td>約 ' + st.min + ' 分鐘</td><td>' + st.note + (showSrc ? ' <span style="font-size:8.2pt;color:#475569;">' + st.cite + '</span>' : '') + '</td></tr>').join("") +
@@ -3969,10 +2971,6 @@
           '<div class="fm-rule-box"><strong>③ 起始測重與負荷校準</strong>VIVIFRAIL A–D 採 30RM 水瓶（W6 重測加水）；OTAGO ≥80 歲由 1–2 kg 沙袋起；E-FIT W1–6 為 20RM（RIR 8–10）、W7–12 為 15RM（RIR 6–8）。</div>' +
           '<div class="fm-rule-box"><strong>④ 肌力前置條件與順序原則</strong>先練熟「提踵」數週才解鎖踮腳走、「勾腳尖」熟才解鎖腳跟走；伸展永遠排在肌力／心肺之後。</div>' +
         '</div>' +
-      '</div>';
-
-      // 第 2 頁：完整 6 週帶課進度表 ＋ 進退階決策矩陣
-      html += '<div class="fm-page-break">' +
         '<div class="fm-section-title">三、' + phaseLabel + '：6 週逐週帶課與訪視進度表</div>' +
         '<p style="font-size:10pt;margin:0 0 5pt;"><strong>每週排程：</strong>' + plan.scheduleShort + '（每週總活動量約 ' + plan.weeklyMinRange + '）。</p>' +
         '<table class="fm-table"><thead><tr><th style="width:10%;">週次</th><th style="width:16%;">每週頻率</th><th style="width:16%;">預估耗時</th><th style="width:36%;">學員訓練目標與調整重點</th><th style="width:22%;">指導者檢核／訪視</th></tr></thead><tbody>' +
@@ -3984,9 +2982,8 @@
           '<tr><td><strong>➡️ 維持觀察</strong></td><td>微喘可說話、微晃（wobbly）、次日僅輕微肌肉痠緊</td><td>維持原劑量與支撐階，強化動作品質與順從度；守住 Stop here 安全線，回診／訪視後再解鎖新動作。</td></tr>' +
           '<tr><td><strong>🔽 安全退階</strong></td><td>自覺「非常難」、重壓椅背、膝痛或生病中斷後重啟</td><td>① 增加手扶支撐階 → ② 減半組數／卸下沙袋或減水量 → ③ 切換 FaME 坐姿替代版（膝痛者改做 <code>L2</code> 毛巾等長收縮）。</td></tr>' +
         '</tbody></table>' +
-      '</div>';
+        '<div class="fm-section-title teal">五、跨領域防跌與衰弱整合處置優先項目</div>' + prioHtml;
 
-      // 第 3 頁起：依帶課順序分章之動作教案卡
       const renderInstCard = (ex) =>
         '<div class="fm-ex-card">' +
           '<h3>' + ex.id + '. ' + ex.name + ' <span style="font-size:10pt;color:#475569;font-weight:600;">(' + ex.en + ')</span>' +
@@ -4002,6 +2999,7 @@
           (showSrc ? '<div class="fm-cite">文獻出處：' + ex.cite + '</div>' : '') +
         '</div>';
 
+      html += '<div class="fm-section-title">六、本次開立動作教案明細（共 ' + list.length + ' 項，依帶課順序排列）</div>';
       plan.stages.forEach((st) => {
         html += '<div class="fm-domain-head"><span>第 ' + st.step + ' 步｜' + st.title + '</span><span>約 ' + st.min + ' 分鐘</span></div>';
         st.items.forEach((ex) => { html += renderInstCard(ex); });
@@ -4011,10 +3009,9 @@
         html += renderInstCard(plan.walkStage.item);
       }
 
-      // 附錄：9 大警訊 ＋ 6 週訪視與重測追蹤紀錄表
-      html += '<div class="fm-section-title" style="border-left-color:#B91C1C;background:#FEF2F2;color:#B91C1C;">五、9 大運動不耐受立即停止警訊</div>' +
+      html += '<div class="fm-section-title" style="border-left-color:#B91C1C;background:#FEF2F2;color:#B91C1C;">七、9 大運動不耐受立即停止警訊</div>' +
         '<div class="fm-rule-box" style="border-color:#B91C1C;background:#FEF2F2;margin-bottom:7pt;">①呼吸困難　②胸痛胸悶　③心悸　④頭暈／昏厥　⑤無法舒適交談　⑥極度疲勞　⑦唇甲發紺　⑧噁心　⑨皮膚蒼白濕冷，或持續劇烈關節痛。</div>' +
-        '<div class="fm-section-title teal">六、6 週帶課追蹤與重測紀錄表</div>' +
+        '<div class="fm-section-title teal">八、6 週帶課追蹤與重測紀錄表</div>' +
         '<table class="fm-6wk-log"><thead><tr><th style="width:11%;">週次</th><th style="width:14%;">日期</th><th style="width:16%;">形式</th><th style="width:27%;">完成率／自覺強度 (RPE)</th><th style="width:32%;">進退階調整・疼痛或跌倒紀錄</th></tr></thead><tbody>' +
           sixRows.map((r) => '<tr><td><strong>' + r.wk + '</strong></td><td></td><td>☐家訪 ☐門診 ☐電訪</td><td>☐😊 ☐💪 ☐😰</td><td></td></tr>').join("") +
         '</tbody></table>';
@@ -4025,17 +3022,14 @@
       }
 
       host.innerHTML = html;
-      document.body.classList.add("print-full-manual");
-      setTimeout(() => {
-        window.print();
-        setTimeout(() => document.body.classList.remove("print-full-manual"), 1200);
-      }, 60);
     }
 
-    window.addEventListener("afterprint", () => {
-      document.body.classList.remove("print-full-manual");
-      clearPrintSheetZoom();
-    });
+    function printFullManual() {
+      buildFullManualHtml();
+      setTimeout(() => { window.print(); }, 40);
+    }
+
+    window.addEventListener("beforeprint", buildFullManualHtml);
 
     function resetAllAssessment() {
       document.querySelectorAll("input[type='checkbox']").forEach((c) => {
@@ -4053,41 +3047,6 @@
       syncPriorities();
       recomputeAll(false);
     }
-
-    function fitPrintSheetToTwoPages() {
-      if (document.body.classList.contains("print-senior-mode")) return;
-      if (document.body.classList.contains("print-full-manual")) return;
-      const sheet = document.querySelector(".print-sheet");
-      if (!sheet) return;
-      const ruler = document.createElement("div");
-      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
-      document.body.appendChild(ruler);
-      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
-      document.body.removeChild(ruler);
-
-      const safePagePx = 258 * pxPerMm;
-      const prevStyle = sheet.getAttribute("style") || "";
-      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.5;visibility:hidden;";
-      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
-        const el = sheet.querySelector(sel);
-        if (!el) return;
-        el.style.zoom = "";
-        const rawH = el.scrollHeight;
-        if (rawH > safePagePx) {
-          el.style.zoom = String(Math.max(0.7, Math.floor((safePagePx / rawH) * 1000) / 1000));
-        }
-      });
-      if (prevStyle) sheet.setAttribute("style", prevStyle);
-      else sheet.removeAttribute("style");
-    }
-
-    function clearPrintSheetZoom() {
-      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => {
-        el.style.zoom = "";
-      });
-    }
-
-    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
 
     function initScrollSpy() {
       const links = document.querySelectorAll(".nav-link[data-section]");
@@ -4111,581 +3070,6 @@
     initScrollSpy();
     syncPriorities();
     recomputeAll(false);
-    /* === SENIOR-PRINT-ENGINE START === */
-    function _srMeasurePxPerMm() {
-      const ruler = document.createElement("div");
-      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;pointer-events:none;";
-      document.body.appendChild(ruler);
-      const px = ruler.getBoundingClientRect().height / 100;
-      document.body.removeChild(ruler);
-      return px > 0 ? px : 3.7795;
-    }
-
-    function _srStripInlineCramp(rootEl) {
-      const propsToClear = [
-        "fontSize", "lineHeight", "padding", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft",
-        "margin", "marginTop", "marginRight", "marginBottom", "marginLeft",
-        "height", "minHeight", "maxHeight", "zoom", "whiteSpace", "letterSpacing", "gap"
-      ];
-      rootEl.querySelectorAll("[style]").forEach((el) => {
-        if (el.closest("svg")) return;
-        const tag = el.tagName;
-        propsToClear.forEach((p) => {
-          if (el.style[p]) el.style[p] = "";
-        });
-        // 僅保留紀錄表欄位寬度比例，其餘寬度／字距放寬
-        if ((tag !== "TH" && tag !== "TD" && tag !== "COL") || !el.closest(".ps-log-table")) {
-          if (el.style.width && el.style.width.indexOf("%") === -1) el.style.width = "";
-        }
-        // 避免原始 3 欄跨欄 (grid-column: span 3) 在長者 2 欄網格中硬生出隱性第 3 欄
-        if (el.style.gridColumn) {
-          el.style.gridColumn = "1 / -1";
-        }
-        if (el.getAttribute("style") && el.getAttribute("style").trim() === "") {
-          el.removeAttribute("style");
-        }
-      });
-    }
-
-    function _srConvertWideTables(rootEl) {
-      const tables = Array.from(rootEl.querySelectorAll("table.ps-table"));
-      tables.forEach((tbl) => {
-        if (tbl.classList.contains("ps-log-table")) return;
-        // 複雜表頭合併格或跨列合併格保持放大表格呈現
-        if (tbl.querySelector("thead [colspan], thead [rowspan], tbody [rowspan]")) return;
-        const headerRow = tbl.querySelector("thead tr:last-child") || tbl.querySelector("tr");
-        if (!headerRow) return;
-        const ths = Array.from(headerRow.querySelectorAll("th"));
-        const headers = ths.map((th) => th.textContent.replace(/\s+/g, " ").trim());
-        const colCount = headers.length;
-        if (colCount < 4) return;
-        const bodyRows = Array.from(tbl.querySelectorAll("tbody tr"));
-        if (bodyRows.length === 0) return;
-
-        let maxCellLen = 0;
-        bodyRows.forEach((tr) => {
-          Array.from(tr.cells).forEach((td) => {
-            const len = td.textContent.replace(/\s+/g, " ").trim().length;
-            if (len > maxCellLen) maxCellLen = len;
-          });
-        });
-        if (maxCellLen <= 12) return;
-
-        const firstColShortCheck = bodyRows.every((tr) => {
-          const c0 = tr.cells[0];
-          if (!c0) return false;
-          return c0.textContent.replace(/\s+/g, "").length <= 3;
-        }) && colCount >= 5;
-
-        const cardWrap = document.createElement("div");
-        cardWrap.className = "ps-sr-table-cards";
-
-        bodyRows.forEach((tr) => {
-          const card = document.createElement("div");
-          card.className = "ps-sr-row-card" + (tr.classList.contains("ps-row-priority") ? " ps-sr-row-priority" : "");
-
-          const head = document.createElement("div");
-          head.className = "ps-sr-row-head";
-          const body = document.createElement("div");
-          body.className = "ps-sr-row-body";
-
-          const cells = Array.from(tr.cells);
-          let colIdx = 0;
-          let headDone = false;
-
-          cells.forEach((td, i) => {
-            const span = Math.max(1, td.colSpan || 1);
-            const labelParts = [];
-            for (let s = 0; s < span && (colIdx + s) < headers.length; s++) {
-              if (headers[colIdx + s]) labelParts.push(headers[colIdx + s]);
-            }
-            const label = labelParts.join("／");
-            const valHtml = td.innerHTML.trim();
-
-            if (firstColShortCheck && i === 0) {
-              head.innerHTML = valHtml;
-              colIdx += span;
-              return;
-            }
-            if (firstColShortCheck && i === 1 && !headDone) {
-              head.innerHTML = (head.innerHTML ? head.innerHTML + "　" : "") + valHtml;
-              headDone = true;
-              colIdx += span;
-              return;
-            }
-            if (!firstColShortCheck && i === 0 && !headDone) {
-              head.innerHTML = valHtml;
-              headDone = true;
-              colIdx += span;
-              return;
-            }
-
-            if (valHtml && valHtml !== "—") {
-              const field = document.createElement("div");
-              field.className = "ps-sr-field";
-              field.innerHTML = (label ? '<span class="ps-sr-label">' + label + '：</span>' : "") + valHtml;
-              body.appendChild(field);
-            }
-            colIdx += span;
-          });
-
-          card.appendChild(head);
-          if (body.children.length > 0) card.appendChild(body);
-          cardWrap.appendChild(card);
-        });
-
-        tbl.parentNode.replaceChild(cardWrap, tbl);
-      });
-    }
-
-    function _srCreateRunningHead(topicTitle) {
-      const rh = document.createElement("div");
-      rh.className = "ps-sr-running-head";
-      const left = document.createElement("span");
-      left.textContent = topicTitle;
-      const right = document.createElement("span");
-      right.className = "ps-sr-rh-num";
-      right.textContent = "";
-      rh.appendChild(left);
-      rh.appendChild(right);
-      return rh;
-    }
-
-    function _srCreateMemoPage(topicTitle) {
-      const page = document.createElement("div");
-      page.className = "ps-senior-page ps-senior-memo-page";
-      page.appendChild(_srCreateRunningHead(topicTitle));
-      const box = document.createElement("div");
-      box.className = "ps-senior-memo-box";
-      box.innerHTML =
-        '<h2 class="ps-senior-memo-title">📝 我的回診提問與回家備忘筆記</h2>' +
-        '<p class="ps-senior-memo-sub">此頁為雙面列印專屬筆記頁，確保每份衛教單各自獨立成張、不與其他主題正反混頁，方便您寫下問題帶回門診與醫師討論。</p>' +
-        '<div class="ps-senior-memo-visit">' +
-          '下次預計回診日期：______ 年 ____ 月 ____ 日<br />' +
-          '回診前確認：☐ 帶目前藥袋　☐ 帶健保卡／檢驗單　☐ 帶居家紀錄' +
-        '</div>' +
-        '<div class="ps-senior-memo-lines">' +
-          '<div class="ps-senior-memo-line">1.</div>' +
-          '<div class="ps-senior-memo-line">2.</div>' +
-          '<div class="ps-senior-memo-line">3.</div>' +
-          '<div class="ps-senior-memo-line">4.</div>' +
-          '<div class="ps-senior-memo-line">5.</div>' +
-          '<div class="ps-senior-memo-line">6.</div>' +
-        '</div>' +
-        '<div class="ps-senior-memo-tip">' +
-          '<strong>💡 看診小提醒：</strong>如果這陣子有頭暈、胸悶、喘、出血、血糖偏低，或吃藥後不舒服，都可以先記在上方，回診時直接給醫師看最清楚！' +
-        '</div>';
-      page.appendChild(box);
-      return page;
-    }
-
-    function _srCreateCompactMemo() {
-      const box = document.createElement("div");
-      box.className = "ps-senior-memo-compact";
-      box.innerHTML =
-        '<div class="ps-senior-memo-compact-title">📝 回診提問與回家備忘</div>' +
-        '<div class="ps-senior-memo-line">1.</div>' +
-        '<div class="ps-senior-memo-line">2.</div>' +
-        '<div class="ps-senior-memo-line">3.</div>';
-      return box;
-    }
-
-    function buildSeniorPrintPages(sourceSheet, opts) {
-      opts = opts || {};
-      const measureContainer = opts.measureContainer;
-      const includeAppendix = !!opts.includeAppendix;
-
-      const clone = sourceSheet.cloneNode(true);
-      clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-
-      // 先移除隱藏元素與舊分頁標題，再清除壓縮用內聯樣式
-      clone.querySelectorAll(".ps-mod-hidden, .ps-page-2-head, .ps-page-head").forEach((el) => el.remove());
-      if (!includeAppendix) {
-        clone.querySelectorAll(".ps-appendix").forEach((el) => el.remove());
-      }
-      Array.from(clone.querySelectorAll("[style]")).forEach((el) => {
-        if (el.style && el.style.display === "none") el.remove();
-      });
-
-      _srStripInlineCramp(clone);
-
-      // 標記 6 欄以上寬紀錄表
-      clone.querySelectorAll("table.ps-log-table").forEach((tbl) => {
-        const row = tbl.querySelector("thead tr") || tbl.querySelector("tr");
-        if (row && row.cells && row.cells.length >= 6) {
-          tbl.classList.add("ps-sr-wide-log");
-        }
-      });
-
-      // 將 4 欄以上文字密集比較表轉為單欄垂直堆疊卡片
-      _srConvertWideTables(clone);
-
-      // 擷取標題並更新副標
-      const titleEl = clone.querySelector(".ps-title");
-      const topicTitle = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : "衛教重點單";
-      const headerEl = clone.querySelector(".ps-header");
-      if (headerEl) {
-        const subEl = headerEl.querySelector(".ps-sub");
-        if (subEl) {
-          let cleaned = subEl.textContent
-            .replace(/[（(]\s*第\s*\d+\s*頁\s*[／/]\s*共\s*\d+\s*頁[^）)]*[）)]/g, "")
-            .replace(/[｜|\/／]?\s*第\s*\d+\s*頁\s*[／/]\s*共\s*\d+\s*頁[^｜|）)]*/g, "")
-            .replace(/[（(]?\s*完整多頁\s*A4\s*列印版\s*[）)]?/g, "")
-            .replace(/[｜|]?\s*共\s*\d+\s*頁[^｜|）)]*/g, "")
-            .replace(/^[｜|\s／/]+|[｜|\s／/]+$/g, "")
-            .trim();
-          subEl.innerHTML =
-            (cleaned ? '<span>' + cleaned + '</span><br />' : '') +
-            '<span class="ps-sr-page-total"></span>';
-        }
-      }
-
-      // 攤平舊頁容器，支援單頁流式（如 AF pathway）與多頁（2 頁／4 頁）架構
-      const pageContainerSel = ".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6, .ps-appendix";
-      const topPageEls = Array.from(clone.children).filter((ch) => ch.matches && ch.matches(pageContainerSel));
-      let flowItems = [];
-      if (topPageEls.length > 0) {
-        topPageEls.forEach((pEl) => {
-          Array.from(pEl.children).forEach((ch) => {
-            if (ch.nodeType === 1) flowItems.push(ch);
-          });
-        });
-      } else {
-        flowItems = Array.from(clone.children).filter((ch) => ch.nodeType === 1);
-      }
-
-      const pxPerMm = _srMeasurePxPerMm();
-      const PAGE_BUDGET_PX = 236 * pxPerMm;
-      const FOOTER_MAX_PX = 248 * pxPerMm;
-
-      const wrapper = document.createElement("div");
-      wrapper.className = "senior-print-sheet";
-      if (opts.extraClass) wrapper.classList.add(opts.extraClass);
-
-      const prevHostClass = measureContainer.className;
-      measureContainer.innerHTML = "";
-      measureContainer.classList.add("measuring");
-      measureContainer.appendChild(wrapper);
-
-      const pages = [];
-      function newPage() {
-        const p = document.createElement("div");
-        p.className = "ps-senior-page";
-        if (pages.length > 0) {
-          p.appendChild(_srCreateRunningHead(topicTitle));
-        }
-        wrapper.appendChild(p);
-        pages.push(p);
-        return p;
-      }
-
-      let currentPage = newPage();
-
-      function isPageEmpty(p) {
-        return p.children.length === 0 || (p.children.length === 1 && p.firstElementChild.classList.contains("ps-sr-running-head"));
-      }
-
-      function measureStandalone(el) {
-        const scratch = document.createElement("div");
-        scratch.className = "ps-senior-page";
-        scratch.appendChild(el.cloneNode(true));
-        wrapper.appendChild(scratch);
-        const h = scratch.scrollHeight;
-        wrapper.removeChild(scratch);
-        return h;
-      }
-
-      function makeBlockShell(origBlock, isContinuation) {
-        const shell = document.createElement("div");
-        shell.className = origBlock.className;
-        const origTitle = Array.from(origBlock.children).find((c) => c.classList && c.classList.contains("ps-block-title"));
-        if (origTitle) {
-          const tClone = origTitle.cloneNode(true);
-          if (isContinuation) {
-            const firstSpan = tClone.querySelector("span:not(.ps-block-sub):not(.ps-badge)");
-            const target = firstSpan || tClone;
-            if (!/（續）/.test(target.textContent)) {
-              target.textContent = target.textContent.trim() + "（續）";
-            }
-          }
-          shell.appendChild(tClone);
-        }
-        return shell;
-      }
-
-      const GRID_SPLIT_CLASSES = [
-        "ps-s-grid", "ps-two-col", "ps-three-col", "ps-722-grid",
-        "ps-2-grid", "ps-211-grid", "ps-3-grid", "ps-4-grid",
-        "ps-kv-grid", "ps-meta-grid", "ps-chk-grid", "ps-chk-grid-2",
-        "ps-pmr-grid", "ps-fu-grid", "ps-sr-table-cards"
-      ];
-
-      function expandBlockUnits(blockEl) {
-        const units = [];
-        Array.from(blockEl.children).forEach((ch) => {
-          if (ch.classList && ch.classList.contains("ps-block-title")) return;
-          const isGrid = ch.classList && GRID_SPLIT_CLASSES.some((cls) => ch.classList.contains(cls));
-          if (isGrid && ch.children.length > 1) {
-            Array.from(ch.children).forEach((item) => {
-              units.push({ type: "grid", containerTag: ch.tagName, containerClass: ch.className, node: item });
-            });
-          } else if ((ch.tagName === "UL" || ch.tagName === "OL") && ch.children.length > 1) {
-            Array.from(ch.children).forEach((li) => {
-              units.push({ type: "list", containerTag: ch.tagName, containerClass: ch.className, node: li });
-            });
-          } else if (ch.tagName === "TABLE") {
-            const tbody = ch.querySelector("tbody");
-            const rows = tbody ? Array.from(tbody.querySelectorAll("tr")) : [];
-            if (rows.length > 1) {
-              const thead = ch.querySelector("thead");
-              const theadClone = thead ? thead.cloneNode(true) : null;
-              rows.forEach((tr) => {
-                units.push({ type: "table", tableClass: ch.className, theadClone: theadClone, node: tr });
-              });
-            } else {
-              units.push({ type: "atom", node: ch });
-            }
-          } else {
-            units.push({ type: "atom", node: ch });
-          }
-        });
-        return units;
-      }
-
-      function packSplittableBlock(blockEl) {
-        const units = expandBlockUnits(blockEl);
-        if (units.length === 0) {
-          currentPage.appendChild(blockEl);
-          return;
-        }
-
-        let shell = makeBlockShell(blockEl, false);
-        let groupEl = null;
-        let groupKey = "";
-        let placedAny = false;
-        currentPage.appendChild(shell);
-
-        function attachUnit(targetShell, u) {
-          if (u.type === "grid" || u.type === "list") {
-            const key = u.type + "|" + u.containerTag + "|" + u.containerClass;
-            if (!groupEl || groupKey !== key || groupEl.parentNode !== targetShell) {
-              groupEl = document.createElement(u.containerTag);
-              groupEl.className = u.containerClass;
-              targetShell.appendChild(groupEl);
-              groupKey = key;
-            }
-            groupEl.appendChild(u.node);
-            return { container: groupEl, child: u.node, createdGroup: (groupEl.children.length === 1) };
-          } else if (u.type === "table") {
-            const key = "table|" + u.tableClass;
-            if (!groupEl || groupKey !== key || groupEl.parentNode !== targetShell) {
-              const tbl = document.createElement("table");
-              tbl.className = u.tableClass;
-              if (u.theadClone) tbl.appendChild(u.theadClone.cloneNode(true));
-              const tb = document.createElement("tbody");
-              tbl.appendChild(tb);
-              targetShell.appendChild(tbl);
-              groupEl = tb;
-              groupKey = key;
-            }
-            groupEl.appendChild(u.node);
-            return { container: groupEl, child: u.node, createdGroup: (groupEl.children.length === 1) };
-          } else {
-            groupEl = null;
-            groupKey = "";
-            targetShell.appendChild(u.node);
-            return { container: targetShell, child: u.node, createdGroup: false };
-          }
-        }
-
-        units.forEach((u, idx) => {
-          const ref = attachUnit(shell, u);
-          if (currentPage.scrollHeight <= PAGE_BUDGET_PX) {
-            placedAny = true;
-            return;
-          }
-
-          // 若第一項就放不下，把空標題殼整組移至下一頁，絕不留孤兒標題
-          if (!placedAny && pages.length >= 1) {
-            if (currentPage.children.length > (currentPage.firstElementChild && currentPage.firstElementChild.classList.contains("ps-sr-running-head") ? 2 : 1)) {
-              shell.remove();
-              currentPage = newPage();
-              shell = makeBlockShell(blockEl, false);
-              groupEl = null;
-              groupKey = "";
-              currentPage.appendChild(shell);
-              attachUnit(shell, u);
-              placedAny = true;
-              return;
-            } else {
-              // 頁面已空仍超預算，強制保留避免無窮迴圈
-              placedAny = true;
-              return;
-            }
-          }
-
-          // 移除超頁項目，開新頁接續
-          ref.child.remove();
-          if (ref.createdGroup && ref.container && ref.container.parentNode === shell) {
-            ref.container.remove();
-          } else if (ref.createdGroup && ref.container && ref.container.parentNode && ref.container.parentNode.tagName === "TABLE") {
-            ref.container.parentNode.remove();
-          }
-          if (isPageEmpty(currentPage) || shell.children.length === 0) {
-            // 單一項目本身大於整頁
-            attachUnit(shell, u);
-            placedAny = true;
-            return;
-          }
-
-          currentPage = newPage();
-          shell = makeBlockShell(blockEl, true);
-          groupEl = null;
-          groupKey = "";
-          currentPage.appendChild(shell);
-          attachUnit(shell, u);
-          placedAny = true;
-          void idx;
-        });
-      }
-
-      flowItems.forEach((node) => {
-        const isFooter = node.classList && (node.classList.contains("ps-footer") || node.classList.contains("ps-sources"));
-        const budget = isFooter ? FOOTER_MAX_PX : PAGE_BUDGET_PX;
-
-        currentPage.appendChild(node);
-        if (currentPage.scrollHeight <= budget) {
-          return;
-        }
-        currentPage.removeChild(node);
-
-        if (isFooter) {
-          if (!isPageEmpty(currentPage)) currentPage = newPage();
-          currentPage.appendChild(node);
-          return;
-        }
-
-        const wholeH = measureStandalone(node);
-        const remaining = PAGE_BUDGET_PX - currentPage.scrollHeight;
-        const isBlock = node.classList && node.classList.contains("ps-block");
-        const hasLogTable = node.querySelector && !!node.querySelector(".ps-log-table");
-
-        // 非區塊、高度合理或紀錄表區塊：優先整塊移往下一頁，保持視覺完整
-        if (!isBlock || (wholeH <= (PAGE_BUDGET_PX - 16 * pxPerMm) && (hasLogTable || wholeH <= 140 * pxPerMm || remaining < 72 * pxPerMm))) {
-          if (!isPageEmpty(currentPage)) {
-            currentPage = newPage();
-          }
-          if (isBlock && wholeH > PAGE_BUDGET_PX) {
-            packSplittableBlock(node);
-          } else {
-            currentPage.appendChild(node);
-          }
-        } else {
-          packSplittableBlock(node);
-        }
-      });
-
-      // 移除意外產生的完全空白末頁
-      while (pages.length > 1 && isPageEmpty(pages[pages.length - 1])) {
-        const dead = pages.pop();
-        dead.remove();
-      }
-
-      // 強制偶數頁設計：單數頁自動補上實用的回診提問與回家備忘筆記頁
-      let addedMemo = false;
-      if (pages.length % 2 === 1) {
-        const memoPage = _srCreateMemoPage(topicTitle);
-        wrapper.appendChild(memoPage);
-        pages.push(memoPage);
-        addedMemo = true;
-      } else if (pages.length >= 2) {
-        // 偶數末頁若留白較多，放入精巧 3 行回診提問欄（僅在不會溢頁時插入）
-        const lastPage = pages[pages.length - 1];
-        const rh = lastPage.querySelector(".ps-sr-running-head");
-        const rhH = rh ? rh.getBoundingClientRect().height : 0;
-        if ((lastPage.scrollHeight - rhH) < 95 * pxPerMm) {
-          const compactMemo = _srCreateCompactMemo();
-          const ftr = lastPage.querySelector(".ps-footer, .ps-sources");
-          if (ftr) {
-            lastPage.insertBefore(compactMemo, ftr);
-          } else {
-            lastPage.appendChild(compactMemo);
-          }
-          if (lastPage.scrollHeight > PAGE_BUDGET_PX) {
-            compactMemo.remove();
-          }
-        }
-      }
-
-      // 回填準確總頁數與各頁頁眉
-      const total = pages.length;
-      const sheets = total / 2;
-      const totalLabel = wrapper.querySelector(".ps-sr-page-total");
-      if (totalLabel) {
-        totalLabel.textContent = "共 " + total + " 頁（建議雙面列印為 " + sheets + " 張 A4）";
-      }
-      pages.forEach((p, idx) => {
-        const numEl = p.querySelector(".ps-sr-rh-num");
-        if (numEl) {
-          numEl.textContent = "第 " + (idx + 1) + " 頁／共 " + total + " 頁";
-        }
-      });
-
-      measureContainer.className = prevHostClass;
-      return { wrapperEl: wrapper, pageCount: total, addedMemo: addedMemo };
-    }
-
-    function cleanupSeniorPrint() {
-      document.body.classList.remove("print-senior-mode");
-      const host = document.getElementById("seniorPrintHost");
-      if (host) {
-        host.classList.remove("measuring");
-        host.innerHTML = "";
-      }
-    }
-
-    function printSeniorVersion() {
-      if (typeof syncAppendixFlag === "function") syncAppendixFlag();
-      if (typeof syncCustomPrintSheet === "function") syncCustomPrintSheet();
-      if (typeof syncPrintSheets === "function") {
-        try { syncPrintSheets(); } catch (e) {}
-      }
-      if (typeof syncPrintSheet === "function") {
-        try { syncPrintSheet(); } catch (e) {}
-      }
-      document.body.classList.remove("print-full-manual");
-
-      const sourceSheet = document.querySelector("section.print-sheet");
-      const host = document.getElementById("seniorPrintHost");
-      if (!sourceSheet || !host) {
-        window.print();
-        return;
-      }
-
-      buildSeniorPrintPages(sourceSheet, {
-        measureContainer: host,
-        includeAppendix: document.body.classList.contains("print-include-criteria")
-      });
-
-      document.body.classList.add("print-senior-mode");
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          window.print();
-        }, 60);
-      });
-    }
-
-    window.addEventListener("afterprint", cleanupSeniorPrint);
-    if (window.matchMedia) {
-      const _srMql = window.matchMedia("print");
-      const _srListener = (e) => {
-        if (!e.matches && document.body.classList.contains("print-senior-mode")) {
-          setTimeout(cleanupSeniorPrint, 120);
-        }
-      };
-      if (_srMql.addEventListener) _srMql.addEventListener("change", _srListener);
-    }
-    /* === SENIOR-PRINT-ENGINE END === */
 
   </script>
 </body>

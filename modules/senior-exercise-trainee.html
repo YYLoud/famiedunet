@@ -84,17 +84,17 @@
     .sidebar-brand { border-bottom: 1px solid #E5E7EB; padding-bottom: 9px; }
     .role-pill {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 800;
       background: var(--lifestyle-soft);
       color: var(--lifestyle);
       border: 1px solid #99F6E4;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       margin-bottom: 4px;
     }
-    .sidebar-brand h2 { margin: 0 0 2px; font-size: 1.02rem; color: var(--primary); line-height: 1.3; }
-    .sidebar-brand span { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .sidebar-brand h2 { margin: 0 0 2px; font-size: 1.04rem; color: var(--primary); line-height: 1.3; }
+    .sidebar-brand span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 
     .nav-list { display: flex; flex-direction: column; gap: 4px; }
     .nav-link {
@@ -236,7 +236,7 @@
     .lifestyle-section .section-title { color: var(--lifestyle); }
     .tag {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
@@ -418,23 +418,46 @@
     }
     .day-cell.is-wheel { background: var(--primary-soft); border-color: #C084FC; }
     .day-cell.is-walk { background: var(--lifestyle-soft); border-color: #5EEAD4; }
+    .day-cell.is-delay { background: var(--warn-soft); border-color: #F59E0B; color: #78350F; font-weight: 700; }
     .day-cell.is-rest { background: #F8FAFC; color: var(--muted); }
-    .day-cell strong { display: block; font-size: 0.86rem; color: var(--text); margin-bottom: 3px; }
+    .day-cell strong { display: block; font-size: 0.88rem; color: var(--text); margin-bottom: 3px; }
 
-    /* 退階/進階快捷列 */
+    /* 退階/進階快捷列（桌面 1280px 單列對齊不孤立折行） */
     .adapt-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: #F8FAFC;
       border: 1.5px solid #CBD5E1;
       margin-bottom: 12px;
       font-size: 0.86rem;
     }
-    .adapt-status { font-weight: 700; color: var(--primary-dark); margin-left: auto; }
+    .adapt-bar .btn { padding: 6px 10px; font-size: 0.82rem; white-space: nowrap; }
+    .adapt-status {
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid #D8B4FE;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .delay-card-banner {
+      background: #FEF3C7;
+      border: 1.5px solid #D97706;
+      border-left: 5px solid #B91C1C;
+      color: #7F1D1D;
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.48;
+    }
 
     /* 動作教學卡片（含純 SVG 圖示） */
     .domain-group-title {
@@ -478,28 +501,28 @@
       border: 1.5px solid #5EEAD4;
       border-radius: 7px;
       padding: 3px 9px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
-    .t-ex-steps { margin: 4px 0 6px; font-size: 0.9rem; line-height: 1.58; }
-    .t-ex-cues { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; font-size: 0.8rem; }
-    .cue-pill { background: #F1F5F9; border-radius: 6px; padding: 2px 8px; color: #1E293B; font-weight: 700; }
+    .t-ex-steps { margin: 4px 0 6px; font-size: 0.92rem; line-height: 1.58; }
+    .t-ex-cues { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; font-size: 0.82rem; }
+    .cue-pill { background: #F1F5F9; border-radius: 6px; padding: 3px 9px; color: #1E293B; font-weight: 700; }
     .cue-pill.breath { background: #E0F2FE; color: #0C4A6E; }
     .t-ex-regprog {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 7px;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
     }
     .rp-box { padding: 7px 10px; border-radius: 8px; border: 1px solid #CBD5E1; background: #F8FAFC; line-height: 1.45; }
     .rp-box.reg { background: #FFFBEB; border-color: #FDE68A; }
     .rp-box.prog { background: #ECFDF5; border-color: #A7F3D0; }
-    .rp-box strong { display: block; font-size: 0.78rem; margin-bottom: 2px; }
+    .rp-box strong { display: block; font-size: 0.8rem; margin-bottom: 2px; }
     .src-tag {
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       margin-left: 5px;
       vertical-align: middle;
@@ -619,11 +642,11 @@
     .order-min {
       display: inline-block;
       margin-bottom: 4px;
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: #EDE9FE;
       color: var(--primary-dark);
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 800;
     }
     .order-step.is-walk .order-min { background: #CCFBF1; color: var(--lifestyle); }
@@ -668,129 +691,31 @@
     }
 
     /* =========================================================
-       視圖二：預設 2 頁 A4 個人處方與 7 天打卡單 (.print-sheet)
-       相容 print-hub.html 批次擷取
-       ========================================================= */
-    .print-sheet { display: none; }
-    .ps-page-1 { break-after: page; page-break-after: always; }
-    .ps-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10pt;
-      border-bottom: 2pt solid var(--primary);
-      padding-bottom: 7pt;
-      margin-bottom: 9pt;
-    }
-    .ps-title { margin: 0 0 2pt; font-size: 18pt; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
-    .ps-sub { font-size: 10.5pt; color: #374151; }
-    .ps-target-box {
-      border: 1.5pt solid var(--primary);
-      background: var(--primary-soft);
-      border-radius: 6pt;
-      padding: 5pt 9pt;
-      font-size: 10.5pt;
-      line-height: 1.35;
-      min-width: 150pt;
-    }
-    .ps-patient-bar {
-      background: #F3F4F6;
-      border: 1pt solid #9CA3AF;
-      border-radius: 5pt;
-      padding: 5pt 9pt;
-      font-size: 11pt;
-      margin-bottom: 8pt;
-      line-height: 1.45;
-    }
-    .ps-page-2-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1.5pt solid var(--primary);
-      padding-bottom: 4pt;
-      margin-bottom: 8pt;
-      font-size: 11pt;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-    .ps-page-num { font-size: 10.5pt; color: #374151; }
-    .ps-block { border: 1pt solid #94A3B8; border-radius: 6pt; padding: 7pt 9pt; margin-bottom: 8pt; }
-    .ps-block.ps-lifestyle { border: 1.5pt solid var(--lifestyle); background: var(--lifestyle-soft); }
-    .ps-block-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8pt;
-      font-size: 13pt;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 4pt;
-      border-bottom: 0.75pt solid #CBD5E1;
-      padding-bottom: 2.5pt;
-    }
-    .ps-block.ps-lifestyle .ps-block-title { color: var(--lifestyle); border-bottom-color: #99F6E4; }
-    .ps-block-sub { font-size: 9.8pt; font-weight: 600; color: #374151; }
-    .ps-list { margin: 0; padding-left: 16pt; font-size: 11pt; line-height: 1.45; }
-    .ps-list li { margin-bottom: 2pt; }
-    .ps-s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5pt; }
-    .ps-s-item { border: 1pt solid #64748B; background: #FFFFFF; border-radius: 5pt; padding: 4.5pt 6.5pt; font-size: 10.2pt; line-height: 1.36; }
-    .ps-s-item.ps-priority { border: 2pt solid #000000; }
-    .ps-s-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; margin-bottom: 1.5pt; }
-    .ps-badge { font-size: 8.5pt; font-weight: 800; border: 1pt solid #000000; padding: 0 4pt; border-radius: 3pt; }
-    .ps-log-table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
-    .ps-log-table th, .ps-log-table td { border: 1pt solid #374151; padding: 4pt 5pt; text-align: center; height: 30pt; }
-    .ps-log-table th { background: var(--primary-soft); font-weight: 700; height: 22pt; }
-    .ps-footer { font-size: 9.5pt; color: #374151; margin-top: 5pt; }
-    .ps-flow-bar {
-      background: #F5F3FF;
-      border: 1pt solid #6B21A8;
-      border-radius: 5pt;
-      padding: 4.5pt 7pt;
-      font-size: 10pt;
-      font-weight: 700;
-      color: #111827;
-      line-height: 1.4;
-      margin-bottom: 4pt;
-    }
-    .ps-exec-line { font-size: 9.8pt; color: #1F2937; line-height: 1.38; margin: 0; }
-    .ps-6wk-note { font-size: 9.8pt; line-height: 1.42; margin: 0; padding-left: 15pt; }
-    .ps-6wk-note li { margin-bottom: 2pt; }
-    .ps-order-tag {
-      display: inline-block;
-      font-size: 8.5pt;
-      font-weight: 800;
-      border: 0.75pt solid #4C1D95;
-      color: #4C1D95;
-      border-radius: 3pt;
-      padding: 0 3.5pt;
-      margin-right: 4pt;
-    }
-
-    /* =========================================================
-       視圖三：完整動作圖文手冊列印 (.full-manual-print)
+       單一完整個人化大字手冊列印 (.full-manual-print，自然分頁)
        ========================================================= */
     .full-manual-print { display: none; }
-    .fm-page-break { break-after: page; page-break-after: always; }
-    .fm-cover { border-bottom: 2.5pt solid var(--primary); padding-bottom: 8pt; margin-bottom: 10pt; }
-    .fm-cover h1 { margin: 0 0 4pt; font-size: 20pt; color: var(--primary-dark); }
+    .fm-cover { border-bottom: 2.5pt solid var(--primary); padding-bottom: 9pt; margin-bottom: 10pt; break-inside: avoid; }
+    .fm-cover h1 { margin: 0 0 5pt; font-size: 21pt; color: var(--primary-dark); line-height: 1.25; }
     .fm-section-title {
-      font-size: 13.5pt;
+      font-size: 16pt;
       font-weight: 800;
       color: var(--primary-dark);
-      border-left: 4pt solid var(--primary);
-      padding: 3pt 8pt;
+      border-left: 5pt solid var(--primary);
+      padding: 4pt 10pt;
       background: var(--primary-soft);
-      margin: 10pt 0 6pt;
+      margin: 12pt 0 7pt;
+      break-after: avoid;
+      page-break-after: avoid;
     }
     .fm-section-title.teal { color: var(--lifestyle); border-left-color: var(--lifestyle); background: var(--lifestyle-soft); }
     .fm-domain-head {
-      font-size: 13pt;
+      font-size: 15pt;
       font-weight: 800;
       color: #FFFFFF;
       background: var(--primary-dark);
-      padding: 4.5pt 9pt;
-      border-radius: 5pt;
-      margin: 10pt 0 6pt;
+      padding: 5pt 10pt;
+      border-radius: 6pt;
+      margin: 12pt 0 7pt;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -798,42 +723,53 @@
       page-break-after: avoid;
     }
     .fm-domain-head.is-walk { background: var(--lifestyle); }
-    .fm-table { width: 100%; border-collapse: collapse; font-size: 9.8pt; margin-bottom: 8pt; }
-    .fm-table th, .fm-table td { border: 0.9pt solid #374151; padding: 4pt 5.5pt; text-align: left; vertical-align: top; line-height: 1.38; }
+    .fm-table { width: 100%; border-collapse: collapse; font-size: 13pt; margin-bottom: 9pt; }
+    .fm-table thead { display: table-header-group; }
+    .fm-table tr { break-inside: avoid; page-break-inside: avoid; }
+    .fm-table th, .fm-table td { border: 1pt solid #374151; padding: 5.5pt 7pt; text-align: left; vertical-align: top; line-height: 1.5; }
     .fm-table th { background: var(--primary-soft); color: #111827; font-weight: 800; }
-    .fm-rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; margin-bottom: 8pt; }
-    .fm-rule-box { border: 1pt solid #64748B; border-radius: 5pt; padding: 6pt 8pt; font-size: 10pt; line-height: 1.42; break-inside: avoid; }
-    .fm-rule-box strong { display: block; color: var(--primary-dark); margin-bottom: 2pt; }
-    .fm-6wk-log { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 6pt; }
-    .fm-6wk-log th, .fm-6wk-log td { border: 0.9pt solid #374151; padding: 5pt 3pt; text-align: center; height: 26pt; }
-    .fm-6wk-log th { background: var(--primary-soft); font-weight: 800; height: 22pt; }
+    .fm-rule-grid { display: grid; grid-template-columns: 1fr; gap: 7pt; margin-bottom: 9pt; }
+    .fm-rule-box { border: 1.2pt solid #475569; border-radius: 6pt; padding: 7pt 10pt; font-size: 14pt; line-height: 1.6; break-inside: avoid; page-break-inside: avoid; }
+    .fm-rule-box strong { display: block; color: var(--primary-dark); margin-bottom: 2pt; font-size: 14.5pt; }
+    .fm-habit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7pt; margin-bottom: 9pt; }
+    .fm-habit-item { border: 1.2pt solid #64748B; border-radius: 6pt; padding: 6.5pt 9pt; font-size: 13.5pt; line-height: 1.5; break-inside: avoid; page-break-inside: avoid; }
+    .fm-habit-item.is-prio { border: 2.2pt solid #000000; background: var(--lifestyle-soft); }
+    .fm-habit-badge { display: inline-block; font-size: 11pt; font-weight: 800; border: 1pt solid #000000; padding: 0 5pt; border-radius: 3pt; background: #FFFFFF; color: #000000; margin-left: 5pt; }
+    .fm-log-table { width: 100%; border-collapse: collapse; font-size: 13pt; margin: 6pt 0 10pt; }
+    .fm-log-table thead { display: table-header-group; }
+    .fm-log-table tr { break-inside: avoid; page-break-inside: avoid; }
+    .fm-log-table th, .fm-log-table td { border: 1.1pt solid #1F2937; padding: 6pt 5pt; text-align: center; height: 34pt; vertical-align: middle; }
+    .fm-log-table th { background: var(--primary-soft); font-weight: 800; height: 26pt; }
+    .fm-6wk-log { width: 100%; border-collapse: collapse; font-size: 12pt; margin-top: 6pt; }
+    .fm-6wk-log thead { display: table-header-group; }
+    .fm-6wk-log tr { break-inside: avoid; page-break-inside: avoid; }
+    .fm-6wk-log th, .fm-6wk-log td { border: 1pt solid #374151; padding: 5pt 3pt; text-align: center; height: 30pt; }
+    .fm-6wk-log th { background: var(--primary-soft); font-weight: 800; height: 24pt; }
     .fm-card {
-      border: 1.2pt solid #374151;
+      border: 1.3pt solid #374151;
       border-radius: 7pt;
-      padding: 8pt 10pt;
-      margin-bottom: 9pt;
+      padding: 9pt 11pt;
+      margin-bottom: 10pt;
       display: grid;
-      grid-template-columns: 78pt 1fr;
-      gap: 9pt;
+      grid-template-columns: 88pt 1fr;
+      gap: 10pt;
       align-items: start;
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .fm-svg { width: 78pt; height: 68pt; border: 0.75pt solid #94A3B8; border-radius: 5pt; padding: 3pt; background: #FAF5FF; }
+    .fm-svg { width: 88pt; height: 76pt; border: 0.9pt solid #94A3B8; border-radius: 6pt; padding: 3pt; background: #FAF5FF; }
     .fm-svg svg { width: 100%; height: 100%; }
-    .fm-card h3 { margin: 0 0 2pt; font-size: 13pt; color: var(--primary-dark); }
-    .fm-dose { font-size: 10.5pt; font-weight: 800; color: var(--lifestyle); margin-bottom: 3pt; }
-    .fm-text { font-size: 10.5pt; line-height: 1.42; margin: 2pt 0; }
-    .fm-cite { font-size: 9pt; color: #374151; margin-top: 3pt; border-top: 0.75pt dashed #94A3B8; padding-top: 2pt; }
+    .fm-card h3 { margin: 0 0 3pt; font-size: 15.5pt; color: var(--primary-dark); line-height: 1.35; }
+    .fm-dose { font-size: 14pt; font-weight: 800; color: var(--lifestyle); margin-bottom: 4pt; }
+    .fm-text { font-size: 14pt; line-height: 1.6; margin: 3pt 0; }
+    .fm-cite { font-size: 11pt; color: #374151; margin-top: 4pt; border-top: 0.75pt dashed #94A3B8; padding-top: 3pt; }
 
-    @page { size: A4 portrait; margin: 15mm; }
+    @page { size: A4 portrait; margin: 14mm; }
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      html, body { background: #FFFFFF !important; color: #000000 !important; margin: 0 !important; padding: 0 !important; font-size: 13pt !important; line-height: 1.5 !important; }
+      html, body { background: #FFFFFF !important; color: #000000 !important; margin: 0 !important; padding: 0 !important; font-size: 14.5pt !important; line-height: 1.65 !important; }
       .screen-only { display: none !important; }
-      .print-sheet { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-      body.print-full-manual .print-sheet { display: none !important; }
-      body.print-full-manual .full-manual-print { display: block !important; width: 100% !important; }
+      .full-manual-print { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
     }
 
     @media screen and (max-width: 860px) {
@@ -869,719 +805,6 @@
       .t-ex-svg { width: 100%; height: 110px; }
       .week-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    /* === SENIOR-FRIENDLY LARGE PRINT START === */
-    .btn-print-senior {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1.5px solid var(--lifestyle, #1F7A6E);
-      background: #FFFFFF;
-      color: var(--lifestyle, #1F7A6E);
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
-      line-height: 1.25;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-print-senior:hover {
-      background: var(--lifestyle, #1F7A6E);
-      color: #FFFFFF;
-    }
-
-    .btn-print-senior-inline {
-      width: auto;
-      padding: 10px 18px;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-
-    @media screen and (max-width: 860px) {
-      .sidebar-actions .btn-print-senior {
-        width: auto;
-        white-space: nowrap;
-        flex-shrink: 0;
-        padding: 6px 11px;
-        font-size: 0.82rem;
-      }
-    }
-
-    @media screen and (max-width: 600px) {
-      .btn-print-senior-inline {
-        width: 100%;
-        margin-left: 0;
-        margin-top: 8px;
-      }
-    }
-
-    /* 離屏量測與列印共用（必須放在頂層 CSS，確保螢幕量測與 @media print 幾何完全一致） */
-    .senior-print-host {
-      display: none;
-      background: #FFFFFF;
-      color: #000000;
-      text-align: left;
-    }
-
-    .senior-print-host.measuring {
-      display: block !important;
-      position: fixed !important;
-      left: -99999px !important;
-      top: 0 !important;
-      width: 180mm !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-      z-index: -1 !important;
-    }
-
-    .senior-print-sheet {
-      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, sans-serif !important;
-      font-size: 16pt !important;
-      line-height: 1.72 !important;
-      letter-spacing: 0.03em !important;
-      color: #000000 !important;
-      text-align: left !important;
-      background: #FFFFFF !important;
-      zoom: 1 !important;
-      width: 100% !important;
-    }
-
-    .senior-print-sheet * {
-      box-sizing: border-box;
-      zoom: 1 !important;
-    }
-
-    .senior-print-sheet small,
-    .senior-print-sheet sub,
-    .senior-print-sheet sup {
-      font-size: 13pt !important;
-    }
-
-    .ps-senior-page {
-      display: flow-root;
-      width: 100%;
-      background: #FFFFFF;
-      color: #000000;
-      padding: 0 0 1pt 0;
-      margin: 0;
-    }
-
-    .ps-senior-page > :last-child {
-      margin-bottom: 0 !important;
-    }
-
-    .ps-sr-running-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10pt;
-      border-bottom: 2.2pt solid var(--primary, #1B4965);
-      padding-bottom: 5pt;
-      margin: 0 0 11pt 0;
-      font-size: 13.5pt;
-      font-weight: 800;
-      line-height: 1.35;
-      color: var(--primary-dark, var(--primary, #1B4965));
-    }
-
-    .ps-sr-rh-num {
-      font-size: 13.5pt;
-      font-weight: 800;
-      color: #000000;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .senior-print-sheet .ps-header {
-      display: block !important;
-      border-bottom: 3pt solid var(--primary, #1B4965) !important;
-      padding: 0 0 10pt 0 !important;
-      margin: 0 0 12pt 0 !important;
-      text-align: left !important;
-    }
-
-    .senior-print-sheet .ps-title {
-      margin: 0 0 6pt 0 !important;
-      font-size: 23pt !important;
-      font-weight: 900 !important;
-      line-height: 1.3 !important;
-      color: var(--primary-dark, var(--primary, #1B4965)) !important;
-    }
-
-    .senior-print-sheet .ps-sub {
-      font-size: 13.5pt !important;
-      line-height: 1.55 !important;
-      color: #1F2937 !important;
-      font-weight: 700 !important;
-      margin: 0 !important;
-    }
-
-    .ps-sr-badge-tag {
-      display: inline-block;
-      background: var(--lifestyle, #1F7A6E);
-      color: #FFFFFF !important;
-      padding: 2pt 8pt;
-      border-radius: 4pt;
-      font-size: 13pt !important;
-      font-weight: 800;
-      margin-right: 6pt;
-      vertical-align: baseline;
-    }
-
-    .ps-sr-page-total {
-      display: inline-block;
-      margin-top: 4pt;
-      font-size: 13.5pt !important;
-      font-weight: 800;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-target-box {
-      display: block !important;
-      width: 100% !important;
-      text-align: left !important;
-      white-space: normal !important;
-      margin: 9pt 0 0 0 !important;
-      padding: 9pt 12pt !important;
-      border: 2pt solid var(--primary, #1B4965) !important;
-      border-radius: 7pt !important;
-      background: var(--primary-soft, #EDF4F8) !important;
-      font-size: 15.5pt !important;
-      line-height: 1.55 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-target-box strong {
-      font-size: 17.5pt !important;
-      color: var(--primary-dark, var(--primary, #1B4965)) !important;
-    }
-
-    .senior-print-sheet .ps-patient-bar {
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: stretch !important;
-      gap: 6pt !important;
-      padding: 10pt 12pt !important;
-      margin: 0 0 12pt 0 !important;
-      border: 1.8pt solid #1F2937 !important;
-      border-radius: 7pt !important;
-      background: #F9FAFB !important;
-      font-size: 15.5pt !important;
-      line-height: 1.65 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-block {
-      border: 1.6pt solid #374151 !important;
-      border-radius: 8pt !important;
-      padding: 11pt 13pt !important;
-      margin: 0 0 12pt 0 !important;
-      background: #FFFFFF !important;
-      break-inside: auto !important;
-      page-break-inside: auto !important;
-    }
-
-    .senior-print-sheet .ps-block.ps-lifestyle {
-      border: 2.4pt solid #1F7A6E !important;
-      background: #F4FBF9 !important;
-    }
-
-    .senior-print-sheet .ps-block.ps-danger {
-      border: 2.4pt solid #B91C1C !important;
-      border-left: 7pt solid #B91C1C !important;
-      background: #FEF2F2 !important;
-    }
-
-    .senior-print-sheet .ps-block-title {
-      margin: 0 0 9pt 0 !important;
-      padding: 0 0 5pt 0 !important;
-      border-bottom: 1.4pt solid #CBD5E1 !important;
-      font-size: 18pt !important;
-      font-weight: 900 !important;
-      line-height: 1.38 !important;
-      color: var(--primary-dark, var(--primary, #1B4965)) !important;
-      display: flex !important;
-      flex-wrap: wrap !important;
-      justify-content: space-between !important;
-      align-items: baseline !important;
-      gap: 6pt !important;
-    }
-
-    .senior-print-sheet .ps-block.ps-lifestyle .ps-block-title {
-      color: #1F7A6E !important;
-      border-bottom-color: #99F6E4 !important;
-    }
-
-    .senior-print-sheet .ps-block.ps-danger .ps-block-title {
-      color: #991B1B !important;
-      border-bottom-color: #FCA5A5 !important;
-    }
-
-    .senior-print-sheet .ps-block-sub {
-      font-size: 13.5pt !important;
-      font-weight: 700 !important;
-      color: #1F2937 !important;
-      line-height: 1.4 !important;
-    }
-
-    /* 單欄化所有多欄內容網格，減少長者視線跳躍 */
-    .senior-print-sheet .ps-s-grid,
-    .senior-print-sheet .ps-two-col,
-    .senior-print-sheet .ps-three-col,
-    .senior-print-sheet .ps-722-grid,
-    .senior-print-sheet .ps-2-grid,
-    .senior-print-sheet .ps-211-grid,
-    .senior-print-sheet .ps-3-grid,
-    .senior-print-sheet .ps-4-grid,
-    .senior-print-sheet .ps-pmr-grid,
-    .senior-print-sheet .ps-fu-grid {
-      display: grid !important;
-      grid-template-columns: 1fr !important;
-      gap: 9pt !important;
-    }
-
-    /* 簡短勾選或基本欄位改為寬鬆 2 欄 */
-    .senior-print-sheet .ps-kv-grid,
-    .senior-print-sheet .ps-meta-grid,
-    .senior-print-sheet .ps-chk-grid,
-    .senior-print-sheet .ps-chk-grid-2 {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 8pt 12pt !important;
-      font-size: 14.5pt !important;
-      line-height: 1.6 !important;
-    }
-
-    .senior-print-sheet .ps-s-item,
-    .senior-print-sheet .ps-722-item,
-    .senior-print-sheet .ps-2-item,
-    .senior-print-sheet .ps-211-item,
-    .senior-print-sheet .ps-3-item,
-    .senior-print-sheet .ps-4-item,
-    .senior-print-sheet .ps-mini-box,
-    .senior-print-sheet .ps-pmr-col,
-    .senior-print-sheet .ps-fu-chip {
-      font-size: 15.5pt !important;
-      line-height: 1.66 !important;
-      padding: 9pt 11pt !important;
-      border: 1.5pt solid #4B5563 !important;
-      border-radius: 7pt !important;
-      background: #FFFFFF !important;
-      color: #000000 !important;
-      margin: 0 !important;
-    }
-
-    .senior-print-sheet .ps-s-head {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 6pt !important;
-      font-size: 16.5pt !important;
-      font-weight: 900 !important;
-      line-height: 1.4 !important;
-      margin: 0 0 5pt 0 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-s-item.ps-priority {
-      border: 2.8pt solid #000000 !important;
-      border-left: 7pt solid #1F7A6E !important;
-      background: #E9F7F4 !important;
-    }
-
-    .senior-print-sheet .ps-badge,
-    .senior-print-sheet .ps-order-tag {
-      font-size: 13pt !important;
-      line-height: 1.3 !important;
-      padding: 2pt 8pt !important;
-      border-radius: 4pt !important;
-      border: 1.6pt solid #000000 !important;
-      background: #FFFFFF !important;
-      color: #000000 !important;
-      font-weight: 800 !important;
-      white-space: nowrap !important;
-    }
-
-    .senior-print-sheet .ps-kv-cell {
-      font-size: 14.5pt !important;
-      line-height: 1.55 !important;
-      padding: 6pt 8pt !important;
-      border: 1.2pt solid #6B7280 !important;
-      border-radius: 5pt !important;
-      color: #000000 !important;
-      background: #FFFFFF !important;
-    }
-
-    .senior-print-sheet .ps-list {
-      margin: 5pt 0 0 0 !important;
-      padding-left: 20pt !important;
-      font-size: 15.5pt !important;
-      line-height: 1.7 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-list li {
-      margin-bottom: 6pt !important;
-      font-size: 15.5pt !important;
-      line-height: 1.7 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet p {
-      font-size: 15.5pt !important;
-      line-height: 1.68 !important;
-      margin: 5pt 0 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-reminder,
-    .senior-print-sheet .ps-note,
-    .senior-print-sheet .ps-benefit-strip,
-    .senior-print-sheet .ps-cw-strip,
-    .senior-print-sheet .ps-flow-bar,
-    .senior-print-sheet .ps-6wk-note,
-    .senior-print-sheet .ps-fu-note,
-    .senior-print-sheet .ps-relax-sub,
-    .senior-print-sheet .ps-phenotype,
-    .senior-print-sheet .ps-exec-line {
-      font-size: 15pt !important;
-      line-height: 1.66 !important;
-      color: #000000 !important;
-      padding: 8pt 10pt !important;
-      margin: 8pt 0 0 0 !important;
-    }
-
-    .senior-print-sheet .ps-danger-box {
-      border: 2.4pt solid #B91C1C !important;
-      border-left: 7pt solid #B91C1C !important;
-      background: #FEF2F2 !important;
-      padding: 10pt 12pt !important;
-      border-radius: 7pt !important;
-      font-size: 15.5pt !important;
-      line-height: 1.68 !important;
-      color: #000000 !important;
-      margin: 8pt 0 0 0 !important;
-    }
-
-    .senior-print-sheet .ps-footer,
-    .senior-print-sheet .ps-sources {
-      font-size: 13pt !important;
-      line-height: 1.55 !important;
-      color: #1F2937 !important;
-      border-top: 1.3pt solid #6B7280 !important;
-      padding-top: 7pt !important;
-      margin-top: 8pt !important;
-    }
-
-    .senior-print-sheet .ps-svg-wrap {
-      margin: 6pt 0 !important;
-    }
-
-    .senior-print-sheet .ps-svg-wrap svg {
-      max-width: 100% !important;
-      width: 100% !important;
-      height: auto !important;
-      display: block !important;
-      margin: 6pt auto !important;
-    }
-
-    .senior-print-sheet .ps-blank {
-      display: inline-block;
-      min-width: 58pt;
-      border-bottom: 1.4pt solid #000000;
-    }
-
-    .senior-print-sheet .ps-blank-sm {
-      display: inline-block;
-      min-width: 34pt;
-      border-bottom: 1.4pt solid #000000;
-    }
-
-    .senior-print-sheet .ps-note-line {
-      border-bottom: 1.3pt dashed #374151 !important;
-      min-height: 44pt !important;
-      height: auto !important;
-      font-size: 14.5pt !important;
-      line-height: 1.62 !important;
-      padding: 6pt 8pt !important;
-      margin: 4pt 0 !important;
-      color: #000000 !important;
-    }
-
-    .senior-print-sheet .ps-bp-line,
-    .senior-print-sheet .ps-hr-line {
-      font-size: 13pt !important;
-      line-height: 1.45 !important;
-      white-space: normal !important;
-      color: #111827 !important;
-      margin-bottom: 3pt !important;
-    }
-
-    .senior-print-sheet .ps-pmr-col ol,
-    .senior-print-sheet .ps-pmr-col ul {
-      margin: 5pt 0 0 0 !important;
-      padding-left: 20pt !important;
-      font-size: 15pt !important;
-      line-height: 1.65 !important;
-    }
-
-    .senior-print-sheet .ps-pmr-col li {
-      margin-bottom: 4pt !important;
-      font-size: 15pt !important;
-      line-height: 1.65 !important;
-    }
-
-    .senior-print-sheet .ps-myth-table td {
-      font-size: 14.5pt !important;
-      line-height: 1.55 !important;
-      padding: 7pt 8pt !important;
-    }
-
-    .senior-print-sheet .ps-check-mark {
-      font-size: 16pt !important;
-    }
-
-    /* 寬表格轉化之垂直堆疊大字卡片 */
-    .ps-sr-table-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 9pt;
-      margin-top: 6pt;
-    }
-
-    .ps-sr-row-card {
-      border: 1.6pt solid #374151;
-      border-radius: 7pt;
-      overflow: hidden;
-      background: #FFFFFF;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    .ps-sr-row-card.ps-sr-row-priority {
-      border: 2.8pt solid #000000;
-      border-left: 7pt solid #1F7A6E;
-      background: #F4FBF9;
-    }
-
-    .ps-sr-row-head {
-      background: var(--primary-soft, #EDF4F8);
-      color: #000000;
-      font-size: 16pt;
-      font-weight: 900;
-      line-height: 1.45;
-      padding: 7pt 11pt;
-      border-bottom: 1.4pt solid #4B5563;
-    }
-
-    .ps-sr-row-body {
-      padding: 8pt 11pt;
-      display: flex;
-      flex-direction: column;
-      gap: 5pt;
-    }
-
-    .ps-sr-field {
-      font-size: 15pt;
-      line-height: 1.62;
-      color: #000000;
-    }
-
-    .ps-sr-label {
-      font-weight: 900;
-      color: var(--primary-dark, var(--primary, #1B4965));
-    }
-
-    /* 保留表格（<=3 欄或精簡數值表）與手寫紀錄表 */
-    .senior-print-sheet .ps-table {
-      width: 100% !important;
-      border-collapse: collapse !important;
-      font-size: 14.5pt !important;
-      line-height: 1.55 !important;
-      margin-top: 6pt !important;
-    }
-
-    .senior-print-sheet .ps-table th,
-    .senior-print-sheet .ps-table td {
-      border: 1.3pt solid #1F2937 !important;
-      padding: 7pt 8pt !important;
-      font-size: 14.5pt !important;
-      line-height: 1.55 !important;
-      color: #000000 !important;
-      vertical-align: top !important;
-      word-break: break-word !important;
-    }
-
-    .senior-print-sheet .ps-table th {
-      background: var(--primary-soft, #EDF4F8) !important;
-      font-weight: 800 !important;
-    }
-
-    .senior-print-sheet .ps-table.ps-table-green th {
-      background: #E9F7F4 !important;
-      color: #134E4A !important;
-    }
-
-    .senior-print-sheet .ps-table tbody tr:nth-child(even) {
-      background: #F8FAFC !important;
-    }
-
-    .senior-print-sheet .ps-log-table {
-      width: 100% !important;
-      border-collapse: collapse !important;
-      font-size: 13.5pt !important;
-      line-height: 1.42 !important;
-      margin-top: 6pt !important;
-      table-layout: fixed !important;
-    }
-
-    .senior-print-sheet .ps-log-table th {
-      border: 1.4pt solid #111827 !important;
-      background: var(--primary-soft, #EDF4F8) !important;
-      color: #000000 !important;
-      font-size: 13.5pt !important;
-      font-weight: 800 !important;
-      line-height: 1.32 !important;
-      padding: 6pt 4pt !important;
-      height: auto !important;
-      text-align: center !important;
-      word-break: break-word !important;
-    }
-
-    .senior-print-sheet .ps-log-table td {
-      border: 1.4pt solid #111827 !important;
-      padding: 6pt 5pt !important;
-      font-size: 13.5pt !important;
-      line-height: 1.4 !important;
-      height: 42pt !important;
-      color: #000000 !important;
-      vertical-align: middle !important;
-      word-break: break-word !important;
-    }
-
-    .senior-print-sheet .ps-log-table.ps-sr-wide-log th,
-    .senior-print-sheet .ps-log-table.ps-sr-wide-log td {
-      font-size: 13pt !important;
-      padding: 5pt 3pt !important;
-    }
-
-    .senior-print-sheet .ps-date-slot {
-      font-size: 13pt !important;
-    }
-
-    /* 偶數頁專用：回診提問與回家備忘筆記頁 */
-    .ps-senior-memo-box {
-      border: 2pt solid var(--primary, #1B4965);
-      border-radius: 9pt;
-      padding: 16pt 18pt;
-      background: #FFFFFF;
-    }
-
-    .ps-senior-memo-title {
-      margin: 0 0 6pt 0;
-      font-size: 19pt;
-      font-weight: 900;
-      color: var(--primary-dark, var(--primary, #1B4965));
-      border-bottom: 2pt solid var(--primary-soft, #EDF4F8);
-      padding-bottom: 6pt;
-    }
-
-    .ps-senior-memo-sub {
-      font-size: 13.5pt;
-      color: #374151;
-      line-height: 1.5;
-      margin: 0 0 12pt 0;
-    }
-
-    .ps-senior-memo-visit {
-      font-size: 15pt;
-      font-weight: 700;
-      line-height: 1.7;
-      padding: 9pt 12pt;
-      border: 1.5pt solid #374151;
-      border-radius: 6pt;
-      background: #F9FAFB;
-      margin-bottom: 14pt;
-    }
-
-    .ps-senior-memo-lines {
-      margin: 0 0 14pt 0;
-    }
-
-    .ps-senior-memo-line {
-      height: 44pt;
-      border-bottom: 1.4pt dashed #4B5563;
-      display: flex;
-      align-items: flex-end;
-      padding-bottom: 5pt;
-      font-size: 13.5pt;
-      color: #4B5563;
-    }
-
-    .ps-senior-memo-tip {
-      border: 2pt solid #1F7A6E;
-      border-left: 7pt solid #1F7A6E;
-      border-radius: 7pt;
-      background: #F4FBF9;
-      padding: 11pt 13pt;
-      font-size: 14.5pt;
-      line-height: 1.68;
-      color: #000000;
-    }
-
-    .ps-senior-memo-compact {
-      border: 1.8pt solid var(--primary, #1B4965);
-      border-radius: 8pt;
-      padding: 11pt 13pt;
-      margin: 12pt 0 10pt 0;
-      background: #FFFFFF;
-    }
-
-    .ps-senior-memo-compact-title {
-      font-size: 16pt;
-      font-weight: 900;
-      color: var(--primary-dark, var(--primary, #1B4965));
-      margin: 0 0 6pt 0;
-    }
-
-    .ps-senior-memo-compact .ps-senior-memo-line {
-      height: 36pt;
-    }
-
-    @media print {
-      body.print-senior-mode {
-        font-size: 16pt !important;
-        line-height: 1.72 !important;
-      }
-      body.print-senior-mode .screen-only,
-      body.print-senior-mode .print-sheet,
-      body.print-senior-mode .full-manual-print {
-        display: none !important;
-      }
-      body.print-senior-mode #seniorPrintHost {
-        display: block !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        position: static !important;
-        visibility: visible !important;
-      }
-      body.print-senior-mode .ps-senior-page {
-        break-after: page;
-        page-break-after: always;
-      }
-      body.print-senior-mode .ps-senior-page:last-child {
-        break-after: auto;
-        page-break-after: auto;
-      }
-    }
-    /* === SENIOR-FRIENDLY LARGE PRINT END === */
 
   </style>
 </head>
@@ -1610,9 +833,7 @@
         </label>
 
         <div class="sidebar-actions">
-          <button class="btn btn-print" type="button" onclick="window.print()">🖨️ 列印 2 頁個人處方單</button>
-          <button class="btn-print-senior" type="button" onclick="printSeniorVersion()">👓 長者大字列印版</button>
-          <button class="btn btn-manual" type="button" onclick="printFullManual()">📘 列印完整動作圖文手冊</button>
+          <button class="btn btn-print" type="button" onclick="printFullManual()">🖨️ 列印完整個人化大字手冊</button>
           <a class="btn btn-inst" href="senior-exercise-instructor.html">🩺 運動指導者版</a>
           <a class="btn btn-home" href="../index.html">← 返回衛教首頁</a>
         </div>
@@ -1714,11 +935,11 @@
               <label for="selfAbilitySelect">步驟 3：我目前的走路與起身能力最接近哪一種？</label>
               <select id="selfAbilitySelect" class="field-select" onchange="onSelfAbilityChange()">
                 <option value="">-- 請選擇目前狀態 --</option>
-                <option value="A">多數時間需要他人攙扶、助行器或坐輪椅（A 級起步）</option>
-                <option value="B">走路比較慢或容易搖晃，需要扶著東西（B 級穩步）</option>
-                <option value="C">可以自己走，但走久會累或偶爾覺得腿軟（C 級強化）</option>
-                <option value="D">走路穩、自己上下樓沒問題（D 級維持）</option>
-                <option value="E">平常就有運動習慣、想練得更強壯（E-FIT 進階）</option>
+                <option value="A">A 級起步：多需攙扶、助行器或坐輪椅</option>
+                <option value="B">B 級穩步：走路較慢易晃，需扶著東西</option>
+                <option value="C">C 級強化：可自己走，走久會累或微軟</option>
+                <option value="D">D 級維持：走路穩、自己上下樓沒問題</option>
+                <option value="E">E-FIT 進階：有運動習慣、想練更強壯</option>
               </select>
             </div>
             <div class="field-group">
@@ -1825,7 +1046,7 @@
         <div id="rpeResultBox" class="callout-ok" style="display:none;"></div>
         <div class="source-cite">[1] VIVIFRAIL 活動日記 3 級自覺評量（很簡單／有點難／非常難）；[5] FaME App. 5（每階維持 ≥2 週才減支撐）；[6] Stop here 安全線。</div>
 
-        <h3 style="margin:14px 0 6px;font-size:1.02rem;color:var(--lifestyle);">我想優先養成的居家習慣（勾選會用黑粗框印在您的 2 頁處方單上）
+        <h3 style="margin:14px 0 6px;font-size:1.02rem;color:var(--lifestyle);">我想優先養成的居家習慣（勾選項目會同步標示於列印手冊中）
           <span id="goalCountBadge" class="tag" style="background:var(--lifestyle-soft);color:var(--lifestyle);border-color:#99F6E4;">已選 0 項</span>
         </h3>
         <div class="priority-grid">
@@ -1853,6 +1074,30 @@
             <input id="goal-H6" class="h-goal-chk" type="checkbox" onchange="syncPriorities()" />
             <div><div class="goal-title">6. 每週填寫 7 天運動打卡表</div><div class="goal-desc">記下完成日期與感覺，回診或老師追蹤時一起檢視進步！</div></div>
           </label>
+        </div>
+
+        <h3 style="margin:18px 0 6px;font-size:1.02rem;color:var(--primary-dark);">📅 每週 7 天運動與步行打卡表（列印後手寫打勾，回診請攜回）</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:14%;">天次</th>
+                <th style="width:22%;">今日訓練項目</th>
+                <th style="width:17%;">步行幾分鐘？</th>
+                <th style="width:22%;">感覺（請圈選）</th>
+                <th style="width:25%;">備註／有無跌倒頭暈</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>第 1 天</strong></td><td>☐ 肌力　☐ 平衡</td><td>______ 分</td><td>😊　💪　😰</td><td></td></tr>
+              <tr><td><strong>第 2 天</strong></td><td>☐ 肌力　☐ 平衡</td><td>______ 分</td><td>😊　💪　😰</td><td></td></tr>
+              <tr><td><strong>第 3 天</strong></td><td>☐ 肌力　☐ 平衡</td><td>______ 分</td><td>😊　💪　😰</td><td></td></tr>
+              <tr><td><strong>第 4 天</strong></td><td>☐ 肌力　☐ 平衡</td><td>______ 分</td><td>😊　💪　😰</td><td></td></tr>
+              <tr><td><strong>第 5 天</strong></td><td>☐ 肌力　☐ 平衡</td><td>______ 分</td><td>😊　💪　😰</td><td></td></tr>
+              <tr><td><strong>第 6 天</strong></td><td>☐ 肌力　☐ 平衡</td><td>______ 分</td><td>😊　💪　😰</td><td></td></tr>
+              <tr><td><strong>第 7 天</strong></td><td>☐ 肌力　☐ 平衡</td><td>______ 分</td><td>😊　💪　😰</td><td></td></tr>
+            </tbody>
+          </table>
         </div>
       </article>
 
@@ -1915,123 +1160,7 @@
     </main>
   </div>
 
-  <!-- =========================================================
-       視圖二：預設 2 頁 A4 個人處方與 7 天打卡單 (.print-sheet)
-       相容 print-hub.html 批次擷取
-       ========================================================= -->
-  <section class="print-sheet" aria-label="我的個人化運動處方 2 頁 A4 單">
-    <div class="ps-page-1">
-      <header class="ps-header">
-        <div>
-          <h1 class="ps-title">我的個人化居家運動處方單（受訓者版）</h1>
-          <div class="ps-sub">VIVIFRAIL × OTAGO (2024) × FaME 整合指引｜第 1 頁／共 2 頁</div>
-        </div>
-        <div class="ps-target-box">
-          我的課程與等級：<br />
-          <strong id="psTierBox">尚未設定</strong>
-        </div>
-      </header>
-
-      <div class="ps-patient-bar">
-        <strong>明確訓練目標：</strong><span id="psGoalSummaryText">請於網頁選擇課程目的與目前能力以產生個人化目標。</span>
-      </div>
-
-      <div class="ps-block">
-        <div class="ps-block-title">
-          <span>一、每次訓練順序、時間與執行 4 要訣</span>
-          <span class="ps-block-sub" id="psTimeSub">依能力動態估算</span>
-        </div>
-        <div class="ps-flow-bar" id="psFlowBar">尚未設定課程：建議順序為 ①暖身 5 分 → ②肌力 15 分 → ③平衡 10 分 → ④伸展 5 分（合計約 35 分）</div>
-        <p class="ps-exec-line"><strong>執行 4 要訣：</strong>①<strong>節奏</strong>：慢上 2–3 秒、停 2 秒、慢放 4–5 秒　②<strong>呼吸</strong>：出力吐氣輕數 1,2,3 絕不憋氣　③<strong>休息</strong>：組間休 1 分鐘　④<strong>測重</strong>：水瓶調至「有點費力」做 30 下，沙袋 1–2 kg 起步。</p>
-      </div>
-
-      <div class="ps-block">
-        <div class="ps-block-title">
-          <span>二、本次專屬動作清單（已依執行順序排列）</span>
-          <span class="ps-block-sub" id="psExCount">共 0 項</span>
-        </div>
-        <ul class="ps-list" id="psExList">
-          <li>尚未選定課程（可先練習：深呼吸、扶椅坐站、扶桌墊腳尖、穩步散步）。</li>
-        </ul>
-      </div>
-
-      <div class="ps-block ps-lifestyle" style="margin-bottom:0;">
-        <div class="ps-block-title">
-          <span>三、★ 我優先要養成的居家運動習慣</span>
-          <span class="ps-block-sub" id="psHabitSummary">請勾選優先項目</span>
-        </div>
-        <div class="ps-s-grid">
-          <div class="ps-s-item" id="ps-item-H1"><div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 防滑鞋・清雜物</span><span class="ps-badge" style="display:none;">優先目標</span></div><div>穿平底防滑鞋、移開小地毯電線，手旁有穩固椅子。</div></div>
-          <div class="ps-s-item" id="ps-item-H2"><div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 肌力練一天休一天</span><span class="ps-badge" style="display:none;">優先目標</span></div><div>每週 3 天肌力、平衡可天天練。</div></div>
-          <div class="ps-s-item" id="ps-item-H3"><div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 出力吐氣不憋氣</span><span class="ps-badge" style="display:none;">優先目標</span></div><div>動作時輕聲數「1、2、3」，自然呼吸。</div></div>
-          <div class="ps-s-item" id="ps-item-H4"><div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 動後補蛋白質水分</span><span class="ps-badge" style="display:none;">優先目標</span></div><div>無重度腎病限制者，動後吃蛋／無糖豆漿／豆腐。</div></div>
-          <div class="ps-s-item" id="ps-item-H5"><div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 穩練 2 週才減手扶</span><span class="ps-badge" style="display:none;">優先目標</span></div><div>不自行跳級做未評估的高難度動作。</div></div>
-          <div class="ps-s-item" id="ps-item-H6"><div class="ps-s-head"><span><span class="ps-check-mark">☐</span> 每週 7 天運動打卡</span><span class="ps-badge" style="display:none;">優先目標</span></div><div>記錄完成情況，回診帶給醫師／老師看。</div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ps-page-2">
-      <div class="ps-page-2-head">
-        <span>我的個人化運動處方單｜安全警訊與 7 天運動打卡表</span>
-        <span class="ps-page-num">第 2 頁／共 2 頁</span>
-      </div>
-
-      <div class="ps-block">
-        <div class="ps-block-title">
-          <span>四、一週排程・6 週進度與進退階速查</span>
-          <span class="ps-block-sub" id="ps6WkSub">第 1–6 週</span>
-        </div>
-        <ul class="ps-6wk-note" id="psSixWeekSummary">
-          <li><strong>一週安排：</strong>週一三五阻力平衡＋週二四步行（可拆 3×10 分）；肌力做一天休一天。</li>
-          <li><strong>6 週進度：</strong><strong>W1–2</strong> 熟悉姿勢測重 → <strong>W3–4</strong> 滿 2 週減手扶或加量（1×10→2×10） → <strong>W5–6</strong> 穩固並第 6 週重測加水／沙袋。</li>
-          <li><strong>進退階口訣：</strong>太吃力立即「<strong>加一隻手扶 → 減重減組 → 換坐姿</strong>」；很輕鬆且穩練滿 2 週一次只調一項；守住 Stop here 安全線。</li>
-        </ul>
-      </div>
-
-      <div class="ps-block" style="border:1.5pt solid #B91C1C;background:#FEF2F2;">
-        <div class="ps-block-title" style="color:#B91C1C;"><span>五、立即停止運動警訊（有任 1 項請停下並就醫）</span></div>
-        <ul class="ps-list">
-          <li><strong>停止紅旗：</strong>呼吸困難、胸痛胸悶、心悸、頭暈／快暈倒、喘到無法說話、極度疲勞、唇甲發紫、噁心、臉色蒼白冒冷汗，或關節尖銳疼痛。</li>
-          <li><strong>步行安全與跌倒應變：</strong>前後原地踏步 2 分鐘暖身收操、穿防滑鞋；糖尿病餐後練且備糖、降壓藥起身放慢。若跌倒起不來：先冷靜確認有無劇痛 → 呼救／打電話 → 蓋毯保暖。</li>
-          <li><strong>緊急聯絡人／電話（手寫）：</strong>______________________　／　______________________</li>
-        </ul>
-      </div>
-
-      <div class="ps-block" style="margin-bottom:0;">
-        <div class="ps-block-title">
-          <span>六、7 天運動與步行打卡表（回診請攜回）</span>
-          <span class="ps-block-sub">每格勾選感覺：😊輕鬆／💪有點難／😰太難</span>
-        </div>
-        <table class="ps-log-table">
-          <thead>
-            <tr>
-              <th style="width:13%;">日期</th>
-              <th style="width:20%;">今日訓練項目</th>
-              <th style="width:17%;">步行幾分鐘？</th>
-              <th style="width:24%;">感覺（請圈選）</th>
-              <th style="width:26%;">備註／有無跌倒頭暈</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>第 1 天</td><td>☐肌力 ☐平衡</td><td>____ 分</td><td>😊　💪　😰</td><td></td></tr>
-            <tr><td>第 2 天</td><td>☐肌力 ☐平衡</td><td>____ 分</td><td>😊　💪　😰</td><td></td></tr>
-            <tr><td>第 3 天</td><td>☐肌力 ☐平衡</td><td>____ 分</td><td>😊　💪　😰</td><td></td></tr>
-            <tr><td>第 4 天</td><td>☐肌力 ☐平衡</td><td>____ 分</td><td>😊　💪　😰</td><td></td></tr>
-            <tr><td>第 5 天</td><td>☐肌力 ☐平衡</td><td>____ 分</td><td>😊　💪　😰</td><td></td></tr>
-            <tr><td>第 6 天</td><td>☐肌力 ☐平衡</td><td>____ 分</td><td>😊　💪　😰</td><td></td></tr>
-            <tr><td>第 7 天</td><td>☐肌力 ☐平衡</td><td>____ 分</td><td>😊　💪　😰</td><td></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="ps-footer">提醒：輕微肌肉痠緊屬正常適應，若生病停練重啟前請先聯絡指導者調整。參考：VIVIFRAIL [1][2]、OTAGO 2024 [3][4]、FaME [5][6][7]。</div>
-    </div>
-  </section>
-
-  <!-- SENIOR-PRINT-HOST -->
-  <section id="seniorPrintHost" class="senior-print-host" aria-label="長者友善大字列印版"></section>
-
-  <!-- 視圖三：完整動作圖文手冊列印 -->
+  <!-- 單一完整個人化大字手冊列印（自然分頁） -->
   <section id="fullManualPrint" class="full-manual-print" aria-label="完整動作圖文手冊列印"></section>
 
   <script>
@@ -2244,7 +1373,7 @@
         dose: (s) => s.tier === "B" ? "12 下×3 組（扶桌，休 1 分）" : "10 下×2–3 組（" + SUPPORT_LABEL[s.sup] + "）",
         steps: "站在穩桌前、身後放穩椅子，臀部輕輕往後推微蹲（像要坐下），膝蓋朝前不內夾再站起。", breath: "站起時吐氣", reg: "蹲淺一點、雙手扶穩桌面。", prog: "減少手扶→10 下×3 組→接踮腳上舉。", seated: "坐椅上練習壓地微離椅面。" },
       { id: "L9", name: "槓鈴深蹲（健壯組）", domain: "lower", sources: ["V"], svg: "barbell_squat", cite: "[1] E-FIT Passport", equip: "可調槓鈴（至 30 kg）", supervised: true,
-        dose: (s) => s.week >= 7 ? "8 下×3 組（15RM，還可再做 6–8 下）" : "10 下×3 組（20RM，還可再做 8–10 下）",
+        dose: (s) => s.week >= 7 ? "8 下×3 組（選做完還可再做 6–8 下的重量）<span class='source-cite'>15RM</span>" : "10 下×3 組（選做完還可再做 8–10 下的重量）<span class='source-cite'>20RM</span>",
         steps: "槓鈴放於雙肩後方（勿壓頸骨），背打直、腳與肩同寬，慢蹲至大腿約平行地面，再用大腿出力穩穩站起。", breath: "站起吐氣・不憋氣", reg: "放下槓鈴改徒手微蹲或椅子坐站練習。", prog: "最後一組結束還可輕鬆多做超過 8/10 下再微加重。", seated: "改做無槓鈴「椅子坐站練習」。" },
       { id: "L10", name: "槓鈴弓箭步（健壯組）", domain: "lower", sources: ["V"], svg: "barbell_lunge", cite: "[1] E-FIT Passport", equip: "可調槓鈴或徒手", supervised: true,
         dose: (s) => s.week >= 7 ? "8 下×3 組（雙腿交替）" : "10 下×3 組（雙腿交替）",
@@ -2267,10 +1396,10 @@
       { id: "U7", name: "彈力帶手腕與握力扭轉", domain: "upper", sources: ["F"], svg: "band_wrist", cite: "[6] FaME HEP, S9", equip: "彈力帶",
         dose: () => "左右手各 5 次", steps: "把彈力帶捲成圓管，雙手緊握慢慢反向扭轉拉開。", breath: "自然呼吸", reg: "改捏「軟式握力球」。", prog: "扭轉時多停 3–5 秒。", seated: "原本就是坐姿練習。" },
       { id: "U8", name: "槓鈴二頭彎舉（健壯組）", domain: "upper", sources: ["V"], svg: "barbell_curl", cite: "[1] E-FIT Passport, pp. 14–15", equip: "可調槓鈴", supervised: true,
-        dose: (s) => s.week >= 7 ? "8 下×3 組（15RM，休 1 分）" : "10 下×3 組（20RM，休 1 分）",
+        dose: (s) => s.week >= 7 ? "8 下×3 組（選做完有點費力的重量，休 1 分）<span class='source-cite'>15RM</span>" : "10 下×3 組（選做完微費力的重量，休 1 分）<span class='source-cite'>20RM</span>",
         steps: "背打直、膝微彎、雙腳與肩同寬，掌心朝上反手握槓鈴；手肘貼緊身側慢慢向上彎舉至肩前再伸直放回。", breath: "上舉吐氣・放下吸氣", reg: "減輕槓鈴重量，或改做「坐姿舉水瓶」。", prog: "最後一組結束還可輕鬆多做超過 6–8（或 8–10）下再微加重。", seated: "可改「坐姿舉水瓶」替代。" },
       { id: "U9", name: "槓鈴俯身划船（健壯組）", domain: "upper", sources: ["V"], svg: "barbell_row", cite: "[1] E-FIT Passport, pp. 16–17", equip: "可調槓鈴", supervised: true,
-        dose: (s) => s.week >= 7 ? "8 下×3 組（15RM，休 1 分）" : "10 下×3 組（20RM，休 1 分）",
+        dose: (s) => s.week >= 7 ? "8 下×3 組（選做完有點費力的重量，休 1 分）<span class='source-cite'>15RM</span>" : "10 下×3 組（選做完微費力的重量，休 1 分）<span class='source-cite'>20RM</span>",
         steps: "掌心朝下正手握槓鈴，膝微彎、背部打平身體微微前傾，平穩把槓鈴拉向胸腹處再慢放回原位。骨鬆或下背不適者改練彈力帶坐姿划船。", breath: "拉起吐氣・放下吸氣", reg: "減輕槓鈴重量，或改做「彈力帶坐姿划船」。", prog: "最後一組結束還可輕鬆多做超過 6–8（或 8–10）下再微加重。", seated: "改做「彈力帶坐姿划船」替代。" },
 
       { id: "B1", name: "前後腳一直線站", domain: "balance", sources: ["O", "F"], svg: "tandem_stand", cite: "[3] Table 4; [4]; [6] B1", equip: "流理台／穩固椅",
@@ -2381,8 +1510,8 @@
     function buildDefaultIds(s) {
       const set = new Set(["W1", "W2", "W3", "W4"]);
       if (s.goal === "frailty") {
-        if (s.tier === "A") ["U1","U2","L1","L7","B6","C1","C2"].forEach((x) => set.add(x));
-        else if (s.tier === "B") ["U1","U2","L8","B7","C1","C2"].forEach((x) => set.add(x));
+        if (s.tier === "A") ["U1","U2","L1","L7","B1","C1","C2"].forEach((x) => set.add(x));
+        else if (s.tier === "B") ["U1","U2","L7","L8","B3","C1","C2"].forEach((x) => set.add(x));
         else if (s.tier === "C") ["U3","U2","L7","B8","B5","C1","C2","C3"].forEach((x) => set.add(x));
         else if (s.tier === "D") ["U3","U2","L7","B9","B14","B5","C1","C2","C3"].forEach((x) => set.add(x));
         else ["U8","U9","L9","L10","B9","B14","B2","C1","C2","C3"].forEach((x) => set.add(x));
@@ -2404,7 +1533,7 @@
       } else if (s.goal === "fit") {
         if (s.tier === "A" || s.tier === "B") {
           ["L1","L7","U2","U4","C1","C2","C3"].forEach((x) => set.add(x));
-          if (s.tier === "A") { set.add("U1"); set.add("B6"); }
+          if (s.tier === "A") { set.add("U1"); set.add("B1"); }
           else { set.add("L5"); set.add("L6"); set.add("B1"); set.add("B3"); }
           if (s.floorContra) set.add("F4");
         } else {
@@ -2412,8 +1541,9 @@
           if (s.floorContra) set.add("F4"); else { set.add("F2"); set.add("F3"); set.add("F6"); }
         }
       } else {
-        ["L1","L7","U4","C1","C2","C3"].forEach((x) => set.add(x));
-        if (s.tier === "A") ["U1","U2","B6"].forEach((x) => set.add(x));
+        ["L7","U4","C1","C2","C3"].forEach((x) => set.add(x));
+        if (s.tier !== "E") set.add("L1");
+        if (s.tier === "A") ["U1","U2","B1"].forEach((x) => set.add(x));
         else if (s.tier === "B") ["L5","L6","U2","B1","B3"].forEach((x) => set.add(x));
         else if (s.tier === "C") ["L4","L5","U2","B2","B5","B12"].forEach((x) => set.add(x));
         else if (s.tier === "D") ["L4","L5","B2","B9","B12","B14","F5"].forEach((x) => set.add(x));
@@ -2698,10 +1828,10 @@
       const midTarget = "同一平衡動作穩定滿 <strong>2 週</strong>再減少扶椅；肌力先從 <code>1×10 → 2×10</code> 穩後再微加沙袋 0.5–1 kg；第 6–7 週水瓶重測加水並拉長步行。" +
         (tState.tugDelay ? "（練滿 4 週肌力平衡後解鎖步行！）" : "");
       const longTarget = tState.tier === "E"
-        ? "12 週達標：60 分鐘間歇步行、槓鈴升級 15RM、單腳穩站與上下樓梯 20 階×5 組。"
+        ? "12 週達標：60 分鐘間歇步行、微調增加負重訓練<span class='source-cite'>15RM</span>、單腳穩站與上下樓梯 20 階×5 組。"
         : (tState.goal === "bone" && !tState.floorContra && tState.tier !== "A"
           ? "12–24 週里程碑：不扶手坐站 10 下、單腳站 10–30 秒、熟練 <strong>5 步驟安全下地板與起身</strong>。"
-          : "12 週重測目標：體能往上升一級（如 " + (tState.tier === "D" ? "維持 D 級" : tState.tier + "→" + ({ A:"B", B:"C", C:"D" }[tState.tier] || "D")) + "），朝 TUG <strong>&lt;12 秒</strong>、前後腳直線站 <strong>10 秒</strong>與 30 秒坐站達常模前進！");
+          : "12 週重測目標：體能往上升一級（如 " + (tState.tier === "D" ? "維持 D 級" : tState.tier + "→" + ({ A:"B", B:"C", C:"D" }[tState.tier] || "D")) + "），朝起身走 3 公尺折返 <strong>12 秒內</strong><span class='source-cite'>TUG &lt;12s</span>、前後腳直線站 <strong>10 秒</strong>與 30 秒坐站達常模前進！");
       host.innerHTML =
         '<div class="target-box"><h4>① 本週執行目標（短期打卡）</h4>' + wkTarget + '</div>' +
         '<div class="target-box"><h4>② 第 2–6 週升級目標（看得見的進步）</h4>' + midTarget + '</div>' +
@@ -2718,42 +1848,43 @@
       }
       const isPlus = tState.fallRisk && (tState.tier === "B" || tState.tier === "C");
       const hasWalk = tState.exIds.includes("C1");
+      const walkCls = (hasWalk && tState.tugDelay) ? "is-delay" : "is-walk";
       const walkLabel = !hasWalk
         ? "輕鬆伸展／骨盆底肌"
-        : (tState.tugDelay ? "輕鬆平衡（延後步行）" : "步行／快走");
+        : (tState.tugDelay ? "⚠️ 前 4 週暫緩／室內短走 5–10 分" : "步行／快走");
       let days;
       if (tState.goal === "fall") {
-        note.textContent = tState.tugDelay ? "（做一天休一天；步行延後 4 週）" : "（做一天休一天）";
+        note.textContent = tState.tugDelay ? "（做一天休一天；前 4 週先練肌力平衡、暫緩外出步行）" : "（做一天休一天）";
         days = [
           { d: "週一", c: "is-wheel", t: "肌力＋平衡 30分" },
-          { d: "週二", c: "is-walk", t: !hasWalk ? "輕鬆平衡／伸展" : (tState.tugDelay ? "輕鬆平衡" : "步行 30分") },
+          { d: "週二", c: walkCls, t: !hasWalk ? "輕鬆平衡／伸展" : (tState.tugDelay ? "⚠️ 前 4 週暫緩／室內短走 5–10 分" : "步行 30分") },
           { d: "週三", c: "is-wheel", t: "肌力＋平衡 30分" },
-          { d: "週四", c: "is-walk", t: !hasWalk ? "輕鬆平衡／伸展" : (tState.tugDelay ? "輕鬆平衡" : "步行 30分") },
+          { d: "週四", c: walkCls, t: !hasWalk ? "輕鬆平衡／伸展" : (tState.tugDelay ? "⚠️ 前 4 週暫緩／室內短走 5–10 分" : "步行 30分") },
           { d: "週五", c: "is-wheel", t: "肌力＋平衡 30分" },
           { d: "週六", c: "is-rest", t: "輕鬆活動" },
           { d: "週日", c: "is-rest", t: "休息日" }
         ];
       } else if (tState.tier === "A") {
-        note.textContent = "（每週 5 天溫和練習）";
-        days = ["週一","週二","週三","週四","週五"].map((d) => ({ d, c: "is-wheel", t: "全套溫和練習" }))
+        note.textContent = "（每週 5 天溫和練習；初期 20–30 分起步，逐步增至 30–45 分）";
+        days = ["週一","週二","週三","週四","週五"].map((d) => ({ d, c: "is-wheel", t: "溫和練習（初期 20–30 分起步）" }))
           .concat([{ d: "週六", c: "is-rest", t: "休息" }, { d: "週日", c: "is-rest", t: "休息" }]);
       } else if (isPlus) {
         note.textContent = tState.tugDelay
-          ? "（加強防跌：週 4 天平衡肌力；步行延後 4 週）"
+          ? "（加強防跌：週 4 天平衡肌力；前 4 週暫緩外出步行）"
           : (!hasWalk ? "（加強防跌：週 4 天平衡肌力＋1 天伸展恢復）" : "（加強防跌：週 4 天平衡肌力＋1 天步行）");
         days = [
           { d: "週一", c: "is-wheel", t: "肌力＋平衡" }, { d: "週二", c: "is-wheel", t: "肌力＋平衡" },
-          { d: "週三", c: "is-walk", t: !hasWalk ? "輕鬆伸展恢復" : (tState.tugDelay ? "輕鬆平衡" : "步行計畫") },
+          { d: "週三", c: walkCls, t: !hasWalk ? "輕鬆伸展恢復" : (tState.tugDelay ? "⚠️ 前 4 週暫緩／室內短走 5–10 分" : "步行計畫") },
           { d: "週四", c: "is-wheel", t: "肌力＋平衡" },
           { d: "週五", c: "is-wheel", t: "肌力＋平衡" }, { d: "週六", c: "is-rest", t: "休息" }, { d: "週日", c: "is-rest", t: "休息" }
         ];
       } else {
         note.textContent = !hasWalk
           ? "（3 天肌力平衡護骨＋2 天輕鬆伸展）"
-          : (tState.tugDelay ? "（3 天肌力平衡；步行延後 4 週）" : "（3 天肌力平衡＋2 天步行）");
+          : (tState.tugDelay ? "（3 天肌力平衡；前 4 週暫緩外出步行）" : "（3 天肌力平衡＋2 天步行）");
         days = [
-          { d: "週一", c: "is-wheel", t: "肌力＋平衡" }, { d: "週二", c: "is-walk", t: walkLabel },
-          { d: "週三", c: "is-wheel", t: "肌力＋平衡" }, { d: "週四", c: "is-walk", t: walkLabel },
+          { d: "週一", c: "is-wheel", t: "肌力＋平衡" }, { d: "週二", c: walkCls, t: walkLabel },
+          { d: "週三", c: "is-wheel", t: "肌力＋平衡" }, { d: "週四", c: walkCls, t: walkLabel },
           { d: "週五", c: "is-wheel", t: "肌力＋平衡" }, { d: "週六", c: "is-rest", t: "輕鬆活動" }, { d: "週日", c: "is-rest", t: "休息" }
         ];
       }
@@ -2795,10 +1926,14 @@
           const dose = tState.seated ? ("【坐姿替代】" + ex.seated) : ex.dose(tState);
           const tags = ex.sources.map((c) => '<span class="src-tag ' + c.toLowerCase() + '">' + (c === "V" ? "VIVIFRAIL" : (c === "O" ? "OTAGO" : "FaME")) + '</span>').join("");
           const supTag = ex.supervised ? '<span class="src-tag" style="background:#FEF3C7;color:#92400E;">⚠️ 首次須專業人員指導確認</span>' : "";
+          const delayBanner = (ex.id === "C1" && tState.tugDelay)
+            ? '<div class="delay-card-banner">⚠️ 依評估建議：前 4 週先專心練肌力與平衡，第 5 週起再依指導開始步行（目前可先室內安全短走 5–10 分鐘）<span class="source-cite">TUG ≥12s</span></div>'
+            : "";
           html +=
             '<article class="t-ex-card">' +
               '<div class="t-ex-svg">' + renderExerciseSvg(ex.svg) + '</div>' +
               '<div>' +
+                delayBanner +
                 '<h4 class="t-ex-title">' + ex.name + tags + supTag + '</h4>' +
                 '<div class="t-ex-dose">' + dose + '</div>' +
                 '<p class="t-ex-steps">' + (tState.seated ? ex.seated : ex.steps) + '</p>' +
@@ -2822,17 +1957,9 @@
       let count = 0;
       document.querySelectorAll(".h-goal-chk").forEach((chk) => {
         chk.closest(".goal-card").classList.toggle("selected", chk.checked);
-        const key = chk.id.replace("goal-", "");
-        const psItem = document.getElementById("ps-item-" + key);
-        if (psItem) {
-          psItem.classList.toggle("ps-priority", chk.checked);
-          psItem.querySelector(".ps-check-mark").textContent = chk.checked ? "☑" : "☐";
-          psItem.querySelector(".ps-badge").style.display = chk.checked ? "inline-block" : "none";
-        }
         if (chk.checked) count++;
       });
       document.getElementById("goalCountBadge").textContent = "已選 " + count + " 項";
-      document.getElementById("psHabitSummary").textContent = count > 0 ? "已勾選 " + count + " 項優先目標（黑粗框標示）" : "請勾選優先項目";
     }
 
     /* 單次訓練順序與時間估算（依據 VIVIFRAIL / OTAGO 2024 / FaME） */
@@ -2867,7 +1994,7 @@
       const sessionMin = stages.reduce((acc, st) => acc + st.min, 0);
       const lo = Math.max(15, Math.floor((sessionMin - 3) / 5) * 5);
       const hi = Math.ceil((sessionMin + 4) / 5) * 5;
-      const sessionRange = lo + "–" + hi + " 分鐘";
+      const sessionRange = s.tier === "A" ? "初期 20–30 分起步，逐步增至 30–45 分" : (lo + "–" + hi + " 分鐘");
 
       let walkMin = 0;
       let walkRange = "";
@@ -2877,15 +2004,15 @@
         walkNote = "待肌力進步後再啟動：輔助走 5–10 秒×5 組 → 1–2 分鐘";
       } else if (s.tugDelay) {
         walkMin = 0; walkRange = "第 1–4 週暫緩";
-        walkNote = "TUG ≥12 秒：先練 4 週肌力平衡，第 4–5 週起評估從室內 5–10 分啟動";
+        walkNote = "依評估建議：前 4 週先練肌力與平衡，第 5 週起再從室內安全短走 5–10 分起步";
       } else if (s.tier === "B") {
         walkMin = s.week >= 7 ? 26 : 20;
         walkRange = s.week >= 7 ? "約 25–30 分鐘" : "約 15–25 分鐘";
-        walkNote = s.week >= 7 ? "8 分鐘×3 組（休 1 分）" : "2–5 分鐘×5 組（休 1 分＋緩和 2 分）";
+        walkNote = s.week >= 7 ? "8 分鐘×3 組（休 1 分）" : "2–5 分鐘×5 組（休 1 分＋慢走 2 分緩和）";
       } else if (s.tier === "C") {
         walkMin = s.week >= 7 ? 47 : 34;
         walkRange = s.week >= 7 ? "約 45–50 分鐘" : "約 30–35 分鐘";
-        walkNote = s.week >= 7 ? "15 分鐘×3 組（休 1 分）" : "10 分鐘×3 組（休 1 分＋緩和 2 分）";
+        walkNote = s.week >= 7 ? "15 分鐘×3 組（休 1 分）" : "10 分鐘×3 組（休 1 分＋慢走 2 分緩和）";
       } else if (s.tier === "D") {
         walkMin = s.week >= 7 ? 38 : 41;
         walkRange = s.week >= 7 ? "連續 30–45 分鐘" : "約 40 分鐘";
@@ -2905,12 +2032,12 @@
       const weeklyMinRange = wkLo + "–" + wkHi + " 分鐘";
 
       const scheduleShort = s.tier === "A"
-        ? "週一至週五全套溫和練習（5 天），六日休息"
+        ? "週一至週五全套溫和練習（5 天，初期 20–30 分起步），六日休息"
         : (s.goal === "fall"
-          ? "週一三五肌力平衡（3 天）＋ " + (!walkEx ? "週二四平衡伸展" : (s.tugDelay ? "週二四輕鬆平衡（步行第 4–5 週啟動）" : "週二四步行 30 分（2 天）"))
+          ? "週一三五肌力平衡（3 天）＋ " + (!walkEx ? "週二四平衡伸展" : (s.tugDelay ? "週二四輕鬆平衡（前 4 週暫緩步行）" : "週二四步行 30 分（2 天）"))
           : (isPlus
-            ? "週一二四五阻力平衡（4 天）＋ " + (!walkEx ? "週三伸展恢復" : (s.tugDelay ? "週三平衡（步行第 4–5 週啟動）" : "週三步行（1 天）"))
-            : "週一三五阻力平衡（3 天）＋ " + (!walkEx ? "週二四伸展／骨盆底肌" : (s.tugDelay ? "週二四平衡（步行第 4–5 週啟動）" : "週二四步行／有氧（2 天）"))));
+            ? "週一二四五阻力平衡（4 天）＋ " + (!walkEx ? "週三伸展恢復" : (s.tugDelay ? "週三平衡（前 4 週暫緩步行）" : "週三步行（1 天）"))
+            : "週一三五阻力平衡（3 天）＋ " + (!walkEx ? "週二四伸展／骨盆底肌" : (s.tugDelay ? "週二四平衡（前 4 週暫緩步行）" : "週二四步行／有氧（2 天）"))));
 
       const walkStage = walkEx ? {
         title: "步行／快走有氧計畫（排於非肌力日或拆段）",
@@ -2932,7 +2059,7 @@
         return [
           {
             wk: "第 1 週", freq: freqBase, time: "單次 " + plan.sessionRange + (hasWalkDay ? "｜步行 " + plan.walkStage.range : ""),
-            focus: "建立安全基礎與起始測重：先熟悉姿勢口訣、清除居家雜物。肌力測試起始重量（水瓶 30RM 有點費力水量／沙袋 1–2 kg／健壯組 20RM），平衡從「" + supText + "」開始。",
+            focus: "建立安全基礎與起始測重：先熟悉姿勢口訣、清除居家雜物。肌力選「做完覺得有點費力」的起始重量（水瓶水量／沙袋 1–2 kg／健壯組輕負重）<span class='source-cite'>30RM/20RM</span>，平衡從「" + supText + "」開始。",
             adjust: "若太累可先減半組數或改坐姿版，重點是做標準不憋氣。"
           },
           {
@@ -2947,7 +2074,7 @@
           },
           {
             wk: "第 4 週", freq: s.tugDelay ? "訓練 " + plan.trainDays + " 天＋評估啟動步行" : freqBase, time: "單次約 " + (plan.sessionMin + 2) + "–" + (plan.sessionMin + 7) + " 分鐘",
-            focus: "穩固新階" + (s.tugDelay ? "＋<strong>解鎖步行計畫</strong>：練滿 4 週肌力平衡後，可評估開始室內安全短走（5–10 分→3×10 分）。" : "：持續維持第 3 週調整後的組數或支撐方式，讓平衡與肌力再穩固 1 週。"),
+            focus: "穩固新階" + (s.tugDelay ? "＋<strong>準備啟動步行計畫</strong>：練滿 4 週肌力平衡後，第 5 週起可依指導開始室內安全短走（5–10 分→3×10 分）。" : "：持續維持第 3 週調整後的組數或支撐方式，讓平衡與肌力再穩固 1 週。"),
             adjust: "檢查提踵／勾腳尖是否穩熟，才準備進階踮腳走／腳跟走。"
           },
           {
@@ -2957,18 +2084,18 @@
           },
           {
             wk: "第 6 週", freq: freqBase + "（含重測日）", time: "每週總計 " + plan.weeklyMinRange,
-            focus: "<strong>第 6 週重測與升級準備</strong>：重測水瓶水量（加一點水維持有點費力）／沙袋穩做 2×10 後準備加 0.5–1 kg／健壯組準備升 15RM；準備下週起拉長步行時間。",
+            focus: "<strong>第 6 週重測與升級準備</strong>：重測水瓶水量（加一點水維持有點費力）／沙袋穩做 2×10 後準備加 0.5–1 kg／健壯組微調增加負重<span class='source-cite'>15RM</span>；準備下週起拉長步行時間。",
             adjust: "遵守 Stop here 安全線：新動作（如地板起身）經指導者評估再解鎖。"
           }
         ];
       }
       return [
-        { wk: "第 7 週", freq: freqBase, time: "單次 " + plan.sessionRange + (hasWalkDay ? "｜步行 " + plan.walkStage.range : ""), focus: "<strong>進階期啟動</strong>：套用第 6 週重測後的新水量／新沙袋重量（健壯組 20RM→15RM）與升級後的步行時間。", adjust: "剛加重若覺得偏吃力，先維持原本的次數慢慢適應。" },
+        { wk: "第 7 週", freq: freqBase, time: "單次 " + plan.sessionRange + (hasWalkDay ? "｜步行 " + plan.walkStage.range : ""), focus: "<strong>進階期啟動</strong>：套用第 6 週重測後的新水量／新沙袋重量（健壯組微增負重）<span class='source-cite'>20RM→15RM</span>與升級後的步行時間。", adjust: "剛加重若覺得偏吃力，先維持原本的次數慢慢適應。" },
         { wk: "第 8 週", freq: freqBase, time: "單次 " + plan.sessionRange, focus: "新負荷穩定期：確認新重量下動作仍標準、不憋氣、無關節疼痛，持續記錄每日自覺費力程度。", adjust: "滿 2 週適應良好才安排下一次小幅進階。" },
         { wk: "第 9 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange, focus: "動態平衡深化：依能力再減少一階手扶、延長單腳站時間（10s→20s→30s）或增加弓步穩定度。", adjust: "搖晃過大或非常難就退回上一階支撐。" },
         { wk: "第 10 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange, focus: "耐力與活動量累積：朝每週總活動 ≥150 分鐘（長期累積 ≥50 小時防跌實證量）穩健前進。", adjust: "步行太長可拆成 3 次 10 分鐘完成。" },
         { wk: "第 11 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange, focus: "生活功能遷移檢核：感受從椅子站起、上下樓梯、戶外走路是否更穩、更省力。", adjust: "遇生病中斷重啟時先降一階練習。" },
-        { wk: "第 12 週", freq: freqBase + "（完整重測）", time: "每週總計 " + plan.weeklyMinRange, focus: "<strong>第 12 週完整重測與升階</strong>：重測 SPPB／6m 步速／30 秒坐站／TUG，評估進階至下一級課程或維持班。", adjust: "恭喜完成 12 週實證訓練計畫！" }
+        { wk: "第 12 週", freq: freqBase + "（完整重測）", time: "每週總計 " + plan.weeklyMinRange, focus: "<strong>第 12 週完整重測與升階</strong>：由醫師／指導員重測步速、坐站與平衡，評估進階至下一級課程或維持班。", adjust: "恭喜完成 12 週實證訓練計畫！" }
       ];
     }
 
@@ -3026,55 +2153,6 @@
         '</tbody></table></div>';
     }
 
-    function syncPrintSheet(plan) {
-      const g = GOALS.find((x) => x.id === tState.goal);
-      const dispTier = tState.tier ? ((tState.fallRisk && (tState.tier === "B" || tState.tier === "C")) ? tState.tier + "+" : tState.tier) : "";
-      document.getElementById("psTierBox").textContent = tState.medLocked ? "請先問醫師" : (g ? (g.title.slice(2) + (dispTier ? "｜" + dispTier + (dispTier === "E" ? "-FIT" : " 級") : "")) : "尚未設定");
-      document.getElementById("psGoalSummaryText").textContent = tState.medLocked
-        ? "已勾選安全疑慮，請先經醫師或物理治療師確認後再開始。"
-        : (g ? "每週依排程規律練習；同一支撐穩練 ≥2 週再減手扶；肌力穩做 2×10 下再加重；第 12 週重測進步升階。" : "請於網頁選擇課程目的與目前能力。");
-
-      const chosen = EXERCISES.filter((e) => tState.exIds.includes(e.id));
-      document.getElementById("psExCount").textContent = "共 " + chosen.length + " 項動作";
-      const flowBar = document.getElementById("psFlowBar");
-      const timeSub = document.getElementById("psTimeSub");
-      const listEl = document.getElementById("psExList");
-      const wkSub = document.getElementById("ps6WkSub");
-      const wkSummary = document.getElementById("psSixWeekSummary");
-
-      if (tState.medLocked) {
-        if (timeSub) timeSub.textContent = "已暫停";
-        if (flowBar) flowBar.textContent = "⛔ 已勾選安全疑慮，請先攜帶本單回診詢問醫師或物理治療師。";
-        listEl.innerHTML = '<li style="color:#B91C1C;font-weight:700;">暫停練習，請先回診評估。</li>';
-      } else if (chosen.length === 0 || !plan) {
-        if (timeSub) timeSub.textContent = "依能力動態估算";
-        if (flowBar) flowBar.textContent = "建議順序：①暖身 5 分 → ②肌力 15 分 → ③平衡 10 分 → ④伸展 5 分（合計約 35 分）";
-        listEl.innerHTML = '<li>尚未選定課程（請先於網頁完成 3 步驟選擇）。</li>';
-      } else {
-        if (timeSub) timeSub.textContent = "單次 " + plan.sessionRange + "｜每週 " + plan.weeklyMinRange;
-        if (flowBar) flowBar.textContent = "執行順序：" + plan.stages.map((st) => st.step + "." + st.tag + "(" + st.min + "分)").join(" → ") +
-          (plan.walkStage ? " ｜ 另排步行：" + plan.walkStage.range : "");
-        const ordered = [];
-        plan.stages.forEach((st) => st.items.forEach((ex) => ordered.push({ ex, tag: st.tag })));
-        if (plan.walkStage) ordered.push({ ex: plan.walkStage.item, tag: "步行" });
-        listEl.innerHTML = ordered.map(({ ex, tag }) => {
-          const dose = tState.seated ? ("坐姿替代：" + ex.seated) : ex.dose(tState);
-          return '<li><span class="ps-order-tag">' + tag + '</span><strong>' + ex.name + '：</strong>' + dose + '</li>';
-        }).join("");
-
-        if (wkSub) wkSub.textContent = tState.week >= 7 ? "第 7–12 週進階期" : "第 1–6 週初始期";
-        if (wkSummary) {
-          const phaseLine = tState.week >= 7
-            ? "<strong>W7–8</strong> 套用新重量適應 → <strong>W9–10</strong> 減手扶／拉長步行至每週 ≥150 分 → <strong>W11–12</strong> 完整重測評估升階。"
-            : "<strong>W1–2</strong> 熟悉姿勢測重（穩 2 週） → <strong>W3–4</strong> 加量（1×10→2×10）或減 1 階手扶" + (tState.tugDelay ? "＋<strong>W4 評估啟動步行</strong>" : "") + " → <strong>W5–6</strong> 穩固並第 6 週重測加水／沙袋。";
-          wkSummary.innerHTML =
-            "<li><strong>一週安排：</strong>" + plan.scheduleShort + "（每週總計約 " + plan.weeklyMinRange + "）。</li>" +
-            "<li><strong>6 週進度：</strong>" + phaseLine + "</li>" +
-            "<li><strong>進退階口訣：</strong>太吃力立即「<strong>加一隻手扶 → 減重減組 → 換坐姿</strong>」；輕鬆且穩練滿 2 週一次只調一項；守住 Stop here 安全線。</li>";
-        }
-      }
-    }
-
     function renderAll() {
       const chosen = EXERCISES.filter((e) => tState.exIds.includes(e.id));
       const plan = (tState.medLocked || !tState.goal || !tState.tier || chosen.length === 0)
@@ -3086,16 +2164,15 @@
       renderSessionFlow(plan);
       renderSixWeekPlan(plan);
       renderExercises();
-      syncPrintSheet(plan);
     }
 
-    function printFullManual() {
-      if (typeof cleanupSeniorPrint === "function") cleanupSeniorPrint();
+    function buildFullManualHtml() {
       const host = document.getElementById("fullManualPrint");
+      if (!host) return;
       const chosen = EXERCISES.filter((e) => tState.exIds.includes(e.id));
       const list = chosen.length ? chosen : EXERCISES;
       const g = GOALS.find((x) => x.id === tState.goal);
-      const showSrc = document.getElementById("toggleSources").checked;
+      const showSrc = document.getElementById("toggleSources") && document.getElementById("toggleSources").checked;
       const effState = Object.assign({}, tState, { tier: tState.tier || "C", goal: tState.goal || "comprehensive" });
       const plan = buildSessionPlan(effState, list);
       const sixRows = buildSixWeekPlan(effState, plan);
@@ -3103,65 +2180,70 @@
       const phaseLabel = tState.week >= 7 ? "第 7–12 週進階強化期" : "第 1–6 週初始適應期";
 
       if (tState.medLocked) {
-        host.innerHTML = '<div class="fm-cover"><h1>我的完整居家運動圖文手冊</h1></div>' +
+        host.innerHTML = '<div class="fm-cover"><h1>我的完整個人化大字居家運動手冊</h1></div>' +
           '<div class="fm-card" style="grid-template-columns:1fr;border-color:#B91C1C;background:#FEF2F2;"><h3 style="color:#B91C1C;">⛔ 已勾選安全疑慮，請先經醫師或物理治療師評估確認安全後再開始練習。</h3></div>';
-        document.body.classList.add("print-full-manual");
-        setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove("print-full-manual"), 1200); }, 60);
         return;
       }
 
-      // 第 1 頁：封面、安全姿勢、單次訓練順序與執行方法
-      let html = '<div class="fm-page-break">' +
-        '<div class="fm-cover"><h1>我的完整居家運動圖文手冊</h1>' +
-          '<div style="font-size:10.8pt;color:#1F2937;line-height:1.5;">' +
+      const habitItems = Array.from(document.querySelectorAll(".h-goal-chk")).map((chk) => {
+        const card = chk.closest(".goal-card");
+        const title = card ? card.querySelector(".goal-title").textContent : chk.id;
+        const desc = card ? card.querySelector(".goal-desc").textContent : "";
+        return { checked: chk.checked, title, desc };
+      });
+      const habitHtml = '<div class="fm-habit-grid">' + habitItems.map((it) =>
+        '<div class="fm-habit-item' + (it.checked ? ' is-prio' : '') + '">' +
+          '<strong>' + (it.checked ? '☑ ' : '☐ ') + it.title + (it.checked ? '<span class="fm-habit-badge">優先目標</span>' : '') + '</strong>' +
+          '<div>' + it.desc + '</div>' +
+        '</div>'
+      ).join("") + '</div>';
+
+      let html =
+        '<div class="fm-cover"><h1>我的完整個人化大字居家運動手冊</h1>' +
+          '<div style="font-size:13.5pt;color:#1F2937;line-height:1.55;">' +
             '課程：<strong>' + (g ? g.title : "全動作參考手冊") + '</strong>｜階段：<strong>' + phaseLabel + '</strong>｜' +
             '支撐：<strong>' + (tState.seated ? "坐姿替代版" : SUPPORT_LABEL[tState.sup]) + '</strong><br />' +
-            '單次訓練時間：<strong>約 ' + plan.sessionRange + '</strong>｜每週總計：<strong>約 ' + plan.weeklyMinRange + '</strong>｜居家器材：' + (equipList.length ? equipList.join("、") : "穩固椅子與防滑平底鞋") +
+            '單次訓練時間：<strong>' + plan.sessionRange + '</strong>｜每週總計：<strong>約 ' + plan.weeklyMinRange + '</strong>｜居家器材：' + (equipList.length ? equipList.join("、") : "穩固椅子與防滑平底鞋") +
           '</div>' +
         '</div>' +
+        (tState.relWarning ? '<div class="fm-rule-box" style="border-color:#D97706;background:#FEF3C7;color:#78350F;margin-bottom:8pt;"><strong>⚠️ 醫師／指導員特別提醒（含紅旗或相對禁忌）</strong>請務必依醫師或物理治療師核可之強度練習，切勿自行跳級加重；若不適請立即停止並回診。</div>' : '') +
+        (tState.priorities.length > 0 ? '<div class="fm-rule-box" style="border-color:#15803D;background:#DCFCE7;color:#14532D;margin-bottom:8pt;"><strong>🩺 醫師／指導員同步勾選之跨領域照護重點</strong>' + tState.priorities.filter((k) => PRIORITY_LABELS[k]).map((k) => '• ' + PRIORITY_LABELS[k]).join('<br />') + '</div>' : '') +
         '<div class="fm-section-title">一、每次運動順序與時間分配（照順序做最安全有效）</div>' +
-        '<table class="fm-table"><thead><tr><th style="width:12%;">順序</th><th style="width:26%;">階段</th><th style="width:16%;">預估時間</th><th style="width:46%;">重點說明</th></tr></thead><tbody>' +
-          plan.stages.map((st) => '<tr><td><strong>第 ' + st.step + ' 步</strong></td><td>' + st.title + '（' + st.items.length + ' 項）</td><td>約 ' + st.min + ' 分鐘</td><td>' + st.note + (showSrc ? ' <span style="color:#475569;font-size:8.5pt;">' + st.cite + '</span>' : '') + '</td></tr>').join("") +
-          (plan.walkStage ? '<tr><td><strong>另排</strong></td><td>' + plan.walkStage.title + '</td><td>' + plan.walkStage.range + '</td><td>' + plan.walkStage.note + (showSrc ? ' <span style="color:#475569;font-size:8.5pt;">' + plan.walkStage.cite + '</span>' : '') + '</td></tr>' : '') +
+        '<table class="fm-table"><thead><tr><th style="width:14%;">順序</th><th style="width:26%;">階段</th><th style="width:18%;">預估時間</th><th style="width:42%;">重點說明</th></tr></thead><tbody>' +
+          plan.stages.map((st) => '<tr><td><strong>第 ' + st.step + ' 步</strong></td><td>' + st.title + '（' + st.items.length + ' 項）</td><td>約 ' + st.min + ' 分鐘</td><td>' + st.note + (showSrc ? ' <span style="color:#475569;font-size:10pt;">' + st.cite + '</span>' : '') + '</td></tr>').join("") +
+          (plan.walkStage ? '<tr><td><strong>另排</strong></td><td>' + plan.walkStage.title + '</td><td>' + plan.walkStage.range + '</td><td>' + plan.walkStage.note + (showSrc ? ' <span style="color:#475569;font-size:10pt;">' + plan.walkStage.cite + '</span>' : '') + '</td></tr>' : '') +
         '</tbody></table>' +
-        '<div class="fm-section-title teal">二、如何正確執行（4 大核心規範）與動前姿勢口訣</div>' +
+        '<div class="fm-section-title teal">二、練前 30 秒慢病安全檢核與執行 4 要訣</div>' +
         '<div class="fm-rule-grid">' +
-          '<div class="fm-rule-box"><strong>① 動前環境與姿勢檢核</strong>移開小地毯電線、穿防滑平底鞋、手旁有穩固椅。挺直背脊、雙腳與髖同寬、膝微彎不鎖死、目視前方、先深呼吸 3 次。</div>' +
-          '<div class="fm-rule-box"><strong>② 動作速度與呼吸（絕不憋氣）</strong>慢起／舉 2–3 秒 → 停 2 秒 → 慢放 4–5 秒（FaME 3-2-5 秒）；用力時吐氣或輕數「1、2、3」。</div>' +
-          '<div class="fm-rule-box"><strong>③ 組間休息與平衡原則</strong>肌力每組休 1 分鐘、做一天休一天；平衡要感到「微晃」才有效，轉身務必朝向支撐物勿急轉。</div>' +
-          '<div class="fm-rule-box"><strong>④ 起始重量測試法</strong>水瓶調至「有點費力」可連做 30 下（30RM）；腳踝沙袋由 1–2 kg 起步（寧輕勿重）；伸展永遠放最後。</div>' +
+          '<div class="fm-rule-box"><strong>① 慢病與用藥檢核</strong>今日若有發燒、胸悶、頭暈或血壓 &gt;180/100 請先休息；糖尿病請餐後 1–2 小時練並備含糖點心；服降壓藥起身放慢；服抗凝血劑全程扶穩。</div>' +
+          '<div class="fm-rule-box"><strong>② 姿勢、速度與呼吸（絕不憋氣）</strong>穿防滑平底鞋、移開地毯電線、挺直背脊先深呼吸 3 次；慢上 2–3 秒 → 停 2 秒 → 慢放 4–5 秒，出力吐氣輕數「1、2、3」。</div>' +
+          '<div class="fm-rule-box"><strong>③ 起始重量與組間休息</strong>水瓶裝到做完有點費力的水量、沙袋 1–2 kg 起步（寧輕勿重）；肌力每組休 1 分鐘、做一天休一天；伸展永遠排最後。</div>' +
         '</div>' +
-      '</div>';
-
-      // 第 2 頁：完整 6 週課表 ＋ 進退階操作總指南
-      html += '<div class="fm-page-break">' +
         '<div class="fm-section-title">三、' + phaseLabel + '：完整 6 週逐週課表</div>' +
-        '<p style="font-size:10.2pt;margin:0 0 6pt;"><strong>一週排程原則：</strong>' + plan.scheduleShort + '（每週總活動時間約 ' + plan.weeklyMinRange + '）。</p>' +
-        '<table class="fm-table"><thead><tr><th style="width:11%;">週次</th><th style="width:17%;">每週頻率</th><th style="width:17%;">預估耗時</th><th style="width:35%;">本週執行重點</th><th style="width:20%;">進退階檢核</th></tr></thead><tbody>' +
+        '<p style="font-size:13.5pt;margin:0 0 6pt;"><strong>一週排程原則：</strong>' + plan.scheduleShort + '（每週總活動時間約 ' + plan.weeklyMinRange + '）。</p>' +
+        '<table class="fm-table"><thead><tr><th style="width:12%;">週次</th><th style="width:17%;">每週頻率</th><th style="width:18%;">預估耗時</th><th style="width:33%;">本週執行重點</th><th style="width:20%;">進退階檢核</th></tr></thead><tbody>' +
           sixRows.map((r) => '<tr><td><strong>' + r.wk + '</strong></td><td>' + r.freq + '</td><td>' + r.time + '</td><td>' + r.focus + '</td><td>' + r.adjust + '</td></tr>').join("") +
         '</tbody></table>' +
-        '<div class="fm-section-title teal">四、何時該「進階」或「退階」？（系統化操作指引）</div>' +
-        '<table class="fm-table"><thead><tr><th style="width:18%;">練習後感覺</th><th style="width:26%;">判斷門檻</th><th style="width:56%;">具體調整步驟（一次只調一項）</th></tr></thead><tbody>' +
-          '<tr><td><strong>😊 很簡單</strong><br />幾乎不喘沒痠</td><td>連續穩練 <strong>≥ 2 週</strong>且姿勢標準</td><td>① 先加次數/組數（如 <code>1×10 → 2×10</code>）→ ② 平衡減少一階手扶（<code>雙手扶 → 單手扶 → 雙手指尖 → 單手指尖 → 不扶</code>）→ ③ 第 6 週重測加水／沙袋 +0.5–1 kg。</td></tr>' +
-          '<tr><td><strong>💪 有點難</strong><br />微喘可說話・微晃</td><td>最佳進步區間</td><td>維持目前重量、組數與手扶方式，每週規律完成就是最安全有效的進步節奏。</td></tr>' +
-          '<tr><td><strong>😰 非常難</strong><br />很喘・明顯搖晃</td><td>當日體力不佳或負荷過重</td><td>立即退階：① 多加一隻手扶穩 → ② 減半組數或倒水／卸下沙袋 → ③ 切換「坐姿替代版」。<strong>守住 Stop here 安全線</strong>，新動作先詢問指導者。</td></tr>' +
-        '</tbody></table>' +
-        '<div class="fm-rule-box" style="border-color:#B91C1C;background:#FEF2F2;color:#7F1D1D;"><strong>⚠️ 正常肌肉痠 vs 該停止的警訊</strong>輕微肌肉痠緊屬前 1–2 週正常適應；若出現<strong>尖銳關節痛</strong>、生病發燒中斷後重啟，或發生下方 9 大警訊請立即停下就醫。</div>' +
-      '</div>';
+        '<div class="fm-section-title teal">四、我的優先居家運動習慣</div>' + habitHtml;
 
-      // 第 3 頁起：依執行順序分章之動作圖文教學
-      const renderCard = (ex) =>
-        '<div class="fm-card">' +
+      const renderCard = (ex) => {
+        const delayNote = (ex.id === "C1" && effState.tugDelay)
+          ? '<div style="background:#FEF3C7;border:1.2pt solid #B91C1C;color:#7F1D1D;padding:4pt 7pt;border-radius:4pt;font-size:12.5pt;font-weight:800;margin-bottom:4pt;">⚠️ 前 4 週先專心練肌力與平衡，第 5 週起再依指導開始步行</div>'
+          : '';
+        return '<div class="fm-card">' +
           '<div class="fm-svg">' + renderExerciseSvg(ex.svg) + '</div>' +
           '<div>' +
-            '<h3>' + ex.name + (ex.supervised ? ' <span style="font-size:8.5pt;background:#FEF3C7;color:#92400E;padding:1pt 5pt;border-radius:3pt;">⚠️ 首次須專業人員指導確認</span>' : '') + '</h3>' +
+            delayNote +
+            '<h3>' + ex.name + (ex.supervised ? ' <span style="font-size:10.5pt;background:#FEF3C7;color:#92400E;padding:1pt 5pt;border-radius:3pt;">⚠️ 首次須專業人員指導確認</span>' : '') + '</h3>' +
             '<div class="fm-dose">' + (effState.seated ? ("坐姿替代—" + ex.seated) : ex.dose(effState)) + '</div>' +
-            '<div class="fm-text">' + (tState.seated ? ex.seated : ex.steps) + '（' + ex.breath + '）</div>' +
+            '<div class="fm-text">' + (effState.seated ? ex.seated : ex.steps) + '（' + ex.breath + '）</div>' +
             '<div class="fm-text"><strong>🔽 退階：</strong>' + ex.reg + '　<strong>🔼 進階：</strong>' + ex.prog + '</div>' +
             (showSrc ? '<div class="fm-cite">文獻出處：' + ex.cite + '</div>' : '') +
           '</div>' +
         '</div>';
+      };
 
+      html += '<div class="fm-section-title">五、專屬動作圖文步驟教學（共 ' + list.length + ' 項）</div>';
       plan.stages.forEach((st) => {
         html += '<div class="fm-domain-head"><span>第 ' + st.step + ' 步｜' + st.title + '</span><span>約 ' + st.min + ' 分鐘</span></div>';
         st.items.forEach((ex) => { html += renderCard(ex); });
@@ -3171,59 +2253,35 @@
         html += renderCard(plan.walkStage.item);
       }
 
-      // 附錄：9 大警訊 ＋ 6 週總打卡表 ＋ 參考文獻
-      html += '<div class="fm-section-title" style="border-left-color:#B91C1C;background:#FEF2F2;color:#B91C1C;">五、9 大立即停止警訊（出現任 1 項立即停止就醫）</div>' +
-        '<div class="fm-rule-box" style="border-color:#B91C1C;background:#FEF2F2;margin-bottom:8pt;">①呼吸困難　②胸痛胸悶　③心悸　④頭暈／快暈倒　⑤喘到無法說話　⑥極度疲勞無力　⑦唇甲發紫　⑧噁心想吐　⑨臉色蒼白冒冷汗（或持續關節劇痛）</div>' +
-        '<div class="fm-section-title teal">六、6 週連續運動打卡總表（完成打 ✓，回診請攜回）</div>' +
+      html += '<div class="fm-section-title" style="border-left-color:#B91C1C;background:#FEF2F2;color:#B91C1C;">六、9 大立即停止警訊與跌倒應變口訣</div>' +
+        '<div class="fm-rule-box" style="border-color:#B91C1C;background:#FEF2F2;margin-bottom:7pt;color:#7F1D1D;">' +
+          '<strong>🚨 出現任 1 項請立即停止並就醫：</strong>①呼吸困難　②胸痛胸悶　③心悸　④頭暈／快暈倒　⑤喘到無法說話　⑥極度疲勞無力　⑦唇甲發紫　⑧噁心想吐　⑨臉色蒼白冒冷汗（或持續關節劇痛）。<br />' +
+          '<strong>🆘 若跌倒起不來 3 步驟：</strong>①先冷靜深呼吸確認有無劇痛 → ②按求救鈕／撥打電話給家人或 119 → ③拉毛毯衣物蓋身保暖。<br />' +
+          '<strong>📞 緊急聯絡人／電話（手寫）：</strong>______________________　／　______________________' +
+        '</div>' +
+        '<div class="fm-section-title teal">七、每週 7 天運動與步行打卡表（回診請攜回）</div>' +
+        '<table class="fm-log-table"><thead><tr><th style="width:14%;">天次</th><th style="width:22%;">今日訓練項目</th><th style="width:17%;">步行幾分鐘？</th><th style="width:22%;">感覺（請圈選）</th><th style="width:25%;">備註／有無跌倒頭暈</th></tr></thead><tbody>' +
+          [1,2,3,4,5,6,7].map((d) => '<tr><td><strong>第 ' + d + ' 天</strong></td><td>☐ 肌力　☐ 平衡</td><td>____ 分</td><td>😊　💪　😰</td><td></td></tr>').join("") +
+        '</tbody></table>' +
+        '<div class="fm-section-title teal">八、6 週連續運動打卡總表（完成打 ✓）</div>' +
         '<table class="fm-6wk-log"><thead><tr><th style="width:12%;">週次</th><th>週一</th><th>週二</th><th>週三</th><th>週四</th><th>週五</th><th>週六</th><th>週日</th><th style="width:16%;">自覺感受</th><th style="width:16%;">備註／跌倒</th></tr></thead><tbody>' +
           sixRows.map((r) => '<tr><td><strong>' + r.wk + '</strong></td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td>😊 💪 😰</td><td></td></tr>').join("") +
         '</tbody></table>';
 
       if (showSrc) {
-        html += '<div class="fm-section-title">參考文獻</div><ol style="font-size:9.2pt;line-height:1.45;margin:4pt 0 0;padding-left:16pt;">' +
+        html += '<div class="fm-section-title">參考文獻</div><ol style="font-size:11pt;line-height:1.5;margin:4pt 0 0;padding-left:18pt;">' +
           REFERENCES.map((r) => '<li>' + r + '</li>').join("") + '</ol>';
       }
 
       host.innerHTML = html;
-      document.body.classList.add("print-full-manual");
-      setTimeout(() => {
-        window.print();
-        setTimeout(() => document.body.classList.remove("print-full-manual"), 1200);
-      }, 60);
     }
 
-    function fitPrintSheetToTwoPages() {
-      if (document.body.classList.contains("print-senior-mode")) return;
-      if (document.body.classList.contains("print-full-manual")) return;
-      const sheet = document.querySelector(".print-sheet");
-      if (!sheet) return;
-      const ruler = document.createElement("div");
-      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;";
-      document.body.appendChild(ruler);
-      const pxPerMm = (ruler.getBoundingClientRect().height / 100) || 3.7795;
-      document.body.removeChild(ruler);
-
-      const safePagePx = 258 * pxPerMm;
-      const prevStyle = sheet.getAttribute("style") || "";
-      sheet.style.cssText = "display:block !important;position:fixed;left:-99999px;top:0;width:180mm;font-size:13pt;line-height:1.5;visibility:hidden;";
-      [".ps-page-1", ".ps-page-2"].forEach((sel) => {
-        const el = sheet.querySelector(sel);
-        if (!el) return;
-        el.style.zoom = "";
-        const rawH = el.scrollHeight;
-        if (rawH > safePagePx) {
-          el.style.zoom = String(Math.max(0.7, Math.floor((safePagePx / rawH) * 1000) / 1000));
-        }
-      });
-      if (prevStyle) sheet.setAttribute("style", prevStyle);
-      else sheet.removeAttribute("style");
+    function printFullManual() {
+      buildFullManualHtml();
+      setTimeout(() => { window.print(); }, 40);
     }
 
-    window.addEventListener("beforeprint", fitPrintSheetToTwoPages);
-    window.addEventListener("afterprint", () => {
-      document.body.classList.remove("print-full-manual");
-      document.querySelectorAll(".print-sheet .ps-page-1, .print-sheet .ps-page-2").forEach((el) => { el.style.zoom = ""; });
-    });
+    window.addEventListener("beforeprint", buildFullManualHtml);
 
     function initScrollSpy() {
       const links = document.querySelectorAll(".nav-link[data-section]");
@@ -3248,581 +2306,6 @@
     initScrollSpy();
     syncPriorities();
     renderAll();
-    /* === SENIOR-PRINT-ENGINE START === */
-    function _srMeasurePxPerMm() {
-      const ruler = document.createElement("div");
-      ruler.style.cssText = "position:fixed;left:-99999px;top:0;width:100mm;height:100mm;visibility:hidden;pointer-events:none;";
-      document.body.appendChild(ruler);
-      const px = ruler.getBoundingClientRect().height / 100;
-      document.body.removeChild(ruler);
-      return px > 0 ? px : 3.7795;
-    }
-
-    function _srStripInlineCramp(rootEl) {
-      const propsToClear = [
-        "fontSize", "lineHeight", "padding", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft",
-        "margin", "marginTop", "marginRight", "marginBottom", "marginLeft",
-        "height", "minHeight", "maxHeight", "zoom", "whiteSpace", "letterSpacing", "gap"
-      ];
-      rootEl.querySelectorAll("[style]").forEach((el) => {
-        if (el.closest("svg")) return;
-        const tag = el.tagName;
-        propsToClear.forEach((p) => {
-          if (el.style[p]) el.style[p] = "";
-        });
-        // 僅保留紀錄表欄位寬度比例，其餘寬度／字距放寬
-        if ((tag !== "TH" && tag !== "TD" && tag !== "COL") || !el.closest(".ps-log-table")) {
-          if (el.style.width && el.style.width.indexOf("%") === -1) el.style.width = "";
-        }
-        // 避免原始 3 欄跨欄 (grid-column: span 3) 在長者 2 欄網格中硬生出隱性第 3 欄
-        if (el.style.gridColumn) {
-          el.style.gridColumn = "1 / -1";
-        }
-        if (el.getAttribute("style") && el.getAttribute("style").trim() === "") {
-          el.removeAttribute("style");
-        }
-      });
-    }
-
-    function _srConvertWideTables(rootEl) {
-      const tables = Array.from(rootEl.querySelectorAll("table.ps-table"));
-      tables.forEach((tbl) => {
-        if (tbl.classList.contains("ps-log-table")) return;
-        // 複雜表頭合併格或跨列合併格保持放大表格呈現
-        if (tbl.querySelector("thead [colspan], thead [rowspan], tbody [rowspan]")) return;
-        const headerRow = tbl.querySelector("thead tr:last-child") || tbl.querySelector("tr");
-        if (!headerRow) return;
-        const ths = Array.from(headerRow.querySelectorAll("th"));
-        const headers = ths.map((th) => th.textContent.replace(/\s+/g, " ").trim());
-        const colCount = headers.length;
-        if (colCount < 4) return;
-        const bodyRows = Array.from(tbl.querySelectorAll("tbody tr"));
-        if (bodyRows.length === 0) return;
-
-        let maxCellLen = 0;
-        bodyRows.forEach((tr) => {
-          Array.from(tr.cells).forEach((td) => {
-            const len = td.textContent.replace(/\s+/g, " ").trim().length;
-            if (len > maxCellLen) maxCellLen = len;
-          });
-        });
-        if (maxCellLen <= 12) return;
-
-        const firstColShortCheck = bodyRows.every((tr) => {
-          const c0 = tr.cells[0];
-          if (!c0) return false;
-          return c0.textContent.replace(/\s+/g, "").length <= 3;
-        }) && colCount >= 5;
-
-        const cardWrap = document.createElement("div");
-        cardWrap.className = "ps-sr-table-cards";
-
-        bodyRows.forEach((tr) => {
-          const card = document.createElement("div");
-          card.className = "ps-sr-row-card" + (tr.classList.contains("ps-row-priority") ? " ps-sr-row-priority" : "");
-
-          const head = document.createElement("div");
-          head.className = "ps-sr-row-head";
-          const body = document.createElement("div");
-          body.className = "ps-sr-row-body";
-
-          const cells = Array.from(tr.cells);
-          let colIdx = 0;
-          let headDone = false;
-
-          cells.forEach((td, i) => {
-            const span = Math.max(1, td.colSpan || 1);
-            const labelParts = [];
-            for (let s = 0; s < span && (colIdx + s) < headers.length; s++) {
-              if (headers[colIdx + s]) labelParts.push(headers[colIdx + s]);
-            }
-            const label = labelParts.join("／");
-            const valHtml = td.innerHTML.trim();
-
-            if (firstColShortCheck && i === 0) {
-              head.innerHTML = valHtml;
-              colIdx += span;
-              return;
-            }
-            if (firstColShortCheck && i === 1 && !headDone) {
-              head.innerHTML = (head.innerHTML ? head.innerHTML + "　" : "") + valHtml;
-              headDone = true;
-              colIdx += span;
-              return;
-            }
-            if (!firstColShortCheck && i === 0 && !headDone) {
-              head.innerHTML = valHtml;
-              headDone = true;
-              colIdx += span;
-              return;
-            }
-
-            if (valHtml && valHtml !== "—") {
-              const field = document.createElement("div");
-              field.className = "ps-sr-field";
-              field.innerHTML = (label ? '<span class="ps-sr-label">' + label + '：</span>' : "") + valHtml;
-              body.appendChild(field);
-            }
-            colIdx += span;
-          });
-
-          card.appendChild(head);
-          if (body.children.length > 0) card.appendChild(body);
-          cardWrap.appendChild(card);
-        });
-
-        tbl.parentNode.replaceChild(cardWrap, tbl);
-      });
-    }
-
-    function _srCreateRunningHead(topicTitle) {
-      const rh = document.createElement("div");
-      rh.className = "ps-sr-running-head";
-      const left = document.createElement("span");
-      left.textContent = topicTitle;
-      const right = document.createElement("span");
-      right.className = "ps-sr-rh-num";
-      right.textContent = "";
-      rh.appendChild(left);
-      rh.appendChild(right);
-      return rh;
-    }
-
-    function _srCreateMemoPage(topicTitle) {
-      const page = document.createElement("div");
-      page.className = "ps-senior-page ps-senior-memo-page";
-      page.appendChild(_srCreateRunningHead(topicTitle));
-      const box = document.createElement("div");
-      box.className = "ps-senior-memo-box";
-      box.innerHTML =
-        '<h2 class="ps-senior-memo-title">📝 我的回診提問與回家備忘筆記</h2>' +
-        '<p class="ps-senior-memo-sub">此頁為雙面列印專屬筆記頁，確保每份衛教單各自獨立成張、不與其他主題正反混頁，方便您寫下問題帶回門診與醫師討論。</p>' +
-        '<div class="ps-senior-memo-visit">' +
-          '下次預計回診日期：______ 年 ____ 月 ____ 日<br />' +
-          '回診前確認：☐ 帶目前藥袋　☐ 帶健保卡／檢驗單　☐ 帶居家紀錄' +
-        '</div>' +
-        '<div class="ps-senior-memo-lines">' +
-          '<div class="ps-senior-memo-line">1.</div>' +
-          '<div class="ps-senior-memo-line">2.</div>' +
-          '<div class="ps-senior-memo-line">3.</div>' +
-          '<div class="ps-senior-memo-line">4.</div>' +
-          '<div class="ps-senior-memo-line">5.</div>' +
-          '<div class="ps-senior-memo-line">6.</div>' +
-        '</div>' +
-        '<div class="ps-senior-memo-tip">' +
-          '<strong>💡 看診小提醒：</strong>如果這陣子有頭暈、胸悶、喘、出血、血糖偏低，或吃藥後不舒服，都可以先記在上方，回診時直接給醫師看最清楚！' +
-        '</div>';
-      page.appendChild(box);
-      return page;
-    }
-
-    function _srCreateCompactMemo() {
-      const box = document.createElement("div");
-      box.className = "ps-senior-memo-compact";
-      box.innerHTML =
-        '<div class="ps-senior-memo-compact-title">📝 回診提問與回家備忘</div>' +
-        '<div class="ps-senior-memo-line">1.</div>' +
-        '<div class="ps-senior-memo-line">2.</div>' +
-        '<div class="ps-senior-memo-line">3.</div>';
-      return box;
-    }
-
-    function buildSeniorPrintPages(sourceSheet, opts) {
-      opts = opts || {};
-      const measureContainer = opts.measureContainer;
-      const includeAppendix = !!opts.includeAppendix;
-
-      const clone = sourceSheet.cloneNode(true);
-      clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-
-      // 先移除隱藏元素與舊分頁標題，再清除壓縮用內聯樣式
-      clone.querySelectorAll(".ps-mod-hidden, .ps-page-2-head, .ps-page-head").forEach((el) => el.remove());
-      if (!includeAppendix) {
-        clone.querySelectorAll(".ps-appendix").forEach((el) => el.remove());
-      }
-      Array.from(clone.querySelectorAll("[style]")).forEach((el) => {
-        if (el.style && el.style.display === "none") el.remove();
-      });
-
-      _srStripInlineCramp(clone);
-
-      // 標記 6 欄以上寬紀錄表
-      clone.querySelectorAll("table.ps-log-table").forEach((tbl) => {
-        const row = tbl.querySelector("thead tr") || tbl.querySelector("tr");
-        if (row && row.cells && row.cells.length >= 6) {
-          tbl.classList.add("ps-sr-wide-log");
-        }
-      });
-
-      // 將 4 欄以上文字密集比較表轉為單欄垂直堆疊卡片
-      _srConvertWideTables(clone);
-
-      // 擷取標題並更新副標
-      const titleEl = clone.querySelector(".ps-title");
-      const topicTitle = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : "衛教重點單";
-      const headerEl = clone.querySelector(".ps-header");
-      if (headerEl) {
-        const subEl = headerEl.querySelector(".ps-sub");
-        if (subEl) {
-          let cleaned = subEl.textContent
-            .replace(/[（(]\s*第\s*\d+\s*頁\s*[／/]\s*共\s*\d+\s*頁[^）)]*[）)]/g, "")
-            .replace(/[｜|\/／]?\s*第\s*\d+\s*頁\s*[／/]\s*共\s*\d+\s*頁[^｜|）)]*/g, "")
-            .replace(/[（(]?\s*完整多頁\s*A4\s*列印版\s*[）)]?/g, "")
-            .replace(/[｜|]?\s*共\s*\d+\s*頁[^｜|）)]*/g, "")
-            .replace(/^[｜|\s／/]+|[｜|\s／/]+$/g, "")
-            .trim();
-          subEl.innerHTML =
-            (cleaned ? '<span>' + cleaned + '</span><br />' : '') +
-            '<span class="ps-sr-page-total"></span>';
-        }
-      }
-
-      // 攤平舊頁容器，支援單頁流式（如 AF pathway）與多頁（2 頁／4 頁）架構
-      const pageContainerSel = ".ps-page-1, .ps-page-2, .ps-page-3, .ps-page-4, .ps-page-5, .ps-page-6, .ps-appendix";
-      const topPageEls = Array.from(clone.children).filter((ch) => ch.matches && ch.matches(pageContainerSel));
-      let flowItems = [];
-      if (topPageEls.length > 0) {
-        topPageEls.forEach((pEl) => {
-          Array.from(pEl.children).forEach((ch) => {
-            if (ch.nodeType === 1) flowItems.push(ch);
-          });
-        });
-      } else {
-        flowItems = Array.from(clone.children).filter((ch) => ch.nodeType === 1);
-      }
-
-      const pxPerMm = _srMeasurePxPerMm();
-      const PAGE_BUDGET_PX = 236 * pxPerMm;
-      const FOOTER_MAX_PX = 248 * pxPerMm;
-
-      const wrapper = document.createElement("div");
-      wrapper.className = "senior-print-sheet";
-      if (opts.extraClass) wrapper.classList.add(opts.extraClass);
-
-      const prevHostClass = measureContainer.className;
-      measureContainer.innerHTML = "";
-      measureContainer.classList.add("measuring");
-      measureContainer.appendChild(wrapper);
-
-      const pages = [];
-      function newPage() {
-        const p = document.createElement("div");
-        p.className = "ps-senior-page";
-        if (pages.length > 0) {
-          p.appendChild(_srCreateRunningHead(topicTitle));
-        }
-        wrapper.appendChild(p);
-        pages.push(p);
-        return p;
-      }
-
-      let currentPage = newPage();
-
-      function isPageEmpty(p) {
-        return p.children.length === 0 || (p.children.length === 1 && p.firstElementChild.classList.contains("ps-sr-running-head"));
-      }
-
-      function measureStandalone(el) {
-        const scratch = document.createElement("div");
-        scratch.className = "ps-senior-page";
-        scratch.appendChild(el.cloneNode(true));
-        wrapper.appendChild(scratch);
-        const h = scratch.scrollHeight;
-        wrapper.removeChild(scratch);
-        return h;
-      }
-
-      function makeBlockShell(origBlock, isContinuation) {
-        const shell = document.createElement("div");
-        shell.className = origBlock.className;
-        const origTitle = Array.from(origBlock.children).find((c) => c.classList && c.classList.contains("ps-block-title"));
-        if (origTitle) {
-          const tClone = origTitle.cloneNode(true);
-          if (isContinuation) {
-            const firstSpan = tClone.querySelector("span:not(.ps-block-sub):not(.ps-badge)");
-            const target = firstSpan || tClone;
-            if (!/（續）/.test(target.textContent)) {
-              target.textContent = target.textContent.trim() + "（續）";
-            }
-          }
-          shell.appendChild(tClone);
-        }
-        return shell;
-      }
-
-      const GRID_SPLIT_CLASSES = [
-        "ps-s-grid", "ps-two-col", "ps-three-col", "ps-722-grid",
-        "ps-2-grid", "ps-211-grid", "ps-3-grid", "ps-4-grid",
-        "ps-kv-grid", "ps-meta-grid", "ps-chk-grid", "ps-chk-grid-2",
-        "ps-pmr-grid", "ps-fu-grid", "ps-sr-table-cards"
-      ];
-
-      function expandBlockUnits(blockEl) {
-        const units = [];
-        Array.from(blockEl.children).forEach((ch) => {
-          if (ch.classList && ch.classList.contains("ps-block-title")) return;
-          const isGrid = ch.classList && GRID_SPLIT_CLASSES.some((cls) => ch.classList.contains(cls));
-          if (isGrid && ch.children.length > 1) {
-            Array.from(ch.children).forEach((item) => {
-              units.push({ type: "grid", containerTag: ch.tagName, containerClass: ch.className, node: item });
-            });
-          } else if ((ch.tagName === "UL" || ch.tagName === "OL") && ch.children.length > 1) {
-            Array.from(ch.children).forEach((li) => {
-              units.push({ type: "list", containerTag: ch.tagName, containerClass: ch.className, node: li });
-            });
-          } else if (ch.tagName === "TABLE") {
-            const tbody = ch.querySelector("tbody");
-            const rows = tbody ? Array.from(tbody.querySelectorAll("tr")) : [];
-            if (rows.length > 1) {
-              const thead = ch.querySelector("thead");
-              const theadClone = thead ? thead.cloneNode(true) : null;
-              rows.forEach((tr) => {
-                units.push({ type: "table", tableClass: ch.className, theadClone: theadClone, node: tr });
-              });
-            } else {
-              units.push({ type: "atom", node: ch });
-            }
-          } else {
-            units.push({ type: "atom", node: ch });
-          }
-        });
-        return units;
-      }
-
-      function packSplittableBlock(blockEl) {
-        const units = expandBlockUnits(blockEl);
-        if (units.length === 0) {
-          currentPage.appendChild(blockEl);
-          return;
-        }
-
-        let shell = makeBlockShell(blockEl, false);
-        let groupEl = null;
-        let groupKey = "";
-        let placedAny = false;
-        currentPage.appendChild(shell);
-
-        function attachUnit(targetShell, u) {
-          if (u.type === "grid" || u.type === "list") {
-            const key = u.type + "|" + u.containerTag + "|" + u.containerClass;
-            if (!groupEl || groupKey !== key || groupEl.parentNode !== targetShell) {
-              groupEl = document.createElement(u.containerTag);
-              groupEl.className = u.containerClass;
-              targetShell.appendChild(groupEl);
-              groupKey = key;
-            }
-            groupEl.appendChild(u.node);
-            return { container: groupEl, child: u.node, createdGroup: (groupEl.children.length === 1) };
-          } else if (u.type === "table") {
-            const key = "table|" + u.tableClass;
-            if (!groupEl || groupKey !== key || groupEl.parentNode !== targetShell) {
-              const tbl = document.createElement("table");
-              tbl.className = u.tableClass;
-              if (u.theadClone) tbl.appendChild(u.theadClone.cloneNode(true));
-              const tb = document.createElement("tbody");
-              tbl.appendChild(tb);
-              targetShell.appendChild(tbl);
-              groupEl = tb;
-              groupKey = key;
-            }
-            groupEl.appendChild(u.node);
-            return { container: groupEl, child: u.node, createdGroup: (groupEl.children.length === 1) };
-          } else {
-            groupEl = null;
-            groupKey = "";
-            targetShell.appendChild(u.node);
-            return { container: targetShell, child: u.node, createdGroup: false };
-          }
-        }
-
-        units.forEach((u, idx) => {
-          const ref = attachUnit(shell, u);
-          if (currentPage.scrollHeight <= PAGE_BUDGET_PX) {
-            placedAny = true;
-            return;
-          }
-
-          // 若第一項就放不下，把空標題殼整組移至下一頁，絕不留孤兒標題
-          if (!placedAny && pages.length >= 1) {
-            if (currentPage.children.length > (currentPage.firstElementChild && currentPage.firstElementChild.classList.contains("ps-sr-running-head") ? 2 : 1)) {
-              shell.remove();
-              currentPage = newPage();
-              shell = makeBlockShell(blockEl, false);
-              groupEl = null;
-              groupKey = "";
-              currentPage.appendChild(shell);
-              attachUnit(shell, u);
-              placedAny = true;
-              return;
-            } else {
-              // 頁面已空仍超預算，強制保留避免無窮迴圈
-              placedAny = true;
-              return;
-            }
-          }
-
-          // 移除超頁項目，開新頁接續
-          ref.child.remove();
-          if (ref.createdGroup && ref.container && ref.container.parentNode === shell) {
-            ref.container.remove();
-          } else if (ref.createdGroup && ref.container && ref.container.parentNode && ref.container.parentNode.tagName === "TABLE") {
-            ref.container.parentNode.remove();
-          }
-          if (isPageEmpty(currentPage) || shell.children.length === 0) {
-            // 單一項目本身大於整頁
-            attachUnit(shell, u);
-            placedAny = true;
-            return;
-          }
-
-          currentPage = newPage();
-          shell = makeBlockShell(blockEl, true);
-          groupEl = null;
-          groupKey = "";
-          currentPage.appendChild(shell);
-          attachUnit(shell, u);
-          placedAny = true;
-          void idx;
-        });
-      }
-
-      flowItems.forEach((node) => {
-        const isFooter = node.classList && (node.classList.contains("ps-footer") || node.classList.contains("ps-sources"));
-        const budget = isFooter ? FOOTER_MAX_PX : PAGE_BUDGET_PX;
-
-        currentPage.appendChild(node);
-        if (currentPage.scrollHeight <= budget) {
-          return;
-        }
-        currentPage.removeChild(node);
-
-        if (isFooter) {
-          if (!isPageEmpty(currentPage)) currentPage = newPage();
-          currentPage.appendChild(node);
-          return;
-        }
-
-        const wholeH = measureStandalone(node);
-        const remaining = PAGE_BUDGET_PX - currentPage.scrollHeight;
-        const isBlock = node.classList && node.classList.contains("ps-block");
-        const hasLogTable = node.querySelector && !!node.querySelector(".ps-log-table");
-
-        // 非區塊、高度合理或紀錄表區塊：優先整塊移往下一頁，保持視覺完整
-        if (!isBlock || (wholeH <= (PAGE_BUDGET_PX - 16 * pxPerMm) && (hasLogTable || wholeH <= 140 * pxPerMm || remaining < 72 * pxPerMm))) {
-          if (!isPageEmpty(currentPage)) {
-            currentPage = newPage();
-          }
-          if (isBlock && wholeH > PAGE_BUDGET_PX) {
-            packSplittableBlock(node);
-          } else {
-            currentPage.appendChild(node);
-          }
-        } else {
-          packSplittableBlock(node);
-        }
-      });
-
-      // 移除意外產生的完全空白末頁
-      while (pages.length > 1 && isPageEmpty(pages[pages.length - 1])) {
-        const dead = pages.pop();
-        dead.remove();
-      }
-
-      // 強制偶數頁設計：單數頁自動補上實用的回診提問與回家備忘筆記頁
-      let addedMemo = false;
-      if (pages.length % 2 === 1) {
-        const memoPage = _srCreateMemoPage(topicTitle);
-        wrapper.appendChild(memoPage);
-        pages.push(memoPage);
-        addedMemo = true;
-      } else if (pages.length >= 2) {
-        // 偶數末頁若留白較多，放入精巧 3 行回診提問欄（僅在不會溢頁時插入）
-        const lastPage = pages[pages.length - 1];
-        const rh = lastPage.querySelector(".ps-sr-running-head");
-        const rhH = rh ? rh.getBoundingClientRect().height : 0;
-        if ((lastPage.scrollHeight - rhH) < 95 * pxPerMm) {
-          const compactMemo = _srCreateCompactMemo();
-          const ftr = lastPage.querySelector(".ps-footer, .ps-sources");
-          if (ftr) {
-            lastPage.insertBefore(compactMemo, ftr);
-          } else {
-            lastPage.appendChild(compactMemo);
-          }
-          if (lastPage.scrollHeight > PAGE_BUDGET_PX) {
-            compactMemo.remove();
-          }
-        }
-      }
-
-      // 回填準確總頁數與各頁頁眉
-      const total = pages.length;
-      const sheets = total / 2;
-      const totalLabel = wrapper.querySelector(".ps-sr-page-total");
-      if (totalLabel) {
-        totalLabel.textContent = "共 " + total + " 頁（建議雙面列印為 " + sheets + " 張 A4）";
-      }
-      pages.forEach((p, idx) => {
-        const numEl = p.querySelector(".ps-sr-rh-num");
-        if (numEl) {
-          numEl.textContent = "第 " + (idx + 1) + " 頁／共 " + total + " 頁";
-        }
-      });
-
-      measureContainer.className = prevHostClass;
-      return { wrapperEl: wrapper, pageCount: total, addedMemo: addedMemo };
-    }
-
-    function cleanupSeniorPrint() {
-      document.body.classList.remove("print-senior-mode");
-      const host = document.getElementById("seniorPrintHost");
-      if (host) {
-        host.classList.remove("measuring");
-        host.innerHTML = "";
-      }
-    }
-
-    function printSeniorVersion() {
-      if (typeof syncAppendixFlag === "function") syncAppendixFlag();
-      if (typeof syncCustomPrintSheet === "function") syncCustomPrintSheet();
-      if (typeof syncPrintSheets === "function") {
-        try { syncPrintSheets(); } catch (e) {}
-      }
-      if (typeof syncPrintSheet === "function") {
-        try { syncPrintSheet(); } catch (e) {}
-      }
-      document.body.classList.remove("print-full-manual");
-
-      const sourceSheet = document.querySelector("section.print-sheet");
-      const host = document.getElementById("seniorPrintHost");
-      if (!sourceSheet || !host) {
-        window.print();
-        return;
-      }
-
-      buildSeniorPrintPages(sourceSheet, {
-        measureContainer: host,
-        includeAppendix: document.body.classList.contains("print-include-criteria")
-      });
-
-      document.body.classList.add("print-senior-mode");
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          window.print();
-        }, 60);
-      });
-    }
-
-    window.addEventListener("afterprint", cleanupSeniorPrint);
-    if (window.matchMedia) {
-      const _srMql = window.matchMedia("print");
-      const _srListener = (e) => {
-        if (!e.matches && document.body.classList.contains("print-senior-mode")) {
-          setTimeout(cleanupSeniorPrint, 120);
-        }
-      };
-      if (_srMql.addEventListener) _srMql.addEventListener("change", _srListener);
-    }
-    /* === SENIOR-PRINT-ENGINE END === */
 
   </script>
 </body>
