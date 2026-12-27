@@ -474,25 +474,116 @@
       border: 1.5px solid #CBD5E1;
       border-radius: 12px;
       padding: 14px 16px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       background: #FFFFFF;
       display: grid;
-      grid-template-columns: 118px 1fr;
-      gap: 14px;
+      grid-template-columns: minmax(220px, 280px) 1fr;
+      gap: 16px;
       align-items: start;
     }
-    .t-ex-svg {
-      width: 118px;
-      height: 102px;
+    .t-ex-card.is-wide-media { grid-template-columns: 1fr; }
+    .t-ex-card.is-wide-media .t-ex-media { max-width: 560px; margin: 0 auto; }
+    .t-ex-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
       border-radius: 10px;
-      background: #F5F3FF;
-      border: 1px solid #E9D5FF;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      cursor: zoom-in;
     }
-    .t-ex-svg svg { width: 100%; height: 100%; }
+    .t-ex-media img.ex-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #FFFFFF;
+    }
+    .t-ex-media .ex-svg-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      background: #F5F3FF;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .t-ex-media .ex-svg-fallback svg { width: 100%; height: 100%; max-height: 100%; }
+    .seated-img-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(15, 118, 110, 0.94);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(15, 23, 42, 0.74);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .img-lightbox.open { display: flex; }
+    .img-lightbox-panel {
+      background: #FFFFFF;
+      border-radius: 14px;
+      max-width: 960px;
+      width: 100%;
+      padding: 14px 16px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .img-lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .img-lightbox-title { font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); margin: 0; }
+    .img-lightbox-close {
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #0F172A;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .img-lightbox-img {
+      width: 100%;
+      height: auto;
+      max-height: 78vh;
+      object-fit: contain;
+      display: block;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      background: #FFFFFF;
+    }
     .t-ex-title { margin: 0 0 4px; font-size: 1.04rem; font-weight: 800; color: var(--primary-dark); }
     .t-ex-dose {
       display: inline-block;
@@ -750,15 +841,28 @@
       border-radius: 7pt;
       padding: 9pt 11pt;
       margin-bottom: 10pt;
-      display: grid;
-      grid-template-columns: 88pt 1fr;
-      gap: 10pt;
-      align-items: start;
+      display: block;
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .fm-svg { width: 88pt; height: 76pt; border: 0.9pt solid #94A3B8; border-radius: 6pt; padding: 3pt; background: #FAF5FF; }
-    .fm-svg svg { width: 100%; height: 100%; }
+    .fm-media {
+      position: relative;
+      width: 72%;
+      max-width: 130mm;
+      aspect-ratio: 16 / 9;
+      margin: 5pt auto 7pt;
+      border: 1pt solid #64748B;
+      border-radius: 6pt;
+      background: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fm-card.is-wide-media .fm-media { width: 94%; max-width: 170mm; }
+    .fm-media img.ex-img { width: 100%; height: 100%; object-fit: contain; display: block; background: #FFFFFF; }
+    .fm-media .ex-svg-fallback { width: 100%; height: 100%; padding: 4pt; background: #FAF5FF; display: none; align-items: center; justify-content: center; }
+    .fm-media .ex-svg-fallback svg { width: 100%; height: 100%; max-height: 100%; }
     .fm-card h3 { margin: 0 0 3pt; font-size: 15.5pt; color: var(--primary-dark); line-height: 1.35; }
     .fm-dose { font-size: 14pt; font-weight: 800; color: var(--lifestyle); margin-bottom: 4pt; }
     .fm-text { font-size: 14pt; line-height: 1.6; margin: 3pt 0; }
@@ -768,7 +872,7 @@
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       html, body { background: #FFFFFF !important; color: #000000 !important; margin: 0 !important; padding: 0 !important; font-size: 14.5pt !important; line-height: 1.65 !important; }
-      .screen-only { display: none !important; }
+      .screen-only, .img-lightbox { display: none !important; }
       .full-manual-print { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
     }
 
@@ -797,12 +901,13 @@
       .main-content { padding: 14px 12px 36px; width: 100%; }
       .section-card { scroll-margin-top: 118px; padding: 16px 15px; }
     }
+    @media screen and (max-width: 760px) {
+      .t-ex-card { grid-template-columns: 1fr; }
+    }
     @media screen and (max-width: 600px) {
       html { font-size: 16px; }
       .sidebar { position: static; }
       .field-select { font-size: 16px; }
-      .t-ex-card { grid-template-columns: 1fr; }
-      .t-ex-svg { width: 100%; height: 110px; }
       .week-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -1163,6 +1268,17 @@
   <!-- 單一完整個人化大字手冊列印（自然分頁） -->
   <section id="fullManualPrint" class="full-manual-print" aria-label="完整動作圖文手冊列印"></section>
 
+  <!-- 動作示範圖放大檢視（Lightbox） -->
+  <div id="exImgLightbox" class="img-lightbox" role="dialog" aria-modal="true" aria-label="動作示範圖放大檢視">
+    <div class="img-lightbox-panel">
+      <div class="img-lightbox-head">
+        <h3 id="exImgLightboxTitle" class="img-lightbox-title">動作示範圖</h3>
+        <button type="button" id="exImgLightboxClose" class="img-lightbox-close">✕ 關閉</button>
+      </div>
+      <img id="exImgLightboxImg" class="img-lightbox-img" src="" alt="動作示範大圖" />
+    </div>
+  </div>
+
   <script>
     const REFERENCES = [
       "Izquierdo M, Casas-Herrero A, Zambom-Ferraresi F, Martínez-Velilla N, Alonso-Bouzón C, Rodríguez-Mañas L, on behalf of VIVIFRAIL. 長者活力體能訓練方案設計指南（預防衰弱與跌倒風險之多種類體能訓練方案）& Passports A, B, B+, C, C+, D, E-FIT & Training Wheels. VIVIFRAIL Project.",
@@ -1352,8 +1468,8 @@
       { id: "L1", name: "坐姿踢小腿（前大腿肌力）", domain: "lower", sources: ["V", "O", "F"], svg: "seated_kick", cite: "[1] A級; [3] Table 4; [4]; [5] pp. 70–71; [6] S10", equip: "穩固椅＋腳踝沙袋",
         dose: (s) => s.tier === "A" ? "每腳 12 下×3 組（500g 沙包，累了可取下）" : (s.str <= 1 ? "每腳 5–8 下×1 組（可先不綁沙袋）" : (s.str === 2 ? "每腳 10 下×1 組（0.5–1 kg 沙袋）" : "每腳 10 下×2 組（1–1.5 kg 沙袋）")),
         steps: "背靠椅背坐好，慢慢把一邊小腿伸直（數 1,2,3 上），再花 4–5 秒慢慢放回地面，換腳練習。", breath: "伸直吐氣・輕數 1,2,3", reg: "取下沙袋空腳踢；膝蓋會痛改練「膝下墊毛巾輕壓」。", prog: "先從 1 組×10 下練到穩做 2 組×10 下，再加沙袋重量。", seated: "原本就是坐姿練習。" },
-      { id: "L2", name: "膝下墊毛巾輕壓（膝痛友善）", domain: "lower", sources: ["F"], svg: "knee_brace", cite: "[5] App. 5, pp. 72–73", equip: "毛巾捲＋穩固椅",
-        dose: () => "維持用力 10 秒×5–10 次/腳", steps: "把捲好的毛巾放在膝蓋下方，勾起腳趾輕輕往下壓毛巾，感覺大腿前側緊繃。", breath: "輕數秒數不憋氣", reg: "先維持 5 秒即可。", prog: "穩定做滿 10 秒再接「坐姿踢小腿」。", seated: "原本就是坐姿練習。" },
+      { id: "L2", name: "膝下墊毛巾輕壓（膝痛友善）", domain: "lower", sources: ["F"], svg: "knee_brace", cite: "[5] App. 5, pp. 72–73", equip: "毛巾捲＋穩固椅＋矮凳（或床面）",
+        dose: () => "維持用力 10 秒×5–10 次/腳", steps: "坐穩後將一腳伸直架於矮凳、對面椅子或床上，把捲好的毛巾放在膝蓋下方，勾起腳趾輕輕往下壓毛巾，感覺大腿前側緊繃。", breath: "輕數秒數不憋氣", reg: "先維持 5 秒即可。", prog: "穩定做滿 10 秒再接「坐姿踢小腿」。", seated: "原本就是坐姿練習。" },
       { id: "L3", name: "扶椅勾小腿（大腿後側）", domain: "lower", sources: ["O", "F"], svg: "hamstring_curl", cite: "[3] Table 4; [4]; [6] S11", equip: "穩固椅＋腳踝沙袋",
         dose: (s) => s.str <= 1 ? "每腳 5–8 下×1 組（免沙袋）" : (s.str === 2 ? "每腳 10 下×1 組（0.5–1 kg）" : "每腳 10 下×2 組（1–1.5 kg）"),
         steps: "雙手扶椅背站直，膝蓋併齊，把一邊腳跟慢慢往臀部勾起來，再慢慢放下。", breath: "勾起吐氣・放下吸氣", reg: "不綁沙袋、勾小幅一點。", prog: "穩做 2 組×10 下再加沙袋重量。", seated: "坐姿用彈力帶踩腳往回勾。" },
@@ -1414,9 +1530,9 @@
       { id: "B4", name: "扶桌倒退走", domain: "balance", sources: ["O", "F"], svg: "back_walk", cite: "[3] Table 4; [4]; [5] pp. 52–53; [6] B9", equip: "長桌／牆面",
         dose: (s) => s.bal >= 4 ? "10 步×4 趟（不扶）" : "5→10 步×1–4 趟（" + SUPPORT_LABEL[s.sup] + "）",
         steps: "清空身後雜物，側身單手輕扶桌面，眼睛直看前方（不要回頭看），小步往後退。", breath: "自然呼吸", reg: "走極小步（一腳長）或在兩椅間練習。", prog: "10 步全程穩後再減手扶。", seated: "坐椅前緣腳往後小踩 3 步。" },
-      { id: "B5", name: "8 字形行走轉身", domain: "balance", sources: ["V", "O", "F"], svg: "figure8", cite: "[1] C/D; [3] Table 4; [4]; [5] pp. 56–57; [6] B6", equip: "2 個水瓶或椅子（距 ≥1 m）",
+      { id: "B5", name: "8 字形行走轉身", domain: "balance", sources: ["V", "O", "F"], svg: "figure8", cite: "[1] C/D; [3] Table 4; [4]; [5] pp. 56–57; [6] B6", equip: "2 張穩固椅或水瓶（距 ≥1 m）",
         dose: (s) => s.tier === "C" || s.tier === "D" ? "繞 8 字 2 圈×2–3 組（兩圈間可停下穩一下）" : "先繞 1 圈停頓再繞 2 圈（" + SUPPORT_LABEL[s.sup] + "）",
-        steps: "平常步速繞著兩瓶水走成一個「8」字，經過中間轉彎時併腳小步轉、不要急轉。", breath: "自然呼吸", reg: "每繞完一圈就手扶椅背站穩休息一下。", prog: "拿掉椅子支撐順暢連續繞完 2 圈。", seated: "改做任兩項其他動作的坐姿版。" },
+        steps: "平常步速繞著兩張穩固椅子（或兩瓶水）走成一個「8」字，經過中間轉彎時併腳小步轉、不要急轉。", breath: "自然呼吸", reg: "每繞完一圈就手扶椅背站穩休息一下。", prog: "拿掉椅子支撐順暢連續繞完 2 圈。", seated: "改做任兩項其他動作的坐姿版。" },
       { id: "B6", name: "前後腳一直線走", domain: "balance", sources: ["V", "O", "F"], svg: "tandem_walk", cite: "[1] A級; [3] Table 4; [4]; [6] B12", equip: "長桌／牆面",
         dose: (s) => s.tier === "A" ? "15 步×3 組（須專人一對一攙扶＋扶牆／桌；無人陪同請改坐姿）" : (s.bal >= 4 ? "10 步×2 趟（不扶）" : "5→10 步×2–4 趟（" + SUPPORT_LABEL[s.sup] + "）"),
         steps: "後腳腳尖貼著前腳腳跟慢慢往前走，眼睛看前方，轉身時記得朝向牆壁或桌子。A 級務必由家人一對一陪同保護，獨自在家請改坐姿版。", breath: "自然呼吸", reg: "兩腳稍微留一點寬度扶穩走。", prog: "慢慢縮窄間距並減少手扶。", seated: "坐姿腳跟貼腳尖交替小步前進。" },
@@ -1929,9 +2045,10 @@
           const delayBanner = (ex.id === "C1" && tState.tugDelay)
             ? '<div class="delay-card-banner">⚠️ 依評估建議：前 4 週先專心練肌力與平衡，第 5 週起再依指導開始步行（目前可先室內安全短走 5–10 分鐘）<span class="source-cite">TUG ≥12s</span></div>'
             : "";
+          const wideCls = ex.id === "F1" ? " is-wide-media" : "";
           html +=
-            '<article class="t-ex-card">' +
-              '<div class="t-ex-svg">' + renderExerciseSvg(ex.svg) + '</div>' +
+            '<article class="t-ex-card' + wideCls + '">' +
+              renderExerciseMedia(ex, tState.seated, false) +
               '<div>' +
                 delayBanner +
                 '<h4 class="t-ex-title">' + ex.name + tags + supTag + '</h4>' +
@@ -1952,6 +2069,57 @@
       });
       host.innerHTML = html;
     }
+
+    const SEATED_IMG_IDS = new Set(["W2", "L3", "L4", "L5", "L6", "L7", "L8", "B1", "B2", "B3", "B6", "C1"]);
+    const ALWAYS_SEATED_IDS = new Set(["W1", "W3", "W4", "U1", "U2", "U3", "U4", "U5", "U6", "U7", "L1", "L2", "F5", "C2", "C3"]);
+    function resolveExerciseImage(ex, seated) {
+      const useSeated = Boolean(seated && SEATED_IMG_IDS.has(ex.id));
+      return {
+        src: "../assets/exercises/" + ex.id + (useSeated ? "_seated" : "") + ".webp",
+        useSeated,
+        needsSeatedBadge: Boolean(seated && !useSeated && !ALWAYS_SEATED_IDS.has(ex.id))
+      };
+    }
+    function renderExerciseMedia(ex, seated, isPrint) {
+      const info = resolveExerciseImage(ex, seated);
+      const cls = isPrint ? "fm-media" : "t-ex-media";
+      const loadingAttr = isPrint ? ' loading="eager"' : ' loading="lazy" decoding="async"';
+      const badge = info.needsSeatedBadge
+        ? '<span class="seated-img-badge">🪑 坐姿改作請看下方步驟</span>'
+        : (info.useSeated ? '<span class="seated-img-badge">🪑 坐姿替代示範</span>' : '');
+      const zoomHint = isPrint ? '' : '<span class="zoom-hint">🔍 點圖放大</span>';
+      const onClickAttr = isPrint ? '' : ' onclick="openExLightbox(this)" data-title="' + ex.name.replace(/"/g, "&quot;") + '"';
+      return '<div class="' + cls + '"' + onClickAttr + '>' +
+        '<img class="ex-img" src="' + info.src + '" alt="' + ex.name.replace(/"/g, "&quot;") + '動作示範圖"' + loadingAttr +
+          ' onerror="this.style.display=\'none\';var fb=this.nextElementSibling;if(fb)fb.style.display=\'flex\';var zh=this.parentElement.querySelector(\'.zoom-hint\');if(zh)zh.style.display=\'none\';" />' +
+        '<div class="ex-svg-fallback">' + renderExerciseSvg(ex.svg) + '</div>' +
+        badge + zoomHint +
+      '</div>';
+    }
+
+    function openExLightbox(el) {
+      const img = el.querySelector("img.ex-img");
+      if (!img || img.style.display === "none") return;
+      const box = document.getElementById("exImgLightbox");
+      const lbImg = document.getElementById("exImgLightboxImg");
+      const lbTitle = document.getElementById("exImgLightboxTitle");
+      if (!box || !lbImg || !lbTitle) return;
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || "動作示範大圖";
+      lbTitle.textContent = el.getAttribute("data-title") || "動作示範圖";
+      box.classList.add("open");
+    }
+    function closeExLightbox() {
+      const box = document.getElementById("exImgLightbox");
+      if (box) box.classList.remove("open");
+    }
+    (function initExLightbox() {
+      const box = document.getElementById("exImgLightbox");
+      const btn = document.getElementById("exImgLightboxClose");
+      if (btn) btn.addEventListener("click", closeExLightbox);
+      if (box) box.addEventListener("click", (e) => { if (e.target === box) closeExLightbox(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeExLightbox(); });
+    })();
 
     function syncPriorities() {
       let count = 0;
@@ -2230,16 +2398,15 @@
         const delayNote = (ex.id === "C1" && effState.tugDelay)
           ? '<div style="background:#FEF3C7;border:1.2pt solid #B91C1C;color:#7F1D1D;padding:4pt 7pt;border-radius:4pt;font-size:12.5pt;font-weight:800;margin-bottom:4pt;">⚠️ 前 4 週先專心練肌力與平衡，第 5 週起再依指導開始步行</div>'
           : '';
-        return '<div class="fm-card">' +
-          '<div class="fm-svg">' + renderExerciseSvg(ex.svg) + '</div>' +
-          '<div>' +
-            delayNote +
-            '<h3>' + ex.name + (ex.supervised ? ' <span style="font-size:10.5pt;background:#FEF3C7;color:#92400E;padding:1pt 5pt;border-radius:3pt;">⚠️ 首次須專業人員指導確認</span>' : '') + '</h3>' +
-            '<div class="fm-dose">' + (effState.seated ? ("坐姿替代—" + ex.seated) : ex.dose(effState)) + '</div>' +
-            '<div class="fm-text">' + (effState.seated ? ex.seated : ex.steps) + '（' + ex.breath + '）</div>' +
-            '<div class="fm-text"><strong>🔽 退階：</strong>' + ex.reg + '　<strong>🔼 進階：</strong>' + ex.prog + '</div>' +
-            (showSrc ? '<div class="fm-cite">文獻出處：' + ex.cite + '</div>' : '') +
-          '</div>' +
+        const wideCls = ex.id === "F1" ? " is-wide-media" : "";
+        return '<div class="fm-card' + wideCls + '">' +
+          delayNote +
+          '<h3>' + ex.name + (ex.supervised ? ' <span style="font-size:10.5pt;background:#FEF3C7;color:#92400E;padding:1pt 5pt;border-radius:3pt;">⚠️ 首次須專業人員指導確認</span>' : '') + '</h3>' +
+          '<div class="fm-dose">' + (effState.seated ? ("坐姿替代—" + ex.seated) : ex.dose(effState)) + '</div>' +
+          renderExerciseMedia(ex, effState.seated, true) +
+          '<div class="fm-text">' + (effState.seated ? ex.seated : ex.steps) + '（' + ex.breath + '）</div>' +
+          '<div class="fm-text"><strong>🔽 退階：</strong>' + ex.reg + '　<strong>🔼 進階：</strong>' + ex.prog + '</div>' +
+          (showSrc ? '<div class="fm-cite">文獻出處：' + ex.cite + '</div>' : '') +
         '</div>';
       };
 
@@ -2278,7 +2445,25 @@
 
     function printFullManual() {
       buildFullManualHtml();
-      setTimeout(() => { window.print(); }, 40);
+      const host = document.getElementById("fullManualPrint");
+      const imgs = host ? Array.from(host.querySelectorAll("img.ex-img")) : [];
+      if (!imgs.length) {
+        setTimeout(() => { window.print(); }, 40);
+        return;
+      }
+      let settled = false;
+      const trigger = () => {
+        if (settled) return;
+        settled = true;
+        window.print();
+      };
+      const waits = imgs.map((img) => new Promise((resolve) => {
+        if (img.complete) return resolve();
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", resolve, { once: true });
+      }));
+      Promise.all(waits).then(() => setTimeout(trigger, 40));
+      setTimeout(trigger, 1500);
     }
 
     window.addEventListener("beforeprint", buildFullManualHtml);
