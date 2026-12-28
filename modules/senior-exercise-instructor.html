@@ -1579,7 +1579,7 @@
           <div class="rule-note-body">
             <h4>一、三步驟推薦與保守合併邏輯（<code>recomputeAll()</code> → <code>buildRecommendedSet()</code>）</h4>
             <ol>
-              <li><strong>安全閘門檢查：</strong>勾選任 1 項絕對禁忌 → <strong>⛔ 鎖定課表（轉介醫師）</strong>；勾選地板禁忌 → 鎖定 <code>F1–F3</code>、<code>F6</code> 並自動置換為安全替代 <code>F4</code>（仰躺縮腹＋站姿推牆）。</li>
+              <li><strong>安全閘門檢查：</strong>勾選任 1 項絕對禁忌 → <strong>⛔ 鎖定課表（轉介醫師）</strong>；勾選地板禁忌 → 鎖定 <code>F1–F3</code>、<code>F6</code>（選用 FaME 方案時自動置換為安全替代 <code>F4</code> 仰躺縮腹＋站姿推牆）。</li>
               <li><strong>保守合併分級（取各測驗中較低／較安全階）：</strong>
                 <ul>
                   <li><strong>功能等級 <code>tier</code>（A–E）：</strong>若同時填寫多項（臨床觀察、6m 步速、SPPB），一律取<strong>最低階</strong>（<code>Math.min</code>）；若皆未填則由 <code>bal</code>／<code>str</code> 較低者推導。</li>
@@ -1603,20 +1603,20 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td rowspan="5"><strong>① VIVIFRAIL</strong><br /><code>frailty</code>｜多面向體能護照<br />（A–D 與 E-FIT）</td><td><strong>A 級（失能）</strong></td><td><code>U1</code> 握力球、<code>U2</code> 舉水瓶、<code>L1</code> 坐姿踢小腿、<code>L7</code> 輔助起身、<code>B1</code> 前後腳直線站（2H）、<code>C1</code> 步行（肌力進步後啟動）、<code>C2</code> 上臂伸展</td></tr>
-                  <tr><td><strong>B 級（衰弱）</strong></td><td><code>U1</code>、<code>U2</code>、<code>L7</code> 坐站、<code>L8</code> 微蹲、<code>B3</code> 側併步走、<code>C1</code>、<code>C2</code></td></tr>
+                  <tr><td rowspan="5"><strong>① VIVIFRAIL</strong><br /><code>frailty</code>｜多面向體能護照<br />（A–D 與 E-FIT）</td><td><strong>A 級（失能）</strong></td><td><code>U1</code> 握力球、<code>U2</code> 舉水瓶、<code>L1</code> 坐姿踢小腿、<code>L7</code> 輔助起身、<code>B1</code> 前後腳直線站（2H；<em>居家安全降階，原著為扶助靜態站立／扶助直線走 <code>B6</code></em>）、<code>C1</code> 步行（肌力進步後啟動）、<code>C2</code> 上臂伸展</td></tr>
+                  <tr><td><strong>B 級（衰弱）</strong></td><td><code>U1</code>、<code>U2</code>、<code>L7</code> 坐站、<code>L8</code> 微蹲、<code>B3</code> 側併步走（<em>居家安全前置替代，原著為扶桌腳尖／腳跟走 <code>B7</code></em>）、<code>C1</code>、<code>C2</code></td></tr>
                   <tr><td><strong>C 級（衰弱前期）</strong></td><td><code>U3</code> 扭毛巾、<code>U2</code>、<code>L7</code> 坐站、<code>B8</code> 跨障、<code>B5</code> 8 字走、<code>C1</code>、<code>C2</code>、<code>C3</code> 腿後伸展</td></tr>
                   <tr><td><strong>D 級（健壯自主）</strong></td><td><code>U3</code>、<code>U2</code>、<code>L7</code>、<code>L11</code> 徒手深蹲、<code>B9</code> 樓梯、<code>B14</code> 拍氣球、<code>B5</code>、<code>C1</code>、<code>C2</code>、<code>C3</code></td></tr>
                   <tr><td><strong>E-FIT 級（健壯槓鈴）</strong></td><td><code>U8</code> 槓鈴二頭彎舉、<code>U9</code> 槓鈴俯身划船、<code>L9</code> 槓鈴深蹲、<code>L10</code> 槓鈴弓箭步、<code>B9</code>、<code>B14</code>、<code>B2</code> 單腳站、<code>C1</code>、<code>C2</code>、<code>C3</code></td></tr>
-                  <tr><td rowspan="5"><strong>② OTAGO (2024)</strong><br /><code>fall</code>｜居家防跌方案</td><td><strong>共同下肢肌力</strong></td><td><code>L1</code>、<code>L3</code> 勾小腿、<code>L4</code> 側抬腿、<code>L5</code> 墊腳尖、<code>L6</code> 翹腳尖、<code>L7</code> 坐站、<code>L8</code> 微蹲、<code>C1</code> 步行、<code>C3</code> 腿後伸展</td></tr>
+                  <tr><td rowspan="5"><strong>② OTAGO (2024)</strong><br /><code>fall</code>｜居家防跌方案</td><td><strong>共同肌力、基礎平衡與步行收操</strong></td><td>下肢肌力 5 項（<code>L1</code>、<code>L3</code> 勾小腿、<code>L4</code> 側抬腿、<code>L5</code> 墊腳尖、<code>L6</code> 翹腳尖）＋基礎平衡 2 項（<code>L7</code> 坐站、<code>L8</code> 微蹲）＋<code>C1</code> 步行、<code>C3</code> 腿後伸展</td></tr>
                   <tr><td><strong>平衡 L1</strong></td><td>＋ <code>B1</code> 前後腳直線站</td></tr>
                   <tr><td><strong>平衡 L2</strong></td><td>＋ <code>B1</code>、<code>B2</code> 單腳站、<code>B3</code> 側併步走、<code>B4</code> 倒退走、<code>B5</code> 8 字走</td></tr>
                   <tr><td><strong>平衡 L3</strong></td><td>＋ <code>B2</code>、<code>B3</code>、<code>B5</code>、<code>B6</code> 直線走、<code>B7</code> 腳尖/腳跟走</td></tr>
                   <tr><td><strong>平衡 L4</strong></td><td>＋ <code>L11</code> 徒手深蹲、<code>B2</code>、<code>B3</code>、<code>B4</code>、<code>B6</code>、<code>B7</code>、<code>B9</code> 樓梯、<code>B10</code> 倒退直線走</td></tr>
                   <tr><td rowspan="4"><strong>③ FaME</strong><br /><code>bone</code>｜姿勢護骨與地板起身<br />（原著含 OEP 平衡）</td><td><strong>A 級安全降階</strong></td><td><code>U4</code>–<code>U7</code> 上背／划船／胸推／扭腕、<code>L1</code>、<code>L7</code>、<code>F4</code> 仰躺縮腹推牆、<code>F5</code> 骨盆底肌、<code>C2</code>、<code>C3</code>（避開站姿弓步與下地板）</td></tr>
                   <tr><td><strong>B–E 級基礎</strong></td><td><code>U4</code> 上背彈力帶、<code>U5</code> 划船、<code>U6</code> 胸推、<code>U7</code> 手腕扭轉、<code>L4</code>、<code>L5</code>、<code>L7</code>、<code>B12</code> 鐘面弓步、<code>B13</code> 上舉踮腳、<code>F5</code> 骨盆底肌、<code>C2</code>、<code>C3</code>（D/E 級另加 <code>L11</code> 徒手深蹲）</td></tr>
-                  <tr><td><strong>平衡進階</strong></td><td><code>bal ≥ 2</code> 加 <code>B11</code> 單腳擺盪；<code>bal ≥ 3</code> 加 <code>B8</code> 跨障</td></tr>
-                  <tr><td><strong>地板篩檢</strong></td><td><strong>無禁忌：</strong>加 <code>F1</code> 5 步驟下地板起身、<code>F2</code> 四足跪姿、<code>F3</code> 俯臥背伸展、<code>F6</code> 側躺髖外展<br /><strong>有禁忌：</strong>自動鎖定 <code>F1–F3</code>、<code>F6</code>，改加 <code>F4</code> 仰躺收腹＋推牆</td></tr>
+                  <tr><td><strong>平衡進階（限 B–E 級）</strong></td><td><code>bal ≥ 2</code> 加 <code>B11</code> 單腳擺盪；<code>bal ≥ 3</code> 加 <code>B8</code> 跨障</td></tr>
+                  <tr><td><strong>地板篩檢（限 B–E 級）</strong></td><td><strong>無禁忌：</strong>加 <code>F1</code> 5 步驟下地板起身、<code>F2</code> 四足跪姿、<code>F3</code> 俯臥背伸展、<code>F6</code> 側躺髖外展<br /><strong>有禁忌：</strong>自動鎖定 <code>F1–F3</code>、<code>F6</code>，改加 <code>F4</code> 仰躺收腹＋推牆</td></tr>
                 </tbody>
               </table>
             </div>
