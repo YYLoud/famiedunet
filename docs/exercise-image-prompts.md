@@ -1,6 +1,6 @@
-# famiedunet 高齡個人化運動處方系統｜全套 58 張示範圖生圖 Prompt 清單（方案 A 極簡明確版・臨床校訂版）
+# famiedunet 高齡個人化運動處方系統｜全套 59 張示範圖生圖 Prompt 清單（方案 A 極簡明確版・臨床校訂版）
 
-本清單對應 `modules/senior-exercise-trainee.html` 全部 **46 項標準動作** 與 **12 項坐姿替代專用圖**（共 58 張），設計目標為「**只看圖就懂、動作完整清楚、黑白紙本列印銳利、零多餘資訊**」。
+本清單對應 `modules/senior-exercise-trainee.html` 全部 **47 項標準動作** 與 **12 項坐姿替代專用圖**（共 59 張），設計目標為「**只看圖就懂、動作完整清楚、黑白紙本列印銳利、零多餘資訊**」。
 
 ## 批次產圖設定與共通規格
 - **建議輸出規格**：比例 `16:9`、寬度 `960px`、格式 `.webp`（壓縮至 `30–60 KB`），存放於 `assets/exercises/`。
@@ -29,13 +29,15 @@ Ultra-clean minimalist high-contrast flat medical exercise illustration on a pur
 Props: sturdy wooden chair placed beside the person for balance support. Crisp uniform 3px dark charcoal outlines, flat solid colors. Strictly NO text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
 ```
 
-### `W3.webp` — 坐姿頭部轉動與頸部後縮（Seated Head Turns & Chin Tucks）
+### `W3.webp` — 坐姿頭部轉動與頸部後縮（Seated Head Turns & Chin Tucks — 3 格連環版）
 ```text
-Ultra-clean minimalist high-contrast flat medical exercise illustration on a pure solid white background (#FFFFFF), optimized for older adults and black-and-white laser printing. Side-by-side 2-frame full-body sequence without cropping head or feet, friendly 70-year-old East Asian adult wearing a dark teal-green long-sleeve top, light cream pants, and dark flat sneakers:
-- Frame 1 (simple circled "1"): Sitting upright on a sturdy wooden chair, feet flat on floor, hands resting on thighs, looking straight ahead with a gentle chin tuck (head aligned over shoulders).
-- Bold coral-orange horizontal arrow pointing from Frame 1 to Frame 2.
-- Frame 2 (simple circled "2"): Same adult sitting upright on the chair, smoothly turning the head to look over one shoulder while keeping shoulders still and facing forward, with a small clean coral-orange curved horizontal arrow beside the head showing gentle side-to-side turn.
-Props: sturdy wooden armless chair. Crisp uniform 3px dark charcoal outlines, flat solid colors. Strictly NO text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
+Ultra-clean minimalist high-contrast flat medical exercise illustration on a pure solid white background (#FFFFFF), optimized for older adults and black-and-white laser printing. Side-by-side 3-frame horizontal full-body sequence without cropping head or feet, friendly 70-year-old East Asian adult wearing glasses, dark teal-green long-sleeve top, light cream pants, and dark flat sneakers:
+- Frame 1 (simple circled "1"): Sitting upright on a sturdy armless wooden chair facing three-quarter forward, feet flat on a thin flat floor line, hands resting on thighs, looking straight ahead neutrally.
+- Small coral-orange horizontal arrow pointing from Frame 1 to Frame 2.
+- Frame 2 (simple circled "2"): Same adult sitting upright on the wooden chair, smoothly turning the head to look over one shoulder while keeping shoulders still and facing forward, with a clean coral-orange curved double-headed horizontal arrow beside the head showing gentle left-right head turns.
+- Small coral-orange horizontal arrow pointing from Frame 2 to Frame 3.
+- Frame 3 (simple circled "3"): Same adult shown in clear SIDE PROFILE VIEW sitting upright on the wooden chair, eyes looking straight ahead horizontally, gently gliding the chin straight backward (chin tuck / slight double chin without tilting head down), with one clear straight horizontal coral-orange arrow in front of the chin pointing straight backward toward the back of the neck.
+Props: sturdy wooden armless chair. Crisp uniform 3px dark charcoal outlines, flat solid colors. ONLY three small circled numbers "1", "2", and "3", strictly NO other text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
 ```
 
 ### `W4.webp` — 軀幹旋轉與肩踝活動（Trunk Rotation, Shoulder Rolls & Ankle Circles）
@@ -134,7 +136,7 @@ Props: one light straight fitness barbell with small weight plates. Crisp unifor
 
 ---
 
-## 三、下肢肌力訓練（L1–L10）
+## 三、下肢肌力訓練（L1–L11）
 
 ### `L1.webp` — 坐姿前膝強化・伸直小腿（Seated Knee Extension）
 ```text
@@ -147,11 +149,11 @@ Props: sturdy wooden chair and one simple ankle weight cuff. Crisp uniform 3px d
 
 ### `L2.webp` — 膝下毛巾等長收縮・膝痛替代（Knee Brace Strength Seated）
 ```text
-Ultra-clean minimalist high-contrast flat medical exercise illustration on a pure solid white background (#FFFFFF), optimized for older adults and black-and-white laser printing. Side-by-side 2-frame full-body sequence without cropping head or feet, friendly 70-year-old East Asian adult wearing a dark teal-green long-sleeve top, light cream pants, and dark flat sneakers:
-- Frame 1 (simple circled "1"): Sitting upright on a sturdy wooden chair with one leg resting straight out on a low stool or second chair, a rolled towel placed snugly underneath the back of that knee.
+Ultra-clean minimalist high-contrast flat medical exercise illustration on a pure solid white background (#FFFFFF), optimized for older adults and black-and-white laser printing. Side-by-side 2-frame full-body sequence without cropping head or feet, friendly 70-year-old East Asian adult wearing glasses, dark teal-green long-sleeve top, light cream pants, and dark flat sneakers:
+- Frame 1 (simple circled "1"): Sitting upright on a sturdy wooden chair with a second identical-height sturdy wooden chair placed directly facing it; one leg is extended straight forward resting horizontally along the flat seat of the second wooden chair, with a rolled light-gray towel resting solidly ON TOP of the second chair seat directly underneath the back of that knee (towel fully supported by the chair seat, NOT floating in air).
 - Bold coral-orange horizontal arrow pointing from Frame 1 to Frame 2.
-- Frame 2 (simple circled "2"): Same adult gently pressing the back of the knee downward into the rolled towel while pulling the toes slightly toward the shin, with one clean coral-orange downward arrow pointing from the knee into the rolled towel.
-Props: sturdy wooden chair, low footstool, and one rolled towel under the knee. Crisp uniform 3px dark charcoal outlines, flat solid colors. Strictly NO text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
+- Frame 2 (simple circled "2"): Same adult pulling the toes of the extended foot up toward the shin and gently pressing the back of the knee straight downward into the rolled towel resting on the second chair seat, with one bold coral-orange downward vertical arrow directly above the knee pointing straight down into the towel on the chair seat.
+Props: two identical-height sturdy wooden chairs facing each other and one rolled towel placed flat on the second chair seat under the knee. Crisp uniform 3px dark charcoal outlines, flat solid colors. ONLY two small circled numbers "1" and "2", strictly NO other text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
 ```
 
 ### `L3.webp` — 站姿勾小腿（Standing Knee Flexion / Hamstring Curl）
@@ -190,13 +192,15 @@ Ultra-clean minimalist high-contrast flat medical exercise illustration on a pur
 Props: sturdy wooden chair for hand support. Crisp uniform 3px dark charcoal outlines, flat solid colors. Strictly NO text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
 ```
 
-### `L7.webp` — 坐站練習／輔助椅子起身（Sit-to-Stand）
+### `L7.webp` — 坐站練習／輔助椅子起身（Sit-to-Stand & Controlled Sit-Down — 3 格連環版）
 ```text
-Ultra-clean minimalist high-contrast flat medical exercise illustration on a pure solid white background (#FFFFFF), optimized for older adults and black-and-white laser printing. Side-by-side 2-frame full-body sequence without cropping head or feet, friendly 70-year-old East Asian adult wearing a dark teal-green long-sleeve top, light cream pants, and dark flat sneakers:
-- Frame 1 (simple circled "1"): Sitting near the front third of a sturdy wooden chair without wheels, feet flat on a thin flat floor line slightly tucked back, torso leaning gently forward with hands resting lightly on thighs or reaching naturally forward for balance.
-- Bold coral-orange horizontal arrow pointing from Frame 1 to Frame 2.
-- Frame 2 (simple circled "2"): Same adult standing tall and straight directly in front of the same wooden chair with arms relaxed naturally at sides (or slightly forward for balance), with one bold coral-orange upward vertical arrow beside the body.
-Props: sturdy wooden armless chair. Crisp uniform 3px dark charcoal outlines, flat solid colors. Strictly NO text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
+Ultra-clean minimalist high-contrast flat medical exercise illustration on a pure solid white background (#FFFFFF), optimized for older adults and black-and-white laser printing. Side-by-side 3-frame horizontal full-body sequence without cropping head or feet, friendly 70-year-old East Asian adult wearing glasses, dark teal-green long-sleeve top, light cream pants, and dark flat sneakers:
+- Frame 1 (simple circled "1"): Sitting near the front third of a sturdy wooden armless chair without wheels, feet flat on a thin flat floor line slightly tucked back, torso leaning gently forward with hands resting lightly on thighs ready to stand.
+- Small coral-orange horizontal arrow pointing from Frame 1 to Frame 2.
+- Frame 2 (simple circled "2"): Same adult standing tall and straight directly in front of the wooden chair with arms relaxed naturally at sides, with one clean coral-orange upward vertical arrow beside the body showing standing up.
+- Small coral-orange horizontal arrow pointing from Frame 2 to Frame 3.
+- Frame 3 (simple circled "3"): Same adult pushing the hips backward and bending knees with control to slowly lower back down onto the wooden chair (back of knees close to the chair seat edge, arms slightly forward for balance), with one clean coral-orange downward vertical arrow behind the hips showing slow controlled sitting down.
+Props: sturdy wooden armless chair. Crisp uniform 3px dark charcoal outlines, flat solid colors. ONLY three small circled numbers "1", "2", and "3", strictly NO other text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
 ```
 
 ### `L8.webp` — 模擬坐下／微蹲（Mini Squats / Knee Bends）
@@ -224,6 +228,15 @@ Ultra-clean minimalist high-contrast flat medical exercise illustration on a pur
 - Bold coral-orange horizontal arrow pointing from Frame 1 to Frame 2.
 - Frame 2 (simple circled "2"): Same adult lowering straight down into a controlled split lunge with both knees bent and torso upright (back knee hovering safely above floor), with one clean coral-orange downward vertical arrow beside the torso.
 Props: one light straight fitness barbell with small weight plates. Crisp uniform 3px dark charcoal outlines, flat solid colors. Strictly NO text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
+```
+
+### `L11.webp` — 徒手深蹲・不扶手半蹲（Bodyweight Free Squat）
+```text
+Ultra-clean minimalist high-contrast flat medical exercise illustration on a pure solid white background (#FFFFFF), optimized for older adults and black-and-white laser printing. Side-by-side 2-frame full-body sequence without cropping head or feet, friendly 70-year-old East Asian adult wearing glasses, dark teal-green long-sleeve top, light cream pants, and dark flat sneakers:
+- Frame 1 (simple circled "1"): Standing tall in three-quarter side view with feet shoulder-width apart on a thin flat floor line, a sturdy wooden chair positioned safely behind the hips as a safety backup (not touching it), hands relaxed or raised forward to chest height ready to squat without holding anything.
+- Bold coral-orange horizontal arrow pointing from Frame 1 to Frame 2.
+- Frame 2 (simple circled "2"): Same adult performing a clear, well-defined hands-free bodyweight half-squat (knees bent clearly around 60 to 75 degrees, hips pushed well back hovering clearly above the safety chair behind without sitting down, straight upright chest, both arms extended forward at chest height for balance), with one bold coral-orange downward vertical arrow behind the hips.
+Props: sturdy wooden armless chair placed safely behind the person as backup. Crisp uniform 3px dark charcoal outlines, flat solid colors. ONLY two small circled numbers "1" and "2", strictly NO other text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
 ```
 
 ---
@@ -313,11 +326,11 @@ Props: simple 3-step staircase with sturdy handrail. Crisp uniform 3px dark char
 
 ### `B10.webp` — 倒退直線走（Heel-to-Toe Walking Backwards）
 ```text
-Ultra-clean minimalist high-contrast flat medical exercise illustration on a pure solid white background (#FFFFFF), optimized for older adults and black-and-white laser printing. Side-by-side 2-frame full-body sequence without cropping head or feet, friendly 70-year-old East Asian adult wearing a dark teal-green long-sleeve top, light cream pants, and dark flat sneakers:
-- Frame 1 (simple circled "1"): Standing tall beside a waist-height counter with one hand hovering safely over the counter, feet aligned heel-to-toe along a straight floor line.
+Ultra-clean minimalist high-contrast flat medical exercise illustration on a pure solid white background (#FFFFFF), optimized for older adults and black-and-white laser printing. Side-by-side 2-frame full-body sequence in CLEAR SIDE PROFILE VIEW without cropping head or feet, friendly 70-year-old East Asian adult wearing glasses, dark teal-green long-sleeve top, light cream pants, and dark flat sneakers:
+- Frame 1 (simple circled "1"): Standing tall in clear side view FACING RIGHT (head and eyes looking straight ahead to the right, NOT turning head back), standing beside a simple waist-height counter rail on the far side with one hand hovering/resting lightly on the rail, feet positioned heel-to-toe in a straight line along the floor.
 - Bold coral-orange horizontal arrow pointing from Frame 1 to Frame 2.
-- Frame 2 (simple circled "2"): Same adult stepping the front foot directly behind the back foot so toes touch heel in a straight line moving backward, with one clean coral-orange backward horizontal arrow along the floor.
-Props: simple waist-height counter rail on one side and a thin straight floor line. Crisp uniform 3px dark charcoal outlines, flat solid colors. Strictly NO text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
+- Frame 2 (simple circled "2"): Same adult STILL FACING RIGHT (eyes looking forward to the right), lifting the front foot and stepping it STRAIGHT BACKWARD TO THE LEFT directly behind the back foot so toes align behind the back heel along the straight line, with ONE LARGE BOLD coral-orange horizontal arrow behind the heels/legs pointing STRAIGHT LEFT (explicitly opposite to the facing direction, unmistakably showing walking backwards).
+Props: simple waist-height counter rail beside the person and a thin straight floor line. Crisp uniform 3px dark charcoal outlines, flat solid colors. ONLY two small circled numbers "1" and "2", strictly NO other text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
 ```
 
 ### `B11.webp` — 單腳擺盪（Single-Leg Swing）
@@ -329,13 +342,13 @@ Ultra-clean minimalist high-contrast flat medical exercise illustration on a pur
 Props: sturdy wooden chair placed beside the person for support. Crisp uniform 3px dark charcoal outlines, flat solid colors. Strictly NO text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
 ```
 
-### `B12.webp` — 鐘面弓步（Clock Lunges / Multi-Directional Stepping）
+### `B12.webp` — 鐘面弓步（Clock Lunges / Multi-Directional Compensatory Stepping）
 ```text
-Ultra-clean minimalist high-contrast flat medical exercise illustration on a pure solid white background (#FFFFFF), optimized for older adults and black-and-white laser printing. Side-by-side 2-frame full-body sequence without cropping head or feet, friendly 70-year-old East Asian adult wearing a dark teal-green long-sleeve top, light cream pants, and dark flat sneakers:
-- Frame 1 (simple circled "1"): Standing upright at the center of a subtle floor semicircle beside a sturdy chair back, feet together.
+Ultra-clean minimalist high-contrast flat medical exercise illustration on a pure solid white background (#FFFFFF), optimized for older adults and black-and-white laser printing. Side-by-side 2-frame full-body sequence without cropping head or feet, friendly 70-year-old East Asian adult wearing glasses, dark teal-green long-sleeve top, light cream pants, and dark flat sneakers:
+- Frame 1 (simple circled "1"): Standing tall and hands-free (NOT holding the chair) at the center of a subtle semicircular clock-face floor line, hands resting comfortably on hips or relaxed slightly out for balance, feet hip-width apart; a sturdy wooden chair sits slightly off to the side in the background as a safety backup without being held.
 - Bold coral-orange horizontal arrow pointing from Frame 1 to Frame 2.
-- Frame 2 (simple circled "2"): Same adult taking a controlled medium step forward-diagonally with front knee slightly bent and pushing smoothly back to center, with three small clean coral-orange directional arrows on the floor radiating forward, diagonally, and sideways.
-Props: sturdy wooden chair placed safely within reach on one side. Crisp uniform 3px dark charcoal outlines, flat solid colors. Strictly NO text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
+- Frame 2 (simple circled "2"): Same adult hands-free (arms slightly out for balance, NOT touching the chair) taking a CLEAR, DISTINCT medium-large lunge step forward-diagonally with the front knee visibly bent around 50 to 60 degrees, back heel slightly lifted, torso upright and balanced, with three clean coral-orange directional arrows on the floor radiating forward, diagonally, and sideways from the center point.
+Props: subtle semicircular floor arc and a sturdy wooden chair placed slightly aside as optional safety backup (hands NOT on chair). Crisp uniform 3px dark charcoal outlines, flat solid colors. ONLY two small circled numbers "1" and "2", strictly NO other text, NO words, NO muscle glow highlights, NO background room, NO shadows, NO extra icons.
 ```
 
 ### `B13.webp` — 上舉踮腳（Overhead Reach with Heel Raise）

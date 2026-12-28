@@ -1468,8 +1468,8 @@
       { id: "L1", name: "坐姿踢小腿（前大腿肌力）", domain: "lower", sources: ["V", "O", "F"], svg: "seated_kick", cite: "[1] A級; [3] Table 4; [4]; [5] pp. 70–71; [6] S10", equip: "穩固椅＋腳踝沙袋",
         dose: (s) => s.tier === "A" ? "每腳 12 下×3 組（500g 沙包，累了可取下）" : (s.str <= 1 ? "每腳 5–8 下×1 組（可先不綁沙袋）" : (s.str === 2 ? "每腳 10 下×1 組（0.5–1 kg 沙袋）" : "每腳 10 下×2 組（1–1.5 kg 沙袋）")),
         steps: "背靠椅背坐好，慢慢把一邊小腿伸直（數 1,2,3 上），再花 4–5 秒慢慢放回地面，換腳練習。", breath: "伸直吐氣・輕數 1,2,3", reg: "取下沙袋空腳踢；膝蓋會痛改練「膝下墊毛巾輕壓」。", prog: "先從 1 組×10 下練到穩做 2 組×10 下，再加沙袋重量。", seated: "原本就是坐姿練習。" },
-      { id: "L2", name: "膝下墊毛巾輕壓（膝痛友善）", domain: "lower", sources: ["F"], svg: "knee_brace", cite: "[5] App. 5, pp. 72–73", equip: "毛巾捲＋穩固椅＋矮凳（或床面）",
-        dose: () => "維持用力 10 秒×5–10 次/腳", steps: "坐穩後將一腳伸直架於矮凳、對面椅子或床上，把捲好的毛巾放在膝蓋下方，勾起腳趾輕輕往下壓毛巾，感覺大腿前側緊繃。", breath: "輕數秒數不憋氣", reg: "先維持 5 秒即可。", prog: "穩定做滿 10 秒再接「坐姿踢小腿」。", seated: "原本就是坐姿練習。" },
+      { id: "L2", name: "膝下墊毛巾輕壓（膝痛友善）", domain: "lower", sources: ["F"], svg: "knee_brace", cite: "[5] App. 5, pp. 72–73", equip: "毛巾捲＋2 張穩固椅（或床面）",
+        dose: () => "維持用力 10 秒×5–10 次/腳", steps: "坐穩後將一腳伸直平放於對面同高椅子（或床面）上，把捲好的毛巾平墊在椅面與膝蓋窩之間，勾起腳趾輕輕往下壓毛巾，感覺大腿前側緊繃。", breath: "輕數秒數不憋氣", reg: "先維持 5 秒即可。", prog: "穩定做滿 10 秒再接「坐姿踢小腿」。", seated: "原本就是坐姿練習。" },
       { id: "L3", name: "扶椅勾小腿（大腿後側）", domain: "lower", sources: ["O", "F"], svg: "hamstring_curl", cite: "[3] Table 4; [4]; [6] S11", equip: "穩固椅＋腳踝沙袋",
         dose: (s) => s.str <= 1 ? "每腳 5–8 下×1 組（免沙袋）" : (s.str === 2 ? "每腳 10 下×1 組（0.5–1 kg）" : "每腳 10 下×2 組（1–1.5 kg）"),
         steps: "雙手扶椅背站直，膝蓋併齊，把一邊腳跟慢慢往臀部勾起來，再慢慢放下。", breath: "勾起吐氣・放下吸氣", reg: "不綁沙袋、勾小幅一點。", prog: "穩做 2 組×10 下再加沙袋重量。", seated: "坐姿用彈力帶踩腳往回勾。" },
@@ -1487,13 +1487,16 @@
         steps: "坐椅前三分之一、腳跟貼地微往後移，挺胸起身；坐下前先讓「膝蓋後側碰到椅緣」再慢慢坐回。", breath: "站起時吐氣・不要憋氣", reg: "椅面墊硬墊墊高，或先練習「壓腳跟微抬臀 1 吋再坐下」。", prog: "雙手撐→單手撐→不扶手→2–3 組→起身繞椅走。", seated: "先練壓腳跟微抬臀 1 吋，起身前原地踏步防頭暈。" },
       { id: "L8", name: "扶桌微蹲（模擬坐下）", domain: "lower", sources: ["V", "O", "F"], svg: "table_squat", cite: "[1] B級; [3] Table 4; [4]; [5] pp. 38–39; [6] B3", equip: "桌前／身後放椅",
         dose: (s) => s.tier === "B" ? "12 下×3 組（扶桌，休 1 分）" : "10 下×2–3 組（" + SUPPORT_LABEL[s.sup] + "）",
-        steps: "站在穩桌前、身後放穩椅子，臀部輕輕往後推微蹲（像要坐下），膝蓋朝前不內夾再站起。", breath: "站起時吐氣", reg: "蹲淺一點、雙手扶穩桌面。", prog: "減少手扶→10 下×3 組→接踮腳上舉。", seated: "坐椅上練習壓地微離椅面。" },
+        steps: "站在穩桌前、身後放穩椅子，臀部輕輕往後推微蹲（像要坐下），膝蓋朝前不內夾再站起。", breath: "站起時吐氣", reg: "蹲淺一點、雙手扶穩桌面。", prog: "減少手扶→進階「徒手深蹲（L11）」或接踮腳上舉。", seated: "坐椅上練習壓地微離椅面。" },
       { id: "L9", name: "槓鈴深蹲（健壯組）", domain: "lower", sources: ["V"], svg: "barbell_squat", cite: "[1] E-FIT Passport", equip: "可調槓鈴（至 30 kg）", supervised: true,
         dose: (s) => s.week >= 7 ? "8 下×3 組（選做完還可再做 6–8 下的重量）<span class='source-cite'>15RM</span>" : "10 下×3 組（選做完還可再做 8–10 下的重量）<span class='source-cite'>20RM</span>",
-        steps: "槓鈴放於雙肩後方（勿壓頸骨），背打直、腳與肩同寬，慢蹲至大腿約平行地面，再用大腿出力穩穩站起。", breath: "站起吐氣・不憋氣", reg: "放下槓鈴改徒手微蹲或椅子坐站練習。", prog: "最後一組結束還可輕鬆多做超過 8/10 下再微加重。", seated: "改做無槓鈴「椅子坐站練習」。" },
+        steps: "槓鈴放於雙肩後方（勿壓頸骨），背打直、腳與肩同寬，慢蹲至大腿約平行地面，再用大腿出力穩穩站起。", breath: "站起吐氣・不憋氣", reg: "放下槓鈴改做「徒手深蹲」或「椅子坐站練習」。", prog: "最後一組結束還可輕鬆多做超過 8/10 下再微加重。", seated: "改做無槓鈴「椅子坐站練習」。" },
       { id: "L10", name: "槓鈴弓箭步（健壯組）", domain: "lower", sources: ["V"], svg: "barbell_lunge", cite: "[1] E-FIT Passport", equip: "可調槓鈴或徒手", supervised: true,
         dose: (s) => s.week >= 7 ? "8 下×3 組（雙腿交替）" : "10 下×3 組（雙腿交替）",
-        steps: "槓鈴放於雙肩後方，前後腳交替跨步下蹲，前膝保持不超過腳尖，上身挺直穩回站姿。", breath: "推回時吐氣", reg: "放下槓鈴改徒手或「扶椅鐘面弓步」。", prog: "穩定輕鬆後微調重量。", seated: "坐姿單腿交替前點伸屈。" },
+        steps: "槓鈴放於雙肩後方，前後腳交替跨步下蹲，前膝保持不超過腳尖，上身挺直穩回站姿。", breath: "推回時吐氣", reg: "放下槓鈴改徒手或「鐘面弓步」。", prog: "穩定輕鬆後微調重量。", seated: "坐姿單腿交替前點伸屈。" },
+      { id: "L11", name: "徒手深蹲（不扶手半蹲）", domain: "lower", sources: ["O", "F"], svg: "table_squat", cite: "[3] Table 4 (Level C–D); [4]; [5] pp. 38–39; [6] B3", equip: "身後備穩固椅",
+        dose: (s) => s.week >= 7 ? "12 下×3 組（不扶手，休 1 分）" : "10 下×2–3 組（不扶手，身後備椅）",
+        steps: "雙腳與肩同寬站於穩固椅前（不扶手），雙手自然前伸保持平衡，臀部向後推下蹲至大腿約半蹲（膝不超 90°、不內夾、不坐下），再用大腿出力穩穩站起。", breath: "站起時吐氣・不憋氣", reg: "改扶穩桌面做「扶桌微蹲」或直接坐下改「椅子坐站練習」。", prog: "放慢下蹲 3 秒、停 1 秒再站起，或進階「槓鈴深蹲」。", seated: "改做「椅子坐站練習」或坐姿微離椅面。" },
 
       { id: "U1", name: "擠壓握力球", domain: "upper", sources: ["V"], svg: "squeeze_ball", cite: "[1] A/B 級護照", equip: "軟式握力球",
         dose: () => "每手 12 下×3 組（休 1 分）", steps: "單手緊捏軟式握力球維持 2–3 秒再慢慢放鬆，做完換手。", breath: "捏緊時吐氣", reg: "換更軟的球或先做 8 下。", prog: "換稍硬球或改練「雙手扭毛巾」。", seated: "原本就是坐姿練習。" },
@@ -1548,7 +1551,7 @@
         dose: () => "5→10 步×2 趟（旁人陪伴安全練習）", steps: "兩腳留一點小縫隙，一腳慢慢移到另一腳正後方往後走。", breath: "自然呼吸", reg: "先站兩椅間練半直線後退。", prog: "單手 → 指尖 → 不扶（最多 2 組×10 步）。", seated: "坐姿練習腳跟貼另一腳尖小退 3 步。" },
       { id: "B11", name: "單腳擺盪（紅鶴擺盪）", domain: "balance", sources: ["F"], svg: "flamingo_swing", cite: "[5] App. 5, p. 61; [6] B7a", equip: "穩固椅",
         dose: () => "每腳 3→6 次受控前後擺盪", steps: "側身單手扶椅，上身保持穩住不動，另一腳輕離地慢慢前後擺動。", breath: "自然呼吸", reg: "腳尖輕輕滑過地板不離地。", prog: "滿 2 週穩定後減少手扶。", seated: "改做坐姿平衡替代動作。" },
-      { id: "B12", name: "鐘面弓步練習（防急煞絆倒）", domain: "balance", sources: ["F"], svg: "clock_lunge", cite: "[5] App. 5, pp. 62–63; [6] B8", equip: "穩固椅",
+      { id: "B12", name: "鐘面弓步練習（防急煞絆倒）", domain: "balance", sources: ["F"], svg: "clock_lunge", cite: "[5] App. 5, pp. 62–63; [6] B8", equip: "平地空曠處（旁備穩固椅）",
         dose: () => "前・側・斜前・斜後各 1→2 次/腿", steps: "想像自己站在時鐘正中央：往 12 點（前）、1–2 點（斜前）、3 點（側）與 4–5 點（斜後）各跨小半步屈膝（不超 90°）再踩回中間。", breath: "踩回時吐氣", reg: "縮小跨步幅度並雙手扶穩。", prog: "跨大一點並滿 2 週後減少手扶。", seated: "坐姿往前／側／斜向小步點地收回。" },
       { id: "B13", name: "向上伸展踮腳平衡", domain: "balance", sources: ["F"], svg: "upward_reach", cite: "[5] App. 5, p. 64; [6] B3a", equip: "穩固椅",
         dose: () => "左右手各 3→6 次", steps: "一手扶椅、另一手貼耳朵往天花板舉高，同步提起雙腳跟，再慢慢放下。", breath: "上舉吸氣、放下吐氣", reg: "坐著做舉手伸展不踮腳。", prog: "不扶椅改雙手同時上舉。", seated: "坐椅前緣單手扶椅面、一手上舉微提腳跟。" },
@@ -1629,19 +1632,20 @@
         if (s.tier === "A") ["U1","U2","L1","L7","B1","C1","C2"].forEach((x) => set.add(x));
         else if (s.tier === "B") ["U1","U2","L7","L8","B3","C1","C2"].forEach((x) => set.add(x));
         else if (s.tier === "C") ["U3","U2","L7","B8","B5","C1","C2","C3"].forEach((x) => set.add(x));
-        else if (s.tier === "D") ["U3","U2","L7","B9","B14","B5","C1","C2","C3"].forEach((x) => set.add(x));
+        else if (s.tier === "D") ["U3","U2","L7","L11","B9","B14","B5","C1","C2","C3"].forEach((x) => set.add(x));
         else ["U8","U9","L9","L10","B9","B14","B2","C1","C2","C3"].forEach((x) => set.add(x));
       } else if (s.goal === "fall") {
         ["L1","L3","L4","L5","L6","L7","L8","C1","C3"].forEach((x) => set.add(x));
         if (s.bal <= 1) set.add("B1");
         else if (s.bal === 2) ["B1","B2","B3","B4","B5"].forEach((x) => set.add(x));
         else if (s.bal === 3) ["B2","B3","B5","B6","B7"].forEach((x) => set.add(x));
-        else ["B2","B3","B4","B6","B7","B9","B10"].forEach((x) => set.add(x));
+        else ["L11","B2","B3","B4","B6","B7","B9","B10"].forEach((x) => set.add(x));
       } else if (s.goal === "bone") {
         if (s.tier === "A") {
           ["U4","U5","U6","U7","L1","L7","F4","F5","C2","C3"].forEach((x) => set.add(x));
         } else {
           ["U4","U5","U6","U7","L4","L5","L7","B12","B13","F5","C2","C3"].forEach((x) => set.add(x));
+          if (s.tier === "D" || s.tier === "E") set.add("L11");
           if (s.bal >= 2) set.add("B11");
           if (s.bal >= 3) set.add("B8");
           if (s.floorContra) set.add("F4"); else ["F1","F2","F3","F6"].forEach((x) => set.add(x));
@@ -1662,7 +1666,7 @@
         if (s.tier === "A") ["U1","U2","B1"].forEach((x) => set.add(x));
         else if (s.tier === "B") ["L5","L6","U2","B1","B3"].forEach((x) => set.add(x));
         else if (s.tier === "C") ["L4","L5","U2","B2","B5","B12"].forEach((x) => set.add(x));
-        else if (s.tier === "D") ["L4","L5","B2","B9","B12","B14","F5"].forEach((x) => set.add(x));
+        else if (s.tier === "D") ["L4","L5","L11","B2","B9","B12","B14","F5"].forEach((x) => set.add(x));
         else ["L9","U8","U9","B9","B12","B14","F5"].forEach((x) => set.add(x));
         if (s.floorContra) set.add("F4");
       }
