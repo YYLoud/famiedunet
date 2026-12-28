@@ -792,6 +792,59 @@
     .img-lightbox-title { font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); margin: 0; }
     .img-lightbox-close { border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #0F172A; border-radius: 8px; padding: 5px 12px; font-size: 0.9rem; font-weight: 800; cursor: pointer; }
     .img-lightbox-img { width: 100%; height: auto; max-height: 78vh; object-fit: contain; display: block; border: 1px solid #E2E8F0; border-radius: 8px; background: #FFFFFF; }
+    .sup-ladder-card {
+      margin: 10px 0 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #FAF5FF;
+      border: 1.5px solid #D8B4FE;
+      font-size: 0.85rem;
+    }
+    .sup-ladder {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin: 8px 0 6px;
+    }
+    .sup-step {
+      padding: 6px 6px;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: #334155;
+    }
+    .sup-step strong { display: block; font-size: 0.82rem; color: #0F172A; }
+    .sup-step.is-active {
+      border-color: var(--primary-dark);
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(88, 28, 135, 0.25);
+    }
+    .sup-step.is-active strong { color: #FFFFFF; }
+    .sop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .sop-card {
+      background: #FFFFFF;
+      border: 1.5px solid #99F6E4;
+      border-left: 5px solid var(--lifestyle);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.85rem;
+      line-height: 1.58;
+    }
+    .sop-card h4 { margin: 0 0 6px; font-size: 0.94rem; color: var(--lifestyle); }
+    .sop-card ul { margin: 4px 0 0; padding-left: 18px; }
+    .sop-card li { margin-bottom: 4px; }
+    @media screen and (max-width: 720px) {
+      .sup-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
     /* 第四章 翡翠綠優先目標卡片 */
     .priority-grid {
@@ -1383,6 +1436,29 @@
           <div style="font-weight:800;font-size:0.96rem;color:var(--primary-dark);">📋 綜合評估判讀結果</div>
           <div id="evalBadges" class="result-badges"></div>
           <div id="evalSummaryText" style="font-size:0.88rem;line-height:1.55;">尚未輸入評估指標。請填寫第 1 層或第 2 層任一項目，系統將自動產生安全保守分級與建議起點。</div>
+          <details class="rule-note-details" style="margin-top:8px;">
+            <summary>ℹ️ 展開查看：綜合評估縮寫意義與各測驗判斷基準（VIVIFRAIL / OTAGO 2024 / FaME）</summary>
+            <div class="rule-note-body">
+              <ul style="margin:4px 0 0;padding-left:18px;line-height:1.58;">
+                <li><strong>功能等級（<code>A / B / B+ / C / C+ / D / E-FIT</code>）</strong><code>[1][2]</code>：
+                  <strong>A 級（失能）</strong>SPPB 0–3 分或 6m &gt;12.0s；
+                  <strong>B 級（衰弱）</strong>SPPB 4–6 分或 6m 7.5–12.0s；
+                  <strong>C 級（衰弱前期）</strong>SPPB 7–9 分或 6m 6.0–7.49s；
+                  <strong>D 級（健壯自主）</strong>SPPB 10–12 分或 6m &lt;6.0s；
+                  <strong>E-FIT</strong> 具規律運動習慣且可承擔槓鈴負重。
+                  若 B 級或 C 級<strong>合併跌倒風險</strong>，即自動標記 <strong><code>B+ / C+</code></strong>，週排程由「3 天阻力平衡＋2 天步行」強化為<strong>「4 天輪狀圖（阻力＋平衡）＋1 天步行」</strong>，並建議勾選第 ④ 章跨領域防跌處方。
+                </li>
+                <li><strong>肌力軸（<code>L1–L4</code>）</strong><code>[4][6]</code>：
+                  依 FaME 5 次坐站切點分級——<strong><code>L1</code></strong> 需用手撐椅或 &gt;2 分鐘；<strong><code>L2</code></strong> 不扶手 1–2 分鐘；<strong><code>L3</code></strong> 不扶手 30–59 秒；<strong><code>L4</code></strong> 不扶手 &lt;30 秒。另可搭配 OTAGO 2024 / CDC STEADI「30 秒坐站」：低於性別年齡常模即判為高跌倒風險。
+                </li>
+                <li><strong>平衡軸（<code>L1–L4</code>）</strong><code>[4]</code>：
+                  依 OTAGO 2024 / STEADI「四階段平衡測驗」分級——<strong><code>L1</code></strong> 僅能雙腳併攏站 10 秒；<strong><code>L2</code></strong> 可半直線站 10 秒但前後腳直線站未滿 10 秒（<strong>高跌倒風險切點</strong>）；<strong><code>L3</code></strong> 前後腳直線站滿 10 秒；<strong><code>L4</code></strong> 單腳站滿 10 秒。
+                </li>
+                <li><strong>保守合併原則</strong>：同時填入多項測驗（臨床快速分級、6m 步速、SPPB、5x 坐站、四階段平衡）時，系統一律取<strong>最低／最安全階（<code>Math.min</code>）</strong>作為起始處方。</li>
+                <li><strong>步行建議延後 4 週（先練肌力平衡）之實證觸發條件</strong><code>[1][3][4]</code>：符合任一項即自動觸發 <code>delay=1</code>——① <strong>TUG ≥12 秒</strong>（OTAGO 2024 STEADI 切點）；② <strong>平衡軸 <code>L1–L2</code></strong>（直線站未滿 10 秒）；③ <strong>肌力軸 <code>L1</code> 或 A 級（失能）</strong>（VIVIFRAIL Passport A）；④ <strong>近 1 年跌倒 ≥2 次或 1 次就醫</strong>。另若合併中度認知退化（需陪同）、輔具尚未熟練或戶外環境不安全，初期亦建議改以室內短走 5–10 分鐘或坐姿踏步起步。</li>
+              </ul>
+            </div>
+          </details>
         </div>
 
         <div style="margin-top:10px;text-align:right;">
@@ -1439,6 +1515,7 @@
             </label>
           </div>
         </div>
+        <div id="instSupportLadderBox" class="sup-ladder-card"></div>
         <div class="source-cite">[5] LLT FaME Manual 3, App. 5（5 階支撐與每頁 Seated alternative 坐姿替代版）；[1] VIVIFRAIL（第 1–6 週 vs 第 7–12 週升級）。</div>
 
         <!-- 摺疊備註：系統自動推薦與保守分級規則 -->
@@ -1452,8 +1529,8 @@
                 <ul>
                   <li><strong>功能等級 <code>tier</code>（A–E）：</strong>若同時填寫多項（臨床觀察、6m 步速、SPPB），一律取<strong>最低階</strong>（<code>Math.min</code>）；若皆未填則由 <code>bal</code>／<code>str</code> 較低者推導。</li>
                   <li><strong>高跌倒風險 <code>fallRisk</code>：</strong>符合任一項即標記為高風險（近 1 年跌倒 ≥2 次或 1 次就醫、6m &gt;7.5s、30 秒坐站低於常模、四階段平衡 &lt; L3、SPPB 平衡 &lt; 4、TUG ≥12s、中度認知退化）。若 <code>tier</code> 為 B 或 C 且屬高跌倒風險，週排程自動強化為 <strong>B+ / C+（週 4 天輪狀圖＋1 天步行）</strong>。</li>
-                  <li><strong>步行延後 <code>tugDelay</code>：</strong>TUG ≥12 秒時自動提示「建議先練 4 週肌力平衡再啟動步行」。</li>
-                  <li><strong>預設手部支撐 <code>sup</code>：</strong>A 級／L1 → <code>2H</code>（雙手扶）、B 級／L2 → <code>1H</code>（單手扶）、C 級／L3 → <code>1F</code>（單手指尖）、D/E 級／L4 → <code>NS</code>（無支撐）。</li>
+                  <li><strong>步行延後 4 週 <code>delay=1</code>：</strong>符合任一實證條件（TUG ≥12 秒、平衡 L1–L2、肌力 L1／A 級、近 1 年跌倒 ≥2 次或 1 次就醫）即自動提示「建議先練 4 週肌力平衡再啟動正式步行」。</li>
+                  <li><strong>預設手部支撐 <code>sup</code>：</strong>A 級／L1 → <code>2H</code>（雙手扶）、B 級／L2 → <code>1H</code>（單手扶）、過渡階 <code>2F</code>（雙手指尖）、C 級／L3 → <code>1F</code>（單手指尖）、D/E 級／L4 → <code>NS</code>（無支撐，旁備椅）；每階穩練 ≥2 週才降支撐。</li>
                 </ul>
               </li>
               <li><strong>訓練目的 × 能力矩陣自動精選：</strong>依選取之訓練目的與能力階級產出建議動作清單、週排程與預設支撐階（A/B 級誤選 <code>fit</code> 或 A 級選 <code>bone</code> 時自動啟動低能力防呆降階）。</li>
@@ -1538,31 +1615,55 @@
         <div id="exerciseListHost"></div>
       </article>
 
-      <!-- ④ ★ 負荷測試、進階準則與跨領域防跌處方（翡翠綠） -->
+      <!-- ④ ★ 指導者練前準備、負荷測試 SOP 與跨領域防跌處方（翡翠綠） -->
       <article id="progression" class="section-card lifestyle-section">
         <div class="section-header">
-          <h2 class="section-title">④ ★ 負荷測試、進階準則與跨領域防跌處方</h2>
-          <span class="tag">實證安全升級與整合照護</span>
+          <h2 class="section-title">④ ★ 指導者練前準備、實證測試 SOP 與跨領域處方</h2>
+          <span class="tag">首堂測試方式・重測時點・整合照護</span>
         </div>
 
-        <div class="targets-grid">
-          <div class="target-box">
-            <h4>💧 VIVIFRAIL 水瓶／槓鈴負荷法</h4>
-            <strong>A–D 級（30RM）：</strong>500 ml 水瓶調至能「有點費力」連舉 30 下，訓練做 12 下×3 組（休 1 分）；<strong>第 6 週重測加水</strong>。<br />
-            <strong>E-FIT（20RM → 15RM）：</strong>W1–6 做 10 下×3 組（保留 <strong>RIR 8–10 下</strong>）；W7–12 升級 8 下×3 組（<strong>RIR 6–8 下</strong>）。
-            <div class="source-cite">[1] 設計指南與 E-FIT 護照；[2] E-Book</div>
+        <p style="margin:0 0 8px;font-size:0.89rem;">開課或首次家訪前，指導者須依下方 <strong>4 大實證標準流程（SOP）</strong>完成衛教口訣教學、起始負荷測試與前置檢核，並依各系統規定時程安排重測：</p>
+
+        <div class="sop-grid">
+          <div class="sop-card">
+            <h4>① 肌力節奏、呼吸與休息（開練前統一教會個案）</h4>
+            <ul>
+              <li><strong>標準節奏：</strong>向心舉起 <strong>2–3 秒</strong> → 頂端停 <strong>2 秒</strong> → 離心慢放 <strong>4–5 秒</strong>（FaME 標準 <code>3-2-5s</code> 全關節控制）。</li>
+              <li><strong>防閉氣口訣：</strong>指導個案於<strong>出力時吐氣並輕聲數出聲（「1、2、3」）</strong>，嚴禁憋氣用力（避免 Valsalva 效應致血壓驟升）。</li>
+              <li><strong>休息與間隔：</strong>每組之間固定休息 <strong>1 分鐘</strong>；肌力訓練原則隔日執行（讓肌肉修復）。</li>
+            </ul>
+            <div class="source-cite">[1][2] VIVIFRAIL；[3][4] OTAGO 2024；[6] FaME HEP</div>
           </div>
-          <div class="target-box">
-            <h4>⚖️ OTAGO（2024）沙袋進階法</h4>
-            <strong>起始重量：</strong>≥80 歲建議 <strong>1–2 kg（2–4 磅）</strong>，以各腿疲勞前可穩做 8–10 下為準。<br />
-            <strong>升級順序：</strong>慢速全關節（舉 2–3s／放 4–5s），先從 <code>1×10 → 2×10</code> 穩定完成後再加沙袋重量。
-            <div class="source-cite">[3] Table 4；[4] 2024 PT Guide, pp. 25–30</div>
+
+          <div class="sop-card">
+            <h4>② 實證負荷測試 SOP（如何測 × 多久重測）</h4>
+            <ul>
+              <li><strong>VIVIFRAIL A–D 級（30RM 水瓶）</strong>：首堂以 500 ml（或 1 L）水瓶逐步加水，測出「標準節奏連舉約 30 下感到明顯有點費力」之水量，正式訓練做 <code>12 下×3 組</code>。<strong>重測：第 6 週</strong>重測加水；<strong>第 12 週</strong>重測 SPPB / 6m 評估升階護照。</li>
+              <li><strong>VIVIFRAIL E-FIT（槓鈴 20RM→15RM）</strong>：<strong>第 1 週首節</strong>設為負荷測試日，測得 20RM 重量後做 <code>10 下×3 組</code>（保留 <strong>RIR 8–10 下</strong>）。<strong>重測：第 7 週首節</strong>重測調升至 15RM（改 <code>8 下×3 組</code>，<strong>RIR 6–8 下</strong>）；<strong>第 12 週</strong>總重測。</li>
+              <li><strong>OTAGO 2024（腳踝沙袋）</strong>：初訪先確認個案能安全自行穿脫沙袋；≥80 歲由 <strong>1–2 kg（2–4 磅）</strong>起步（體弱者 0.5 kg 或空腳），測試標準為姿勢不變形下穩做 <strong>8–10 下微累</strong>。<strong>重測：僅於家訪升級</strong>（前 8 週 4 次家訪＋第 <strong>3、6、9、12 月</strong>重測 30s 坐站／四階段平衡／TUG），穩做 <code>2×10</code> 後再加 0.5–1 kg。</li>
+              <li><strong>FaME（彈力帶）</strong>：首堂掌心朝上輕握（不勒手），以 <code>3-2-5s</code> 做 8–10 下最後 2 下微痠不變形；<strong>每 2–4 週</strong>檢視，穩做 <code>2×10</code> 後再縮短握距或升阻力。</li>
+            </ul>
+            <div class="source-cite">[1][2] VIVIFRAIL；[3] Table 4；[4] 2024 PT Guide, pp. 25–30；[5][6] FaME</div>
           </div>
-          <div class="target-box">
-            <h4>🪜 FaME 支撐降階與安全線</h4>
-            <strong>每階 ≥ 2 週：</strong>雙手 → 單手 → 雙手指尖 → 單手指尖 → 不扶，須維持正確姿勢滿 2 週才減支撐。<br />
-            <strong>前置條件：</strong>先練熟「提踵」數週才練踮腳走；先練熟「勾腳尖」數週才練腳跟走。
-            <div class="source-cite">[5] App. 5, pp. 48, 61, 63；[6] Stop here</div>
+
+          <div class="sop-card">
+            <h4>③ 平衡觀察指標、轉身安全與 5 階手部支撐</h4>
+            <ul>
+              <li><strong>預設起始支撐：</strong><code>A 級／L1 → 2H（雙手扶）</code>、<code>B 級／L2 → 1H（單手扶）</code>、過渡階 <code>2F（雙手指尖）</code>、<code>C 級／L3 → 1F（單手指尖）</code>、<code>D/E 級／L4 → NS（無支撐，旁備椅）</code>。</li>
+              <li><strong>課中觀察指標：</strong>確認個案微晃時能<strong>靠下肢跨步／腳踝策略自行恢復平衡</strong>（而非靠手拉椅背），且無聳肩憋氣；轉身一律<strong>朝向支撐物併腳小步轉，嚴禁單腳軸轉</strong>。</li>
+              <li><strong>何時減支撐：</strong>依 FaME 原則，同一支撐階須<strong>穩定維持 ≥ 2 週</strong>才可降一階支撐；OTAGO 於家訪與第 3、6、9、12 月重測四階段平衡後核可升級。</li>
+            </ul>
+            <div class="source-cite">[4] OTAGO 2024；[5] App. 5, pp. 48, 61, 63；[6] Stop here</div>
+          </div>
+
+          <div class="sop-card">
+            <h4>④ 肌力前置檢核、步行啟動與伸展排序</h4>
+            <ul>
+              <li><strong>平衡之肌力前置條件：</strong>須先練熟原地 <strong><code>L5 墊腳尖（提踵）</code></strong> 數週（腳踝不外翻）才進階 <code>B7 腳尖走</code>；練熟原地 <strong><code>L6 翹腳尖</code></strong> 數週才進階 <code>B7 腳跟走</code>；具 <code>B12 代償跨步</code> 且達 L3–L4 才在專業監督下試練 <code>B10 倒退直線走</code>。</li>
+              <li><strong>步行延後重評：</strong>若觸發步行延後 4 週（TUG ≥12s／平衡 L1–L2／肌力 L1 或 A 級／反覆跌倒史），須於 <strong>第 4 週訪視</strong>重新評估站姿平衡與肌力後，再由室內 5–10 分鐘逐步解鎖步行。</li>
+              <li><strong>伸展排序鐵則：</strong>靜態伸展（<code>C2</code>、<code>C3</code>）<strong>一律排於肌力與有氧／步行之後</strong>收操（每式停 10–12 秒、規律呼吸）。</li>
+            </ul>
+            <div class="source-cite">[1][2] VIVIFRAIL；[3][4] OTAGO 2024；[5][6] FaME HEP</div>
           </div>
         </div>
 
@@ -2094,7 +2195,10 @@
       { id: "C1", name: "個人化步行／快走（或慢跑）計畫", en: "Walking / Jogging Plan", domain: "cardio_stretch", sources: ["V", "O", "F"], cite: "[1] A–E-FIT; [3] p. 14; [4] Guide; [6] pp. 69–71", equip: "防滑平底鞋＋慣用輔具",
         dose: (s) => {
           if (s.tier === "A") return "僅在肌力提升後啟動：輔助走 5–10 秒×5 組 → 1–2 分鐘";
-          if (s.tugDelay) return "⚠️ TUG ≥12 秒：建議先練 4 週肌力平衡再啟動步行，或由室內 5–10 分起步";
+          if (s.tugDelay) {
+            const rs = (s.walkDelayReasons && s.walkDelayReasons.length) ? s.walkDelayReasons.join("、") : "具步行延後指標";
+            return "⚠️ 步行延後 4 週（" + rs + "）：建議先練 4 週肌力平衡再啟動正式步行，或由室內 5–10 分起步";
+          }
           if (s.tier === "B") return s.week >= 7 ? "8 分鐘×3 組（休 1 分，可交談微費力）" : "2–5 分鐘×5 組（休 1 分＋慢走 2 分緩和）";
           if (s.tier === "C") return s.week >= 7 ? "15 分鐘×3 組（休 1 分）" : "10 分鐘×3 組（休 1 分＋慢走 2 分緩和）";
           if (s.tier === "D") return s.week >= 7 ? "連續快走 30–45 分鐘" : "20 分鐘×2 組（休 1 分）";
@@ -2416,31 +2520,42 @@
 
       // 平衡等級
       let balLevel = null;
+      const walkDelayReasons = [];
       if (bal4Raw !== "") {
         balLevel = parseInt(bal4Raw, 10);
         notes.push("四階段平衡 → L" + balLevel);
-        if (balLevel < 3) fallRisk = true;
+        if (balLevel < 3) {
+          fallRisk = true;
+          walkDelayReasons.push("平衡 L" + balLevel + "（直線站未滿 10s）");
+        }
       } else if (sppbBalRaw !== "") {
         const sb = parseInt(sppbBalRaw, 10);
         balLevel = sb <= 1 ? 1 : (sb <= 2 ? 2 : 3);
         notes.push("由 SPPB 平衡換算 → 平衡 L" + balLevel);
         if (sb < 4) fallRisk = true;
+        if (balLevel < 3) walkDelayReasons.push("平衡 L" + balLevel);
       }
 
       // TUG & 跌倒史 & 認知
       if (!isNaN(tug) && tug > 0) {
         if (tug > 20) {
-          fallRisk = true; tugDelay = true;
+          fallRisk = true;
+          walkDelayReasons.push("TUG " + tug + "s（>20s）");
           notes.push("TUG " + tug + "s（>20s 高跌倒風險，觸發 B+/C+）");
         } else if (tug >= 12) {
-          fallRisk = true; tugDelay = true;
-          notes.push("TUG " + tug + "s（≥12s OTAGO 高跌倒風險，步行建議延後 4 週）");
+          fallRisk = true;
+          walkDelayReasons.push("TUG " + tug + "s（≥12s）");
+          notes.push("TUG " + tug + "s（≥12s OTAGO 高跌倒風險）");
         } else {
           notes.push("TUG " + tug + "s（<12s 良好）");
         }
       }
-      if (fallHist === "2") { fallRisk = true; notes.push("近 1 年跌倒 ≥2 次或 1 次就醫（高跌倒風險）"); }
-      if (cog === "1") { fallRisk = true; notes.push("中度認知退化（高跌倒風險）"); }
+      if (fallHist === "2") {
+        fallRisk = true;
+        walkDelayReasons.push("近 1 年跌倒 ≥2 次／就醫");
+        notes.push("近 1 年跌倒 ≥2 次或 1 次就醫（高跌倒風險）");
+      }
+      if (cog === "1") { fallRisk = true; notes.push("中度認知退化（高跌倒風險，戶外步行須陪同）"); }
 
       // 保守合併分級
       let computedTier = "";
@@ -2455,10 +2570,15 @@
       const overrideTier = document.getElementById("overrideTierSelect").value;
       const finalTier = overrideTier || computedTier || (state.goal === "fit" ? "E" : (state.goal ? "C" : ""));
 
+      if (strLevel === 1) walkDelayReasons.push("肌力 L1（5x 坐站需扶手／>2分）");
+      else if (finalTier === "A") walkDelayReasons.push("A 級失能（先建立肌力基礎）");
+      tugDelay = walkDelayReasons.length > 0;
+
       state.computedTier = computedTier;
       state.tier = finalTier;
       state.fallRisk = fallRisk;
       state.tugDelay = tugDelay;
+      state.walkDelayReasons = walkDelayReasons;
       state.bal = balLevel || (finalTier === "A" ? 1 : (finalTier === "B" ? 2 : (finalTier === "C" ? 3 : 4)));
       state.str = strLevel || (finalTier === "A" ? 1 : (finalTier === "B" ? 2 : (finalTier === "C" ? 3 : 4)));
 
@@ -2482,6 +2602,7 @@
       }
 
       renderEvalBanner(notes);
+      renderInstSupportLadder();
       renderGoalSafetyAlert();
       renderSchedule();
       renderInstSessionFlow();
@@ -2489,6 +2610,26 @@
       renderExListClinicalAlerts();
       renderExercises();
       syncShareLink();
+    }
+
+    function renderInstSupportLadder() {
+      const box = document.getElementById("instSupportLadderBox");
+      if (!box) return;
+      const steps = [
+        { k: "2H", title: "① 雙手扶（2H）", map: "預設：A 級／平衡 L1" },
+        { k: "1H", title: "② 單手扶（1H）", map: "預設：B 級／平衡 L2" },
+        { k: "2F", title: "③ 雙手指尖（2F）", map: "過渡減支撐階" },
+        { k: "1F", title: "④ 單手指尖（1F）", map: "預設：C 級／平衡 L3" },
+        { k: "NS", title: "⑤ 無支撐（NS）", map: "預設：D/E 級／L4（旁備椅）" }
+      ];
+      const cur = state.sup || "2H";
+      const curLabel = SUPPORT_LABEL[cur] || cur;
+      box.innerHTML =
+        '<div><strong>✋ 目前處方手部支撐階（FaME 5 階）：</strong><span style="color:var(--primary-dark);font-weight:800;">' + curLabel + '</span>' +
+        '　<span style="font-size:0.8rem;color:var(--muted);">（預設對應：A/L1→2H、B/L2→1H、C/L3→1F、D/E/L4→NS；同一階穩練 <strong>≥2 週</strong>且能靠下肢跨步恢復才減支撐）</span></div>' +
+        '<div class="sup-ladder">' +
+          steps.map((st) => '<div class="sup-step' + (st.k === cur ? ' is-active' : '') + '"><strong>' + st.title + '</strong><span>' + st.map + '</span></div>').join("") +
+        '</div>';
     }
 
     function renderGoalSafetyAlert() {
@@ -2572,12 +2713,15 @@
       const extra = (state.fallRisk && (state.tier === "B" || state.tier === "C"))
         ? "｜因合併跌倒風險，週排程自動強化為「<strong>4 天輪狀圖＋1 天步行</strong>」並建議勾選第 ④ 章跨領域防跌處方。"
         : "";
+      const delayExtra = (state.tugDelay && state.walkDelayReasons && state.walkDelayReasons.length)
+        ? "｜<strong>步行建議延後 4 週</strong>（觸發因素：" + state.walkDelayReasons.join("、") + "；建議先練 4 週肌力平衡再評估啟動正式步行）。"
+        : "";
       const fallHistVal = document.getElementById("fallHistSelect") ? document.getElementById("fallHistSelect").value : "";
       const cogVal = document.getElementById("cogSelect") ? document.getElementById("cogSelect").value : "";
       const missingRiskPrompt = ((state.tier === "A" || state.tier === "B") && !fallHistVal && !cogVal)
         ? '<div class="callout-warn" style="margin:8px 0 0;padding:8px 11px;font-size:0.84rem;">💡 <strong>補填提醒：</strong>建議補填「近 1 年跌倒史」與「認知功能」，以確認是否屬高跌倒風險（B+ 強化排程）。</div>'
         : "";
-      txt.innerHTML = (notes.length ? "依據：" + notes.join("；") + "。" : "目前使用目的預設起點（可補填評估指標進行個人化校準）。") + extra + missingRiskPrompt;
+      txt.innerHTML = (notes.length ? "依據：" + notes.join("；") + "。" : "目前使用目的預設起點（可補填評估指標進行個人化校準）。") + extra + delayExtra + missingRiskPrompt;
     }
 
     function renderSchedule() {
@@ -2593,11 +2737,11 @@
       const hasWalk = state.selectedIds.has("C1");
       const walkLabel = !hasWalk
         ? "輕鬆伸展／骨盆底肌（未排步行）"
-        : (state.tugDelay ? "輕鬆平衡練習（TUG ≥12s 延後步行）" : "步行／有氧計畫");
+        : (state.tugDelay ? "輕鬆平衡練習（步行延後 4 週）" : "步行／有氧計畫");
       let days;
       if (state.goal === "fall") {
         note.textContent = state.tugDelay
-          ? "（OTAGO：肌力隔日休 3 天＋平衡 ≥3 天；TUG ≥12s 步行延後 4 週）"
+          ? "（OTAGO：肌力隔日休 3 天＋平衡 ≥3 天；具步行延後因素，先練 4 週肌力平衡）"
           : "（OTAGO：肌力隔日休 3 天＋平衡 ≥3 天＋步行 ≥2 天）";
         days = [
           { d: "週一", c: "is-wheel", t: "暖身＋下肢肌力＋平衡（30分）" },
@@ -2614,12 +2758,12 @@
           .concat([{ d: "週六", c: "is-rest", t: "休息日" }, { d: "週日", c: "is-rest", t: "休息日" }]);
       } else if (isPlus) {
         note.textContent = state.tugDelay
-          ? "（VIVIFRAIL " + state.tier + "+ 高跌倒風險：週 4 天輪狀圖；TUG ≥12s 步行延後 4 週）"
+          ? "（VIVIFRAIL " + state.tier + "+ 高跌倒風險：週 4 天輪狀圖；具步行延後因素，先練 4 週肌力平衡）"
           : (!hasWalk ? "（高跌倒風險：每週 4 天肌力平衡＋1 天伸展恢復）" : "（VIVIFRAIL " + state.tier + "+ 高跌倒風險：強化為每週 4 天輪狀圖＋1 天步行）");
         days = [
           { d: "週一", c: "is-wheel", t: "肌力＋平衡＋伸展" },
           { d: "週二", c: "is-wheel", t: "肌力＋平衡＋伸展" },
-          { d: "週三", c: "is-walk", t: !hasWalk ? "輕鬆伸展／核心恢復" : (state.tugDelay ? "輕鬆平衡（TUG ≥12s 延後步行）" : "步行計畫（緩和 2 分）") },
+          { d: "週三", c: "is-walk", t: !hasWalk ? "輕鬆伸展／核心恢復" : (state.tugDelay ? "輕鬆平衡（步行延後 4 週）" : "步行計畫（緩和 2 分）") },
           { d: "週四", c: "is-wheel", t: "肌力＋平衡＋伸展" },
           { d: "週五", c: "is-wheel", t: "肌力＋平衡＋伸展" },
           { d: "週六", c: "is-rest", t: "休息日" },
@@ -2628,7 +2772,7 @@
       } else {
         note.textContent = !hasWalk
           ? "（每週 3 天阻力平衡護骨＋2 天輕鬆伸展／骨盆底肌）"
-          : (state.tugDelay ? "（每週 3 天阻力平衡；TUG ≥12s 步行延後 4 週）" : "（標準每週 5 天：3 天阻力平衡＋2 天步行／有氧）");
+          : (state.tugDelay ? "（每週 3 天阻力平衡；具步行延後因素，先練 4 週肌力平衡）" : "（標準每週 5 天：3 天阻力平衡＋2 天步行／有氧）");
         days = [
           { d: "週一", c: "is-wheel", t: "肌力＋平衡＋伸展" },
           { d: "週二", c: "is-walk", t: walkLabel },
@@ -2938,7 +3082,7 @@
           { wk: "第 1 週", freq: freqBase, time: "單次 " + plan.sessionRange + (hasWalkDay ? "｜步行 " + plan.walkStage.range : ""), focus: "建立安全基準與測重：完成環境檢核與姿勢口訣；測 30RM 水瓶水量（A–D）／1–2 kg 沙袋（OTAGO ≥80 歲）／20RM 槓鈴（E-FIT）；平衡起始階「" + supText + "」。", check: "初訪／首堂：確認個案可自行穿脫沙袋、無憋氣。" },
           { wk: "第 2 週", freq: freqBase, time: "單次 " + plan.sessionRange, focus: "動作穩定期（FaME 滿 2 週觀察期）：維持同重量與支撐階，強化慢上慢放節奏與呼吸控制。", check: "W2 訪視／電訪：排解初期輕微痠痛與修正錯誤姿勢。" },
           { wk: "第 3 週", freq: freqBase, time: "單次約 " + (plan.sessionMin + 2) + "–" + (plan.sessionMin + 7) + " 分鐘", focus: "首波進退階檢核：前 2 週動作標準且自覺「很簡單」者，一次只調一項——OTAGO <code>1×10→2×10</code>、VIVIFRAIL <code>2×12–15</code>，或平衡減 1 階支撐（2H→1H→2F→1F→NS）。", check: "觀察下肢代償跨步能力；若「非常難」立即退階或切換坐姿。" },
-          { wk: "第 4 週", freq: s.tugDelay ? "訓練 " + plan.trainDays + " 天＋步行評估" : freqBase, time: "單次約 " + (plan.sessionMin + 2) + "–" + (plan.sessionMin + 7) + " 分鐘", focus: "穩固新階" + (s.tugDelay ? "＋<strong>評估解鎖步行</strong>（TUG ≥12s 滿 4 週後由室內 5–10 分→3×10 分起步）。" : "：穩固第 3 週調整後組數或支撐階。"), check: "W4 訪視：確認提踵／勾腳尖熟練度（前置條件）。" },
+          { wk: "第 4 週", freq: s.tugDelay ? "訓練 " + plan.trainDays + " 天＋步行評估" : freqBase, time: "單次約 " + (plan.sessionMin + 2) + "–" + (plan.sessionMin + 7) + " 分鐘", focus: "穩固新階" + (s.tugDelay ? "＋<strong>評估解鎖步行</strong>（先練滿 4 週肌力平衡後，重評平衡與肌力並由室內 5–10 分→3×10 分起步）。" : "：穩固第 3 週調整後組數或支撐階。"), check: "W4 訪視：確認提踵／勾腳尖熟練度（前置條件）與步行解鎖。" },
           { wk: "第 5 週", freq: freqBase, time: "每週總計 " + plan.weeklyMinRange, focus: "肌耐力與平衡深化：穩定達目標組數；檢核第二次滿 2 週減支撐或延長單腳站秒數（5s→10s）。", check: "檢視個案 7 天打卡順從度與跌倒事件紀錄。" },
           { wk: "第 6 週", freq: freqBase + "（含重測日）", time: "每週總計 " + plan.weeklyMinRange, focus: "<strong>第 6 週階段重測與升級準備</strong>：重測水瓶 30RM 加水量／OTAGO 穩定 <code>2×10</code> 後加沙袋 0.5–1 kg／E-FIT 準備升 15RM；準備 W7 步行升級。", check: "守住 Stop here 線：評估是否核可解鎖新動作（如地板起身）。" }
         ];
@@ -3069,12 +3213,12 @@
           plan.stages.map((st) => '<tr><td><strong>第 ' + st.step + ' 步</strong></td><td>' + st.title + '（' + st.items.length + ' 項）</td><td>約 ' + st.min + ' 分鐘</td><td>' + st.note + (showSrc ? ' <span style="font-size:8.2pt;color:#475569;">' + st.cite + '</span>' : '') + '</td></tr>').join("") +
           (plan.walkStage ? '<tr><td><strong>另排</strong></td><td>' + plan.walkStage.title + '</td><td>' + plan.walkStage.range + '</td><td>' + plan.walkStage.note + (showSrc ? ' <span style="font-size:8.2pt;color:#475569;">' + plan.walkStage.cite + '</span>' : '') + '</td></tr>' : '') +
         '</tbody></table>' +
-        '<div class="fm-section-title teal">二、指導者教學執行規範與測重標準</div>' +
+        '<div class="fm-section-title teal">二、指導者練前準備、負荷測試 SOP 與手部支撐規範</div>' +
         '<div class="fm-rule-grid">' +
-          '<div class="fm-rule-box"><strong>① 姿勢檢核與安全場地</strong>動前完成 3 次深呼吸與挺背姿勢檢核；確認無地毯電線、穿包覆防滑鞋、個案旁有穩固桌椅。</div>' +
-          '<div class="fm-rule-box"><strong>② 速度節奏與出聲防憋氣</strong>肌力慢上 2–3s／停 2s／慢放 4–5s（FaME 3-2-5s），要求輕聲數「1,2,3」防閉氣；組間休 1 分鐘。</div>' +
-          '<div class="fm-rule-box"><strong>③ 起始測重與負荷校準</strong>VIVIFRAIL A–D 採 30RM 水瓶（W6 重測加水）；OTAGO ≥80 歲由 1–2 kg 沙袋起；E-FIT W1–6 為 20RM（RIR 8–10）、W7–12 為 15RM（RIR 6–8）。</div>' +
-          '<div class="fm-rule-box"><strong>④ 肌力前置條件與順序原則</strong>先練熟「提踵」數週才解鎖踮腳走、「勾腳尖」熟才解鎖腳跟走；伸展永遠排在肌力／心肺之後。</div>' +
+          '<div class="fm-rule-box"><strong>① 肌力節奏、呼吸與安全場地</strong>動前完成 3 次深呼吸與挺背檢核、確認無地毯電線、穿防滑鞋；肌力慢上 2–3s／停 2s／慢放 4–5s（FaME 3-2-5s），出力吐氣並輕數「1,2,3」防閉氣，組間休 1 分鐘。</div>' +
+          '<div class="fm-rule-box"><strong>② 負荷測試怎麼測 × 多久重測</strong>VIVIFRAIL A–D：首堂測 30RM 水瓶（12×3 組），<strong>W6 重測加水、W12 重測 SPPB/6m</strong>；E-FIT：<strong>W1 首節</strong>測 20RM（RIR 8–10），<strong>W7 首節</strong>重測升 15RM（RIR 6–8）；OTAGO：初訪測 8–10 下微累（≥80 歲 1–2 kg 沙袋），<strong>僅家訪升級（前 8 週 4 次＋第 3/6/9/12 月重測）</strong>；FaME 彈力帶每 2–4 週檢視。</div>' +
+          '<div class="fm-rule-box"><strong>③ 平衡觀察與 5 階手部支撐（目前：' + SUPPORT_LABEL[state.sup] + '）</strong>預設對應：A/L1→2H、B/L2→1H、過渡 2F、C/L3→1F、D/E/L4→NS（旁備椅）。確認靠下肢跨步恢復且<strong>穩練 ≥2 週</strong>才減支撐；轉身朝向支撐物禁軸轉。</div>' +
+          '<div class="fm-rule-box"><strong>④ 肌力前置條件、步行延後與伸展</strong>先練熟 L5 提踵數週才解鎖踮腳走、L6 勾腳尖熟才解鎖腳跟走；具步行延後因素（TUG ≥12s／平衡 L1–L2／肌力 L1 或 A 級／反覆跌倒）者於 <strong>W4 訪視重評</strong>後解鎖；伸展一律排肌力／心肺之後。</div>' +
         '</div>' +
         '<div class="fm-section-title">三、' + phaseLabel + '：6 週逐週帶課與訪視進度表</div>' +
         '<p style="font-size:10pt;margin:0 0 5pt;"><strong>每週排程：</strong>' + plan.scheduleShort + '（每週總活動量約 ' + plan.weeklyMinRange + '）。</p>' +

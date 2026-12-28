@@ -446,6 +446,75 @@
       font-size: 0.82rem;
       white-space: nowrap;
     }
+    .week-phase-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .week-phase-btn {
+      flex: 1 1 200px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .week-phase-btn:hover { border-color: var(--primary); background: #FAF5FF; }
+    .week-phase-btn.active {
+      border-color: var(--primary-dark);
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(88, 28, 135, 0.22);
+    }
+    .week-phase-btn.is-adv.active {
+      border-color: var(--lifestyle);
+      background: var(--lifestyle);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.22);
+    }
+    .sup-ladder-card {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: #FAF5FF;
+      border: 1.5px solid #D8B4FE;
+      font-size: 0.9rem;
+      line-height: 1.58;
+    }
+    .sup-ladder {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      margin: 9px 0 7px;
+    }
+    .sup-step {
+      padding: 7px 6px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 1.38;
+      color: #334155;
+    }
+    .sup-step strong { display: block; font-size: 0.86rem; color: #0F172A; }
+    .sup-step.is-active {
+      border-color: var(--primary-dark);
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(88, 28, 135, 0.24);
+    }
+    .sup-step.is-active strong { color: #FFFFFF; }
+    @media screen and (max-width: 720px) {
+      .sup-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     .delay-card-banner {
       background: #FEF3C7;
       border: 1.5px solid #D97706;
@@ -1003,6 +1072,8 @@
             <li><strong>抗凝血劑／骨質疏鬆：</strong>服抗凝血劑者跌倒出血風險高，務必<strong>全程扶穩、寧可坐姿</strong>；骨鬆者保持挺背、絕不圓背彎腰或大力扭轉脊椎。</li>
           </ul>
         </div>
+
+        <div id="traineeSupportLadderBox" class="sup-ladder-card"></div>
       </article>
 
       <!-- ② 我的個人化課表與明確訓練目標 -->
@@ -1055,6 +1126,15 @@
                 <option value="1">有（系統會自動加強防跌練習頻率）</option>
               </select>
             </div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <div style="font-size:0.86rem;font-weight:700;color:var(--primary-dark);">步驟 4：訓練階段切換（練滿 6 週覺得變輕鬆後，可切換檢視第 7–12 週進階劑量）</div>
+            <div class="week-phase-bar" role="group" aria-label="訓練週期階段切換">
+              <button type="button" id="wkBtn1" class="week-phase-btn active" onclick="setWeekPhase(1)" aria-pressed="true">🌱 第 1–6 週（基礎起步期）</button>
+              <button type="button" id="wkBtn7" class="week-phase-btn is-adv" onclick="setWeekPhase(7)" aria-pressed="false">🚀 第 7–12 週（進階升級期）</button>
+            </div>
+            <div id="weekPhaseNotice" class="callout-warn" style="display:none;margin-top:8px;"></div>
           </div>
         </div>
 
@@ -1752,6 +1832,7 @@
       tState.floorContra = p.get("floor") === "1";
       tState.relWarning = p.get("rel") === "1";
       tState.week = p.get("week") === "7" ? 7 : 1;
+      tState.prescribedWeek = tState.week;
       tState.sup = SUPPORT_ORDER.includes(p.get("sup")) ? p.get("sup") : "2H";
       tState.seated = p.get("seated") === "1";
       tState.prescribedSup = tState.sup;
@@ -2325,11 +2406,77 @@
         '</tbody></table></div>';
     }
 
+    function renderWeekPhaseUi() {
+      const b1 = document.getElementById("wkBtn1");
+      const b7 = document.getElementById("wkBtn7");
+      const notice = document.getElementById("weekPhaseNotice");
+      const isAdv = tState.week >= 7;
+      if (b1) {
+        b1.classList.toggle("active", !isAdv);
+        b1.setAttribute("aria-pressed", String(!isAdv));
+      }
+      if (b7) {
+        b7.classList.toggle("active", isAdv);
+        b7.setAttribute("aria-pressed", String(isAdv));
+      }
+      if (notice) {
+        if (isAdv) {
+          notice.style.display = "block";
+          if (tState.fromInstructor && (tState.prescribedWeek || 1) < 7) {
+            notice.innerHTML = "<strong>⚠️ 進階期安全提醒：</strong>醫師／指導員原開立處方為「第 1–6 週基礎期」。建議先規律練滿 6 週、感覺原本動作變輕鬆且無不適，並於回診或由指導員確認安全後，再正式升級至第 7–12 週強度；目前可先預覽並量力而為。";
+          } else {
+            notice.innerHTML = "<strong>💡 第 7–12 週進階期提醒：</strong>請確認已穩定完成前 6 週基礎練習且關節無痛，再依表微調增加水瓶水量／沙袋重量與步行時間；若剛升級覺得偏吃力，隨時可切回「第 1–6 週」慢慢適應。";
+          }
+        } else {
+          notice.style.display = "none";
+          notice.innerHTML = "";
+        }
+      }
+      if (tState.fromInstructor) {
+        const detailEl = document.getElementById("loadedBannerDetail");
+        const goalObj = GOALS.find((g) => g.id === tState.goal);
+        const dispTier = (tState.fallRisk && (tState.tier === "B" || tState.tier === "C")) ? tState.tier + "+" : tState.tier;
+        if (detailEl && tState.tier) {
+          detailEl.textContent =
+            "課程：" + (goalObj ? goalObj.title : "") + "｜分級：" + dispTier + (dispTier === "E" ? "-FIT" : " 級") +
+            "｜目前檢視：第 " + (isAdv ? "7–12" : "1–6") + " 週｜原處方支撐：" + SUPPORT_LABEL[tState.prescribedSup || tState.sup] +
+            (tState.seated ? "（坐姿替代）" : "") + "｜共 " + tState.exIds.length + " 項動作";
+        }
+      }
+    }
+
+    function setWeekPhase(wk) {
+      tState.week = wk >= 7 ? 7 : 1;
+      renderAll();
+    }
+
+    function renderTraineeSupportLadder() {
+      const box = document.getElementById("traineeSupportLadderBox");
+      if (!box) return;
+      const steps = [
+        { k: "2H", title: "① 雙手扶穩", sub: "A 級起步最安全" },
+        { k: "1H", title: "② 單手扶穩", sub: "B 級穩步建議" },
+        { k: "2F", title: "③ 雙手指尖", sub: "漸進減少支撐" },
+        { k: "1F", title: "④ 單手指尖", sub: "C 級強化建議" },
+        { k: "NS", title: "⑤ 不扶（旁備椅）", sub: "D/E 級維持建議" }
+      ];
+      const cur = tState.sup || "2H";
+      const curLabel = SUPPORT_LABEL[cur] || "雙手扶穩";
+      box.innerHTML =
+        '<div><strong>✋ 我的扶椅手部支撐階梯（目前建議：<span style="color:var(--primary-dark);">' + curLabel + '</span>）</strong></div>' +
+        '<div class="sup-ladder">' +
+          steps.map((st) => '<div class="sup-step' + (st.k === cur ? ' is-active' : '') + '"><strong>' + st.title + '</strong><span>' + st.sub + '</span></div>').join("") +
+        '</div>' +
+        '<div style="font-size:0.84rem;color:#334155;">💡 <strong>安全減少手扶原則：</strong>同一個手扶程度須<strong>穩定練滿至少 2 週</strong>、感覺微晃時也能靠雙腳站穩（而不是靠手拉椅背），再往下一階慢慢減少手扶；若今天比較累隨時可退回雙手扶穩或改坐姿版。<span class="source-cite">[5] LLT FaME 5 階支撐階梯與 2 週進階準則</span></div>';
+    }
+
     function renderAll() {
       const chosen = EXERCISES.filter((e) => tState.exIds.includes(e.id));
       const plan = (tState.medLocked || !tState.goal || !tState.tier || chosen.length === 0)
         ? null
         : buildSessionPlan(tState, chosen);
+      renderWeekPhaseUi();
+      renderTraineeSupportLadder();
       renderInstructorSafetyBanners();
       renderTargets();
       renderSchedule();
@@ -2390,6 +2537,7 @@
           '<div class="fm-rule-box"><strong>① 慢病與用藥檢核</strong>今日若有發燒、胸悶、頭暈或血壓 &gt;180/100 請先休息；糖尿病請餐後 1–2 小時練並備含糖點心；服降壓藥起身放慢；服抗凝血劑全程扶穩。</div>' +
           '<div class="fm-rule-box"><strong>② 姿勢、速度與呼吸（絕不憋氣）</strong>穿防滑平底鞋、移開地毯電線、挺直背脊先深呼吸 3 次；慢上 2–3 秒 → 停 2 秒 → 慢放 4–5 秒，出力吐氣輕數「1、2、3」。</div>' +
           '<div class="fm-rule-box"><strong>③ 起始重量與組間休息</strong>水瓶裝到做完有點費力的水量、沙袋 1–2 kg 起步（寧輕勿重）；肌力每組休 1 分鐘、做一天休一天；伸展永遠排最後。</div>' +
+          '<div class="fm-rule-box"><strong>④ 我的扶椅手部支撐階梯（目前建議：' + SUPPORT_LABEL[tState.sup || "2H"] + '）</strong>順序為「①雙手扶穩 → ②單手扶穩 → ③雙手指尖 → ④單手指尖 → ⑤不扶（旁備椅）」。同一階須穩定練滿 <strong>≥2 週</strong>且能靠雙腳站穩再減少手扶。</div>' +
         '</div>' +
         '<div class="fm-section-title">三、' + phaseLabel + '：完整 6 週逐週課表</div>' +
         '<p style="font-size:13.5pt;margin:0 0 6pt;"><strong>一週排程原則：</strong>' + plan.scheduleShort + '（每週總活動時間約 ' + plan.weeklyMinRange + '）。</p>' +
