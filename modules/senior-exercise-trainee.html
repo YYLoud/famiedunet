@@ -1371,11 +1371,9 @@
     ];
 
     const GOALS = [
-      { id: "frailty", title: "① 先找回基本力氣", fit: "適合體力偏弱、需輔具或衰弱前期", meta: "器材：握力球、水瓶、毛巾", cite: "[1][2] VIVIFRAIL" },
-      { id: "fall", title: "② 在家簡單練腳力防跌", fit: "適合 ≥80 歲、曾跌倒、在家單純防跌", meta: "器材：穩固椅、腳踝沙袋", cite: "[3][4] OTAGO 2024" },
-      { id: "bone", title: "③ 護骨挺背・練安全起身", fit: "適合骨鬆駝背、怕跌倒爬不起來", meta: "器材：穩固椅、彈力帶", cite: "[5][6] FaME" },
-      { id: "comprehensive", title: "④ 增肌防跌一起兼顧（推薦）", fit: "適合大多數長輩全身保養（30–45分）", meta: "器材：穩固椅、水瓶或沙袋、彈力帶", cite: "[1][3][4][5][6] 融合" },
-      { id: "fit", title: "⑤ 走路很穩・想練得更強壯", fit: "適合有運動習慣、體能良好者", meta: "器材：可調槓鈴／啞鈴、氣球", cite: "[1] E-FIT; [5][6] L4" }
+      { id: "frailty", title: "① 找回基本力氣・全身保養（含強壯版）", fit: "適合體力偏弱、衰弱前期至健壯長輩（依分級自動對應 A–D 與 E-FIT）", meta: "器材：握力球、水瓶、毛巾（高階版另加可調啞鈴／槓鈴）", cite: "[1][2] VIVIFRAIL 原著" },
+      { id: "fall", title: "② 在家簡單練腳力防跌", fit: "適合 ≥80 歲、曾跌倒或走路偏慢、在家單純防跌", meta: "器材：穩固椅、腳踝沙袋", cite: "[3][4] OTAGO 2024 原著" },
+      { id: "bone", title: "③ 護骨挺背・練安全起身", fit: "適合骨鬆駝背、姿勢調整、怕跌倒爬不起來", meta: "器材：穩固椅、彈力帶", cite: "[5][6] FaME 原著" }
     ];
 
     const SUPPORT_ORDER = ["2H", "1H", "2F", "1F", "NS"];
@@ -1708,13 +1706,7 @@
 
     function buildDefaultIds(s) {
       const set = new Set(["W1", "W2", "W3", "W4"]);
-      if (s.goal === "frailty") {
-        if (s.tier === "A") ["U1","U2","L1","L7","B1","C1","C2"].forEach((x) => set.add(x));
-        else if (s.tier === "B") ["U1","U2","L7","L8","B3","C1","C2"].forEach((x) => set.add(x));
-        else if (s.tier === "C") ["U3","U2","L7","B8","B5","C1","C2","C3"].forEach((x) => set.add(x));
-        else if (s.tier === "D") ["U3","U2","L7","L11","B9","B14","B5","C1","C2","C3"].forEach((x) => set.add(x));
-        else ["U8","U9","L9","L10","B9","B14","B2","C1","C2","C3"].forEach((x) => set.add(x));
-      } else if (s.goal === "fall") {
+      if (s.goal === "fall") {
         ["L1","L3","L4","L5","L6","L7","L8","C1","C3"].forEach((x) => set.add(x));
         if (s.bal <= 1) set.add("B1");
         else if (s.bal === 2) ["B1","B2","B3","B4","B5"].forEach((x) => set.add(x));
@@ -1730,25 +1722,12 @@
           if (s.bal >= 3) set.add("B8");
           if (s.floorContra) set.add("F4"); else ["F1","F2","F3","F6"].forEach((x) => set.add(x));
         }
-      } else if (s.goal === "fit") {
-        if (s.tier === "A" || s.tier === "B") {
-          ["L1","L7","U2","U4","C1","C2","C3"].forEach((x) => set.add(x));
-          if (s.tier === "A") { set.add("U1"); set.add("B1"); }
-          else { set.add("L5"); set.add("L6"); set.add("B1"); set.add("B3"); }
-          if (s.floorContra) set.add("F4");
-        } else {
-          ["L9","L10","U8","U9","U4","B9","B10","B11","B12","B14","B2","F5","C1","C2","C3"].forEach((x) => set.add(x));
-          if (s.floorContra) set.add("F4"); else { set.add("F2"); set.add("F3"); set.add("F6"); }
-        }
       } else {
-        ["L7","U4","C1","C2","C3"].forEach((x) => set.add(x));
-        if (s.tier !== "E") set.add("L1");
-        if (s.tier === "A") ["U1","U2","B1"].forEach((x) => set.add(x));
-        else if (s.tier === "B") ["L5","L6","U2","B1","B3"].forEach((x) => set.add(x));
-        else if (s.tier === "C") ["L4","L5","U2","B2","B5","B12"].forEach((x) => set.add(x));
-        else if (s.tier === "D") ["L4","L5","L11","B2","B9","B12","B14","F5"].forEach((x) => set.add(x));
-        else ["L9","U8","U9","B9","B12","B14","F5"].forEach((x) => set.add(x));
-        if (s.floorContra) set.add("F4");
+        if (s.tier === "A") ["U1","U2","L1","L7","B1","C1","C2"].forEach((x) => set.add(x));
+        else if (s.tier === "B") ["U1","U2","L7","L8","B3","C1","C2"].forEach((x) => set.add(x));
+        else if (s.tier === "C") ["U3","U2","L7","B8","B5","C1","C2","C3"].forEach((x) => set.add(x));
+        else if (s.tier === "D") ["U3","U2","L7","L11","B9","B14","B5","C1","C2","C3"].forEach((x) => set.add(x));
+        else ["U8","U9","L9","L10","B9","B14","B2","C1","C2","C3"].forEach((x) => set.add(x));
       }
       return Array.from(set);
     }
@@ -1790,9 +1769,6 @@
           gEl.innerHTML = "";
         } else {
           const msgs = [];
-          if (tState.goal === "fit" && (tState.tier === "A" || tState.tier === "B")) {
-            msgs.push("🛡️ <strong>安全降階提醒：</strong>依您目前的體力分級（" + tState.tier + " 級），先不安排槓鈴或高難度動作，已自動為您換成更安全的基礎肌力與平衡課表。");
-          }
           if (tState.goal === "bone" && tState.tier === "A") {
             msgs.push("🛡️ <strong>護骨安全提醒：</strong>A 級起步已自動避開站姿弓步與跪趴地板，改以坐姿護脊與仰躺收腹推牆安全練習。");
           }
@@ -1824,8 +1800,10 @@
       }
       if (!p.has("goal") && !p.has("tier") && !p.has("ex")) return;
       tState.fromInstructor = true;
-      tState.goal = p.get("goal") || "comprehensive";
-      tState.tier = p.get("tier") || "C";
+      const rawGoal = p.get("goal") || "frailty";
+      // 向下相容舊版連結：comprehensive / fit 自動對應至 VIVIFRAIL（並完整保留 tier 與 ex 客製清單）
+      tState.goal = (rawGoal === "fall" || rawGoal === "bone" || rawGoal === "frailty") ? rawGoal : "frailty";
+      tState.tier = p.get("tier") || (rawGoal === "fit" ? "E" : "C");
       tState.bal = Math.min(4, Math.max(1, parseInt(p.get("bal") || "2", 10) || 2));
       tState.str = Math.min(4, Math.max(1, parseInt(p.get("str") || "2", 10) || 2));
       tState.fallRisk = p.get("fall") === "1";
@@ -1854,7 +1832,7 @@
       }
       if (tState.floorContra) {
         tState.exIds = tState.exIds.filter((id) => !["F1", "F2", "F3", "F6"].includes(id));
-        if (!tState.exIds.includes("F4") && (tState.goal === "bone" || tState.goal === "fit" || tState.goal === "comprehensive")) tState.exIds.push("F4");
+        if (!tState.exIds.includes("F4") && tState.goal === "bone") tState.exIds.push("F4");
       }
 
       const flrChk = document.getElementById("selfFloorChk");
@@ -1885,7 +1863,7 @@
         // 保留指導者客製動作清單，僅於勾選地板禁忌時安全過濾地板動作並補上 F4
         if (tState.floorContra) {
           tState.exIds = tState.exIds.filter((id) => !["F1", "F2", "F3", "F6"].includes(id));
-          if (!tState.exIds.includes("F4") && (tState.goal === "bone" || tState.goal === "fit" || tState.goal === "comprehensive")) {
+          if (!tState.exIds.includes("F4") && tState.goal === "bone") {
             tState.exIds.push("F4");
           }
         }
@@ -1899,7 +1877,7 @@
       tState.goal = goalId;
       tState.customFromInstructor = false;
       document.querySelectorAll(".goal-pick-card").forEach((c) => c.classList.toggle("selected", c.dataset.goal === goalId));
-      if (!tState.tier) tState.tier = goalId === "fit" ? "E" : "C";
+      if (!tState.tier) tState.tier = "C";
       if (!document.getElementById("selfAbilitySelect").value) {
         tState.bal = tState.tier === "A" ? 1 : (tState.tier === "B" ? 2 : (tState.tier === "C" ? 3 : 4));
         tState.str = tState.bal;
@@ -2492,7 +2470,7 @@
       const list = chosen.length ? chosen : EXERCISES;
       const g = GOALS.find((x) => x.id === tState.goal);
       const showSrc = document.getElementById("toggleSources") && document.getElementById("toggleSources").checked;
-      const effState = Object.assign({}, tState, { tier: tState.tier || "C", goal: tState.goal || "comprehensive" });
+      const effState = Object.assign({}, tState, { tier: tState.tier || "C", goal: tState.goal || "frailty" });
       const plan = buildSessionPlan(effState, list);
       const sixRows = buildSixWeekPlan(effState, plan);
       const equipList = Array.from(new Set(list.map((e) => e.equip).filter((x) => x !== "免器材")));
